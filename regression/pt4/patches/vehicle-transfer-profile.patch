@@ -1,0 +1,55 @@
+--- a/quarterly-transactions.js
++++ b/quarterly-transactions.js
+@@ -13,6 +13,16 @@
+ function yearOf(periodId) { const m = /^Y([1-8])Q([1-4])$/.exec(periodId); if (!m) fail('PERIOD_INVALID', '期间编号非法'); return Number(m[1]); }
+ function balanceTeam(league, id) { const t = league.teams.find(x => x.id === id); if (!t) fail('TEAM_NOT_FOUND', '企业不存在', { teamId: id }); return t; }
+ function sum(a, f) { return round(a.reduce((s, x) => s + f(x), 0)); }
++function transferVehicleRecord(v, ownerTeamId, gross) {
++  const moved = { ...clone(v), gross, dep: 0 };
++  if (Object.prototype.hasOwnProperty.call(moved, 'ownerTeamId')) moved.ownerTeamId = ownerTeamId;
++  if (Object.prototype.hasOwnProperty.call(moved, 'teamId')) moved.teamId = ownerTeamId;
++  return moved;
++}
++function vehicleProfile(v) {
++  const keys = ['propulsion','litresPer100Km','kwhPer100Km','batteryCapacityKwh','socKwh','batteryHealth','batteryDegradationPer10000Km','batteryReplacementThreshold','batteryReplacementDue','batteryComponents','seats','maxDailyKm','maintenanceCostPerKm','fixedMaintenancePerQuarter'];
++  return Object.fromEntries(keys.filter(k => v[k] !== undefined).map(k => [k, clone(v[k])]));
++}
+ function createCapitalState(league) {
+   const debtTotal = sum(league.teams, t => t.balance.debt);
+   const companies = league.teams.map(t => ({
+@@ -28,7 +38,7 @@
+   const assets = [];
+   for (const t of league.teams) {
+     let vehicleBook = 0;
+-    for (const v of t.vehicles) { const book = round(Math.max(0, v.gross - v.dep)); vehicleBook += book; assets.push({ id: `VEHICLE:${t.id}:${v.id}`, ownerId: t.id, kind: 'vehicle', bookValue: book, status: 'active', encumbered: false, activeContractIds: [] }); }
++    for (const v of t.vehicles) { const book = round(Math.max(0, v.gross - v.dep)); vehicleBook += book; assets.push({ id: `VEHICLE:${t.id}:${v.id}`, ownerId: t.id, kind: 'vehicle', bookValue: book, status: 'active', encumbered: false, activeContractIds: [], vehicleProfile: vehicleProfile(v) }); }
+     const residual = round(Math.max(0, t.balance.totalAssets - t.balance.cash - t.balance.accountsReceivable - t.balance.investments - vehicleBook));
+     if (residual > 0) assets.push({ id: `OTHER:${t.id}`, ownerId: t.id, kind: 'other', bookValue: residual, status: 'active', encumbered: false, activeContractIds: [] });
+   }
+@@ -196,7 +206,7 @@
+     seller.vehicles.splice(idx, 1);
+     const buyer = balanceTeam(league, t.buyerTeamId);
+     if (buyer.vehicles.some(x => x.id === t.vehicleId)) fail('VEHICLE_ID_COLLISION', '受让企业已存在相同车辆编号');
+-    buyer.vehicles.push({ id: t.vehicleId, type: v.type, gross: t.price, dep: 0 });
++    buyer.vehicles.push({ ...transferVehicleRecord(v, t.buyerTeamId, t.price), id: t.vehicleId, type: v.type });
+     const gain = round(t.price - book);
+     add(t.sellerTeamId, { cash: t.price, fixedAssetsGross: -v.gross, accumulatedDepreciation: -v.dep, nonOperatingIncome: Math.max(0,gain), nonOperatingExpense: Math.max(0,-gain), cfi: t.price });
+     add(t.buyerTeamId, { cash: -t.price, fixedAssetsGross: t.price, cfi: -t.price });
+@@ -268,7 +278,7 @@
+       const seller = balanceTeam(league,d.sellerId), buyer = balanceTeam(league,d.buyerId), vehicleId = d.assetId.replace(`VEHICLE:${d.sellerId}:`,'');
+       const idx = seller.vehicles.findIndex(v=>v.id===vehicleId); if(idx<0) fail('CAPITAL_VEHICLE_NOT_FOUND','车辆资产登记与车队台账不一致');
+       if (buyer.vehicles.some(v => v.id === vehicleId)) fail('CAPITAL_VEHICLE_ID_COLLISION', '买方已存在相同车辆编号，拒绝资产收购', { vehicleId, buyerId: d.buyerId });
+-      const v=seller.vehicles.splice(idx,1)[0]; buyer.vehicles.push({id:v.id,type:v.type,gross:fair,dep:0});
++      const v=seller.vehicles.splice(idx,1)[0]; buyer.vehicles.push({...transferVehicleRecord(v, d.buyerId, fair),id:v.id,type:v.type}); asset.vehicleProfile = vehicleProfile(v);
+       add(d.sellerId,{fixedAssetsGross:-v.gross,accumulatedDepreciation:-v.dep,otherAssets:book});
+       add(d.buyerId,{fixedAssetsGross:fair,otherAssets:-fair});
+     } else if (asset?.kind === 'route_right') {
+@@ -362,7 +372,7 @@
+     bank.loansReceivable=sum(Object.values(n.debts).filter(d=>d.creditorId==='BANK'&&d.status==='active'),d=>d.principal); bank.totalAssets=round(bank.cash+bank.loansReceivable);
+   }
+   const vehicleIds=new Set();
+-  for(const t of league.teams){let vehicleBook=0;for(const v of t.vehicles){const id=`VEHICLE:${t.id}:${v.id}`;vehicleIds.add(id);const row=n.assets[id]||{id,ownerId:t.id,kind:'vehicle',status:'active',encumbered:false,activeContractIds:[]};row.ownerId=t.id;row.bookValue=round(Math.max(0,v.gross-v.dep));row.status='active';n.assets[id]=row;vehicleBook+=row.bookValue;}const routeBook=sum(Object.values(n.assets).filter(a=>a.kind==='route_right'&&a.ownerId===t.id&&a.status==='active'),a=>a.bookValue);const residual=round(Math.max(0,t.balance.totalAssets-t.balance.cash-t.balance.accountsReceivable-t.balance.investments-vehicleBook-routeBook));const otherId=`OTHER:${t.id}`;if(residual>0){const row=n.assets[otherId]||{id:otherId,ownerId:t.id,kind:'other',status:'active',encumbered:false,activeContractIds:[]};row.ownerId=t.id;row.bookValue=residual;row.status='active';n.assets[otherId]=row;}else if(n.assets[otherId]){n.assets[otherId].status='disposed';n.assets[otherId].bookValue=0;}}
++  for(const t of league.teams){let vehicleBook=0;for(const v of t.vehicles){const id=`VEHICLE:${t.id}:${v.id}`;vehicleIds.add(id);const row=n.assets[id]||{id,ownerId:t.id,kind:'vehicle',status:'active',encumbered:false,activeContractIds:[]};row.ownerId=t.id;row.bookValue=round(Math.max(0,v.gross-v.dep));row.status='active';row.vehicleProfile=vehicleProfile(v);n.assets[id]=row;vehicleBook+=row.bookValue;}const routeBook=sum(Object.values(n.assets).filter(a=>a.kind==='route_right'&&a.ownerId===t.id&&a.status==='active'),a=>a.bookValue);const residual=round(Math.max(0,t.balance.totalAssets-t.balance.cash-t.balance.accountsReceivable-t.balance.investments-vehicleBook-routeBook));const otherId=`OTHER:${t.id}`;if(residual>0){const row=n.assets[otherId]||{id:otherId,ownerId:t.id,kind:'other',status:'active',encumbered:false,activeContractIds:[]};row.ownerId=t.id;row.bookValue=residual;row.status='active';n.assets[otherId]=row;}else if(n.assets[otherId]){n.assets[otherId].status='disposed';n.assets[otherId].bookValue=0;}}
+   for(const [id,a] of Object.entries(n.assets)) if(a.kind==='vehicle'&&!vehicleIds.has(id)&&a.status==='active') a.status='disposed';
+   return n;
+ }

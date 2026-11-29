@@ -1,0 +1,2168 @@
+{
+  "profileId": "teaching-default",
+  "parameterHash": "c379efed01d698159f766829b2283c2a72aa71d50e9d769ac0394a3b74968183",
+  "fields": [
+    {
+      "path": "league.initialVehicles.diesel",
+      "defaultValue": 54,
+      "unit": "辆（业务初始值为调度权重）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.initialVehicles.gasoline",
+      "defaultValue": 6,
+      "unit": "辆（业务初始值为调度权重）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.initialVehicles.electric",
+      "defaultValue": 0,
+      "unit": "辆（业务初始值为调度权重）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.initialCashWan",
+      "defaultValue": 6000,
+      "unit": "万元",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.initialDebtWan",
+      "defaultValue": 1000,
+      "unit": "万元",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.creditLimitWan",
+      "defaultValue": 5000,
+      "unit": "万元",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.annualInterestRate",
+      "defaultValue": 0.06,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.taxRate",
+      "defaultValue": 0.25,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.marketScale",
+      "defaultValue": 4,
+      "unit": "模型系数",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.headquartersAnnualWan",
+      "defaultValue": 320,
+      "unit": "万元",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.marketingAnnualWan",
+      "defaultValue": 100,
+      "unit": "万元",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.receivableRatio",
+      "defaultValue": 0.15,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.payableRatio",
+      "defaultValue": 0.1,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.quarterlyChargeKwhPerTeam",
+      "defaultValue": 650000,
+      "unit": "千瓦时/季度/组",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.customPassengersPerOrder",
+      "defaultValue": 4,
+      "unit": "模型系数",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.models.diesel.seats",
+      "defaultValue": 39,
+      "unit": "座",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.models.diesel.purchaseWan",
+      "defaultValue": 65,
+      "unit": "万元",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.models.diesel.lifeYears",
+      "defaultValue": 10,
+      "unit": "年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.models.diesel.residualRate",
+      "defaultValue": 0.1,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.models.diesel.litresPer100Km",
+      "defaultValue": 28,
+      "unit": "升/百公里",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.models.diesel.pricePerLitre",
+      "defaultValue": 7.5,
+      "unit": "元/升",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.models.diesel.maintenanceAnnualYuan",
+      "defaultValue": 55000,
+      "unit": "元/车/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.models.diesel.insuranceAnnualYuan",
+      "defaultValue": 15000,
+      "unit": "元/车/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.models.gasoline.seats",
+      "defaultValue": 19,
+      "unit": "座",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.models.gasoline.purchaseWan",
+      "defaultValue": 48,
+      "unit": "万元",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.models.gasoline.lifeYears",
+      "defaultValue": 10,
+      "unit": "年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.models.gasoline.residualRate",
+      "defaultValue": 0.1,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.models.gasoline.litresPer100Km",
+      "defaultValue": 18,
+      "unit": "升/百公里",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.models.gasoline.pricePerLitre",
+      "defaultValue": 8,
+      "unit": "元/升",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.models.gasoline.maintenanceAnnualYuan",
+      "defaultValue": 40000,
+      "unit": "元/车/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.models.gasoline.insuranceAnnualYuan",
+      "defaultValue": 12000,
+      "unit": "元/车/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.models.electric.seats",
+      "defaultValue": 39,
+      "unit": "座",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.models.electric.purchaseWan",
+      "defaultValue": 85,
+      "unit": "万元",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.models.electric.lifeYears",
+      "defaultValue": 10,
+      "unit": "年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.models.electric.residualRate",
+      "defaultValue": 0.1,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.models.electric.energyKwhPerKm",
+      "defaultValue": 0.95,
+      "unit": "千瓦时/公里",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.models.electric.pricePerKwh",
+      "defaultValue": 1,
+      "unit": "元/千瓦时",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.models.electric.maintenanceAnnualYuan",
+      "defaultValue": 40000,
+      "unit": "元/车/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "league.models.electric.insuranceAnnualYuan",
+      "defaultValue": 15000,
+      "unit": "元/车/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.provincial_network.annualDemand",
+      "defaultValue": 800000,
+      "unit": "对应市场池或业务单位/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.provincial_network.annualGrowthRate",
+      "defaultValue": 0.03,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.provincial_network.externalChoiceShare",
+      "defaultValue": 0.15,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.provincial_network.priceElasticity",
+      "defaultValue": 0.8,
+      "unit": "模型系数",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.provincial_network.h1DemandMultiplier",
+      "defaultValue": 0.95,
+      "unit": "模型系数",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.provincial_network.h2DemandMultiplier",
+      "defaultValue": 1.05,
+      "unit": "模型系数",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.short_trip_shared.annualDemand",
+      "defaultValue": 1000000,
+      "unit": "对应市场池或业务单位/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.short_trip_shared.annualGrowthRate",
+      "defaultValue": 0.05,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.short_trip_shared.externalChoiceShare",
+      "defaultValue": 0.1,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.short_trip_shared.priceElasticity",
+      "defaultValue": 1.2,
+      "unit": "模型系数",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.short_trip_shared.h1DemandMultiplier",
+      "defaultValue": 0.9,
+      "unit": "模型系数",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.short_trip_shared.h2DemandMultiplier",
+      "defaultValue": 1.1,
+      "unit": "模型系数",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.airport_custom_shared.annualDemand",
+      "defaultValue": 250000,
+      "unit": "对应市场池或业务单位/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.airport_custom_shared.annualGrowthRate",
+      "defaultValue": 0.04,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.airport_custom_shared.externalChoiceShare",
+      "defaultValue": 0.12,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.airport_custom_shared.priceElasticity",
+      "defaultValue": 1,
+      "unit": "模型系数",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.airport_custom_shared.h1DemandMultiplier",
+      "defaultValue": 0.85,
+      "unit": "模型系数",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.airport_custom_shared.h2DemandMultiplier",
+      "defaultValue": 1.15,
+      "unit": "模型系数",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.tourism_route.annualDemand",
+      "defaultValue": 350000,
+      "unit": "对应市场池或业务单位/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.tourism_route.annualGrowthRate",
+      "defaultValue": 0.06,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.tourism_route.externalChoiceShare",
+      "defaultValue": 0.18,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.tourism_route.priceElasticity",
+      "defaultValue": 1.3,
+      "unit": "模型系数",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.tourism_route.h1DemandMultiplier",
+      "defaultValue": 0.65,
+      "unit": "模型系数",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.tourism_route.h2DemandMultiplier",
+      "defaultValue": 1.35,
+      "unit": "模型系数",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.enterprise_commute.annualDemand",
+      "defaultValue": 120000,
+      "unit": "对应市场池或业务单位/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.enterprise_commute.annualGrowthRate",
+      "defaultValue": 0.02,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.enterprise_commute.externalChoiceShare",
+      "defaultValue": 0.1,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.enterprise_commute.priceElasticity",
+      "defaultValue": 0.5,
+      "unit": "模型系数",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.enterprise_commute.h1DemandMultiplier",
+      "defaultValue": 1,
+      "unit": "模型系数",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.enterprise_commute.h2DemandMultiplier",
+      "defaultValue": 1,
+      "unit": "模型系数",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.digital_platform.annualDemand",
+      "defaultValue": 600000,
+      "unit": "对应市场池或业务单位/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.digital_platform.annualGrowthRate",
+      "defaultValue": 0.08,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.digital_platform.externalChoiceShare",
+      "defaultValue": 0.25,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.digital_platform.priceElasticity",
+      "defaultValue": 1.5,
+      "unit": "模型系数",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.digital_platform.h1DemandMultiplier",
+      "defaultValue": 1,
+      "unit": "模型系数",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.digital_platform.h2DemandMultiplier",
+      "defaultValue": 1,
+      "unit": "模型系数",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.charter_service.annualDemand",
+      "defaultValue": 60000,
+      "unit": "对应市场池或业务单位/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.charter_service.annualGrowthRate",
+      "defaultValue": 0.05,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.charter_service.externalChoiceShare",
+      "defaultValue": 0.2,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.charter_service.priceElasticity",
+      "defaultValue": 0.9,
+      "unit": "模型系数",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.charter_service.h1DemandMultiplier",
+      "defaultValue": 0.8,
+      "unit": "模型系数",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.charter_service.h2DemandMultiplier",
+      "defaultValue": 1.2,
+      "unit": "模型系数",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.study_product.annualDemand",
+      "defaultValue": 80000,
+      "unit": "对应市场池或业务单位/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.study_product.annualGrowthRate",
+      "defaultValue": 0.07,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.study_product.externalChoiceShare",
+      "defaultValue": 0.15,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.study_product.priceElasticity",
+      "defaultValue": 1.1,
+      "unit": "模型系数",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.study_product.h1DemandMultiplier",
+      "defaultValue": 0.75,
+      "unit": "模型系数",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.marketPools.study_product.h2DemandMultiplier",
+      "defaultValue": 1.25,
+      "unit": "模型系数",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.provincial_route.marketShare",
+      "defaultValue": 0.6,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.provincial_route.price.basePrice",
+      "defaultValue": 120,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.provincial_route.price.minPrice",
+      "defaultValue": 80,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.provincial_route.price.maxPrice",
+      "defaultValue": 180,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.provincial_route.capacity.annualMaxUnits",
+      "defaultValue": 800000,
+      "unit": "对应市场池或业务单位/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.provincial_route.fleet.initialVehicles",
+      "defaultValue": 30,
+      "unit": "辆（业务初始值为调度权重）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.provincial_route.fleet.tripsPerVehiclePerDay",
+      "defaultValue": 3,
+      "unit": "班/车/日",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.provincial_route.fleet.operatingDays",
+      "defaultValue": 320,
+      "unit": "天/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.provincial_route.fleet.averageDistanceKm",
+      "defaultValue": 200,
+      "unit": "公里/班",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.provincial_route.cost.fuelPerVehicleKm",
+      "defaultValue": 2.2,
+      "unit": "元/车公里",
+      "modelUsage": "legacy_or_overridden_in_quarter_engine",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.provincial_route.cost.laborPerVehicleYear",
+      "defaultValue": 160000,
+      "unit": "元/车/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.provincial_route.cost.maintenancePerVehicleYear",
+      "defaultValue": 60000,
+      "unit": "元/车/年",
+      "modelUsage": "legacy_or_overridden_in_quarter_engine",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.provincial_route.cost.insurancePerVehicleYear",
+      "defaultValue": 18000,
+      "unit": "元/车/年",
+      "modelUsage": "legacy_or_overridden_in_quarter_engine",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.provincial_route.cost.tollPerVehicleKm",
+      "defaultValue": 1.4,
+      "unit": "元/车公里",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.provincial_route.cost.stationFeePerVehicleYear",
+      "defaultValue": 10000,
+      "unit": "元/车/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.provincial_route.cost.variableCostPerUnit",
+      "defaultValue": 0,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.provincial_route.cost.fixedAnnualCost",
+      "defaultValue": 0,
+      "unit": "元/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.provincial_route.cost.depreciationPerVehicleYear",
+      "defaultValue": 80000,
+      "unit": "元/车/年",
+      "modelUsage": "legacy_or_overridden_in_quarter_engine",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.intercity_express.marketShare",
+      "defaultValue": 0.35,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.intercity_express.price.basePrice",
+      "defaultValue": 40,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.intercity_express.price.minPrice",
+      "defaultValue": 20,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.intercity_express.price.maxPrice",
+      "defaultValue": 60,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.intercity_express.capacity.annualMaxUnits",
+      "defaultValue": 500000,
+      "unit": "对应市场池或业务单位/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.intercity_express.fleet.initialVehicles",
+      "defaultValue": 15,
+      "unit": "辆（业务初始值为调度权重）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.intercity_express.fleet.tripsPerVehiclePerDay",
+      "defaultValue": 4,
+      "unit": "班/车/日",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.intercity_express.fleet.operatingDays",
+      "defaultValue": 320,
+      "unit": "天/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.intercity_express.fleet.averageDistanceKm",
+      "defaultValue": 45,
+      "unit": "公里/班",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.intercity_express.cost.fuelPerVehicleKm",
+      "defaultValue": 0.9,
+      "unit": "元/车公里",
+      "modelUsage": "legacy_or_overridden_in_quarter_engine",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.intercity_express.cost.laborPerVehicleYear",
+      "defaultValue": 120000,
+      "unit": "元/车/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.intercity_express.cost.maintenancePerVehicleYear",
+      "defaultValue": 45000,
+      "unit": "元/车/年",
+      "modelUsage": "legacy_or_overridden_in_quarter_engine",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.intercity_express.cost.insurancePerVehicleYear",
+      "defaultValue": 12000,
+      "unit": "元/车/年",
+      "modelUsage": "legacy_or_overridden_in_quarter_engine",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.intercity_express.cost.tollPerVehicleKm",
+      "defaultValue": 0.7,
+      "unit": "元/车公里",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.intercity_express.cost.stationFeePerVehicleYear",
+      "defaultValue": 8000,
+      "unit": "元/车/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.intercity_express.cost.variableCostPerUnit",
+      "defaultValue": 0,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.intercity_express.cost.fixedAnnualCost",
+      "defaultValue": 0,
+      "unit": "元/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.intercity_express.cost.depreciationPerVehicleYear",
+      "defaultValue": 65000,
+      "unit": "元/车/年",
+      "modelUsage": "legacy_or_overridden_in_quarter_engine",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.county_route.marketShare",
+      "defaultValue": 0.25,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.county_route.price.basePrice",
+      "defaultValue": 20,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.county_route.price.minPrice",
+      "defaultValue": 10,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.county_route.price.maxPrice",
+      "defaultValue": 30,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.county_route.capacity.annualMaxUnits",
+      "defaultValue": 400000,
+      "unit": "对应市场池或业务单位/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.county_route.fleet.initialVehicles",
+      "defaultValue": 20,
+      "unit": "辆（业务初始值为调度权重）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.county_route.fleet.tripsPerVehiclePerDay",
+      "defaultValue": 5,
+      "unit": "班/车/日",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.county_route.fleet.operatingDays",
+      "defaultValue": 300,
+      "unit": "天/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.county_route.fleet.averageDistanceKm",
+      "defaultValue": 20,
+      "unit": "公里/班",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.county_route.cost.fuelPerVehicleKm",
+      "defaultValue": 0.8,
+      "unit": "元/车公里",
+      "modelUsage": "legacy_or_overridden_in_quarter_engine",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.county_route.cost.laborPerVehicleYear",
+      "defaultValue": 100000,
+      "unit": "元/车/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.county_route.cost.maintenancePerVehicleYear",
+      "defaultValue": 40000,
+      "unit": "元/车/年",
+      "modelUsage": "legacy_or_overridden_in_quarter_engine",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.county_route.cost.insurancePerVehicleYear",
+      "defaultValue": 10000,
+      "unit": "元/车/年",
+      "modelUsage": "legacy_or_overridden_in_quarter_engine",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.county_route.cost.tollPerVehicleKm",
+      "defaultValue": 0.1,
+      "unit": "元/车公里",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.county_route.cost.stationFeePerVehicleYear",
+      "defaultValue": 5000,
+      "unit": "元/车/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.county_route.cost.variableCostPerUnit",
+      "defaultValue": 0,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.county_route.cost.fixedAnnualCost",
+      "defaultValue": 0,
+      "unit": "元/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.county_route.cost.depreciationPerVehicleYear",
+      "defaultValue": 40000,
+      "unit": "元/车/年",
+      "modelUsage": "legacy_or_overridden_in_quarter_engine",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.airport_shuttle.marketShare",
+      "defaultValue": 0.45,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.airport_shuttle.price.basePrice",
+      "defaultValue": 90,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.airport_shuttle.price.minPrice",
+      "defaultValue": 50,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.airport_shuttle.price.maxPrice",
+      "defaultValue": 130,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.airport_shuttle.capacity.annualMaxUnits",
+      "defaultValue": 200000,
+      "unit": "对应市场池或业务单位/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.airport_shuttle.fleet.initialVehicles",
+      "defaultValue": 8,
+      "unit": "辆（业务初始值为调度权重）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.airport_shuttle.fleet.tripsPerVehiclePerDay",
+      "defaultValue": 5,
+      "unit": "班/车/日",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.airport_shuttle.fleet.operatingDays",
+      "defaultValue": 320,
+      "unit": "天/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.airport_shuttle.fleet.averageDistanceKm",
+      "defaultValue": 25,
+      "unit": "公里/班",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.airport_shuttle.cost.fuelPerVehicleKm",
+      "defaultValue": 1.3,
+      "unit": "元/车公里",
+      "modelUsage": "legacy_or_overridden_in_quarter_engine",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.airport_shuttle.cost.laborPerVehicleYear",
+      "defaultValue": 130000,
+      "unit": "元/车/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.airport_shuttle.cost.maintenancePerVehicleYear",
+      "defaultValue": 45000,
+      "unit": "元/车/年",
+      "modelUsage": "legacy_or_overridden_in_quarter_engine",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.airport_shuttle.cost.insurancePerVehicleYear",
+      "defaultValue": 15000,
+      "unit": "元/车/年",
+      "modelUsage": "legacy_or_overridden_in_quarter_engine",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.airport_shuttle.cost.tollPerVehicleKm",
+      "defaultValue": 0.8,
+      "unit": "元/车公里",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.airport_shuttle.cost.stationFeePerVehicleYear",
+      "defaultValue": 10000,
+      "unit": "元/车/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.airport_shuttle.cost.variableCostPerUnit",
+      "defaultValue": 0,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.airport_shuttle.cost.fixedAnnualCost",
+      "defaultValue": 0,
+      "unit": "元/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.airport_shuttle.cost.depreciationPerVehicleYear",
+      "defaultValue": 60000,
+      "unit": "元/车/年",
+      "modelUsage": "legacy_or_overridden_in_quarter_engine",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_route.marketShare",
+      "defaultValue": 0.55,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_route.price.basePrice",
+      "defaultValue": 70,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_route.price.minPrice",
+      "defaultValue": 40,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_route.price.maxPrice",
+      "defaultValue": 120,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_route.capacity.annualMaxUnits",
+      "defaultValue": 300000,
+      "unit": "对应市场池或业务单位/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_route.fleet.initialVehicles",
+      "defaultValue": 10,
+      "unit": "辆（业务初始值为调度权重）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_route.fleet.tripsPerVehiclePerDay",
+      "defaultValue": 3,
+      "unit": "班/车/日",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_route.fleet.operatingDays",
+      "defaultValue": 250,
+      "unit": "天/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_route.fleet.averageDistanceKm",
+      "defaultValue": 60,
+      "unit": "公里/班",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_route.cost.fuelPerVehicleKm",
+      "defaultValue": 1.5,
+      "unit": "元/车公里",
+      "modelUsage": "legacy_or_overridden_in_quarter_engine",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_route.cost.laborPerVehicleYear",
+      "defaultValue": 140000,
+      "unit": "元/车/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_route.cost.maintenancePerVehicleYear",
+      "defaultValue": 50000,
+      "unit": "元/车/年",
+      "modelUsage": "legacy_or_overridden_in_quarter_engine",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_route.cost.insurancePerVehicleYear",
+      "defaultValue": 15000,
+      "unit": "元/车/年",
+      "modelUsage": "legacy_or_overridden_in_quarter_engine",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_route.cost.tollPerVehicleKm",
+      "defaultValue": 0.9,
+      "unit": "元/车公里",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_route.cost.stationFeePerVehicleYear",
+      "defaultValue": 8000,
+      "unit": "元/车/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_route.cost.variableCostPerUnit",
+      "defaultValue": 0,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_route.cost.fixedAnnualCost",
+      "defaultValue": 0,
+      "unit": "元/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_route.cost.depreciationPerVehicleYear",
+      "defaultValue": 60000,
+      "unit": "元/车/年",
+      "modelUsage": "legacy_or_overridden_in_quarter_engine",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.fastbus.marketShare",
+      "defaultValue": 0.25,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.fastbus.price.basePrice",
+      "defaultValue": 18,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.fastbus.price.minPrice",
+      "defaultValue": 8,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.fastbus.price.maxPrice",
+      "defaultValue": 28,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.fastbus.capacity.annualMaxUnits",
+      "defaultValue": 300000,
+      "unit": "对应市场池或业务单位/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.fastbus.fleet.initialVehicles",
+      "defaultValue": 10,
+      "unit": "辆（业务初始值为调度权重）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.fastbus.fleet.tripsPerVehiclePerDay",
+      "defaultValue": 6,
+      "unit": "班/车/日",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.fastbus.fleet.operatingDays",
+      "defaultValue": 320,
+      "unit": "天/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.fastbus.fleet.averageDistanceKm",
+      "defaultValue": 35,
+      "unit": "公里/班",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.fastbus.cost.fuelPerVehicleKm",
+      "defaultValue": 1.3,
+      "unit": "元/车公里",
+      "modelUsage": "legacy_or_overridden_in_quarter_engine",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.fastbus.cost.laborPerVehicleYear",
+      "defaultValue": 150000,
+      "unit": "元/车/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.fastbus.cost.maintenancePerVehicleYear",
+      "defaultValue": 50000,
+      "unit": "元/车/年",
+      "modelUsage": "legacy_or_overridden_in_quarter_engine",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.fastbus.cost.insurancePerVehicleYear",
+      "defaultValue": 15000,
+      "unit": "元/车/年",
+      "modelUsage": "legacy_or_overridden_in_quarter_engine",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.fastbus.cost.tollPerVehicleKm",
+      "defaultValue": 0.6,
+      "unit": "元/车公里",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.fastbus.cost.stationFeePerVehicleYear",
+      "defaultValue": 10000,
+      "unit": "元/车/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.fastbus.cost.variableCostPerUnit",
+      "defaultValue": 0,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.fastbus.cost.fixedAnnualCost",
+      "defaultValue": 0,
+      "unit": "元/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.fastbus.cost.depreciationPerVehicleYear",
+      "defaultValue": 50000,
+      "unit": "元/车/年",
+      "modelUsage": "legacy_or_overridden_in_quarter_engine",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.custom_mobility_brokerage.marketShare",
+      "defaultValue": 0.35,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.custom_mobility_brokerage.price.basePrice",
+      "defaultValue": 100,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.custom_mobility_brokerage.price.minPrice",
+      "defaultValue": 50,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.custom_mobility_brokerage.price.maxPrice",
+      "defaultValue": 200,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.custom_mobility_brokerage.capacity.annualMaxUnits",
+      "defaultValue": 50000,
+      "unit": "对应市场池或业务单位/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.custom_mobility_brokerage.cost.variableCostPerUnit",
+      "defaultValue": 3,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.custom_mobility_brokerage.cost.fixedAnnualCost",
+      "defaultValue": 300000,
+      "unit": "元/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.custom_mobility_brokerage.cost.supplierPayoutRate",
+      "defaultValue": 0.88,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.custom_mobility_brokerage.pricing.commissionRate",
+      "defaultValue": 0.12,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.enterprise_commute.marketShare",
+      "defaultValue": 0.6,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.enterprise_commute.price.basePrice",
+      "defaultValue": 2500,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.enterprise_commute.price.minPrice",
+      "defaultValue": 1500,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.enterprise_commute.price.maxPrice",
+      "defaultValue": 4000,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.enterprise_commute.capacity.annualMaxUnits",
+      "defaultValue": 25000,
+      "unit": "对应市场池或业务单位/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.enterprise_commute.cost.variableCostPerUnit",
+      "defaultValue": 800,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.enterprise_commute.cost.fixedAnnualCost",
+      "defaultValue": 1200000,
+      "unit": "元/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.digital_mobility_platform.marketShare",
+      "defaultValue": 0.55,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.digital_mobility_platform.price.basePrice",
+      "defaultValue": 50,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.digital_mobility_platform.price.minPrice",
+      "defaultValue": 20,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.digital_mobility_platform.price.maxPrice",
+      "defaultValue": 100,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.digital_mobility_platform.capacity.annualMaxUnits",
+      "defaultValue": 400000,
+      "unit": "对应市场池或业务单位/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.digital_mobility_platform.cost.variableCostPerUnit",
+      "defaultValue": 1,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.digital_mobility_platform.cost.fixedAnnualCost",
+      "defaultValue": 500000,
+      "unit": "元/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.digital_mobility_platform.cost.supplierPayoutRate",
+      "defaultValue": 0.92,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.digital_mobility_platform.pricing.commissionRate",
+      "defaultValue": 0.08,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_charter.marketShare",
+      "defaultValue": 0.6,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_charter.price.basePrice",
+      "defaultValue": 1800,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_charter.price.minPrice",
+      "defaultValue": 1000,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_charter.price.maxPrice",
+      "defaultValue": 3000,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_charter.capacity.annualMaxUnits",
+      "defaultValue": 40000,
+      "unit": "对应市场池或业务单位/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_charter.fleet.initialVehicles",
+      "defaultValue": 30,
+      "unit": "辆（业务初始值为调度权重）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_charter.fleet.tripsPerVehiclePerDay",
+      "defaultValue": 1,
+      "unit": "班/车/日",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_charter.fleet.operatingDays",
+      "defaultValue": 260,
+      "unit": "天/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_charter.fleet.averageDistanceKm",
+      "defaultValue": 120,
+      "unit": "公里/班",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_charter.cost.fuelPerVehicleKm",
+      "defaultValue": 1.5,
+      "unit": "元/车公里",
+      "modelUsage": "legacy_or_overridden_in_quarter_engine",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_charter.cost.laborPerVehicleYear",
+      "defaultValue": 140000,
+      "unit": "元/车/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_charter.cost.maintenancePerVehicleYear",
+      "defaultValue": 50000,
+      "unit": "元/车/年",
+      "modelUsage": "legacy_or_overridden_in_quarter_engine",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_charter.cost.insurancePerVehicleYear",
+      "defaultValue": 15000,
+      "unit": "元/车/年",
+      "modelUsage": "legacy_or_overridden_in_quarter_engine",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_charter.cost.tollPerVehicleKm",
+      "defaultValue": 1,
+      "unit": "元/车公里",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_charter.cost.stationFeePerVehicleYear",
+      "defaultValue": 8000,
+      "unit": "元/车/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_charter.cost.variableCostPerUnit",
+      "defaultValue": 500,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_charter.cost.fixedAnnualCost",
+      "defaultValue": 500000,
+      "unit": "元/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_charter.cost.supplierPayoutRate",
+      "defaultValue": 0.9,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_charter.cost.depreciationPerVehicleYear",
+      "defaultValue": 60000,
+      "unit": "元/车/年",
+      "modelUsage": "legacy_or_overridden_in_quarter_engine",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.tourism_charter.pricing.commissionRate",
+      "defaultValue": 0.1,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "outsourced_mode_only_not_used_by_current_quarter_engine",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.study_tourism.marketShare",
+      "defaultValue": 0.65,
+      "unit": "比例（0—1；增长率可为负）",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.study_tourism.price.basePrice",
+      "defaultValue": 1200,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.study_tourism.price.minPrice",
+      "defaultValue": 800,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.study_tourism.price.maxPrice",
+      "defaultValue": 2000,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.study_tourism.capacity.annualMaxUnits",
+      "defaultValue": 120000,
+      "unit": "对应市场池或业务单位/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.study_tourism.cost.fixedAnnualCost",
+      "defaultValue": 500000,
+      "unit": "元/年",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    },
+    {
+      "path": "snapshot.businesses.study_tourism.cost.deliveryCostPerUnit",
+      "defaultValue": 700,
+      "unit": "元/业务计量单位",
+      "modelUsage": "quarter_model_candidate",
+      "sourceType": "teaching_assumption",
+      "status": "pending_evidence"
+    }
+  ],
+  "businesses": [
+    {
+      "businessId": "provincial_route",
+      "name": "省际干线",
+      "enabled": true,
+      "marketPoolId": "provincial_network",
+      "unit": "人次",
+      "revenuePolicy": "ticket_gross",
+      "missingFields": [],
+      "status": "configured"
+    },
+    {
+      "businessId": "intercity_express",
+      "name": "城际快线",
+      "enabled": true,
+      "marketPoolId": "short_trip_shared",
+      "unit": "人次",
+      "revenuePolicy": "ticket_gross",
+      "missingFields": [],
+      "status": "configured"
+    },
+    {
+      "businessId": "county_route",
+      "name": "县域班线",
+      "enabled": true,
+      "marketPoolId": "short_trip_shared",
+      "unit": "人次",
+      "revenuePolicy": "ticket_gross",
+      "missingFields": [],
+      "status": "configured"
+    },
+    {
+      "businessId": "airport_shuttle",
+      "name": "机场接驳",
+      "enabled": true,
+      "marketPoolId": "airport_custom_shared",
+      "unit": "人次",
+      "revenuePolicy": "ticket_gross",
+      "missingFields": [],
+      "status": "configured"
+    },
+    {
+      "businessId": "tourism_route",
+      "name": "文旅专线",
+      "enabled": true,
+      "marketPoolId": "tourism_route",
+      "unit": "人次",
+      "revenuePolicy": "ticket_gross",
+      "missingFields": [],
+      "status": "configured"
+    },
+    {
+      "businessId": "fastbus",
+      "name": "便民快巴",
+      "enabled": true,
+      "marketPoolId": "short_trip_shared",
+      "unit": "人次",
+      "revenuePolicy": "ticket_gross",
+      "missingFields": [],
+      "status": "configured"
+    },
+    {
+      "businessId": "custom_mobility_brokerage",
+      "name": "定制出行撮合",
+      "enabled": true,
+      "marketPoolId": "airport_custom_shared",
+      "unit": "订单",
+      "revenuePolicy": "net_commission",
+      "missingFields": [],
+      "status": "configured"
+    },
+    {
+      "businessId": "enterprise_commute",
+      "name": "企业通勤",
+      "enabled": true,
+      "marketPoolId": "enterprise_commute",
+      "unit": "车辆月/服务单",
+      "revenuePolicy": "contract_service_gross",
+      "missingFields": [],
+      "status": "configured"
+    },
+    {
+      "businessId": "digital_mobility_platform",
+      "name": "数字出行平台",
+      "enabled": true,
+      "marketPoolId": "digital_platform",
+      "unit": "订单",
+      "revenuePolicy": "net_commission",
+      "missingFields": [],
+      "status": "configured"
+    },
+    {
+      "businessId": "tourism_charter",
+      "name": "旅游包车",
+      "enabled": true,
+      "marketPoolId": "charter_service",
+      "unit": "订单/车日",
+      "revenuePolicy": "charter_principal_gross",
+      "missingFields": [],
+      "status": "configured"
+    },
+    {
+      "businessId": "study_tourism",
+      "name": "研学文旅",
+      "enabled": true,
+      "marketPoolId": "study_product",
+      "unit": "人次",
+      "revenuePolicy": "study_principal_gross",
+      "missingFields": [],
+      "status": "configured"
+    }
+  ],
+  "marketPools": [
+    {
+      "poolId": "provincial_network",
+      "name": "省际干线市场",
+      "allocation": "independent",
+      "used": true,
+      "missingFields": []
+    },
+    {
+      "poolId": "short_trip_shared",
+      "name": "短途共享市场",
+      "allocation": "shared_once",
+      "used": true,
+      "missingFields": []
+    },
+    {
+      "poolId": "airport_custom_shared",
+      "name": "航旅/定制共享市场",
+      "allocation": "shared_once",
+      "used": true,
+      "missingFields": []
+    },
+    {
+      "poolId": "tourism_route",
+      "name": "文旅专线市场",
+      "allocation": "independent",
+      "used": true,
+      "missingFields": []
+    },
+    {
+      "poolId": "enterprise_commute",
+      "name": "企业通勤市场",
+      "allocation": "contracted",
+      "used": true,
+      "missingFields": []
+    },
+    {
+      "poolId": "digital_platform",
+      "name": "数字出行平台市场",
+      "allocation": "platform",
+      "used": true,
+      "missingFields": []
+    },
+    {
+      "poolId": "charter_service",
+      "name": "旅游包车市场",
+      "allocation": "service",
+      "used": true,
+      "missingFields": []
+    },
+    {
+      "poolId": "study_product",
+      "name": "研学文旅市场",
+      "allocation": "product",
+      "used": true,
+      "missingFields": []
+    }
+  ],
+  "coreBusinesses": {
+    "custom_mobility_brokerage": "定制客运（撮合）",
+    "enterprise_commute": "企业通勤",
+    "tourism_charter": "旅游包车",
+    "study_tourism": "研学文旅",
+    "airport_shuttle": "机场接驳",
+    "fastbus": "便民快巴"
+  },
+  "changed": 0,
+  "externallyVerified": 0,
+  "productionReady": false,
+  "notes": [
+    "来源声明并不代表独立验证；默认均为教学假设。",
+    "共享市场需求只在marketPools配置一次。",
+    "车型实际台账、AI独立项目参数及真实运营记录需另行校准；未自动推断。"
+  ]
+}

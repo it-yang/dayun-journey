@@ -1,0 +1,50 @@
+[
+  {
+    "area": "原年度经营引擎、五项网络投资和健康挑战",
+    "source": "RC4.1.6-02 engine.js: NETWORK_PROFILE/networkOpening/networkExtra/networkSettlement; server.js: longitudinalHealth",
+    "current": "src/longitudinal-health-v5.js; src/customer-market-v5.js; src/customer-value-v5.js; src/league.js",
+    "status": "health_adapted_network_pending",
+    "taskIds": [
+      "AUD-03",
+      "AUD-05",
+      "AUD-13"
+    ],
+    "remaining": "40/30/30投入分配、网络维护费、客户供应商点数衰减及次年供给能力作用尚未接入季度引擎；客户当量不是供应商网络；旧年度收入与新季度收入不强求数值相同。"
+  },
+  {
+    "area": "旧年度模型、年中决策及历史复算",
+    "source": "RC4.1.6-02 server.js /model/replay and replayRecord; engine.js seasonal logic",
+    "current": "src/season-format.js; src/governance.js; src/incremental-store.js",
+    "status": "legacy_replay_verified_migration_pending",
+    "taskIds": [
+      "AUD-04",
+      "AUD-26"
+    ],
+    "remaining": "旧年度记录与季度存档结构不同；暂只读保留旧回放证据，不把年度收入拆成虚假季度或迁移身份。"
+  },
+  {
+    "area": "具名客户竞标与供应链、旧solo/混合赛",
+    "source": "RC4.1.6-02 engine.js CUSTOMERS/awardCustomers, server.js solo",
+    "current": "src/customer-market-v5.js; src/contracts.js; src/adaptive-strategy-v5.js",
+    "status": "semantic_comparison_pending",
+    "taskIds": [
+      "AUD-13",
+      "AUD-15",
+      "AUD-20",
+      "AUD-23"
+    ],
+    "remaining": "候选能力非逐条等价，具名客户竞标、自动对手治理和自主开赛全流程需迁移验收。"
+  },
+  {
+    "area": "六个关键后续版本研发路径",
+    "source": "checkpoint-diff.json",
+    "current": "RC1",
+    "status": "path_complete_semantic_review_pending",
+    "taskIds": [
+      "AUD-03",
+      "AUD-07",
+      "AUD-26"
+    ],
+    "remaining": "42条有内容差异路径；未检测到命名函数删除（仅正则扫描），不能证明语义不变；保留后续代码，不盲目回滚。缺少历史证据路径仅记录SHA256清单，尚未拷入历史归档全文。"
+  }
+]

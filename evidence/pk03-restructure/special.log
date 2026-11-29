@@ -1,0 +1,61 @@
+TAP version 13
+# loan-season {"samples":[{"p":2,"principal":100,"interest":0,"groupDebt":2000,"borrowerInterest":15},{"p":3,"principal":60,"interest":2,"groupDebt":2000,"borrowerInterest":17},{"p":4,"principal":0,"interest":1.2,"groupDebt":2000,"borrowerInterest":16.2}],"periods":32,"businesses":["provincial_route","intercity_express","county_route","airport_shuttle","fastbus","custom_mobility_brokerage","enterprise_commute","tourism_route","digital_mobility_platform","tourism_charter","study_tourism"],"fastbusRevenueWan":14478.72}
+# arrears-stress {"periodId":"Y1Q3","openingPrincipal":100,"interest":25,"openingArrears":0,"paid":0,"closingArrears":25}
+# arrears-recovery {"cash":746.94,"periodId":"Y1Q4","openingPrincipal":100,"interest":25,"openingArrears":25,"paid":50,"closingArrears":0}
+# Subtest: intercompany loan issue interest partial and full repayment, eight-year closed books
+ok 1 - intercompany loan issue interest partial and full repayment, eight-year closed books
+  ---
+  duration_ms: 2268.909022
+  type: 'test'
+  ...
+# Subtest: reject missing lender approval and self lending
+ok 2 - reject missing lender approval and self lending
+  ---
+  duration_ms: 231.992834
+  type: 'test'
+  ...
+# Subtest: reject loan haircut and missing historical interest basis
+ok 3 - reject loan haircut and missing historical interest basis
+  ---
+  duration_ms: 185.973318
+  type: 'test'
+  ...
+# Subtest: host-only staging and group finance confidentiality; exit with outstanding intercompany loan blocked
+ok 4 - host-only staging and group finance confidentiality; exit with outstanding intercompany loan blocked
+  ---
+  duration_ms: 185.340824
+  type: 'test'
+  ...
+# Subtest: cash shortfall accrues interest without stopping close; subsequent cash pays arrears first
+ok 5 - cash shortfall accrues interest without stopping close; subsequent cash pays arrears first
+  ---
+  duration_ms: 144.293635
+  type: 'test'
+  ...
+# Subtest: legacy fully cash-paid interest history remains readable; corrupted arrears history stops certification
+ok 6 - legacy fully cash-paid interest history remains readable; corrupted arrears history stops certification
+  ---
+  duration_ms: 169.710994
+  type: 'test'
+  ...
+# Subtest: approved intercompany principal haircut preserves group equity and future interest basis
+ok 7 - approved intercompany principal haircut preserves group equity and future interest basis
+  ---
+  duration_ms: 2343.428704
+  type: 'test'
+  ...
+# Subtest: intercompany haircut rejects mismatched lender resolution and corrupted historical haircut
+ok 8 - intercompany haircut rejects mismatched lender resolution and corrupted historical haircut
+  ---
+  duration_ms: 164.495078
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5782.749444

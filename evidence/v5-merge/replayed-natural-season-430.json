@@ -1,0 +1,1600 @@
+{
+  "records": [
+    {
+      "period": "Y1Q1",
+      "teams": [
+        {
+          "id": "T1",
+          "profit": 6.41,
+          "cash": 6006.17
+        },
+        {
+          "id": "T2",
+          "profit": -126.1,
+          "cash": 5893.86
+        },
+        {
+          "id": "T3",
+          "profit": 153.65,
+          "cash": 6123.97
+        },
+        {
+          "id": "T4",
+          "profit": 4.12,
+          "cash": 6004.34
+        },
+        {
+          "id": "T5",
+          "profit": 83.41,
+          "cash": 6067.77
+        },
+        {
+          "id": "T6",
+          "profit": 6.41,
+          "cash": 6006.17
+        },
+        {
+          "id": "T7",
+          "profit": -119.78,
+          "cash": 5899.23
+        },
+        {
+          "id": "T8",
+          "profit": 6.41,
+          "cash": 6006.17
+        }
+      ],
+      "transactions": []
+    },
+    {
+      "period": "Y1Q2",
+      "teams": [
+        {
+          "id": "T1",
+          "profit": -10,
+          "cash": 6084.28
+        },
+        {
+          "id": "T2",
+          "profit": -141.24,
+          "cash": 5902.51
+        },
+        {
+          "id": "T3",
+          "profit": 137.59,
+          "cash": 6286.55
+        },
+        {
+          "id": "T4",
+          "profit": -12.99,
+          "cash": 6079.45
+        },
+        {
+          "id": "T5",
+          "profit": 68.38,
+          "cash": 6224.48
+        },
+        {
+          "id": "T6",
+          "profit": -112.14,
+          "cash": 5992.35
+        },
+        {
+          "id": "T7",
+          "profit": -198.29,
+          "cash": 5794.95
+        },
+        {
+          "id": "T8",
+          "profit": 120.5,
+          "cash": 6188.08
+        }
+      ],
+      "transactions": [
+        null
+      ]
+    },
+    {
+      "period": "Y1Q3",
+      "teams": [
+        {
+          "id": "T1",
+          "profit": 119.98,
+          "cash": 6264.08
+        },
+        {
+          "id": "T2",
+          "profit": 28.75,
+          "cash": 5989.54
+        },
+        {
+          "id": "T3",
+          "profit": 276.61,
+          "cash": 6621.46
+        },
+        {
+          "id": "T4",
+          "profit": 117.58,
+          "cash": 6256.88
+        },
+        {
+          "id": "T5",
+          "profit": 206.06,
+          "cash": 6488.32
+        },
+        {
+          "id": "T6",
+          "profit": 43.37,
+          "cash": 6095.54
+        },
+        {
+          "id": "T7",
+          "profit": 12.37,
+          "cash": 5863.51
+        },
+        {
+          "id": "T8",
+          "profit": 267.09,
+          "cash": 6511.17
+        }
+      ],
+      "transactions": []
+    },
+    {
+      "period": "Y1Q4",
+      "teams": [
+        {
+          "id": "T1",
+          "profit": 119.98,
+          "cash": 6469.38
+        },
+        {
+          "id": "T2",
+          "profit": 28.75,
+          "cash": 6102.15
+        },
+        {
+          "id": "T3",
+          "profit": 276.62,
+          "cash": 6984.83
+        },
+        {
+          "id": "T4",
+          "profit": 117.58,
+          "cash": 6459.78
+        },
+        {
+          "id": "T5",
+          "profit": 206.06,
+          "cash": 6779.7
+        },
+        {
+          "id": "T6",
+          "profit": 119.98,
+          "cash": 6290.63
+        },
+        {
+          "id": "T7",
+          "profit": -45.33,
+          "cash": 5909.68
+        },
+        {
+          "id": "T8",
+          "profit": 267.09,
+          "cash": 6863.58
+        }
+      ],
+      "transactions": []
+    },
+    {
+      "period": "Y2Q1",
+      "teams": [
+        {
+          "id": "T1",
+          "profit": 25.68,
+          "cash": 6599.24
+        },
+        {
+          "id": "T2",
+          "profit": -74.53,
+          "cash": 6128.41
+        },
+        {
+          "id": "T3",
+          "profit": 168.23,
+          "cash": 7261.49
+        },
+        {
+          "id": "T4",
+          "profit": 15.79,
+          "cash": 6517.06
+        },
+        {
+          "id": "T5",
+          "profit": 100.72,
+          "cash": 6903.3
+        },
+        {
+          "id": "T6",
+          "profit": -67.9,
+          "cash": 6337.12
+        },
+        {
+          "id": "T7",
+          "profit": -158.49,
+          "cash": 5853.49
+        },
+        {
+          "id": "T8",
+          "profit": 158.69,
+          "cash": 7129.27
+        }
+      ],
+      "transactions": []
+    },
+    {
+      "period": "Y2Q2",
+      "teams": [
+        {
+          "id": "T1",
+          "profit": 25.68,
+          "cash": 6710.24
+        },
+        {
+          "id": "T2",
+          "profit": -74.53,
+          "cash": 6137.74
+        },
+        {
+          "id": "T3",
+          "profit": 168.23,
+          "cash": 7516.47
+        },
+        {
+          "id": "T4",
+          "profit": 15.79,
+          "cash": 6619.63
+        },
+        {
+          "id": "T5",
+          "profit": 100.72,
+          "cash": 7091.25
+        },
+        {
+          "id": "T6",
+          "profit": -67.9,
+          "cash": 6354.54
+        },
+        {
+          "id": "T7",
+          "profit": -158.49,
+          "cash": 5780.32
+        },
+        {
+          "id": "T8",
+          "profit": 158.69,
+          "cash": 7373.28
+        }
+      ],
+      "transactions": []
+    },
+    {
+      "period": "Y2Q3",
+      "teams": [
+        {
+          "id": "T1",
+          "profit": 158.02,
+          "cash": 6927.11
+        },
+        {
+          "id": "T2",
+          "profit": 62.88,
+          "cash": 6260.73
+        },
+        {
+          "id": "T3",
+          "profit": 320.4,
+          "cash": 7893.18
+        },
+        {
+          "id": "T4",
+          "profit": 148.02,
+          "cash": 6827.99
+        },
+        {
+          "id": "T5",
+          "profit": 243.66,
+          "cash": 7393.55
+        },
+        {
+          "id": "T6",
+          "profit": 81.42,
+          "cash": 6494.81
+        },
+        {
+          "id": "T7",
+          "profit": 0.26,
+          "cash": 5842.07
+        },
+        {
+          "id": "T8",
+          "profit": 310.87,
+          "cash": 7739.03
+        }
+      ],
+      "transactions": []
+    },
+    {
+      "period": "Y2Q4",
+      "teams": [
+        {
+          "id": "T1",
+          "profit": 158.03,
+          "cash": 7170.46
+        },
+        {
+          "id": "T2",
+          "profit": 62.88,
+          "cash": 6407.47
+        },
+        {
+          "id": "T3",
+          "profit": 320.4,
+          "cash": 8300.33
+        },
+        {
+          "id": "T4",
+          "profit": 148.02,
+          "cash": 7062.79
+        },
+        {
+          "id": "T5",
+          "profit": 243.66,
+          "cash": 7724.44
+        },
+        {
+          "id": "T6",
+          "profit": 158.02,
+          "cash": 6727.94
+        },
+        {
+          "id": "T7",
+          "profit": 0.26,
+          "cash": 5927.65
+        },
+        {
+          "id": "T8",
+          "profit": 310.87,
+          "cash": 8135.22
+        }
+      ],
+      "transactions": []
+    },
+    {
+      "period": "Y3Q1",
+      "teams": [
+        {
+          "id": "T1",
+          "profit": 938.23,
+          "cash": 8014.14
+        },
+        {
+          "id": "T2",
+          "profit": 799.58,
+          "cash": 7119.74
+        },
+        {
+          "id": "T3",
+          "profit": 1142.56,
+          "cash": 9341.37
+        },
+        {
+          "id": "T4",
+          "profit": 892.9,
+          "cash": 7805.18
+        },
+        {
+          "id": "T5",
+          "profit": 1017.19,
+          "cash": 8566.78
+        },
+        {
+          "id": "T6",
+          "profit": 868.09,
+          "cash": 7510.83
+        },
+        {
+          "id": "T7",
+          "profit": 791.15,
+          "cash": 6626.64
+        },
+        {
+          "id": "T8",
+          "profit": 1135.89,
+          "cash": 9163.76
+        }
+      ],
+      "transactions": [
+        null
+      ]
+    },
+    {
+      "period": "Y3Q2",
+      "teams": [
+        {
+          "id": "T1",
+          "profit": 952.9,
+          "cash": 9049.42
+        },
+        {
+          "id": "T2",
+          "profit": 812.7,
+          "cash": 8013.67
+        },
+        {
+          "id": "T3",
+          "profit": 1159.49,
+          "cash": 10584.22
+        },
+        {
+          "id": "T4",
+          "profit": 907.52,
+          "cash": 8798.01
+        },
+        {
+          "id": "T5",
+          "profit": 1033.04,
+          "cash": 9685.79
+        },
+        {
+          "id": "T6",
+          "profit": 887.93,
+          "cash": 8480.45
+        },
+        {
+          "id": "T7",
+          "profit": 804.55,
+          "cash": 7514.46
+        },
+        {
+          "id": "T8",
+          "profit": 898.2,
+          "cash": 10189.98
+        }
+      ],
+      "transactions": []
+    },
+    {
+      "period": "Y3Q3",
+      "teams": [
+        {
+          "id": "T1",
+          "profit": 1120.79,
+          "cash": 10221.94
+        },
+        {
+          "id": "T2",
+          "profit": 963.33,
+          "cash": 9030.72
+        },
+        {
+          "id": "T3",
+          "profit": 1348.59,
+          "cash": 11981.72
+        },
+        {
+          "id": "T4",
+          "profit": 1075.19,
+          "cash": 9927.89
+        },
+        {
+          "id": "T5",
+          "profit": 1209.16,
+          "cash": 10948.85
+        },
+        {
+          "id": "T6",
+          "profit": 1006.93,
+          "cash": 9546.01
+        },
+        {
+          "id": "T7",
+          "profit": 922.6,
+          "cash": 8496.6
+        },
+        {
+          "id": "T8",
+          "profit": 1032.52,
+          "cash": 11278.72
+        }
+      ],
+      "transactions": []
+    },
+    {
+      "period": "Y3Q4",
+      "teams": [
+        {
+          "id": "T1",
+          "profit": 1120.06,
+          "cash": 11427.47
+        },
+        {
+          "id": "T2",
+          "profit": 962.68,
+          "cash": 10077.39
+        },
+        {
+          "id": "T3",
+          "profit": 1347.76,
+          "cash": 13416.4
+        },
+        {
+          "id": "T4",
+          "profit": 1074.47,
+          "cash": 11090.74
+        },
+        {
+          "id": "T5",
+          "profit": 1208.38,
+          "cash": 12246.52
+        },
+        {
+          "id": "T6",
+          "profit": 1055.08,
+          "cash": 10679.66
+        },
+        {
+          "id": "T7",
+          "profit": 954.99,
+          "cash": 9532.59
+        },
+        {
+          "id": "T8",
+          "profit": 1142.14,
+          "cash": 12491.59
+        }
+      ],
+      "transactions": []
+    },
+    {
+      "period": "Y4Q1",
+      "teams": [
+        {
+          "id": "T1",
+          "profit": 991.19,
+          "cash": 12529.76
+        },
+        {
+          "id": "T2",
+          "profit": 847.02,
+          "cash": 11031.41
+        },
+        {
+          "id": "T3",
+          "profit": 1203.55,
+          "cash": 14735.56
+        },
+        {
+          "id": "T4",
+          "profit": 924.37,
+          "cash": 12068.28
+        },
+        {
+          "id": "T5",
+          "profit": 1065.74,
+          "cash": 13346.08
+        },
+        {
+          "id": "T6",
+          "profit": 991.18,
+          "cash": 11773.28
+        },
+        {
+          "id": "T7",
+          "profit": 839.01,
+          "cash": 10480.13
+        },
+        {
+          "id": "T8",
+          "profit": 948.37,
+          "cash": 13559.71
+        }
+      ],
+      "transactions": []
+    },
+    {
+      "period": "Y4Q2",
+      "teams": [
+        {
+          "id": "T1",
+          "profit": 991.18,
+          "cash": 13606.26
+        },
+        {
+          "id": "T2",
+          "profit": 847.02,
+          "cash": 11962.29
+        },
+        {
+          "id": "T3",
+          "profit": 1203.55,
+          "cash": 16025.86
+        },
+        {
+          "id": "T4",
+          "profit": 924.37,
+          "cash": 13082.35
+        },
+        {
+          "id": "T5",
+          "profit": 1065.74,
+          "cash": 14502.87
+        },
+        {
+          "id": "T6",
+          "profit": 926.22,
+          "cash": 12793.48
+        },
+        {
+          "id": "T7",
+          "profit": 806.63,
+          "cash": 11376.39
+        },
+        {
+          "id": "T8",
+          "profit": 1013.35,
+          "cash": 14649.72
+        }
+      ],
+      "transactions": []
+    },
+    {
+      "period": "Y4Q3",
+      "teams": [
+        {
+          "id": "T1",
+          "profit": 1165.46,
+          "cash": 14822.17
+        },
+        {
+          "id": "T2",
+          "profit": 1003.4,
+          "cash": 13018.26
+        },
+        {
+          "id": "T3",
+          "profit": 1397.28,
+          "cash": 17471.13
+        },
+        {
+          "id": "T4",
+          "profit": 1098.45,
+          "cash": 14235.67
+        },
+        {
+          "id": "T5",
+          "profit": 1246.09,
+          "cash": 15803.93
+        },
+        {
+          "id": "T6",
+          "profit": 1100.49,
+          "cash": 13944.42
+        },
+        {
+          "id": "T7",
+          "profit": 995.85,
+          "cash": 12421.86
+        },
+        {
+          "id": "T8",
+          "profit": 1122.55,
+          "cash": 15831.4
+        }
+      ],
+      "transactions": []
+    },
+    {
+      "period": "Y4Q4",
+      "teams": [
+        {
+          "id": "T1",
+          "profit": 1165.46,
+          "cash": 16072.95
+        },
+        {
+          "id": "T2",
+          "profit": 1003.4,
+          "cash": 14105.52
+        },
+        {
+          "id": "T3",
+          "profit": 1397.29,
+          "cash": 18955.17
+        },
+        {
+          "id": "T4",
+          "profit": 1098.44,
+          "cash": 15423.81
+        },
+        {
+          "id": "T5",
+          "profit": 1246.09,
+          "cash": 17141.07
+        },
+        {
+          "id": "T6",
+          "profit": 1165.46,
+          "cash": 15186.54
+        },
+        {
+          "id": "T7",
+          "profit": 995.85,
+          "cash": 13503.03
+        },
+        {
+          "id": "T8",
+          "profit": 1187.52,
+          "cash": 17095.58
+        }
+      ],
+      "transactions": []
+    },
+    {
+      "period": "Y5Q1",
+      "teams": [
+        {
+          "id": "T1",
+          "profit": 1622.87,
+          "cash": 17659.9
+        },
+        {
+          "id": "T2",
+          "profit": 1421.55,
+          "cash": 15499.21
+        },
+        {
+          "id": "T3",
+          "profit": 1941.16,
+          "cash": 20841.2
+        },
+        {
+          "id": "T4",
+          "profit": 1568.88,
+          "cash": 16893.18
+        },
+        {
+          "id": "T5",
+          "profit": 1772.71,
+          "cash": 18782.72
+        },
+        {
+          "id": "T6",
+          "profit": 1617.45,
+          "cash": 16766.45
+        },
+        {
+          "id": "T7",
+          "profit": 1486.07,
+          "cash": 14950.81
+        },
+        {
+          "id": "T8",
+          "profit": 1623.59,
+          "cash": 18684.19
+        }
+      ],
+      "transactions": []
+    },
+    {
+      "period": "Y5Q2",
+      "teams": [
+        {
+          "id": "T1",
+          "profit": 1623.37,
+          "cash": 19368.52
+        },
+        {
+          "id": "T2",
+          "profit": 1422.07,
+          "cash": 17005.08
+        },
+        {
+          "id": "T3",
+          "profit": 1941.68,
+          "cash": 22869.57
+        },
+        {
+          "id": "T4",
+          "profit": 1569.85,
+          "cash": 18554.03
+        },
+        {
+          "id": "T5",
+          "profit": 1773.65,
+          "cash": 20649.18
+        },
+        {
+          "id": "T6",
+          "profit": 1582.21,
+          "cash": 18443.13
+        },
+        {
+          "id": "T7",
+          "profit": 1430.78,
+          "cash": 16477.77
+        },
+        {
+          "id": "T8",
+          "profit": 1591.08,
+          "cash": 20368.75
+        }
+      ],
+      "transactions": []
+    },
+    {
+      "period": "Y5Q3",
+      "teams": [
+        {
+          "id": "T1",
+          "profit": 2025.58,
+          "cash": 21379.6
+        },
+        {
+          "id": "T2",
+          "profit": 1786.24,
+          "cash": 18784.12
+        },
+        {
+          "id": "T3",
+          "profit": 2406.95,
+          "cash": 25248.9
+        },
+        {
+          "id": "T4",
+          "profit": 1969.04,
+          "cash": 20514.58
+        },
+        {
+          "id": "T5",
+          "profit": 2205.38,
+          "cash": 22840.24
+        },
+        {
+          "id": "T6",
+          "profit": 2043.35,
+          "cash": 20457.26
+        },
+        {
+          "id": "T7",
+          "profit": 1851.24,
+          "cash": 18312.12
+        },
+        {
+          "id": "T8",
+          "profit": 2035.06,
+          "cash": 22378.35
+        }
+      ],
+      "transactions": []
+    },
+    {
+      "period": "Y5Q4",
+      "teams": [
+        {
+          "id": "T1",
+          "profit": 2032.72,
+          "cash": 23496.21
+        },
+        {
+          "id": "T2",
+          "profit": 1792.93,
+          "cash": 20659.57
+        },
+        {
+          "id": "T3",
+          "profit": 2415.46,
+          "cash": 27749.41
+        },
+        {
+          "id": "T4",
+          "profit": 1976.25,
+          "cash": 22580.54
+        },
+        {
+          "id": "T5",
+          "profit": 2213.44,
+          "cash": 25145.03
+        },
+        {
+          "id": "T6",
+          "profit": 2026.75,
+          "cash": 22575.57
+        },
+        {
+          "id": "T7",
+          "profit": 1868.01,
+          "cash": 20264.29
+        },
+        {
+          "id": "T8",
+          "profit": 2074.12,
+          "cash": 24533.1
+        }
+      ],
+      "transactions": []
+    },
+    {
+      "period": "Y6Q1",
+      "teams": [
+        {
+          "id": "T1",
+          "profit": 1692.09,
+          "cash": 25359.06
+        },
+        {
+          "id": "T2",
+          "profit": 1484.07,
+          "cash": 22305.55
+        },
+        {
+          "id": "T3",
+          "profit": 2023.63,
+          "cash": 29957.2
+        },
+        {
+          "id": "T4",
+          "profit": 1632.78,
+          "cash": 24326.69
+        },
+        {
+          "id": "T5",
+          "profit": 1845.14,
+          "cash": 27091.78
+        },
+        {
+          "id": "T6",
+          "profit": 1637.67,
+          "cash": 24390.77
+        },
+        {
+          "id": "T7",
+          "profit": 1498.09,
+          "cash": 21935.09
+        },
+        {
+          "id": "T8",
+          "profit": 1638.64,
+          "cash": 26359.18
+        }
+      ],
+      "transactions": []
+    },
+    {
+      "period": "Y6Q2",
+      "teams": [
+        {
+          "id": "T1",
+          "profit": 1694.48,
+          "cash": 27138.39
+        },
+        {
+          "id": "T2",
+          "profit": 1486.32,
+          "cash": 23875.28
+        },
+        {
+          "id": "T3",
+          "profit": 2026.55,
+          "cash": 32069.92
+        },
+        {
+          "id": "T4",
+          "profit": 1635.25,
+          "cash": 26054.07
+        },
+        {
+          "id": "T5",
+          "profit": 1847.95,
+          "cash": 29034.04
+        },
+        {
+          "id": "T6",
+          "profit": 1654.23,
+          "cash": 26129.93
+        },
+        {
+          "id": "T7",
+          "profit": 1500.31,
+          "cash": 23520.27
+        },
+        {
+          "id": "T8",
+          "profit": 1663.21,
+          "cash": 28104.55
+        }
+      ],
+      "transactions": []
+    },
+    {
+      "period": "Y6Q3",
+      "teams": [
+        {
+          "id": "T1",
+          "profit": 2110.05,
+          "cash": 29229.9
+        },
+        {
+          "id": "T2",
+          "profit": 1861.91,
+          "cash": 25726.43
+        },
+        {
+          "id": "T3",
+          "profit": 2507.61,
+          "cash": 34545.26
+        },
+        {
+          "id": "T4",
+          "profit": 2045.29,
+          "cash": 28088.76
+        },
+        {
+          "id": "T5",
+          "profit": 2292.04,
+          "cash": 31309.73
+        },
+        {
+          "id": "T6",
+          "profit": 2128.65,
+          "cash": 28225.36
+        },
+        {
+          "id": "T7",
+          "profit": 1928.09,
+          "cash": 25429.46
+        },
+        {
+          "id": "T8",
+          "profit": 2120.44,
+          "cash": 30195.5
+        }
+      ],
+      "transactions": []
+    },
+    {
+      "period": "Y6Q4",
+      "teams": [
+        {
+          "id": "T1",
+          "profit": 2117.89,
+          "cash": 31431.54
+        },
+        {
+          "id": "T2",
+          "profit": 1869.25,
+          "cash": 27678.07
+        },
+        {
+          "id": "T3",
+          "profit": 2516.9,
+          "cash": 37147.05
+        },
+        {
+          "id": "T4",
+          "profit": 2053.22,
+          "cash": 30233.02
+        },
+        {
+          "id": "T5",
+          "profit": 2300.89,
+          "cash": 33703.72
+        },
+        {
+          "id": "T6",
+          "profit": 2112.56,
+          "cash": 30429.37
+        },
+        {
+          "id": "T7",
+          "profit": 1945,
+          "cash": 27458.58
+        },
+        {
+          "id": "T8",
+          "profit": 2156.5,
+          "cash": 32433.22
+        }
+      ],
+      "transactions": []
+    },
+    {
+      "period": "Y7Q1",
+      "teams": [
+        {
+          "id": "T1",
+          "profit": 1771.03,
+          "cash": 33375.8
+        },
+        {
+          "id": "T2",
+          "profit": 1555.48,
+          "cash": 29397.59
+        },
+        {
+          "id": "T3",
+          "profit": 2106.82,
+          "cash": 39443.01
+        },
+        {
+          "id": "T4",
+          "profit": 1691.31,
+          "cash": 32043.9
+        },
+        {
+          "id": "T5",
+          "profit": 1921.9,
+          "cash": 35732.25
+        },
+        {
+          "id": "T6",
+          "profit": 1719.67,
+          "cash": 32328.56
+        },
+        {
+          "id": "T7",
+          "profit": 1571.29,
+          "cash": 29204.42
+        },
+        {
+          "id": "T8",
+          "profit": 1720.09,
+          "cash": 34342.18
+        }
+      ],
+      "transactions": []
+    },
+    {
+      "period": "Y7Q2",
+      "teams": [
+        {
+          "id": "T1",
+          "profit": 1775.69,
+          "cash": 35235.88
+        },
+        {
+          "id": "T2",
+          "profit": 1559.86,
+          "cash": 31040.43
+        },
+        {
+          "id": "T3",
+          "profit": 2111.95,
+          "cash": 41640.68
+        },
+        {
+          "id": "T4",
+          "profit": 1696.02,
+          "cash": 33833.05
+        },
+        {
+          "id": "T5",
+          "profit": 1926.7,
+          "cash": 37754.77
+        },
+        {
+          "id": "T6",
+          "profit": 1736.62,
+          "cash": 34150.03
+        },
+        {
+          "id": "T7",
+          "profit": 1587.94,
+          "cash": 30876.54
+        },
+        {
+          "id": "T8",
+          "profit": 1743.27,
+          "cash": 36167.88
+        }
+      ],
+      "transactions": []
+    },
+    {
+      "period": "Y7Q3",
+      "teams": [
+        {
+          "id": "T1",
+          "profit": 2198.93,
+          "cash": 37413.28
+        },
+        {
+          "id": "T2",
+          "profit": 1941.27,
+          "cash": 32968.42
+        },
+        {
+          "id": "T3",
+          "profit": 2613.61,
+          "cash": 44216.31
+        },
+        {
+          "id": "T4",
+          "profit": 2141.52,
+          "cash": 35956.87
+        },
+        {
+          "id": "T5",
+          "profit": 2387.31,
+          "cash": 40122.77
+        },
+        {
+          "id": "T6",
+          "profit": 2218.39,
+          "cash": 36332.26
+        },
+        {
+          "id": "T7",
+          "profit": 2009.03,
+          "cash": 32864.51
+        },
+        {
+          "id": "T8",
+          "profit": 2210.28,
+          "cash": 38345.26
+        }
+      ],
+      "transactions": []
+    },
+    {
+      "period": "Y7Q4",
+      "teams": [
+        {
+          "id": "T1",
+          "profit": 2207.55,
+          "cash": 39704.43
+        },
+        {
+          "id": "T2",
+          "profit": 1949.17,
+          "cash": 34999.87
+        },
+        {
+          "id": "T3",
+          "profit": 2623.76,
+          "cash": 46924.79
+        },
+        {
+          "id": "T4",
+          "profit": 2150.22,
+          "cash": 38199.43
+        },
+        {
+          "id": "T5",
+          "profit": 2396.99,
+          "cash": 42614.6
+        },
+        {
+          "id": "T6",
+          "profit": 2202.9,
+          "cash": 38626.5
+        },
+        {
+          "id": "T7",
+          "profit": 2026.1,
+          "cash": 34974.7
+        },
+        {
+          "id": "T8",
+          "profit": 2243.17,
+          "cash": 40670.28
+        }
+      ],
+      "transactions": []
+    },
+    {
+      "period": "Y8Q1",
+      "teams": [
+        {
+          "id": "T1",
+          "profit": 1841.79,
+          "cash": 41724.52
+        },
+        {
+          "id": "T2",
+          "profit": 1627.08,
+          "cash": 36793.86
+        },
+        {
+          "id": "T3",
+          "profit": 2186.74,
+          "cash": 49307.5
+        },
+        {
+          "id": "T4",
+          "profit": 1779.06,
+          "cash": 40102.49
+        },
+        {
+          "id": "T5",
+          "profit": 1983.01,
+          "cash": 44714.18
+        },
+        {
+          "id": "T6",
+          "profit": 1807.38,
+          "cash": 40615.21
+        },
+        {
+          "id": "T7",
+          "profit": 1645.35,
+          "cash": 36797.84
+        },
+        {
+          "id": "T8",
+          "profit": 1807.18,
+          "cash": 42667.55
+        }
+      ],
+      "transactions": []
+    },
+    {
+      "period": "Y8Q2",
+      "teams": [
+        {
+          "id": "T1",
+          "profit": 1845.52,
+          "cash": 43654.61
+        },
+        {
+          "id": "T2",
+          "profit": 1630.56,
+          "cash": 38507.58
+        },
+        {
+          "id": "T3",
+          "profit": 2191.12,
+          "cash": 51584.49
+        },
+        {
+          "id": "T4",
+          "profit": 1783.74,
+          "cash": 41980.84
+        },
+        {
+          "id": "T5",
+          "profit": 1987.19,
+          "cash": 46799.23
+        },
+        {
+          "id": "T6",
+          "profit": 1822.09,
+          "cash": 42522.6
+        },
+        {
+          "id": "T7",
+          "profit": 1663.14,
+          "cash": 38543.77
+        },
+        {
+          "id": "T8",
+          "profit": 1825.9,
+          "cash": 44576.77
+        }
+      ],
+      "transactions": []
+    },
+    {
+      "period": "Y8Q3",
+      "teams": [
+        {
+          "id": "T1",
+          "profit": 2290.17,
+          "cash": 45917.42
+        },
+        {
+          "id": "T2",
+          "profit": 2022.1,
+          "cash": 40512.92
+        },
+        {
+          "id": "T3",
+          "profit": 2721.07,
+          "cash": 54260.22
+        },
+        {
+          "id": "T4",
+          "profit": 2241.36,
+          "cash": 44201.93
+        },
+        {
+          "id": "T5",
+          "profit": 2474.66,
+          "cash": 49249.43
+        },
+        {
+          "id": "T6",
+          "profit": 2310.4,
+          "cash": 44793.98
+        },
+        {
+          "id": "T7",
+          "profit": 2087.29,
+          "cash": 40609.14
+        },
+        {
+          "id": "T8",
+          "profit": 2302.36,
+          "cash": 46842.76
+        }
+      ],
+      "transactions": []
+    },
+    {
+      "period": "Y8Q4",
+      "teams": [
+        {
+          "id": "T1",
+          "profit": 2295.04,
+          "cash": 48296.8
+        },
+        {
+          "id": "T2",
+          "profit": 2026.7,
+          "cash": 42622.56
+        },
+        {
+          "id": "T3",
+          "profit": 2727.04,
+          "cash": 57072.81
+        },
+        {
+          "id": "T4",
+          "profit": 2246.57,
+          "cash": 46543
+        },
+        {
+          "id": "T5",
+          "profit": 2480.27,
+          "cash": 51827.27
+        },
+        {
+          "id": "T6",
+          "profit": 2290.99,
+          "cash": 47177.1
+        },
+        {
+          "id": "T7",
+          "profit": 2104.34,
+          "cash": 42796.42
+        },
+        {
+          "id": "T8",
+          "profit": 2334.16,
+          "cash": 49259.3
+        }
+      ],
+      "transactions": []
+    }
+  ],
+  "trades": [
+    {
+      "type": "vehicle_sale",
+      "period": "Y1Q2",
+      "seller": "T2",
+      "buyer": "T3",
+      "vehicleId": "T2-diesel-1",
+      "price": 63.54,
+      "cashGap": 230.11
+    },
+    {
+      "type": "joint_operation",
+      "period": "Y3Q1",
+      "from": "T8",
+      "to": "T7",
+      "sourceRevenue": 66.11,
+      "partnerRevenue": 52.26
+    }
+  ],
+  "championship": {
+    "status": "published",
+    "period": 32,
+    "policy": {
+      "version": "champion-teaching-v1",
+      "businessWeight": 60,
+      "teamWeight": 40,
+      "metrics": [
+        {
+          "id": "profit",
+          "label": "累计净利润",
+          "weight": 35
+        },
+        {
+          "id": "equity",
+          "label": "期末净资产",
+          "weight": 25
+        },
+        {
+          "id": "cashFlow",
+          "label": "累计经营现金流",
+          "weight": 20
+        },
+        {
+          "id": "margin",
+          "label": "累计净利率",
+          "weight": 10
+        },
+        {
+          "id": "solvency",
+          "label": "期末权益资产比",
+          "weight": 10
+        }
+      ],
+      "insolventCap": 40
+    },
+    "missingCount": 0,
+    "rows": [
+      {
+        "teamId": "T3",
+        "businessScore": 100,
+        "teamScore": 60,
+        "totalScore": 84,
+        "rank": 1
+      },
+      {
+        "teamId": "T5",
+        "businessScore": 85.71,
+        "teamScore": 60,
+        "totalScore": 75.43,
+        "rank": 2
+      },
+      {
+        "teamId": "T8",
+        "businessScore": 71.43,
+        "teamScore": 60,
+        "totalScore": 66.86,
+        "rank": 3
+      },
+      {
+        "teamId": "T1",
+        "businessScore": 57.14,
+        "teamScore": 60,
+        "totalScore": 58.28,
+        "rank": 4
+      },
+      {
+        "teamId": "T6",
+        "businessScore": 42.86,
+        "teamScore": 60,
+        "totalScore": 49.72,
+        "rank": 5
+      },
+      {
+        "teamId": "T4",
+        "businessScore": 28.57,
+        "teamScore": 60,
+        "totalScore": 41.14,
+        "rank": 6
+      },
+      {
+        "teamId": "T7",
+        "businessScore": 11.43,
+        "teamScore": 60,
+        "totalScore": 30.86,
+        "rank": 7
+      },
+      {
+        "teamId": "T2",
+        "businessScore": 2.86,
+        "teamScore": 60,
+        "totalScore": 25.72,
+        "rank": 8
+      }
+    ],
+    "winners": [
+      "T3"
+    ],
+    "publishedAt": "2026-11-28T12:04:12.230Z"
+  },
+  "evaluation": "equal synthetic ratings, not human assessment"
+}

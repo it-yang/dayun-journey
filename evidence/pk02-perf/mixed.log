@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: three purchase methods in same team and quarter: cash and noncash accounting separated
+ok 1 - three purchase methods in same team and quarter: cash and noncash accounting separated
+  ---
+  duration_ms: 73.612224
+  type: 'test'
+  ...
+# Subtest: mixed procurement permissions, invalid totals and approval fingerprint
+ok 2 - mixed procurement permissions, invalid totals and approval fingerprint
+  ---
+  duration_ms: 15.642875
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 190.35422

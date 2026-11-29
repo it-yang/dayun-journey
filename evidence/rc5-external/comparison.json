@@ -1,0 +1,28 @@
+{
+  "scope": "controlled actual quarterly engine; all 8 teams change only three road business prices on GY-AS, same initial state, no external data",
+  "before": {
+    "id": "GY-AS",
+    "gross": 123750,
+    "external": 16522,
+    "roadServed": 107228,
+    "unmet": 0,
+    "rail": 8000,
+    "ridehail": 892,
+    "privateCar": 7630,
+    "roadPriceIndex": 1.0050000000000003,
+    "fastbusServed": 43880
+  },
+  "after": {
+    "id": "GY-AS",
+    "gross": 123750,
+    "external": 19066,
+    "roadServed": 104684,
+    "unmet": 0,
+    "rail": 8000,
+    "ridehail": 1066,
+    "privateCar": 10000,
+    "roadPriceIndex": 1.5189125295508272,
+    "fastbusServed": 40807
+  },
+  "otherLinesUnchanged": true
+}

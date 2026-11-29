@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "pt20-vehicle-calibration-manifest-v1",
+  "effectiveFrom": "YYYY-MM-DD",
+  "fleetId": "FLEET-ID",
+  "vehicles": [
+    {
+      "vehicleId": "VEHICLE-ID",
+      "propulsion": "diesel | gasoline | electric",
+      "status": "pending | verified | teaching-placeholder",
+      "effectiveFrom": "YYYY-MM-DD",
+      "energyPrices": {
+        "dieselPricePerLitre": null,
+        "gasolinePricePerLitre": null,
+        "electricityPricePerKwh": null
+      },
+      "evidence": {
+        "vehicleRegistry": "行驶证/车辆台账记录引用",
+        "energyConsumption": "油耗实测/电耗实测记录引用",
+        "energyPrice": "油卡/燃油合同/电价账单记录引用"
+      }
+    }
+  ],
+  "notes": [
+    "每辆车必须按vehicleId登记；不得用90/10比例代替真实车辆台账。",
+    "柴油、汽油价格分开填写；纯电电价来自实际充电站/电价账单。",
+    "教学占位参数不得标记为verified。"
+  ]
+}

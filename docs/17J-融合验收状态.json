@@ -1,0 +1,43 @@
+{
+  "release": "RC4.2.0-17J-INTEGRATION-CANDIDATE",
+  "baseline": "RC4.2.0-17H",
+  "merge": {
+    "leagueVehicleProfiles": "merged",
+    "assetLedgerFuelSplit": "merged",
+    "evChargePrecision": "merged",
+    "vehicleTransferProfile": "merged",
+    "pt20AdaptersAndValidators": "included_and_exported",
+    "pt19ProposalBridge": "included_proposal_only_not_governance_integrated",
+    "vehicleSubledgerToQuarterlyAtomicSettlement": "pending",
+    "pt19ProductionAIRebase": "pending"
+  },
+  "validation": {
+    "npmTest": {
+      "passed": 511,
+      "failed": 0
+    },
+    "npmCheck": "PASS",
+    "npmAudit": {
+      "passed": 4,
+      "failed": 0
+    },
+    "npmDemo": "PASS",
+    "browserWorkspace": "PASS",
+    "browserWorkspaceLimitations": [
+      "embedded iframe login transport not verified",
+      "64 physical devices not verified"
+    ],
+    "warning": "Spreadsheet runtime warmup warning on stderr; browser-workspace script exited 0 and reported PASS."
+  },
+  "coverage": {
+    "engineTransactions": "16/16",
+    "serverHttpFullSettlement": "6/16",
+    "browserUiFullSettlement": "4/16",
+    "realDevices": "not_verified"
+  },
+  "sourceManifest": {
+    "files": 13,
+    "sha256": "f05143b7df42d95651985207b38d21045e911e0296a5026811ca6677b5dfe866"
+  },
+  "releaseDecision": "CANDIDATE_ONLY"
+}

@@ -1,0 +1,36 @@
+TAP version 13
+# mixed 32Q evidence {"type":"purchase","quarters":32,"draw":2880,"repay":2480.32,"interest":261.6,"closing":399.68,"fb":8086082,"businesses":["provincial_route","intercity_express","county_route","fastbus","airport_shuttle","custom_mobility_brokerage","enterprise_commute","tourism_route","digital_mobility_platform","tourism_charter","study_tourism"]}
+# mixed 32Q evidence {"type":"lease","quarters":32,"draw":2880,"repay":2480.32,"interest":261.6,"closing":399.68,"fb":8086082,"businesses":["provincial_route","intercity_express","county_route","fastbus","airport_shuttle","custom_mobility_brokerage","enterprise_commute","tourism_route","digital_mobility_platform","tourism_charter","study_tourism"]}
+# Subtest: title-transfer teaching lease: noncash commencement, cash repayment, rights and liability reconcile
+ok 1 - title-transfer teaching lease: noncash commencement, cash repayment, rights and liability reconcile
+  ---
+  duration_ms: 635.611622
+  type: 'test'
+  ...
+# Subtest: invalid noncash movement and lease type rejected
+ok 2 - invalid noncash movement and lease type rejected
+  ---
+  duration_ms: 0.949157
+  type: 'test'
+  ...
+# Subtest: 32 quarters mixed cash/purchase across all propulsion types, fastbus and cumulative ledger
+ok 3 - 32 quarters mixed cash/purchase across all propulsion types, fastbus and cumulative ledger
+  ---
+  duration_ms: 2526.946288
+  type: 'test'
+  ...
+# Subtest: 32 quarters mixed cash/lease across all propulsion types, fastbus and cumulative ledger
+ok 4 - 32 quarters mixed cash/lease across all propulsion types, fastbus and cumulative ledger
+  ---
+  duration_ms: 2354.010657
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5618.128411

@@ -1,0 +1,212 @@
+{
+  "scenario": "RC4.2.0-07教学集成演示，不代表真实企业估值或法律清算顺序",
+  "capitalIncrease": {
+    "newSharesPct": 20,
+    "postMoneyValuation": 1000,
+    "targetCapTable": {
+      "companyId": "TARGET-T",
+      "holders": [
+        {
+          "holderId": "Founder-T",
+          "sharesPct": 32
+        },
+        {
+          "holderId": "PARENT-A",
+          "sharesPct": 55
+        },
+        {
+          "holderId": "SELLER-S",
+          "sharesPct": 13
+        }
+      ],
+      "revision": 3,
+      "history": [
+        {
+          "operationId": "CI-01",
+          "type": "dilution",
+          "investorId": "PARENT-A",
+          "investment": 200,
+          "preMoneyValuation": 800,
+          "postMoneyValuation": 1000,
+          "newSharesPct": 20
+        },
+        {
+          "operationId": "MA-01",
+          "type": "share_acquisition",
+          "sellerId": "SELLER-S",
+          "buyerId": "PARENT-A",
+          "sharesPct": 35,
+          "price": 500
+        }
+      ]
+    }
+  },
+  "merger": {
+    "id": "MA-01",
+    "type": "share_acquisition",
+    "targetCompanyId": "TARGET-T",
+    "sellerId": "SELLER-S",
+    "buyerId": "PARENT-A",
+    "sharesPct": 35,
+    "price": 500,
+    "postDealBuyerOwnershipPct": 55,
+    "controlAcquired": true,
+    "targetNetAssetsAtAcquisition": 1100,
+    "goodwill": 115,
+    "resolutionId": "RES-MA-01",
+    "periodId": "Y1Q2",
+    "targetDebtUnchanged": true,
+    "group": {
+      "parentId": "PARENT-A",
+      "subsidiaries": [
+        {
+          "companyId": "TARGET-T",
+          "ownershipPct": 55,
+          "totalAssets": 1400,
+          "totalLiabilities": 300,
+          "annualRevenue": 900,
+          "ebitda": 120,
+          "netProfit": 45,
+          "investmentElimination": 700,
+          "goodwill": 115,
+          "nonControllingInterestPct": 45,
+          "nonControllingInterestValue": 495,
+          "debtRemainsAtSubsidiary": true
+        }
+      ],
+      "controlledSubsidiaryCount": 1,
+      "group": {
+        "totalAssets": 2015,
+        "totalLiabilities": 500,
+        "annualRevenue": 2700,
+        "ebitda": 300,
+        "netProfit": 115,
+        "investmentEliminations": 700,
+        "goodwill": 115
+      },
+      "nonControllingInterests": [
+        {
+          "companyId": "TARGET-T",
+          "ownershipPct": 45,
+          "equityValue": 495
+        }
+      ],
+      "disclaimer": "教学合并视图：已做控股识别、母公司长期股权投资抵销和简化商誉展示；尚未执行内部交易抵销、购买价分摊、递延税项、少数股东损益及完整合并现金流量表。"
+    }
+  },
+  "debtRestructure": {
+    "id": "DR-01",
+    "debtId": "LOAN-D-01",
+    "debtorId": "DISTRESSED-D",
+    "creditorId": "CREDITOR-C",
+    "cashRepayment": 20,
+    "haircut": 10,
+    "debtToEquity": 20,
+    "remainingPrincipal": 50,
+    "periodId": "Y1Q3",
+    "updatedCapTable": {
+      "companyId": "DISTRESSED-D",
+      "holders": [
+        {
+          "holderId": "CREDITOR-C",
+          "sharesPct": 9.09
+        },
+        {
+          "holderId": "Founder-D",
+          "sharesPct": 90.91
+        }
+      ],
+      "revision": 2,
+      "history": [
+        {
+          "operationId": "DR-01",
+          "type": "dilution",
+          "investorId": "CREDITOR-C",
+          "investment": 20,
+          "preMoneyValuation": 200,
+          "postMoneyValuation": 220,
+          "newSharesPct": 9.09
+        }
+      ]
+    },
+    "newRepaymentSchedule": [
+      {
+        "periodId": "Y2Q1",
+        "openingPrincipal": 50,
+        "principal": 6.25,
+        "interest": 0.63,
+        "payment": 6.88,
+        "closingPrincipal": 43.75
+      },
+      {
+        "periodId": "Y2Q2",
+        "openingPrincipal": 43.75,
+        "principal": 6.25,
+        "interest": 0.55,
+        "payment": 6.8,
+        "closingPrincipal": 37.5
+      },
+      {
+        "periodId": "Y2Q3",
+        "openingPrincipal": 37.5,
+        "principal": 6.25,
+        "interest": 0.47,
+        "payment": 6.72,
+        "closingPrincipal": 31.25
+      },
+      {
+        "periodId": "Y2Q4",
+        "openingPrincipal": 31.25,
+        "principal": 6.25,
+        "interest": 0.39,
+        "payment": 6.64,
+        "closingPrincipal": 25
+      }
+    ]
+  },
+  "targetValuation": {
+    "method": "weighted_teaching_model",
+    "components": {
+      "netAssetValue": 1100,
+      "revenueValue": 450,
+      "ebitdaValue": 600,
+      "profitValue": 360
+    },
+    "weights": {
+      "netAssetValue": 0.4,
+      "revenueValue": 0.2,
+      "ebitdaValue": 0.3,
+      "profitValue": 0.1
+    },
+    "weightSum": 1,
+    "netAssetValue": 1100,
+    "enterpriseValue": 746,
+    "equityValue": 746,
+    "disclaimer": "教学估值模型，不构成审计评估或投资建议；倍数和权重必须由主持人按情景校准。"
+  },
+  "audit": {
+    "ok": true,
+    "errors": [],
+    "companies": 5,
+    "capTables": 2,
+    "assets": 0,
+    "debts": 1,
+    "operations": 3,
+    "journals": 5
+  },
+  "operations": [
+    {
+      "id": "CI-01",
+      "type": "capital_increase"
+    },
+    {
+      "id": "MA-01",
+      "type": "share_acquisition"
+    },
+    {
+      "id": "DR-01",
+      "type": "debt_restructure"
+    }
+  ],
+  "journalCount": 5
+}

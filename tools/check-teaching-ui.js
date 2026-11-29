@@ -1,0 +1,1 @@
+const fs=require('node:fs'),vm=require('node:vm');const s=fs.readFileSync('public/teaching.html','utf8');for(const m of s.matchAll(/<script>([\s\S]*?)<\/script>/g))new vm.Script(m[1]);console.log('Teaching UI inline JS syntax PASS');

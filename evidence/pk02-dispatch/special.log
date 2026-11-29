@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: driver and trip constraints enter real quarter capacity and fastbus finance, with no extra posting
+ok 1 - driver and trip constraints enter real quarter capacity and fastbus finance, with no extra posting
+  ---
+  duration_ms: 106.230427
+  type: 'test'
+  ...
+# Subtest: representative charging slots do not overlap, reserve caps range, no chargers yield zero EV service
+ok 2 - representative charging slots do not overlap, reserve caps range, no chargers yield zero EV service
+  ---
+  duration_ms: 29.208051
+  type: 'test'
+  ...
+# Subtest: zero drivers leave all fleet idle; invalid policy rejected; legacy config remains opt-in
+ok 3 - zero drivers leave all fleet idle; invalid policy rejected; legacy config remains opt-in
+  ---
+  duration_ms: 26.005333
+  type: 'test'
+  ...
+# Subtest: quarter transaction uses modeled energy subledger exactly once in three statements
+ok 4 - quarter transaction uses modeled energy subledger exactly once in three statements
+  ---
+  duration_ms: 65.6929
+  type: 'test'
+  ...
+# Subtest: energy subledger rejects duplicate assignment and missing vehicle mapping
+ok 5 - energy subledger rejects duplicate assignment and missing vehicle mapping
+  ---
+  duration_ms: 13.558899
+  type: 'test'
+  ...
+# Subtest: failed quarter leaves opening state and transaction ledger unchanged
+ok 6 - failed quarter leaves opening state and transaction ledger unchanged
+  ---
+  duration_ms: 13.700492
+  type: 'test'
+  ...
+# Subtest: all propulsion and fastbus modeled vehicle costs reconcile to the actual quarter, without new postings
+ok 7 - all propulsion and fastbus modeled vehicle costs reconcile to the actual quarter, without new postings
+  ---
+  duration_ms: 72.488213
+  type: 'test'
+  ...
+# Subtest: unallocated vehicles retain idle maintenance, insurance and depreciation; no fake operating mileage
+ok 8 - unallocated vehicles retain idle maintenance, insurance and depreciation; no fake operating mileage
+  ---
+  duration_ms: 17.225861
+  type: 'test'
+  ...
+# Subtest: PT20 quarterly allocation rejects duplicate vehicle IDs and nonledger depreciation
+ok 9 - PT20 quarterly allocation rejects duplicate vehicle IDs and nonledger depreciation
+  ---
+  duration_ms: 0.505742
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 230.188521

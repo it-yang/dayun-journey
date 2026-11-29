@@ -1,0 +1,5 @@
+'use strict';
+const test=require('node:test'),a=require('node:assert/strict'),{quote}=require('../src/vehicle-finance-quote-v5');
+const cents=x=>Math.round(x*100);
+test('financing comparison: principal, interest and cash conserved with rounding and final balance zero',()=>{const q=quote({priceWan:65,downPaymentWan:13,annualRate:.06,quarters:12});a.equal(q.initialLiabilityWan,52);a.equal(q.schedule.at(-1).closingWan,0);a.equal(q.schedule.reduce((n,r)=>n+cents(r.principalWan),0),5200);a.equal(q.schedule.reduce((n,r)=>n+cents(r.paymentWan),0)+1300,cents(q.totalCashWan));a.equal(cents(q.totalCashWan),6500+cents(q.totalInterestWan));a.ok(q.schedule.every((r,i)=>cents(r.openingWan)-cents(r.principalWan)===cents(r.closingWan)&&(!i||r.openingWan===q.schedule[i-1].closingWan)));a.equal(q.source,'teaching-quote-not-posted');});
+test('quote rejects negative or invalid terms and supports zero financing',()=>{const p={priceWan:65,downPaymentWan:65,annualRate:0,quarters:4};a.equal(quote(p).totalCashWan,65);a.throws(()=>quote({...p,downPaymentWan:66}),/invalid/);a.throws(()=>quote({...p,quarters:0}),/invalid/);a.throws(()=>quote({...p,annualRate:-1}),/invalid/);});

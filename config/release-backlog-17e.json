@@ -1,0 +1,361 @@
+{
+  "version": "RC4.2.0-17H-audit-1",
+  "baseline": "RC4.2.0-17G",
+  "taskCount": 36,
+  "statusLegend": {
+    "blocked_input": "缺少原始主工程等外部输入",
+    "blocked_data": "缺少真实脱敏行业数据",
+    "blocked_dependency": "依赖前置任务",
+    "in_progress": "已启动，尚有明确覆盖缺口",
+    "ready": "可在候选工程继续开发",
+    "partial": "部分能力存在，需补齐",
+    "field_acceptance": "必须在真实设备/现场完成",
+    "needs_user_source": "需要用户提供准确原文/素材",
+    "needs_user_platform": "需要用户明确平台与组织授权",
+    "pending_user": "需要用户确认"
+  },
+  "tasks": [
+    {
+      "id": "AUD-01",
+      "title": "原始RC4.1.6-02主工程接收与SHA256无损预检",
+      "priority": "P0",
+      "status": "blocked_input",
+      "dependency": "提供完整原始ZIP及文件清单",
+      "acceptance": "原始包哈希、归档安全报告、主目录唯一性、源码特征检查通过；原包只读保存",
+      "outcome": "主工程完整融合、历史赛局迁移"
+    },
+    {
+      "id": "AUD-02",
+      "title": "原主工程启动、基线测试及金样本回放",
+      "priority": "P0",
+      "status": "blocked_dependency",
+      "dependency": "AUD-01",
+      "acceptance": "原工程原测试通过；建立8组/5-8-10年代表赛局金样本；记录财务/业务结果",
+      "outcome": "所有原模块合并"
+    },
+    {
+      "id": "AUD-03",
+      "title": "11类业务逐项主工程融合与单一市场/财务权威源",
+      "priority": "P0",
+      "status": "blocked_dependency",
+      "dependency": "AUD-01、AUD-02",
+      "acceptance": "11业务、8市场池、车辆/合同/总账只有一个权威分配与记账路径；旧开关关闭时金样本不变",
+      "outcome": "正式全业务发布"
+    },
+    {
+      "id": "AUD-04",
+      "title": "5/8/10年赛制与四阶段状态机",
+      "priority": "P0",
+      "status": "in_progress",
+      "dependency": "当前候选工程",
+      "acceptance": "三种年限完整运行；终局排名、业务解锁、教学任务、事件和存档边界一致",
+      "outcome": "新增5/8/10年赛制日历、四阶段边界、20/32/40季度经营联算、动态冠军预览、存档校验和工作台赛制显示；真实场次完整治理/教学回放及正式赛制选择器仍需继续验收。"
+    },
+    {
+      "id": "AUD-05",
+      "title": "约1亿元起步至10亿元以上成长路径校准",
+      "priority": "P0",
+      "status": "blocked_data",
+      "dependency": "脱敏企业经营数据",
+      "acceptance": "首年营收、收入结构、成本率、现金、资产周转和增长路径通过行业对照；不得用利润率硬调",
+      "outcome": "行业可信经营模型"
+    },
+    {
+      "id": "AUD-06",
+      "title": "行业经营参数采集、来源分层及参数审批",
+      "priority": "P0",
+      "status": "blocked_data",
+      "dependency": "脱敏数据、用户确认参数",
+      "acceptance": "每个参数标注实测/用户确认/行业观察/教学假设；单位、范围、版本、审批和快照可追溯",
+      "outcome": "真实比赛参数锁定"
+    },
+    {
+      "id": "AUD-07",
+      "title": "16类交易浏览器端到端全覆盖",
+      "priority": "P0",
+      "status": "in_progress",
+      "dependency": "17D交易中心",
+      "acceptance": "16类逐项完成真实浏览器HTTP操作、授权、审批/同意、统一结算、三表/总账/台账核对及失败回滚；当前仅2/16代表性路径通过",
+      "outcome": "17H新增车辆租赁、车辆出售真实HTTP流程，完成八组提案/多数表决/主持人统一季度结算、双边总账分录和三表勾稽；另完成线路经营权转让与联营合同的HTTP创建/审批/暂存验证。完整HTTP结算覆盖由2/16提升至4/16，另2/16仅完成暂存，剩余12/16待逐项端到端验收。"
+    },
+    {
+      "id": "AUD-08",
+      "title": "交易合同条款可视化构建器（替代原始JSON编辑）",
+      "priority": "P1",
+      "status": "in_progress",
+      "dependency": "AUD-07",
+      "acceptance": "六类合同按字段表单输入；实时单位/主体/期间/金额/车辆/市场校验；提交前预览JSON和风险",
+      "outcome": "易用交易工作台"
+    },
+    {
+      "id": "AUD-09",
+      "title": "交易审计时间轴与风险预警",
+      "priority": "P1",
+      "status": "ready",
+      "dependency": "AUD-07",
+      "acceptance": "每笔交易显示发起、报价、还价、决议、审批、履约、结算、冲正/拒绝时间线；展示责任人及凭证引用",
+      "outcome": "讲师审计和复盘"
+    },
+    {
+      "id": "AUD-10",
+      "title": "资本权益变动表与股权/投资双账彻底对账",
+      "priority": "P0",
+      "status": "partial",
+      "dependency": "AUD-02、AUD-03",
+      "acceptance": "增资、转让、收购、债转股、清算后权益变动表与资产负债表/总账一致",
+      "outcome": "权益变动表计算与逐项勾稽已加入17F；仍需从资本交易自动提取真实来源记录并完成投资双方双账。"
+    },
+    {
+      "id": "AUD-11",
+      "title": "营运资本、税费及完整财务科目体系",
+      "priority": "P0",
+      "status": "partial",
+      "dependency": "AUD-02、AUD-03",
+      "acceptance": "应收应付、预收预付、税金、折旧、融资成本和现金流分类可追溯；三表平衡",
+      "outcome": "营运资本及应收账龄指标已进入季度结算和工作台；税务明细、发票级账龄和真实科目映射仍需继续融合。"
+    },
+    {
+      "id": "AUD-12",
+      "title": "危机保护、重整后恢复经营及清算全周期",
+      "priority": "P0",
+      "status": "ready",
+      "dependency": "AUD-10、AUD-11",
+      "acceptance": "保护期限制、救助条件、债权人排序、持续合同、恢复条件、退出后顾问身份和资产释放均有端到端测试",
+      "outcome": "危机模型发布门禁"
+    },
+    {
+      "id": "AUD-13",
+      "title": "多客群、季节、区域及交通替代需求模型",
+      "priority": "P0",
+      "status": "ready",
+      "dependency": "AUD-03、AUD-06",
+      "acceptance": "分客群需求弹性、H1/H2季节、区域差异、外部选择和市场守恒；八组不重复分配",
+      "outcome": "市场模型发布门禁"
+    },
+    {
+      "id": "AUD-14",
+      "title": "高铁/航空/网约车等外部交通竞争主体",
+      "priority": "P1",
+      "status": "ready",
+      "dependency": "AUD-13",
+      "acceptance": "外部主体有容量、价格、服务/时刻策略及可解释客流反馈；不是简单固定扣减比例",
+      "outcome": "竞争博弈教学"
+    },
+    {
+      "id": "AUD-15",
+      "title": "贵州/省域市场地图与线路编辑器",
+      "priority": "P1",
+      "status": "ready",
+      "dependency": "AUD-03、AUD-13",
+      "acceptance": "可配置区域节点、走廊、里程、站点、班次、容量和地图快照；地图与市场池/运力一致",
+      "outcome": "地理市场可视化"
+    },
+    {
+      "id": "AUD-16",
+      "title": "可配置岗位库、自定义组织结构和权限继承",
+      "priority": "P1",
+      "status": "ready",
+      "dependency": "现有治理模块",
+      "acceptance": "可配置岗位、职责、可操作字段、审批门槛、轮岗、回避和权限审计",
+      "outcome": "组织治理完整化"
+    },
+    {
+      "id": "AUD-17",
+      "title": "个人前后测、自评/互评及成长证据",
+      "priority": "P1",
+      "status": "ready",
+      "dependency": "AUD-16、隐私规则",
+      "acceptance": "自愿授权；前测后测、岗位行为证据和讲师观察分开；个人数据按最小权限访问",
+      "outcome": "干部培养效果评估"
+    },
+    {
+      "id": "AUD-18",
+      "title": "五理念、价值链、TCO、动态能力方法论映射",
+      "priority": "P1",
+      "status": "needs_user_source",
+      "dependency": "提供五理念准确原文",
+      "acceptance": "每个理念映射到经营决策、任务、证据、复盘和行动；新增TCO/价值链/动态能力任务",
+      "outcome": "教学内容验收"
+    },
+    {
+      "id": "AUD-19",
+      "title": "真实外部大模型服务验收",
+      "priority": "P1",
+      "status": "blocked_config",
+      "dependency": "管理员配置模型端点/密钥和数据授权",
+      "acceptance": "完成连接、质量评测、敏感数据脱敏、费用、速率、超时、降级及审计；密钥不入包",
+      "outcome": "AI正式服务"
+    },
+    {
+      "id": "AUD-20",
+      "title": "AI自主主持与人工接管状态机",
+      "priority": "P1",
+      "status": "ready",
+      "dependency": "AUD-19可选",
+      "acceptance": "AI仅执行被授权的赛事推进动作；所有动作可预览、审计、撤销；人工随时接管",
+      "outcome": "AI主持模式"
+    },
+    {
+      "id": "AUD-21",
+      "title": "AI预算、调用配额、情报产品及资源扣费",
+      "priority": "P2",
+      "status": "ready",
+      "dependency": "AUD-19",
+      "acceptance": "额度、成本、预算、购买记录和使用收益透明；超额阻止并有回退",
+      "outcome": "AI资源经营"
+    },
+    {
+      "id": "AUD-22",
+      "title": "冠军评分、双榜、奖项和公平性回放",
+      "priority": "P0",
+      "status": "ready",
+      "dependency": "AUD-04、真实教学评价",
+      "acceptance": "权重赛前锁定；经营榜/团队榜/综合榜/专项荣誉；同分规则；策略公平性回放",
+      "outcome": "正式冠军发布"
+    },
+    {
+      "id": "AUD-23",
+      "title": "多场次/多赛季/跨场次档案管理",
+      "priority": "P1",
+      "status": "ready",
+      "dependency": "AUD-04、AUD-02",
+      "acceptance": "赛季创建、复制模板、归档、恢复、对比和权限隔离",
+      "outcome": "多期培训运营"
+    },
+    {
+      "id": "AUD-24",
+      "title": "48–64名真实设备局域网联网与断线重连",
+      "priority": "P0",
+      "status": "field_acceptance",
+      "dependency": "稳定部署包",
+      "acceptance": "真实设备签到、并发投票/提交、网络抖动、重连、重复提交防护及全量日志",
+      "outcome": "正式工作坊现场门禁"
+    },
+    {
+      "id": "AUD-25",
+      "title": "TLS、凭证生命周期、部署边界及安全审计",
+      "priority": "P0",
+      "status": "ready",
+      "dependency": "部署架构确认",
+      "acceptance": "HTTPS、主持人凭证轮换、强制撤销、持久化限流、CSP/CSRF/安全头、备份加密和渗透检查",
+      "outcome": "生产安全门禁"
+    },
+    {
+      "id": "AUD-26",
+      "title": "断电硬恢复、多版本备份及历史存档迁移",
+      "priority": "P0",
+      "status": "partial",
+      "dependency": "AUD-01、AUD-02",
+      "acceptance": "模拟进程崩溃/断电、主档损坏、备份恢复、迁移失败回滚；旧赛局可读可回放可继续",
+      "outcome": "可靠性发布门禁"
+    },
+    {
+      "id": "AUD-27",
+      "title": "飞书/微信入口、身份映射与消息通知",
+      "priority": "P2",
+      "status": "needs_user_platform",
+      "dependency": "明确接入平台及组织授权",
+      "acceptance": "单点登录/深链/通知/用户映射通过沙盒验收；不绕过本系统角色权限",
+      "outcome": "企业平台集成"
+    },
+    {
+      "id": "AUD-28",
+      "title": "企业接管体检、问题诊断和接管计划",
+      "priority": "P1",
+      "status": "ready",
+      "dependency": "AUD-03、AUD-11",
+      "acceptance": "开局混合经营状态、财务/线路/车辆问题清单、接管方案、董事会/团队确认",
+      "outcome": "企业生命周期教学"
+    },
+    {
+      "id": "AUD-29",
+      "title": "内部工作坊试点及教学效果闭环",
+      "priority": "P0",
+      "status": "field_acceptance",
+      "dependency": "AUD-04、AUD-07、AUD-22、AUD-24",
+      "acceptance": "至少一次真实试点；签到、任务完成、系统问题、讲师评价、学员反馈和整改关闭",
+      "outcome": "正式发布签字"
+    },
+    {
+      "id": "AUD-30",
+      "title": "便民快巴真实行业参数与总账口径校准",
+      "priority": "P0",
+      "status": "blocked_data",
+      "dependency": "快巴真实线路/车型/油耗/票价/班次数据",
+      "acceptance": "FB-28/29/30关闭；票务、平台GMV佣金、成本、EBITDA、折旧不重复",
+      "outcome": "快巴正式验收"
+    },
+    {
+      "id": "AUD-31",
+      "title": "Q47学员成果带回范围确认",
+      "priority": "P2",
+      "status": "pending_user",
+      "dependency": "用户确认",
+      "acceptance": "明确团队/个人成果、格式、是否包含90天行动计划及隐私边界",
+      "outcome": "培训交付物锁定"
+    },
+    {
+      "id": "AUD-32",
+      "title": "部署、主持人、学员和讲师操作手册/SOP",
+      "priority": "P1",
+      "status": "partial",
+      "dependency": "AUD-24、AUD-25",
+      "acceptance": "安装、备份、赛前检查、主持脚本、学员操作、故障应急、赛后导出齐备",
+      "outcome": "可复制工作坊交付"
+    },
+    {
+      "id": "AUD-33",
+      "title": "车辆分钟级排班、同车多班次、驾驶员与充电时序",
+      "priority": "P1",
+      "status": "ready",
+      "dependency": "AUD-03、AUD-13",
+      "acceptance": "车辆可按班次/日期分配，驾驶员工时、充电窗口、SOC、充电桩并发、维修停运互相校验；不得同一时段重复派车",
+      "outcome": "精细运营与车辆调度"
+    },
+    {
+      "id": "AUD-34",
+      "title": "车辆保险续保、事故、维修停运、融资租赁及电池租赁/回收",
+      "priority": "P1",
+      "status": "ready",
+      "dependency": "AUD-33、AUD-10",
+      "acceptance": "保险期限、事故停运、维修工单、融资租赁负债、电池租赁/更换/回收残值进入资产与财务台账",
+      "outcome": "车辆资产全生命周期"
+    },
+    {
+      "id": "AUD-35",
+      "title": "集团合并、PPA、商誉减值、少数股东与递延税完整对账",
+      "priority": "P0",
+      "status": "partial",
+      "dependency": "AUD-10、AUD-11、AUD-02",
+      "acceptance": "并购后母子公司报表、投资抵销、NCI、PPA、商誉减值、递延税和内部交易抵销与总账一致；标明简化口径",
+      "outcome": "集团财务与并购会计验收"
+    },
+    {
+      "id": "AUD-36",
+      "title": "ROIC/ROA/ROE、资产周转及业务资本回报指标",
+      "priority": "P0",
+      "status": "in_progress",
+      "dependency": "AUD-10、AUD-11、AUD-06",
+      "acceptance": "分业务及企业层面计算投入资本、税后经营利润、ROIC、ROA、ROE、资产周转和现金回报；分母/口径透明且可追溯",
+      "outcome": "企业级ROIC/ROA/ROE等指标已进入季度结算与财务工作台；分业务投入资本唯一归集和实证税率仍未完成。"
+    }
+  ],
+  "priorityCounts": {
+    "P0": 19,
+    "P1": 14,
+    "P2": 3
+  },
+  "statusCounts": {
+    "blocked_input": 1,
+    "blocked_dependency": 2,
+    "in_progress": 4,
+    "blocked_data": 3,
+    "ready": 15,
+    "partial": 5,
+    "needs_user_source": 1,
+    "blocked_config": 1,
+    "field_acceptance": 2,
+    "needs_user_platform": 1,
+    "pending_user": 1
+  }
+}

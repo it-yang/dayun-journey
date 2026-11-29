@@ -1,0 +1,1477 @@
+{
+  "scope": "八个已取得的连续检查点；SHA256版本链仅检测整文件字节恢复，不代表函数语义无回归；未扫描全部中间ZIP。",
+  "paths": 42,
+  "exactWholeFileReappearanceCount": 0,
+  "archives": [
+    {
+      "name": "RC4.2.0-17J-R5-交易验收与功能冻结候选包(1).zip",
+      "sha256": "abb431ffb3a9acc02d850d82ed439ed6f56df55b32a8701eb8bea998b10881c0"
+    },
+    {
+      "name": "RC4.3.0-AI投资财务联动候选包(1).zip",
+      "sha256": "20937aa6a95ce43e16410456c007ae36a82790814c59ee2a7913158a064b6a0c"
+    },
+    {
+      "name": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+      "sha256": "3f6d4916521fd17eba20d1380019570eb95b1ac0b94382f319221f9b47e03af7"
+    },
+    {
+      "name": "大运征途-V5.0-发布候选交付包(1).zip",
+      "sha256": "e37acede57a617edbc4db0b5d1799e99c4f9cba7693eea6aec5f61cee7fbeedd"
+    },
+    {
+      "name": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+      "sha256": "f4546f2e0752aa2e7b00341400d6a95652be39d17d2fb8983f4d19204e21dc49"
+    },
+    {
+      "name": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+      "sha256": "815d9044eba0e3d8b2d6e4e33870cc3be5cd94a4a8dde9c1ace36656c8b04314"
+    },
+    {
+      "name": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+      "sha256": "44fc0d2019beb94b9018af8d0d8ac4792dd52669415b2aa7e8dfd616ff68f512"
+    },
+    {
+      "name": "大运征途-V5.0-统一主工程-RC1.zip",
+      "sha256": "4b2e16497478c55698fc4fd1f9bbf7bd3fb1e8aa5d761d85d6a85a7ef08dc1bf"
+    }
+  ],
+  "rows": [
+    {
+      "path": "config/RC440-release-gates.json",
+      "chain": [
+        {
+          "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+          "sha256": "dd653140c5b27339ebc14b95921b42ed1d70497394e946518411a8615227e8c8"
+        },
+        {
+          "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+          "sha256": "a55eeefb6324b2d2852faf3bc6e770ad0b9dec9d00995cf71ed391b8c4422e32"
+        },
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "a55eeefb6324b2d2852faf3bc6e770ad0b9dec9d00995cf71ed391b8c4422e32"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "a55eeefb6324b2d2852faf3bc6e770ad0b9dec9d00995cf71ed391b8c4422e32"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "a55eeefb6324b2d2852faf3bc6e770ad0b9dec9d00995cf71ed391b8c4422e32"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "a55eeefb6324b2d2852faf3bc6e770ad0b9dec9d00995cf71ed391b8c4422e32"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "config/audit-v5.json",
+      "chain": [
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "16dfde18041ac8e7fadcb12d19e7e362e5402b936c6456bf0423b709c52cc7f6"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "0aa815ceaa1f81732e9a94660dcac2013fefba1d4d3ff543f6bf6b428b15e201"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "3d7df5d49e001d649db1efe13889ccf8b9281ce8cc1c630aa8225c801511dfc9"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "6cd1dafea94bf598022ad63d6b2be4ef2edc96d3e76e538171e47775d377446e"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "deployment/dayun.service.example",
+      "chain": [
+        {
+          "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+          "sha256": "60f9d45f5fa0a0279c0d324930a77eecac5ab84a2f0c1b1a2d69db022bf80eb4"
+        },
+        {
+          "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+          "sha256": "87f5a64000c572b27a35e979dba6dfb4a6f3d3bb5d7dee2b48abdade6ccc1540"
+        },
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "87f5a64000c572b27a35e979dba6dfb4a6f3d3bb5d7dee2b48abdade6ccc1540"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "87f5a64000c572b27a35e979dba6dfb4a6f3d3bb5d7dee2b48abdade6ccc1540"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "87f5a64000c572b27a35e979dba6dfb4a6f3d3bb5d7dee2b48abdade6ccc1540"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "87f5a64000c572b27a35e979dba6dfb4a6f3d3bb5d7dee2b48abdade6ccc1540"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "deployment/preflight-440.js",
+      "chain": [
+        {
+          "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+          "sha256": "e8feaa3d6f2b3db6ddcd143b1416020dcfdc62f6186e65b8a8231a0444340a57"
+        },
+        {
+          "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+          "sha256": "b0c99477cea1faea74202b024d43a426f2b3b6f84b26a61b5479945b41e3df5c"
+        },
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "b0c99477cea1faea74202b024d43a426f2b3b6f84b26a61b5479945b41e3df5c"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "b0c99477cea1faea74202b024d43a426f2b3b6f84b26a61b5479945b41e3df5c"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "b0c99477cea1faea74202b024d43a426f2b3b6f84b26a61b5479945b41e3df5c"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "b0c99477cea1faea74202b024d43a426f2b3b6f84b26a61b5479945b41e3df5c"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "governance-server.js",
+      "chain": [
+        {
+          "archive": "RC4.2.0-17J-R5-交易验收与功能冻结候选包(1).zip",
+          "sha256": "795f00d45b284dc1f81c5ba7ab67c7af7f0333b0a4432c62d7e9f93ff3b97841"
+        },
+        {
+          "archive": "RC4.3.0-AI投资财务联动候选包(1).zip",
+          "sha256": "795f00d45b284dc1f81c5ba7ab67c7af7f0333b0a4432c62d7e9f93ff3b97841"
+        },
+        {
+          "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+          "sha256": "6490ecc4c65b4daa34f497f2b770c7cfa9cddb5c4bab5656afd18d4b9d2b389b"
+        },
+        {
+          "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+          "sha256": "6490ecc4c65b4daa34f497f2b770c7cfa9cddb5c4bab5656afd18d4b9d2b389b"
+        },
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "6490ecc4c65b4daa34f497f2b770c7cfa9cddb5c4bab5656afd18d4b9d2b389b"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "6490ecc4c65b4daa34f497f2b770c7cfa9cddb5c4bab5656afd18d4b9d2b389b"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "c342290abbf54575041f61c7e7822bc69c2e5ead1feff76eb84e6bed5f5f4b9d"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "0450179dc8c3c7a99107d561880c193dc20a0fa8ca1a734a885a86d336d10618"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "package.json",
+      "chain": [
+        {
+          "archive": "RC4.2.0-17J-R5-交易验收与功能冻结候选包(1).zip",
+          "sha256": "cb5ea1241ba7f943f054da31eb0649a7628f279d4f4158695570ee5e97822cb6"
+        },
+        {
+          "archive": "RC4.3.0-AI投资财务联动候选包(1).zip",
+          "sha256": "edc7f675a8cc1dc970a71ad6094c2461eb1b110b109766ee35e40edf5a14fbfd"
+        },
+        {
+          "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+          "sha256": "6ac3650010284ff1de0789d4819cf31a76a6f3b446c21141c303714e0805e574"
+        },
+        {
+          "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+          "sha256": "6ac3650010284ff1de0789d4819cf31a76a6f3b446c21141c303714e0805e574"
+        },
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "23c18d1d93c2211d4ff76dd05ebbabf1be4d9da723f1a08dedb861575a278c6d"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "4a6741022403e34078b8cc87e6878c2c75357fc3dc6e3a6873d4bcdf6ed9bc9b"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "0d5ade1536bc567eb3899bef940446c02051f9de3ddbc3043df7c4f1b8f1ec93"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "0d5ade1536bc567eb3899bef940446c02051f9de3ddbc3043df7c4f1b8f1ec93"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "public/ai.html",
+      "chain": [
+        {
+          "archive": "RC4.2.0-17J-R5-交易验收与功能冻结候选包(1).zip",
+          "sha256": "2c1d390ed7ae62fbb23c126f12eaf53c19d40a45fcd72f436bf0c129f2ecad05"
+        },
+        {
+          "archive": "RC4.3.0-AI投资财务联动候选包(1).zip",
+          "sha256": "7ed3a6fdaab10d82292ad115683702a12055a091a7dad15adc3746b0cd7fcab9"
+        },
+        {
+          "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+          "sha256": "41d220053f4749dee2954a37bff131731ec610bc1d395708326ecf45b172a7d2"
+        },
+        {
+          "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+          "sha256": "41d220053f4749dee2954a37bff131731ec610bc1d395708326ecf45b172a7d2"
+        },
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "41d220053f4749dee2954a37bff131731ec610bc1d395708326ecf45b172a7d2"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "41d220053f4749dee2954a37bff131731ec610bc1d395708326ecf45b172a7d2"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "9a5efe284956f12ba3512f24224899e33da159788911ce5ad9356923af1e5f29"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "9a5efe284956f12ba3512f24224899e33da159788911ce5ad9356923af1e5f29"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "public/governance.html",
+      "chain": [
+        {
+          "archive": "RC4.2.0-17J-R5-交易验收与功能冻结候选包(1).zip",
+          "sha256": "5d006398517305b1dcbfa0bbc98f66ee47324832a067e239ee76f2cbd0e9f1a2"
+        },
+        {
+          "archive": "RC4.3.0-AI投资财务联动候选包(1).zip",
+          "sha256": "5dfae38860e908c413ed0d4bf41822f99be3756f1d86902ffcc8ce88b46df4d9"
+        },
+        {
+          "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+          "sha256": "074a515526dae496010f016c0ca8d555348998efb9fe4c3027c7422e3533b08e"
+        },
+        {
+          "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+          "sha256": "074a515526dae496010f016c0ca8d555348998efb9fe4c3027c7422e3533b08e"
+        },
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "54b91c3f8a1595afaf1e20818142826fea9e974802f553ddffa3217ff4123a68"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "5265f817220f060549275c1fbee1d0c3273c5753e97ea40d90d61f60d18dba4a"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "a21eb1f1f3f391cc3e7940a4dd47c6482ada39b40e6d12aa6f5d1afd9589f784"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "a21eb1f1f3f391cc3e7940a4dd47c6482ada39b40e6d12aa6f5d1afd9589f784"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "public/project-audit-v5.html",
+      "chain": [
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "08e46a9e0b93a9ffb07fc223fc2800148a24a9012ed6519597d22abc67a7d6d4"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "0fe4155266e0272309714a934cc15109fb6c1b8a4d41447397da4c7332e8ca63"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "f82d6ac22417fac1f4a50c8c79bca261dc8e1deb18a8b74d87963e0af744a2c1"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "d7cc68fad874ede991e54b22e5ee4fd7b43ea44b0ca135d0dc0a9d15ad8ed543"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "public/teaching.html",
+      "chain": [
+        {
+          "archive": "RC4.2.0-17J-R5-交易验收与功能冻结候选包(1).zip",
+          "sha256": "0cc32df086922f269c75989e48d31c7e861d225a4cc5db00e47c18ad2fc78bd6"
+        },
+        {
+          "archive": "RC4.3.0-AI投资财务联动候选包(1).zip",
+          "sha256": "0cc32df086922f269c75989e48d31c7e861d225a4cc5db00e47c18ad2fc78bd6"
+        },
+        {
+          "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+          "sha256": "38ecf9e0a51dc63e961d0a2d10c01054d65cb0ee0ee9bfc329796e8b4736f028"
+        },
+        {
+          "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+          "sha256": "38ecf9e0a51dc63e961d0a2d10c01054d65cb0ee0ee9bfc329796e8b4736f028"
+        },
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "38ecf9e0a51dc63e961d0a2d10c01054d65cb0ee0ee9bfc329796e8b4736f028"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "38ecf9e0a51dc63e961d0a2d10c01054d65cb0ee0ee9bfc329796e8b4736f028"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "d6ba7b4c065a81fc0a6b4b93cc7bf60f7da1837f528e3884d7effd61d1ae90f3"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "d6ba7b4c065a81fc0a6b4b93cc7bf60f7da1837f528e3884d7effd61d1ae90f3"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "public/workspace.html",
+      "chain": [
+        {
+          "archive": "RC4.2.0-17J-R5-交易验收与功能冻结候选包(1).zip",
+          "sha256": "00c33376c582ebbca0d859de06b65908606cf2e484c234e444a302ba77b830aa"
+        },
+        {
+          "archive": "RC4.3.0-AI投资财务联动候选包(1).zip",
+          "sha256": "00c33376c582ebbca0d859de06b65908606cf2e484c234e444a302ba77b830aa"
+        },
+        {
+          "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+          "sha256": "279735bf3a93c3dea69b26f9b40b3ff487ae9e7df3ffcc494623376585d0fd38"
+        },
+        {
+          "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+          "sha256": "75933c35f6cad23a7e46a2e77c0c3ca3b1c14799d1c72e65801e82c3e1d169cd"
+        },
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "75933c35f6cad23a7e46a2e77c0c3ca3b1c14799d1c72e65801e82c3e1d169cd"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "75933c35f6cad23a7e46a2e77c0c3ca3b1c14799d1c72e65801e82c3e1d169cd"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "75933c35f6cad23a7e46a2e77c0c3ca3b1c14799d1c72e65801e82c3e1d169cd"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "75933c35f6cad23a7e46a2e77c0c3ca3b1c14799d1c72e65801e82c3e1d169cd"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "public/workspace.js",
+      "chain": [
+        {
+          "archive": "RC4.2.0-17J-R5-交易验收与功能冻结候选包(1).zip",
+          "sha256": "131b7f8644bd7ed05e2ea62c032a5ab504dac7521503ee27a3c374212cca988f"
+        },
+        {
+          "archive": "RC4.3.0-AI投资财务联动候选包(1).zip",
+          "sha256": "131b7f8644bd7ed05e2ea62c032a5ab504dac7521503ee27a3c374212cca988f"
+        },
+        {
+          "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+          "sha256": "a754cdccfd35f2ce8e748acd6b753c5efc823d9e844779e8483d3db6498991da"
+        },
+        {
+          "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+          "sha256": "dada5d698a716e7e3e9267ba71c2f96ca1ffdef0d5f05f4b67355c121a301921"
+        },
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "aff9fe452aec8efe7a684337665619ce651952ecf48ffc6efe873e9c87dafc39"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "05126217b1489b7d6dfadce370820560d1b4a603e579a841aa96752145ed7187"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "f15800746037e1192a27ad61e5196154eb60399f88fa7c5b558ee2c95c1043d1"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "dbbc3126f30cd638e59385000ca6f92a7704b07f1bff88c8e6efd8619916d91c"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "src/advisors.js",
+      "chain": [
+        {
+          "archive": "RC4.2.0-17J-R5-交易验收与功能冻结候选包(1).zip",
+          "sha256": "ee843e795b91d45dca5db9a95f11196baa26e18ac2c853eeb14c7dca7c3f40f3"
+        },
+        {
+          "archive": "RC4.3.0-AI投资财务联动候选包(1).zip",
+          "sha256": "02f87cb340ed2bd91dd8887894cb0070791c6feaea2fc50e96bd10b5a06dc5cc"
+        },
+        {
+          "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+          "sha256": "e95f82fbf94585305a3c1e2f93e3049cbe0766b2b17d842426bd132d130a367b"
+        },
+        {
+          "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+          "sha256": "e95f82fbf94585305a3c1e2f93e3049cbe0766b2b17d842426bd132d130a367b"
+        },
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "e95f82fbf94585305a3c1e2f93e3049cbe0766b2b17d842426bd132d130a367b"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "64a98e5045f59cfea784dbd334d7bce9bda6d8f1e8376ee9f16c52a2b1a2ae23"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "ddc01d7335a719ae4d954dcf509e42fc706a84412b584be5f127069d1aafb38c"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "ddc01d7335a719ae4d954dcf509e42fc706a84412b584be5f127069d1aafb38c"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "src/capital.js",
+      "chain": [
+        {
+          "archive": "RC4.2.0-17J-R5-交易验收与功能冻结候选包(1).zip",
+          "sha256": "bfebf4cb67bbb2d65e98179e30235802fdb562aee5af54e7befa9952146247ad"
+        },
+        {
+          "archive": "RC4.3.0-AI投资财务联动候选包(1).zip",
+          "sha256": "bfebf4cb67bbb2d65e98179e30235802fdb562aee5af54e7befa9952146247ad"
+        },
+        {
+          "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+          "sha256": "bfebf4cb67bbb2d65e98179e30235802fdb562aee5af54e7befa9952146247ad"
+        },
+        {
+          "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+          "sha256": "bfebf4cb67bbb2d65e98179e30235802fdb562aee5af54e7befa9952146247ad"
+        },
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "bfebf4cb67bbb2d65e98179e30235802fdb562aee5af54e7befa9952146247ad"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "1de519a842d2f8c18a31dd2ff32b44db6bace9dff83267b3a65caa88e665360a"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "1de519a842d2f8c18a31dd2ff32b44db6bace9dff83267b3a65caa88e665360a"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "1de519a842d2f8c18a31dd2ff32b44db6bace9dff83267b3a65caa88e665360a"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "src/championship.js",
+      "chain": [
+        {
+          "archive": "RC4.2.0-17J-R5-交易验收与功能冻结候选包(1).zip",
+          "sha256": "151cbeb68fcfc91339f1c7b64f9a3069be55f0bd23b3505da63c26c192173c5d"
+        },
+        {
+          "archive": "RC4.3.0-AI投资财务联动候选包(1).zip",
+          "sha256": "151cbeb68fcfc91339f1c7b64f9a3069be55f0bd23b3505da63c26c192173c5d"
+        },
+        {
+          "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+          "sha256": "151cbeb68fcfc91339f1c7b64f9a3069be55f0bd23b3505da63c26c192173c5d"
+        },
+        {
+          "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+          "sha256": "151cbeb68fcfc91339f1c7b64f9a3069be55f0bd23b3505da63c26c192173c5d"
+        },
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "151cbeb68fcfc91339f1c7b64f9a3069be55f0bd23b3505da63c26c192173c5d"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "151cbeb68fcfc91339f1c7b64f9a3069be55f0bd23b3505da63c26c192173c5d"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "151cbeb68fcfc91339f1c7b64f9a3069be55f0bd23b3505da63c26c192173c5d"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "f87097cb65c00d5e3eaf32f2b4ea8eb46249a1f32ddb0f7fde73a06e6e288e29"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "src/contracts.js",
+      "chain": [
+        {
+          "archive": "RC4.2.0-17J-R5-交易验收与功能冻结候选包(1).zip",
+          "sha256": "946e1b9f844177ec7f5c9526f62fc85b59a512be4c274d3bfb61c8993b6b8954"
+        },
+        {
+          "archive": "RC4.3.0-AI投资财务联动候选包(1).zip",
+          "sha256": "946e1b9f844177ec7f5c9526f62fc85b59a512be4c274d3bfb61c8993b6b8954"
+        },
+        {
+          "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+          "sha256": "8897d3c16efca4a52195df3e0f62194635a5dfc44efb8cb64291e0a59843d96f"
+        },
+        {
+          "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+          "sha256": "8897d3c16efca4a52195df3e0f62194635a5dfc44efb8cb64291e0a59843d96f"
+        },
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "8897d3c16efca4a52195df3e0f62194635a5dfc44efb8cb64291e0a59843d96f"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "8897d3c16efca4a52195df3e0f62194635a5dfc44efb8cb64291e0a59843d96f"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "8897d3c16efca4a52195df3e0f62194635a5dfc44efb8cb64291e0a59843d96f"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "8897d3c16efca4a52195df3e0f62194635a5dfc44efb8cb64291e0a59843d96f"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "src/crisis-engine.js",
+      "chain": [
+        {
+          "archive": "RC4.2.0-17J-R5-交易验收与功能冻结候选包(1).zip",
+          "sha256": "7996af2c3ae0c70fee6784859a41628b3c8fd4647963cfd908dfacf95ad7cca1"
+        },
+        {
+          "archive": "RC4.3.0-AI投资财务联动候选包(1).zip",
+          "sha256": "c510eb7967355d881a9f97a4bfba92a261b85e8df0903385ca3c93b7f19d4836"
+        },
+        {
+          "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+          "sha256": "c510eb7967355d881a9f97a4bfba92a261b85e8df0903385ca3c93b7f19d4836"
+        },
+        {
+          "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+          "sha256": "c510eb7967355d881a9f97a4bfba92a261b85e8df0903385ca3c93b7f19d4836"
+        },
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "c510eb7967355d881a9f97a4bfba92a261b85e8df0903385ca3c93b7f19d4836"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "c510eb7967355d881a9f97a4bfba92a261b85e8df0903385ca3c93b7f19d4836"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "c510eb7967355d881a9f97a4bfba92a261b85e8df0903385ca3c93b7f19d4836"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "c510eb7967355d881a9f97a4bfba92a261b85e8df0903385ca3c93b7f19d4836"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "src/finance.js",
+      "chain": [
+        {
+          "archive": "RC4.2.0-17J-R5-交易验收与功能冻结候选包(1).zip",
+          "sha256": "a5b3958cf85a1ef642af52eed22f5a9b77f640f388da03361e141aa23bad3e49"
+        },
+        {
+          "archive": "RC4.3.0-AI投资财务联动候选包(1).zip",
+          "sha256": "a5b3958cf85a1ef642af52eed22f5a9b77f640f388da03361e141aa23bad3e49"
+        },
+        {
+          "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+          "sha256": "a5b3958cf85a1ef642af52eed22f5a9b77f640f388da03361e141aa23bad3e49"
+        },
+        {
+          "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+          "sha256": "a5b3958cf85a1ef642af52eed22f5a9b77f640f388da03361e141aa23bad3e49"
+        },
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "9685f88d2e9f8cad543de1e38e3b305e2e91ea8e806e9cba6a377f06754991bc"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "9685f88d2e9f8cad543de1e38e3b305e2e91ea8e806e9cba6a377f06754991bc"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "9685f88d2e9f8cad543de1e38e3b305e2e91ea8e806e9cba6a377f06754991bc"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "9685f88d2e9f8cad543de1e38e3b305e2e91ea8e806e9cba6a377f06754991bc"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "src/governance.js",
+      "chain": [
+        {
+          "archive": "RC4.2.0-17J-R5-交易验收与功能冻结候选包(1).zip",
+          "sha256": "a8ef1be818d713c52f69a3af88879f06cf62972883d6031fc88d73c16abedc65"
+        },
+        {
+          "archive": "RC4.3.0-AI投资财务联动候选包(1).zip",
+          "sha256": "928f85f41c71827bc3a4c843d68364d8fa38081b83833e30117d12a7a3736121"
+        },
+        {
+          "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+          "sha256": "165c7baafb257bcd0b093eca2615097078240b7ea7303c8c2b442bb5afd3c46a"
+        },
+        {
+          "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+          "sha256": "165c7baafb257bcd0b093eca2615097078240b7ea7303c8c2b442bb5afd3c46a"
+        },
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "f2f776cf22645e5385074db87df1a4fe7f34bcde337a540afb71fe3e0df8b8da"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "55cc5b52be780a44bcb0b9881985c99080e5e54fdfe2de98ed9bf926f6e809e2"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "78e69c66c5311315b3b335bf05562c43fb35f6c82a17cf59c77a0386095ade3f"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "78e69c66c5311315b3b335bf05562c43fb35f6c82a17cf59c77a0386095ade3f"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "src/group-finance-v5.js",
+      "chain": [
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "67c6b139beaed9e74b7adde6f3c42f60638f3126ef474581850f241bcaf95f72"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "ce8040d7df5fdbd92d3a02e498679b65d856a516564121dc6ed952417bc90937"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "ce8040d7df5fdbd92d3a02e498679b65d856a516564121dc6ed952417bc90937"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "ce8040d7df5fdbd92d3a02e498679b65d856a516564121dc6ed952417bc90937"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "src/league.js",
+      "chain": [
+        {
+          "archive": "RC4.2.0-17J-R5-交易验收与功能冻结候选包(1).zip",
+          "sha256": "bd5335e54d5b0969d7f04769ec82af2f79fab6d77fa1ac91c34e5957e89cd338"
+        },
+        {
+          "archive": "RC4.3.0-AI投资财务联动候选包(1).zip",
+          "sha256": "dc3db1e6f71b7ed8c28d66b34cbf595518d80953492ed39c7f2d40ff1b00f0e3"
+        },
+        {
+          "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+          "sha256": "dc3db1e6f71b7ed8c28d66b34cbf595518d80953492ed39c7f2d40ff1b00f0e3"
+        },
+        {
+          "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+          "sha256": "dc3db1e6f71b7ed8c28d66b34cbf595518d80953492ed39c7f2d40ff1b00f0e3"
+        },
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "e22be530516b430c83e8043e3a12f0824f448ee746542baa2b5cfa79c6fea185"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "30e38faa0bad04ba89e94d840430e2931e8929f4e0c08a5c722ca059acfdc2ea"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "8c47ae05f6f34c0d4805d848ea0405296f51b0dbbecd79256d48ae4380427fba"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "8c47ae05f6f34c0d4805d848ea0405296f51b0dbbecd79256d48ae4380427fba"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "src/model-provider.js",
+      "chain": [
+        {
+          "archive": "RC4.2.0-17J-R5-交易验收与功能冻结候选包(1).zip",
+          "sha256": "b2811e24181898a328026bd968fc85d1a6250d73016a68a623a568e90825a37e"
+        },
+        {
+          "archive": "RC4.3.0-AI投资财务联动候选包(1).zip",
+          "sha256": "b2811e24181898a328026bd968fc85d1a6250d73016a68a623a568e90825a37e"
+        },
+        {
+          "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+          "sha256": "b2811e24181898a328026bd968fc85d1a6250d73016a68a623a568e90825a37e"
+        },
+        {
+          "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+          "sha256": "b2811e24181898a328026bd968fc85d1a6250d73016a68a623a568e90825a37e"
+        },
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "b2811e24181898a328026bd968fc85d1a6250d73016a68a623a568e90825a37e"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "b2811e24181898a328026bd968fc85d1a6250d73016a68a623a568e90825a37e"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "76a15a28f87061fe8d4e84218d93ccc9725fb36b63281001b4f270f0168cb628"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "76a15a28f87061fe8d4e84218d93ccc9725fb36b63281001b4f270f0168cb628"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "src/operating-journals.js",
+      "chain": [
+        {
+          "archive": "RC4.2.0-17J-R5-交易验收与功能冻结候选包(1).zip",
+          "sha256": "f954e2bddb047bdafada6d700a885fdff5299e08e42c1db20451dfcdca3251db"
+        },
+        {
+          "archive": "RC4.3.0-AI投资财务联动候选包(1).zip",
+          "sha256": "f954e2bddb047bdafada6d700a885fdff5299e08e42c1db20451dfcdca3251db"
+        },
+        {
+          "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+          "sha256": "f954e2bddb047bdafada6d700a885fdff5299e08e42c1db20451dfcdca3251db"
+        },
+        {
+          "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+          "sha256": "f954e2bddb047bdafada6d700a885fdff5299e08e42c1db20451dfcdca3251db"
+        },
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "6024616c9f37940ebef8a8314ecd6d77d2b3ac523e551990730f6a8b394b3a1a"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "6024616c9f37940ebef8a8314ecd6d77d2b3ac523e551990730f6a8b394b3a1a"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "6024616c9f37940ebef8a8314ecd6d77d2b3ac523e551990730f6a8b394b3a1a"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "6024616c9f37940ebef8a8314ecd6d77d2b3ac523e551990730f6a8b394b3a1a"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "src/quarter-ai.js",
+      "chain": [
+        {
+          "archive": "RC4.2.0-17J-R5-交易验收与功能冻结候选包(1).zip",
+          "sha256": "da1fa2c2b62d4482d59e3a7dd653918e9501fd3530ac9e0b1053a975ad39d002"
+        },
+        {
+          "archive": "RC4.3.0-AI投资财务联动候选包(1).zip",
+          "sha256": "bdf5ce25a266e1a7e3a064dfee5ed12564768987f6adf6c940f52e927cade283"
+        },
+        {
+          "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+          "sha256": "bdf5ce25a266e1a7e3a064dfee5ed12564768987f6adf6c940f52e927cade283"
+        },
+        {
+          "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+          "sha256": "bdf5ce25a266e1a7e3a064dfee5ed12564768987f6adf6c940f52e927cade283"
+        },
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "bdf5ce25a266e1a7e3a064dfee5ed12564768987f6adf6c940f52e927cade283"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "33bd62afcd496c7b17f21eed78cf145b7294248d6adcdac85d0b31f5a1973b5b"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "7dea8b8f6f7451a1d5756741bd25fb51812399d2f576b33fbd0cdd39a7153976"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "7dea8b8f6f7451a1d5756741bd25fb51812399d2f576b33fbd0cdd39a7153976"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "src/quarter-close-audit.js",
+      "chain": [
+        {
+          "archive": "RC4.2.0-17J-R5-交易验收与功能冻结候选包(1).zip",
+          "sha256": "297c173a7e806db827e2983a1167868c5ffbd4ba38b677e9047eba113ed13857"
+        },
+        {
+          "archive": "RC4.3.0-AI投资财务联动候选包(1).zip",
+          "sha256": "297c173a7e806db827e2983a1167868c5ffbd4ba38b677e9047eba113ed13857"
+        },
+        {
+          "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+          "sha256": "297c173a7e806db827e2983a1167868c5ffbd4ba38b677e9047eba113ed13857"
+        },
+        {
+          "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+          "sha256": "297c173a7e806db827e2983a1167868c5ffbd4ba38b677e9047eba113ed13857"
+        },
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "3e94cc434c38ee0ec330b11c04ec5210db116fc9a15ba05d2720aeb7f57c81ba"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "47752fecb2bd258efbd446f990ea8c241d15abccfdc66dfc477ac41634983487"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "47752fecb2bd258efbd446f990ea8c241d15abccfdc66dfc477ac41634983487"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "47752fecb2bd258efbd446f990ea8c241d15abccfdc66dfc477ac41634983487"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "src/quarter-energy-ledger.js",
+      "chain": [
+        {
+          "archive": "RC4.2.0-17J-R5-交易验收与功能冻结候选包(1).zip",
+          "sha256": "e144a122e32aaa10f779097d7f50c01475041eeef43730658923f51379db1e4b"
+        },
+        {
+          "archive": "RC4.3.0-AI投资财务联动候选包(1).zip",
+          "sha256": "e144a122e32aaa10f779097d7f50c01475041eeef43730658923f51379db1e4b"
+        },
+        {
+          "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+          "sha256": "e144a122e32aaa10f779097d7f50c01475041eeef43730658923f51379db1e4b"
+        },
+        {
+          "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+          "sha256": "e144a122e32aaa10f779097d7f50c01475041eeef43730658923f51379db1e4b"
+        },
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "be2a410d96d6223ebc0e6a2a26dde099c24df7ea03d7acd0d2d042de0aa6999f"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "13eca44002585829eba8af70cfbb53423a18362710721f85e362b3bd800d434e"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "13eca44002585829eba8af70cfbb53423a18362710721f85e362b3bd800d434e"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "13eca44002585829eba8af70cfbb53423a18362710721f85e362b3bd800d434e"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "src/quarterly-transactions.js",
+      "chain": [
+        {
+          "archive": "RC4.2.0-17J-R5-交易验收与功能冻结候选包(1).zip",
+          "sha256": "3736dd04cfc6569bf595d320a252cfedea01643ce143ff29ac17cf422c61addb"
+        },
+        {
+          "archive": "RC4.3.0-AI投资财务联动候选包(1).zip",
+          "sha256": "ff22f00cbe6c130e105e7c2e680696cdd4e9b6766f016e8cfcb5f203ffdb2e46"
+        },
+        {
+          "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+          "sha256": "ff22f00cbe6c130e105e7c2e680696cdd4e9b6766f016e8cfcb5f203ffdb2e46"
+        },
+        {
+          "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+          "sha256": "ff22f00cbe6c130e105e7c2e680696cdd4e9b6766f016e8cfcb5f203ffdb2e46"
+        },
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "28363d33495b73376a3286cd155f27df39f29282b02033134aaf3c2cd2596aa1"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "3646a93a11a69d89e05669a7a8e6dfeae01b60e56c3084504aba0ccdd0e3879d"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "3646a93a11a69d89e05669a7a8e6dfeae01b60e56c3084504aba0ccdd0e3879d"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "3646a93a11a69d89e05669a7a8e6dfeae01b60e56c3084504aba0ccdd0e3879d"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "src/strategy-league.js",
+      "chain": [
+        {
+          "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+          "sha256": "dd5dfb8e219c81f6c8b19f889865767db9d266ae0f2bb6365423f7fa8be1a186"
+        },
+        {
+          "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+          "sha256": "dd5dfb8e219c81f6c8b19f889865767db9d266ae0f2bb6365423f7fa8be1a186"
+        },
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "dd5dfb8e219c81f6c8b19f889865767db9d266ae0f2bb6365423f7fa8be1a186"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "3a8ed19573baa776b79b7b396866014022b834623460043e3f2b6a5cc82fb2a5"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "00147dae7f111fb05d5929c59ee5ea6e4c54ecc0e02e825f4f3a94a3d89ee07d"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "00147dae7f111fb05d5929c59ee5ea6e4c54ecc0e02e825f4f3a94a3d89ee07d"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "src/teaching.js",
+      "chain": [
+        {
+          "archive": "RC4.2.0-17J-R5-交易验收与功能冻结候选包(1).zip",
+          "sha256": "5eedd5691832339accc8473d8f16549e8ba64f231b9342f0e6c78c36a140eddb"
+        },
+        {
+          "archive": "RC4.3.0-AI投资财务联动候选包(1).zip",
+          "sha256": "5eedd5691832339accc8473d8f16549e8ba64f231b9342f0e6c78c36a140eddb"
+        },
+        {
+          "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+          "sha256": "5eedd5691832339accc8473d8f16549e8ba64f231b9342f0e6c78c36a140eddb"
+        },
+        {
+          "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+          "sha256": "5eedd5691832339accc8473d8f16549e8ba64f231b9342f0e6c78c36a140eddb"
+        },
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "5eedd5691832339accc8473d8f16549e8ba64f231b9342f0e6c78c36a140eddb"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "5eedd5691832339accc8473d8f16549e8ba64f231b9342f0e6c78c36a140eddb"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "5eedd5691832339accc8473d8f16549e8ba64f231b9342f0e6c78c36a140eddb"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "bbb31c0acbc5865aa038df5d072a1ef3858a4e60a6e690aa34f26c571bd63f4a"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "src/vehicle-finance-v5.js",
+      "chain": [
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "b02e5df77af3ca0f98e77e1c58a5f951d268543b094f77c86e96112cb03571ed"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "5c3150c03de3d788f5a5a07fe23810a5711215ceaf2c9b77c0c3e6d1d0979464"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "5c3150c03de3d788f5a5a07fe23810a5711215ceaf2c9b77c0c3e6d1d0979464"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "5c3150c03de3d788f5a5a07fe23810a5711215ceaf2c9b77c0c3e6d1d0979464"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "src/vehicle-ledger-adapter.js",
+      "chain": [
+        {
+          "archive": "RC4.2.0-17J-R5-交易验收与功能冻结候选包(1).zip",
+          "sha256": "857b3360c54ff223867ebc8f1c06367214242ec99d414209e5ba91d46e6fb6b0"
+        },
+        {
+          "archive": "RC4.3.0-AI投资财务联动候选包(1).zip",
+          "sha256": "857b3360c54ff223867ebc8f1c06367214242ec99d414209e5ba91d46e6fb6b0"
+        },
+        {
+          "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+          "sha256": "857b3360c54ff223867ebc8f1c06367214242ec99d414209e5ba91d46e6fb6b0"
+        },
+        {
+          "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+          "sha256": "857b3360c54ff223867ebc8f1c06367214242ec99d414209e5ba91d46e6fb6b0"
+        },
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "b1fa008b4d34bf6c9af8d45b01f536e1e1c70adaa1b5cc3e28397fea8baf2314"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "b1fa008b4d34bf6c9af8d45b01f536e1e1c70adaa1b5cc3e28397fea8baf2314"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "b1fa008b4d34bf6c9af8d45b01f536e1e1c70adaa1b5cc3e28397fea8baf2314"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "b1fa008b4d34bf6c9af8d45b01f536e1e1c70adaa1b5cc3e28397fea8baf2314"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "src/workspace.js",
+      "chain": [
+        {
+          "archive": "RC4.2.0-17J-R5-交易验收与功能冻结候选包(1).zip",
+          "sha256": "525e8def4f493e69fcd2c2479371745231519bdec879e794a0045eae58b04440"
+        },
+        {
+          "archive": "RC4.3.0-AI投资财务联动候选包(1).zip",
+          "sha256": "525e8def4f493e69fcd2c2479371745231519bdec879e794a0045eae58b04440"
+        },
+        {
+          "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+          "sha256": "525e8def4f493e69fcd2c2479371745231519bdec879e794a0045eae58b04440"
+        },
+        {
+          "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+          "sha256": "525e8def4f493e69fcd2c2479371745231519bdec879e794a0045eae58b04440"
+        },
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "8378ff1d563214854fbdd0a1ec80d9e0f9b3aae11732021746901f376dba8158"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "1e38b52a14559b8d804f037ec20c7dfcaf028a6d77b15016aa6d3cfd1de77213"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "1e38b52a14559b8d804f037ec20c7dfcaf028a6d77b15016aa6d3cfd1de77213"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "1e38b52a14559b8d804f037ec20c7dfcaf028a6d77b15016aa6d3cfd1de77213"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "tests/pk03-close-v5.test.js",
+      "chain": [
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "fa99f3e78e88280a2e27ca4ef8ef1ab8f26b7b458063b066afe6b1e1415a5649"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "3a140a6fce1933d36120b8697879b0b77c70073d4a48fe4224655b9f3f515c1e"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "3a140a6fce1933d36120b8697879b0b77c70073d4a48fe4224655b9f3f515c1e"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "3a140a6fce1933d36120b8697879b0b77c70073d4a48fe4224655b9f3f515c1e"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "tools/browser-ai-bridge.py",
+      "chain": [
+        {
+          "archive": "RC4.2.0-17J-R5-交易验收与功能冻结候选包(1).zip",
+          "sha256": "d5e448b1e4b009f98357f2458f05040ed7eb0b495dbab6169076f681b63358d0"
+        },
+        {
+          "archive": "RC4.3.0-AI投资财务联动候选包(1).zip",
+          "sha256": "d5e448b1e4b009f98357f2458f05040ed7eb0b495dbab6169076f681b63358d0"
+        },
+        {
+          "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+          "sha256": "89a90ba74ccf25fd679649e3592dc95447dc97fb41bd7f85150386f29695d0aa"
+        },
+        {
+          "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+          "sha256": "89a90ba74ccf25fd679649e3592dc95447dc97fb41bd7f85150386f29695d0aa"
+        },
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "89a90ba74ccf25fd679649e3592dc95447dc97fb41bd7f85150386f29695d0aa"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "89a90ba74ccf25fd679649e3592dc95447dc97fb41bd7f85150386f29695d0aa"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "89a90ba74ccf25fd679649e3592dc95447dc97fb41bd7f85150386f29695d0aa"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "89a90ba74ccf25fd679649e3592dc95447dc97fb41bd7f85150386f29695d0aa"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "tools/browser-baseline-430.py",
+      "chain": [
+        {
+          "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+          "sha256": "a57cc3569eea1ae72184a65128b770ae112ba160697015d7d4bf851bab66977f"
+        },
+        {
+          "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+          "sha256": "a449b8dad09e424499e8f968587c8336d57476263d4d6a470802614b16090523"
+        },
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "a449b8dad09e424499e8f968587c8336d57476263d4d6a470802614b16090523"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "a449b8dad09e424499e8f968587c8336d57476263d4d6a470802614b16090523"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "a449b8dad09e424499e8f968587c8336d57476263d4d6a470802614b16090523"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "a449b8dad09e424499e8f968587c8336d57476263d4d6a470802614b16090523"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "tools/browser-capital-430.py",
+      "chain": [
+        {
+          "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+          "sha256": "b7be89d66d5433c7d50daa04ddba6167c7468c5471919eee02fea29b85072b07"
+        },
+        {
+          "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+          "sha256": "4557c8cb993b7e7975e2b251d409055bd1f27042217aeced4570f34a46e4146e"
+        },
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "4557c8cb993b7e7975e2b251d409055bd1f27042217aeced4570f34a46e4146e"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "4557c8cb993b7e7975e2b251d409055bd1f27042217aeced4570f34a46e4146e"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "4557c8cb993b7e7975e2b251d409055bd1f27042217aeced4570f34a46e4146e"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "4557c8cb993b7e7975e2b251d409055bd1f27042217aeced4570f34a46e4146e"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "tools/browser-contract-430.py",
+      "chain": [
+        {
+          "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+          "sha256": "e5b8db44c12befb5e22f07fa2365b803421d25794fa3d35a249331eaacc385ad"
+        },
+        {
+          "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+          "sha256": "a59a029fb146583c616f54fadb9a88137f4312fcf51cd62dc6a927337bc0dcd4"
+        },
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "a59a029fb146583c616f54fadb9a88137f4312fcf51cd62dc6a927337bc0dcd4"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "a59a029fb146583c616f54fadb9a88137f4312fcf51cd62dc6a927337bc0dcd4"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "a59a029fb146583c616f54fadb9a88137f4312fcf51cd62dc6a927337bc0dcd4"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "a59a029fb146583c616f54fadb9a88137f4312fcf51cd62dc6a927337bc0dcd4"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "tools/browser-extra-contract-430.py",
+      "chain": [
+        {
+          "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+          "sha256": "560a0506fbdb0742fe6fab80a4f74de2cee52e25c86bca884e02fedbfbfe1af1"
+        },
+        {
+          "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+          "sha256": "87b9233c275f3e0941917c14cbc3d934fe41e618ac524d250e1d540468508c0f"
+        },
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "87b9233c275f3e0941917c14cbc3d934fe41e618ac524d250e1d540468508c0f"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "87b9233c275f3e0941917c14cbc3d934fe41e618ac524d250e1d540468508c0f"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "87b9233c275f3e0941917c14cbc3d934fe41e618ac524d250e1d540468508c0f"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "87b9233c275f3e0941917c14cbc3d934fe41e618ac524d250e1d540468508c0f"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "tools/browser-final-capital-430.py",
+      "chain": [
+        {
+          "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+          "sha256": "ad6ae490b2ff909fba7b0c39df78721fc46a18354bbc58ec173b769bdad470ad"
+        },
+        {
+          "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+          "sha256": "c98b910c278bf843e80475e9fb3ad9111416b4ef383eb1af0c65288bef7c19e5"
+        },
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "c98b910c278bf843e80475e9fb3ad9111416b4ef383eb1af0c65288bef7c19e5"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "c98b910c278bf843e80475e9fb3ad9111416b4ef383eb1af0c65288bef7c19e5"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "c98b910c278bf843e80475e9fb3ad9111416b4ef383eb1af0c65288bef7c19e5"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "c98b910c278bf843e80475e9fb3ad9111416b4ef383eb1af0c65288bef7c19e5"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "tools/browser-fixture-430.js",
+      "chain": [
+        {
+          "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+          "sha256": "86857029774f224888cdbc4df2401062a17c163a9d064cd08c8a82360f297e57"
+        },
+        {
+          "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+          "sha256": "6e29269e511000e70776673a16e33c0970bda8b47dca91027d8f1733258f3ac6"
+        },
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "6e29269e511000e70776673a16e33c0970bda8b47dca91027d8f1733258f3ac6"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "6e29269e511000e70776673a16e33c0970bda8b47dca91027d8f1733258f3ac6"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "6e29269e511000e70776673a16e33c0970bda8b47dca91027d8f1733258f3ac6"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "6e29269e511000e70776673a16e33c0970bda8b47dca91027d8f1733258f3ac6"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "tools/browser-workspace.py",
+      "chain": [
+        {
+          "archive": "RC4.2.0-17J-R5-交易验收与功能冻结候选包(1).zip",
+          "sha256": "e9afd02a2dd4f1ae9b9deef213ba3e20b535f981de382d30793cab24df136b82"
+        },
+        {
+          "archive": "RC4.3.0-AI投资财务联动候选包(1).zip",
+          "sha256": "e9afd02a2dd4f1ae9b9deef213ba3e20b535f981de382d30793cab24df136b82"
+        },
+        {
+          "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+          "sha256": "e9afd02a2dd4f1ae9b9deef213ba3e20b535f981de382d30793cab24df136b82"
+        },
+        {
+          "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+          "sha256": "c7cf9a2b9d30472a4b0cd4013e39f2bab4ee94a5c9d85ec61c68aeeaf08949e3"
+        },
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "c7cf9a2b9d30472a4b0cd4013e39f2bab4ee94a5c9d85ec61c68aeeaf08949e3"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "c7cf9a2b9d30472a4b0cd4013e39f2bab4ee94a5c9d85ec61c68aeeaf08949e3"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "c7cf9a2b9d30472a4b0cd4013e39f2bab4ee94a5c9d85ec61c68aeeaf08949e3"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "c7cf9a2b9d30472a4b0cd4013e39f2bab4ee94a5c9d85ec61c68aeeaf08949e3"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    },
+    {
+      "path": "tools/restore-season.js",
+      "chain": [
+        {
+          "archive": "RC4.2.0-17J-R5-交易验收与功能冻结候选包(1).zip",
+          "sha256": "2027b5aa74a70d4972b4116f2c3a59ca66713965c6cbd491100ce063c44c69e7"
+        },
+        {
+          "archive": "RC4.3.0-AI投资财务联动候选包(1).zip",
+          "sha256": "2027b5aa74a70d4972b4116f2c3a59ca66713965c6cbd491100ce063c44c69e7"
+        },
+        {
+          "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+          "sha256": "69edb703a9fa58fd26ea121c16e2b4a8eea4090ed8f82725562d973cb568e5a8"
+        },
+        {
+          "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+          "sha256": "69edb703a9fa58fd26ea121c16e2b4a8eea4090ed8f82725562d973cb568e5a8"
+        },
+        {
+          "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+          "sha256": "69edb703a9fa58fd26ea121c16e2b4a8eea4090ed8f82725562d973cb568e5a8"
+        },
+        {
+          "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+          "sha256": "69edb703a9fa58fd26ea121c16e2b4a8eea4090ed8f82725562d973cb568e5a8"
+        },
+        {
+          "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+          "sha256": "69edb703a9fa58fd26ea121c16e2b4a8eea4090ed8f82725562d973cb568e5a8"
+        },
+        {
+          "archive": "大运征途-V5.0-统一主工程-RC1.zip",
+          "sha256": "69edb703a9fa58fd26ea121c16e2b4a8eea4090ed8f82725562d973cb568e5a8"
+        }
+      ],
+      "exactReappearanceAfterChange": false
+    }
+  ]
+}

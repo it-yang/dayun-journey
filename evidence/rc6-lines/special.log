@@ -1,0 +1,38 @@
+TAP version 13
+# route-stop-reopen {"closed":{"key":"fastbus:GY-AS","businessId":"fastbus","businessName":"便民快巴","lineId":"GY-AS","origin":"贵阳","destination":"安顺","distanceKm":90,"status":"closed","approvedWeight":0,"approvedTrips":null,"vehicles":0,"capacityUnits":0,"servedUnits":0,"vehicleKm":0,"revenueYuan":0,"directCostYuan":0,"depreciationYuan":0,"contributionYuan":0,"utilizationPct":null,"breakEvenPassengers":null,"breakEvenCapacityPct":null},"reopened":{"key":"fastbus:GY-AS","businessId":"fastbus","businessName":"便民快巴","lineId":"GY-AS","origin":"贵阳","destination":"安顺","distanceKm":90,"status":"operating","approvedWeight":10000,"approvedTrips":null,"vehicles":3,"capacityUnits":23280,"servedUnits":9165,"vehicleKm":64800,"revenueYuan":164970,"directCostYuan":448704,"depreciationYuan":40000,"contributionYuan":-323734,"utilizationPct":39.37,"breakEvenPassengers":27151,"breakEvenCapacityPct":116.63}}
+# custom-line-season {"years":5,"quarters":20,"fastbusServed":1611029,"portfolioRows":4800}
+# custom-line-season {"years":8,"quarters":32,"fastbusServed":2769131,"portfolioRows":7680}
+# custom-line-season {"years":10,"quarters":40,"fastbusServed":3474519,"portfolioRows":9600}
+# Subtest: preseason editor validates add/remove, segment share and duplicate corridor
+ok 1 - preseason editor validates add/remove, segment share and duplicate corridor
+  ---
+  duration_ms: 10.415794
+  type: 'test'
+  ...
+# Subtest: real approved stop and reopen, portfolio reflects own settled economics, finance stays reconciled
+ok 2 - real approved stop and reopen, portfolio reflects own settled economics, finance stays reconciled
+  ---
+  duration_ms: 302.077541
+  type: 'test'
+  ...
+# Subtest: whole-business stop retains direct cost and depreciation outside line rows
+ok 3 - whole-business stop retains direct cost and depreciation outside line rows
+  ---
+  duration_ms: 70.78205
+  type: 'test'
+  ...
+# Subtest: three season lengths: custom 10-line network conserves demand, all businesses reconcile and no cross-team leakage
+ok 4 - three season lengths: custom 10-line network conserves demand, all businesses reconcile and no cross-team leakage
+  ---
+  duration_ms: 7064.780702
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7593.170029

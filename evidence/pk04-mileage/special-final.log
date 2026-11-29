@@ -1,0 +1,30 @@
+TAP version 13
+# dynamic-price {"low":136,"high":400}
+# Subtest: dynamic external competition responds to road prices, respects capacity and conserves demand
+ok 1 - dynamic external competition responds to road prices, respects capacity and conserves demand
+  ---
+  duration_ms: 2.565938
+  type: 'test'
+  ...
+# Subtest: optional dynamic competition enters real quarterly market and preserves financial balance
+ok 2 - optional dynamic competition enters real quarterly market and preserves financial balance
+  ---
+  duration_ms: 79.792
+  type: 'test'
+  ...
+# dedicated-season {"quarters":32,"fastbusServed":8530592,"types":["diesel","gasoline","electric"]}
+# Subtest: dedicated line fleet 32 quarters: unique vehicles, route economics, fastbus and financial closure
+ok 3 - dedicated line fleet 32 quarters: unique vehicles, route economics, fastbus and financial closure
+  ---
+  duration_ms: 1484.985154
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1684.659401

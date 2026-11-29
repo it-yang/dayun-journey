@@ -1,0 +1,107 @@
+{
+  "source": "teaching-quote-not-posted",
+  "assumptions": "equal principal, quarterly rate annual nominal / 4, no residual, fees, tax, or purchase option",
+  "purchaseCashWan": 65,
+  "initialCashWan": 13,
+  "initialLiabilityWan": 52,
+  "totalInterestWan": 5.04,
+  "totalCashWan": 70.04,
+  "schedule": [
+    {
+      "quarter": 1,
+      "openingWan": 52,
+      "principalWan": 4.34,
+      "interestWan": 0.78,
+      "paymentWan": 5.12,
+      "closingWan": 47.66
+    },
+    {
+      "quarter": 2,
+      "openingWan": 47.66,
+      "principalWan": 4.34,
+      "interestWan": 0.71,
+      "paymentWan": 5.05,
+      "closingWan": 43.32
+    },
+    {
+      "quarter": 3,
+      "openingWan": 43.32,
+      "principalWan": 4.34,
+      "interestWan": 0.65,
+      "paymentWan": 4.99,
+      "closingWan": 38.98
+    },
+    {
+      "quarter": 4,
+      "openingWan": 38.98,
+      "principalWan": 4.34,
+      "interestWan": 0.58,
+      "paymentWan": 4.92,
+      "closingWan": 34.64
+    },
+    {
+      "quarter": 5,
+      "openingWan": 34.64,
+      "principalWan": 4.33,
+      "interestWan": 0.52,
+      "paymentWan": 4.85,
+      "closingWan": 30.31
+    },
+    {
+      "quarter": 6,
+      "openingWan": 30.31,
+      "principalWan": 4.33,
+      "interestWan": 0.45,
+      "paymentWan": 4.78,
+      "closingWan": 25.98
+    },
+    {
+      "quarter": 7,
+      "openingWan": 25.98,
+      "principalWan": 4.33,
+      "interestWan": 0.39,
+      "paymentWan": 4.72,
+      "closingWan": 21.65
+    },
+    {
+      "quarter": 8,
+      "openingWan": 21.65,
+      "principalWan": 4.33,
+      "interestWan": 0.32,
+      "paymentWan": 4.65,
+      "closingWan": 17.32
+    },
+    {
+      "quarter": 9,
+      "openingWan": 17.32,
+      "principalWan": 4.33,
+      "interestWan": 0.26,
+      "paymentWan": 4.59,
+      "closingWan": 12.99
+    },
+    {
+      "quarter": 10,
+      "openingWan": 12.99,
+      "principalWan": 4.33,
+      "interestWan": 0.19,
+      "paymentWan": 4.52,
+      "closingWan": 8.66
+    },
+    {
+      "quarter": 11,
+      "openingWan": 8.66,
+      "principalWan": 4.33,
+      "interestWan": 0.13,
+      "paymentWan": 4.46,
+      "closingWan": 4.33
+    },
+    {
+      "quarter": 12,
+      "openingWan": 4.33,
+      "principalWan": 4.33,
+      "interestWan": 0.06,
+      "paymentWan": 4.39,
+      "closingWan": 0
+    }
+  ]
+}

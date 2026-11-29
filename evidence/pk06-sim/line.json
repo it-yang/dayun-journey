@@ -1,0 +1,126 @@
+{
+  "source": "local-counterfactual-engine",
+  "teamId": "T1",
+  "period": 2,
+  "revision": 1,
+  "parameterHash": "babd5d51f366212664415b1ea50a5f91dd7ad66f92f53b067b0976061b2282ad",
+  "businessId": "fastbus",
+  "lineId": "GY-AS",
+  "scenarios": [
+    {
+      "id": "baseline",
+      "label": "当前草稿",
+      "priceYuan": 18,
+      "demandMultiplier": 1,
+      "status": "simulated",
+      "revenueWan": 1126.14,
+      "netProfitWan": -15.13,
+      "operatingCashFlowWan": 81.65,
+      "closingCashWan": 6086.83,
+      "closingDebtWan": 1000,
+      "balanceDifferenceWan": 0,
+      "business": {
+        "servedUnits": 30970,
+        "revenueWan": 55.75,
+        "directContributionWan": -96.56
+      },
+      "fastbus": {
+        "servedUnits": 30970,
+        "revenueWan": 55.75
+      },
+      "line": {
+        "servedUnits": 5214,
+        "revenueWan": 9.39
+      },
+      "deltaProfitWan": 0
+    },
+    {
+      "id": "lower",
+      "label": "票价下调10%",
+      "priceYuan": 16.2,
+      "demandMultiplier": 1,
+      "status": "simulated",
+      "revenueWan": 1126.69,
+      "netProfitWan": -14.58,
+      "operatingCashFlowWan": 82.12,
+      "closingCashWan": 6087.3,
+      "closingDebtWan": 1000,
+      "balanceDifferenceWan": 0,
+      "business": {
+        "servedUnits": 32043,
+        "revenueWan": 56.55,
+        "directContributionWan": -95.76
+      },
+      "fastbus": {
+        "servedUnits": 32043,
+        "revenueWan": 56.55
+      },
+      "line": {
+        "servedUnits": 6282,
+        "revenueWan": 10.18
+      },
+      "deltaProfitWan": 0.55
+    },
+    {
+      "id": "higher",
+      "label": "票价上调10%",
+      "priceYuan": 19.8,
+      "demandMultiplier": 1,
+      "status": "simulated",
+      "revenueWan": 1125.56,
+      "netProfitWan": -15.71,
+      "operatingCashFlowWan": 81.16,
+      "closingCashWan": 6086.34,
+      "closingDebtWan": 1000,
+      "balanceDifferenceWan": 0,
+      "business": {
+        "servedUnits": 30100,
+        "revenueWan": 54.96,
+        "directContributionWan": -97.35
+      },
+      "fastbus": {
+        "servedUnits": 30100,
+        "revenueWan": 54.96
+      },
+      "line": {
+        "servedUnits": 4350,
+        "revenueWan": 8.61
+      },
+      "deltaProfitWan": -0.58
+    },
+    {
+      "id": "stress",
+      "label": "需求下降20%",
+      "priceYuan": 18,
+      "demandMultiplier": 0.8,
+      "status": "simulated",
+      "revenueWan": 996.92,
+      "netProfitWan": -144.35,
+      "operatingCashFlowWan": -28.19,
+      "closingCashWan": 5976.99,
+      "closingDebtWan": 1000,
+      "balanceDifferenceWan": 0,
+      "business": {
+        "servedUnits": 24714,
+        "revenueWan": 44.49,
+        "directContributionWan": -107.82
+      },
+      "fastbus": {
+        "servedUnits": 24714,
+        "revenueWan": 44.49
+      },
+      "line": {
+        "servedUnits": 4149,
+        "revenueWan": 7.47
+      },
+      "deltaProfitWan": -129.22
+    }
+  ],
+  "limitations": [
+    "仅推演下一季度，使用本组现有车辆、财务和草稿；七个对手为公开初始资源及均衡策略的合成企业，不读取其真实资产、草稿或历史。",
+    "使用已发布事件；压力情景额外降低需求20%。实际对手策略与市场事件可能变化。",
+    "只执行季度经营引擎，不执行合同、集团内部融资、资本交易、清算及合并财务等期末交易层；并非正式结算或财务预测。",
+    "票价受上下限约束；变更全业务报价时同比调整已有单线覆盖价。",
+    "结果只读，不发送外部模型，不采纳、不投票、不结算。"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "periods": 32,
+  "pre": 3,
+  "post": 6,
+  "review": {
+    "period": 32,
+    "role": "CEO",
+    "proposalHash": "ec54be720eba035cad29d629455e0b04699eb9dd05144e7480ce63a36983de82",
+    "metrics": {
+      "revenueWan": 6051.32,
+      "netProfitWan": 2328.19,
+      "cashWan": 48981.18,
+      "fastbusRevenueWan": 94.53
+    },
+    "assumption": "假设需求足够",
+    "finding": "检查实际快巴收入与净利润",
+    "nextAction": "下一轮验证单线盈亏",
+    "evidenceHash": "8ef1296ede53682f0f5dca4d927ff2fc1c892c3ac7b84278a79e7a5a42c563ed"
+  },
+  "financialReconciliation": true,
+  "source": "脚本预设答案，非真实学员学习成效"
+}

@@ -1,0 +1,610 @@
+TAP version 13
+# Subtest: 17I-FE01 mixed propulsion count must reconcile to assigned fleet
+ok 1 - 17I-FE01 mixed propulsion count must reconcile to assigned fleet
+  ---
+  duration_ms: 3.206457
+  type: 'test'
+  ...
+# Subtest: 17I-FE02 90% diesel target can be measured without forcing each business line to 90%
+ok 2 - 17I-FE02 90% diesel target can be measured without forcing each business line to 90%
+  ---
+  duration_ms: 0.181322
+  type: 'test'
+  ...
+# Subtest: 17I-FE03 mixed diesel and gasoline seat capacity reflects Coaster seat difference
+ok 3 - 17I-FE03 mixed diesel and gasoline seat capacity reflects Coaster seat difference
+  ---
+  duration_ms: 0.355454
+  type: 'test'
+  ...
+# Subtest: 17I-FE04 diesel and gasoline fuel quantities are separated by business
+ok 4 - 17I-FE04 diesel and gasoline fuel quantities are separated by business
+  ---
+  duration_ms: 0.217527
+  type: 'test'
+  ...
+# Subtest: 17I-FE05 independent diesel and gasoline price shocks do not cross-contaminate
+ok 5 - 17I-FE05 independent diesel and gasoline price shocks do not cross-contaminate
+  ---
+  duration_ms: 1.228416
+  type: 'test'
+  ...
+# Subtest: 17I-FE06 electric energy uses kWh and independent charging tariff
+ok 6 - 17I-FE06 electric energy uses kWh and independent charging tariff
+  ---
+  duration_ms: 1.203168
+  type: 'test'
+  ...
+# Subtest: 17I-FE07 charging supply limit is enforced once at enterprise/team level
+ok 7 - 17I-FE07 charging supply limit is enforced once at enterprise/team level
+  ---
+  duration_ms: 0.784589
+  type: 'test'
+  ...
+# Subtest: 17I-FE08 zero diesel price or missing gasoline price fails closed when that fleet is used
+ok 8 - 17I-FE08 zero diesel price or missing gasoline price fails closed when that fleet is used
+  ---
+  duration_ms: 1.469288
+  type: 'test'
+  ...
+# Subtest: 17I-FE09 business energy reports aggregate without collapsing business identities
+ok 9 - 17I-FE09 business energy reports aggregate without collapsing business identities
+  ---
+  duration_ms: 0.87855
+  type: 'test'
+  ...
+# Subtest: 17I-FE10 duplicate business energy report cannot be double-counted
+ok 10 - 17I-FE10 duplicate business energy report cannot be double-counted
+  ---
+  duration_ms: 0.530748
+  type: 'test'
+  ...
+# Subtest: 17I-HTTP01 transaction actions are routed through the governance POST endpoint
+ok 11 - 17I-HTTP01 transaction actions are routed through the governance POST endpoint
+  ---
+  duration_ms: 1.045952
+  type: 'test'
+  ...
+# Subtest: 17I-HTTP02 contract creation and negotiation are team-CEO actions
+ok 12 - 17I-HTTP02 contract creation and negotiation are team-CEO actions
+  ---
+  duration_ms: 0.317898
+  type: 'test'
+  ...
+# Subtest: 17I-HTTP03 contract approval, activation and settlement staging are host actions
+ok 13 - 17I-HTTP03 contract approval, activation and settlement staging are host actions
+  ---
+  duration_ms: 0.155254
+  type: 'test'
+  ...
+# Subtest: 17I-HTTP04 contract settlement staging requires an active contract
+ok 14 - 17I-HTTP04 contract settlement staging requires an active contract
+  ---
+  duration_ms: 0.147472
+  type: 'test'
+  ...
+# Subtest: 17I-HTTP05 route-right registration must happen before proposals
+ok 15 - 17I-HTTP05 route-right registration must happen before proposals
+  ---
+  duration_ms: 0.214151
+  type: 'test'
+  ...
+# Subtest: 17I-HTTP06 capital action types match the six supported capital transaction operations
+ok 16 - 17I-HTTP06 capital action types match the six supported capital transaction operations
+  ---
+  duration_ms: 0.733682
+  type: 'test'
+  ...
+# Subtest: 17I-HTTP07 crisis action types match the four supported restructuring operations
+ok 17 - 17I-HTTP07 crisis action types match the four supported restructuring operations
+  ---
+  duration_ms: 1.527175
+  type: 'test'
+  ...
+# Subtest: 17I-HTTP08 final settlement is gated by all eight team submissions and current revision
+ok 18 - 17I-HTTP08 final settlement is gated by all eight team submissions and current revision
+  ---
+  duration_ms: 0.183606
+  type: 'test'
+  ...
+# Subtest: 17I-HTTP09 all six 17I target transactions have a declared action flow
+ok 19 - 17I-HTTP09 all six 17I target transactions have a declared action flow
+  ---
+  duration_ms: 0.449075
+  type: 'test'
+  ...
+# Subtest: 17I-HTTP10 contract equity transfer is not conflated with capital share-transfer operations
+ok 20 - 17I-HTTP10 contract equity transfer is not conflated with capital share-transfer operations
+  ---
+  duration_ms: 0.493361
+  type: 'test'
+  ...
+# Subtest: 17I-M01 exactly 16 transaction classes are tracked
+ok 21 - 17I-M01 exactly 16 transaction classes are tracked
+  ---
+  duration_ms: 1.055826
+  type: 'test'
+  ...
+# Subtest: 17I-M02 transaction IDs are unique
+ok 22 - 17I-M02 transaction IDs are unique
+  ---
+  duration_ms: 0.19976
+  type: 'test'
+  ...
+# Subtest: 17I-M03 baseline counts reconcile to 16
+ok 23 - 17I-M03 baseline counts reconcile to 16
+  ---
+  duration_ms: 0.145618
+  type: 'test'
+  ...
+# Subtest: 17I-M04 four baseline full HTTP paths remain protected
+ok 24 - 17I-M04 four baseline full HTTP paths remain protected
+  ---
+  duration_ms: 0.196635
+  type: 'test'
+  ...
+# Subtest: 17I-M05 two staging-only paths are explicitly upgraded in 17I
+ok 25 - 17I-M05 two staging-only paths are explicitly upgraded in 17I
+  ---
+  duration_ms: 0.203716
+  type: 'test'
+  ...
+# Subtest: 17I-M06 four engine-only capital/contract paths are targeted in 17I
+ok 26 - 17I-M06 four engine-only capital/contract paths are targeted in 17I
+  ---
+  duration_ms: 1.039902
+  type: 'test'
+  ...
+# Subtest: 17I-M07 17I target reaches ten complete HTTP transaction classes
+ok 27 - 17I-M07 17I target reaches ten complete HTTP transaction classes
+  ---
+  duration_ms: 0.257888
+  type: 'test'
+  ...
+# Subtest: 17I-M08 six high-risk debt/restructuring paths are reserved for 17J
+ok 28 - 17I-M08 six high-risk debt/restructuring paths are reserved for 17J
+  ---
+  duration_ms: 0.140942
+  type: 'test'
+  ...
+# Subtest: 17I-M09 every transaction has ledger and rollback assertions
+ok 29 - 17I-M09 every transaction has ledger and rollback assertions
+  ---
+  duration_ms: 0.48604
+  type: 'test'
+  ...
+# Subtest: 17I-M10 fast-bus income duplication is explicitly guarded
+ok 30 - 17I-M10 fast-bus income duplication is explicitly guarded
+  ---
+  duration_ms: 0.448523
+  type: 'test'
+  ...
+# Subtest: 17I-M11 powertrain preservation is explicitly guarded
+ok 31 - 17I-M11 powertrain preservation is explicitly guarded
+  ---
+  duration_ms: 0.24584
+  type: 'test'
+  ...
+# Subtest: 17I-M12 the reported 17H baseline remains clearly labeled
+ok 32 - 17I-M12 the reported 17H baseline remains clearly labeled
+  ---
+  duration_ms: 0.122464
+  type: 'test'
+  ...
+# Subtest: 17I-PB01 5/8/10-year season matrix contains exactly three modes
+ok 33 - 17I-PB01 5/8/10-year season matrix contains exactly three modes
+  ---
+  duration_ms: 1.784882
+  type: 'test'
+  ...
+# Subtest: 17I-PB02 quarter counts reconcile to years multiplied by four
+ok 34 - 17I-PB02 quarter counts reconcile to years multiplied by four
+  ---
+  duration_ms: 0.251568
+  type: 'test'
+  ...
+# Subtest: 17I-PB03 all season end periods map to their configured final quarter
+ok 35 - 17I-PB03 all season end periods map to their configured final quarter
+  ---
+  duration_ms: 0.417598
+  type: 'test'
+  ...
+# Subtest: 17I-PB04 all next-period sentinels are beyond the configured horizon
+ok 36 - 17I-PB04 all next-period sentinels are beyond the configured horizon
+  ---
+  duration_ms: 0.994484
+  type: 'test'
+  ...
+# Subtest: 17I-PB05 crisis year-end gate remains Q4-only
+ok 37 - 17I-PB05 crisis year-end gate remains Q4-only
+  ---
+  duration_ms: 0.181603
+  type: 'test'
+  ...
+# Subtest: 17I-BZ01 six core businesses are present exactly once
+ok 38 - 17I-BZ01 six core businesses are present exactly once
+  ---
+  duration_ms: 0.095664
+  type: 'test'
+  ...
+# Subtest: 17I-BZ02 fastbus remains a separately identified core business
+ok 39 - 17I-BZ02 fastbus remains a separately identified core business
+  ---
+  duration_ms: 0.147601
+  type: 'test'
+  ...
+# Subtest: 17I-BZ03 fastbus ticket revenue has a single gross-recognition path
+ok 40 - 17I-BZ03 fastbus ticket revenue has a single gross-recognition path
+  ---
+  duration_ms: 0.07979
+  type: 'test'
+  ...
+# Subtest: 17I-BZ04 diesel, gasoline and electric powertrains are all covered
+ok 41 - 17I-BZ04 diesel, gasoline and electric powertrains are all covered
+  ---
+  duration_ms: 0.320031
+  type: 'test'
+  ...
+# Subtest: 17I-BZ05 vehicle transaction regression preserves powertrain and unique ID
+ok 42 - 17I-BZ05 vehicle transaction regression preserves powertrain and unique ID
+  ---
+  duration_ms: 0.398238
+  type: 'test'
+  ...
+# Subtest: 17I-PT01 diesel, gasoline and electric are the only supported powertrains
+ok 43 - 17I-PT01 diesel, gasoline and electric are the only supported powertrains
+  ---
+  duration_ms: 1.896029
+  type: 'test'
+  ...
+# Subtest: 17I-PT02 diesel profile retains legacy default consumption
+ok 44 - 17I-PT02 diesel profile retains legacy default consumption
+  ---
+  duration_ms: 0.333761
+  type: 'test'
+  ...
+# Subtest: 17I-PT03 gasoline Coaster requires an explicit fuel consumption profile
+ok 45 - 17I-PT03 gasoline Coaster requires an explicit fuel consumption profile
+  ---
+  duration_ms: 0.55935
+  type: 'test'
+  ...
+# Subtest: 17I-PT04 electric profile validates battery and SOC separately from fuel
+ok 46 - 17I-PT04 electric profile validates battery and SOC separately from fuel
+  ---
+  duration_ms: 0.948926
+  type: 'test'
+  ...
+# Subtest: 17I-PT05 unsupported hybrid/unknown labels fail closed until explicitly modelled
+ok 47 - 17I-PT05 unsupported hybrid/unknown labels fail closed until explicitly modelled
+  ---
+  duration_ms: 0.29908
+  type: 'test'
+  ...
+# Subtest: 17I-PT06 diesel cost uses diesel price and litres/100km
+ok 48 - 17I-PT06 diesel cost uses diesel price and litres/100km
+  ---
+  duration_ms: 0.27282
+  type: 'test'
+  ...
+# Subtest: 17I-PT07 legacy generic fuelPricePerLitre remains diesel-only backward compatible
+ok 49 - 17I-PT07 legacy generic fuelPricePerLitre remains diesel-only backward compatible
+  ---
+  duration_ms: 0.275854
+  type: 'test'
+  ...
+# Subtest: 17I-PT08 gasoline cost uses gasoline price, never diesel price
+ok 50 - 17I-PT08 gasoline cost uses gasoline price, never diesel price
+  ---
+  duration_ms: 0.158658
+  type: 'test'
+  ...
+# Subtest: 17I-PT09 gasoline calculation fails when gasoline price is missing
+ok 51 - 17I-PT09 gasoline calculation fails when gasoline price is missing
+  ---
+  duration_ms: 0.478179
+  type: 'test'
+  ...
+# Subtest: 17I-PT10 diesel and gasoline price shocks are independent
+ok 52 - 17I-PT10 diesel and gasoline price shocks are independent
+  ---
+  duration_ms: 0.560542
+  type: 'test'
+  ...
+# Subtest: 17I-PT11 electric cost is sourced from charging sessions, not fuel prices
+ok 53 - 17I-PT11 electric cost is sourced from charging sessions, not fuel prices
+  ---
+  duration_ms: 0.271498
+  type: 'test'
+  ...
+# Subtest: 17I-PT12 electric vehicle rejects insufficient SOC plus booked charging
+ok 54 - 17I-PT12 electric vehicle rejects insufficient SOC plus booked charging
+  ---
+  duration_ms: 0.223385
+  type: 'test'
+  ...
+# Subtest: 17I-PT13 fuel and electricity quantities are reported in separate units
+ok 55 - 17I-PT13 fuel and electricity quantities are reported in separate units
+  ---
+  duration_ms: 0.142253
+  type: 'test'
+  ...
+# Subtest: 17I-PT14 vehicle transfer preserves propulsion, consumption, battery and model metadata
+ok 56 - 17I-PT14 vehicle transfer preserves propulsion, consumption, battery and model metadata
+  ---
+  duration_ms: 0.177677
+  type: 'test'
+  ...
+# Subtest: 17I-PT15 electric transfer retains battery profile and SOC
+ok 57 - 17I-PT15 electric transfer retains battery profile and SOC
+  ---
+  duration_ms: 0.106429
+  type: 'test'
+  ...
+# Subtest: 17I-PT16 vehicle transfer rejects missing buyer or invalid purchase value
+ok 58 - 17I-PT16 vehicle transfer rejects missing buyer or invalid purchase value
+  ---
+  duration_ms: 0.129284
+  type: 'test'
+  ...
+# Subtest: 17I-PC01 enterprise diesel fleet target remains approximately 90%
+ok 59 - 17I-PC01 enterprise diesel fleet target remains approximately 90%
+  ---
+  duration_ms: 0.628404
+  type: 'test'
+  ...
+# Subtest: 17I-PC02 actual vehicle registry is the source of propulsion counts
+ok 60 - 17I-PC02 actual vehicle registry is the source of propulsion counts
+  ---
+  duration_ms: 0.136375
+  type: 'test'
+  ...
+# Subtest: 17I-PC03 gasoline and electric shares are not invented
+ok 61 - 17I-PC03 gasoline and electric shares are not invented
+  ---
+  duration_ms: 0.085018
+  type: 'test'
+  ...
+# Subtest: 17I-PC04 Coaster is represented as a gasoline vehicle class
+ok 62 - 17I-PC04 Coaster is represented as a gasoline vehicle class
+  ---
+  duration_ms: 0.075884
+  type: 'test'
+  ...
+# Subtest: 17I-PC05 all three propulsion profiles are independently configurable
+ok 63 - 17I-PC05 all three propulsion profiles are independently configurable
+  ---
+  duration_ms: 0.571779
+  type: 'test'
+  ...
+# Subtest: 17I-PC06 fuel prices are separate and require enterprise calibration
+ok 64 - 17I-PC06 fuel prices are separate and require enterprise calibration
+  ---
+  duration_ms: 0.110255
+  type: 'test'
+  ...
+# Subtest: 17I-PT-ST01 eight teams x 32 quarters x six businesses remain internally consistent
+ok 65 - 17I-PT-ST01 eight teams x 32 quarters x six businesses remain internally consistent
+  ---
+  duration_ms: 13.375215
+  type: 'test'
+  ...
+# Subtest: 17I-PT-ST02 diesel and gasoline price shocks stay independent across the eight-year horizon
+ok 66 - 17I-PT-ST02 diesel and gasoline price shocks stay independent across the eight-year horizon
+  ---
+  duration_ms: 0.203666
+  type: 'test'
+  ...
+# Subtest: 17I-IV01 period conversion round-trips Y1Q1..Y10Q4
+ok 67 - 17I-IV01 period conversion round-trips Y1Q1..Y10Q4
+  ---
+  duration_ms: 1.779063
+  type: 'test'
+  ...
+# Subtest: 17I-IV02 five-year horizon ends at Y5Q4 / quarter 20
+ok 68 - 17I-IV02 five-year horizon ends at Y5Q4 / quarter 20
+  ---
+  duration_ms: 0.650988
+  type: 'test'
+  ...
+# Subtest: 17I-IV03 eight-year horizon ends at Y8Q4 / quarter 32
+ok 69 - 17I-IV03 eight-year horizon ends at Y8Q4 / quarter 32
+  ---
+  duration_ms: 0.221543
+  type: 'test'
+  ...
+# Subtest: 17I-IV04 ten-year horizon ends at Y10Q4 / quarter 40
+ok 70 - 17I-IV04 ten-year horizon ends at Y10Q4 / quarter 40
+  ---
+  duration_ms: 0.142003
+  type: 'test'
+  ...
+# Subtest: 17I-IV05 invalid period strings are rejected
+ok 71 - 17I-IV05 invalid period strings are rejected
+  ---
+  duration_ms: 0.131938
+  type: 'test'
+  ...
+# Subtest: 17I-IV06 balance sheet requires A=L+E
+ok 72 - 17I-IV06 balance sheet requires A=L+E
+  ---
+  duration_ms: 0.17267
+  type: 'test'
+  ...
+# Subtest: 17I-IV07 unbalanced balance sheet is rejected
+ok 73 - 17I-IV07 unbalanced balance sheet is rejected
+  ---
+  duration_ms: 0.197356
+  type: 'test'
+  ...
+# Subtest: 17I-IV08 cash-flow opening/change/closing bridge is closed
+ok 74 - 17I-IV08 cash-flow opening/change/closing bridge is closed
+  ---
+  duration_ms: 0.115123
+  type: 'test'
+  ...
+# Subtest: 17I-IV09 broken cash-flow bridge is rejected
+ok 75 - 17I-IV09 broken cash-flow bridge is rejected
+  ---
+  duration_ms: 0.282485
+  type: 'test'
+  ...
+# Subtest: 17I-IV10 each journal is debit-credit balanced
+ok 76 - 17I-IV10 each journal is debit-credit balanced
+  ---
+  duration_ms: 0.35334
+  type: 'test'
+  ...
+# Subtest: 17I-IV11 unbalanced journal is rejected
+ok 77 - 17I-IV11 unbalanced journal is rejected
+  ---
+  duration_ms: 0.194252
+  type: 'test'
+  ...
+# Subtest: 17I-IV12 dual cap tables must match and sum to 100%
+ok 78 - 17I-IV12 dual cap tables must match and sum to 100%
+  ---
+  duration_ms: 0.848164
+  type: 'test'
+  ...
+# Subtest: 17I-IV13 cap-table divergence is rejected
+ok 79 - 17I-IV13 cap-table divergence is rejected
+  ---
+  duration_ms: 0.164637
+  type: 'test'
+  ...
+# Subtest: 17I-IV14 route-right registry, book and capital asset stay synchronized
+ok 80 - 17I-IV14 route-right registry, book and capital asset stay synchronized
+  ---
+  duration_ms: 0.797759
+  type: 'test'
+  ...
+# Subtest: 17I-IV15 route transfer reconciles ownership, history and disposal result
+ok 81 - 17I-IV15 route transfer reconciles ownership, history and disposal result
+  ---
+  duration_ms: 0.170516
+  type: 'test'
+  ...
+# Subtest: 17I-IV16 joint operation must use canonical source settlement ID and period
+ok 82 - 17I-IV16 joint operation must use canonical source settlement ID and period
+  ---
+  duration_ms: 0.15333
+  type: 'test'
+  ...
+# Subtest: 17I-IV17 joint operation rejects fabricated source IDs
+ok 83 - 17I-IV17 joint operation rejects fabricated source IDs
+  ---
+  duration_ms: 0.659942
+  type: 'test'
+  ...
+# Subtest: 17I-IV18 joint allocation cannot create revenue, costs or customer receivables
+ok 84 - 17I-IV18 joint allocation cannot create revenue, costs or customer receivables
+  ---
+  duration_ms: 0.159049
+  type: 'test'
+  ...
+# Subtest: 17I-IV19 share transfer does not mutate target company net assets
+ok 85 - 17I-IV19 share transfer does not mutate target company net assets
+  ---
+  duration_ms: 0.101472
+  type: 'test'
+  ...
+# Subtest: 17I-IV20 share transfer reconciles target-specific investments and buyer/seller cash
+ok 86 - 17I-IV20 share transfer reconciles target-specific investments and buyer/seller cash
+  ---
+  duration_ms: 0.315965
+  type: 'test'
+  ...
+# Subtest: 17I-IV21 asset acquisition reconciles price, book, fair value and assumed liabilities
+ok 87 - 17I-IV21 asset acquisition reconciles price, book, fair value and assumed liabilities
+  ---
+  duration_ms: 0.138328
+  type: 'test'
+  ...
+# Subtest: 17I-IV22 asset acquisition requires buyer to receive asset title
+ok 88 - 17I-IV22 asset acquisition requires buyer to receive asset title
+  ---
+  duration_ms: 0.180781
+  type: 'test'
+  ...
+# Subtest: 17I-IV23 diesel vehicle powertrain profile survives transfer
+ok 89 - 17I-IV23 diesel vehicle powertrain profile survives transfer
+  ---
+  duration_ms: 0.1729
+  type: 'test'
+  ...
+# Subtest: 17I-IV24 gasoline Coaster fuel profile survives transfer
+ok 90 - 17I-IV24 gasoline Coaster fuel profile survives transfer
+  ---
+  duration_ms: 0.075574
+  type: 'test'
+  ...
+# Subtest: 17I-IV25 pure-electric vehicle battery and energy profile survives transfer
+ok 91 - 17I-IV25 pure-electric vehicle battery and energy profile survives transfer
+  ---
+  duration_ms: 0.148793
+  type: 'test'
+  ...
+# Subtest: 17I-IV26 powertrain mutation during asset transfer is rejected
+ok 92 - 17I-IV26 powertrain mutation during asset transfer is rejected
+  ---
+  duration_ms: 0.569005
+  type: 'test'
+  ...
+# Subtest: 17I-IV27 transferred vehicle exists once and is removed from seller fleet
+ok 93 - 17I-IV27 transferred vehicle exists once and is removed from seller fleet
+  ---
+  duration_ms: 0.150826
+  type: 'test'
+  ...
+# Subtest: 17I-IV28 duplicate vehicle copies are rejected
+ok 94 - 17I-IV28 duplicate vehicle copies are rejected
+  ---
+  duration_ms: 0.255184
+  type: 'test'
+  ...
+# Subtest: 17I-IV29 failed transaction must be atomic across all supplied state
+ok 95 - 17I-IV29 failed transaction must be atomic across all supplied state
+  ---
+  duration_ms: 0.148664
+  type: 'test'
+  ...
+# Subtest: 17I-IV30 partial writes after failed transaction are rejected
+ok 96 - 17I-IV30 partial writes after failed transaction are rejected
+  ---
+  duration_ms: 0.398229
+  type: 'test'
+  ...
+# Subtest: 17I-IV31 duplicate transaction IDs are rejected
+ok 97 - 17I-IV31 duplicate transaction IDs are rejected
+  ---
+  duration_ms: 0.159921
+  type: 'test'
+  ...
+# Subtest: 17I-IV32 unique non-empty transaction IDs are accepted
+ok 98 - 17I-IV32 unique non-empty transaction IDs are accepted
+  ---
+  duration_ms: 0.070526
+  type: 'test'
+  ...
+# Subtest: 17I-IV33 fastbus ticket revenue is separated from other new-business revenue
+ok 99 - 17I-IV33 fastbus ticket revenue is separated from other new-business revenue
+  ---
+  duration_ms: 0.175384
+  type: 'test'
+  ...
+# Subtest: 17I-IV34 fastbus ticket revenue duplication is rejected
+ok 100 - 17I-IV34 fastbus ticket revenue duplication is rejected
+  ---
+  duration_ms: 0.125158
+  type: 'test'
+  ...
+1..100
+# tests 100
+# suites 0
+# pass 100
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 207.262292

@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: 八年团队复盘绑定真实证据、互评双向授权及匿名门槛、撤回和隔离
+ok 1 - 八年团队复盘绑定真实证据、互评双向授权及匿名门槛、撤回和隔离
+  ---
+  duration_ms: 3687.533074
+  type: 'test'
+  ...
+# Subtest: 新增互评授权HTTP持久化与重启、非授权成员隔离
+ok 2 - 新增互评授权HTTP持久化与重启、非授权成员隔离
+  ---
+  duration_ms: 109.792807
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3904.568461

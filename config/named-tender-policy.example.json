@@ -1,0 +1,1 @@
+{"version":"named-tender-quarter-v1","source":"teaching-assumption","customers":[{"id":"east","name":"东泽装备集团","quarterUnits":15,"budgetYuan":2650},{"id":"west","name":"西桥科技园","quarterUnits":23,"budgetYuan":2550},{"id":"hub","name":"新城物流中心","quarterUnits":30,"budgetYuan":2450}],"penaltyRate":0.1,"minBidYuan":1800,"maxBidYuan":3120}

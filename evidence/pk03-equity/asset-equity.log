@@ -1,0 +1,17 @@
+TAP version 13
+# PK03-asset-rollforward [{"q":2,"contractId":"ASSET-UP","assetId":"T1-diesel-1","type":"vehicle_sale","sellerTeamId":"T1","buyerTeamId":"T2","periodId":"Y1Q2","originalBook":62.08,"price":80,"remainingAdjustment":17.92,"currentGainReduction":17.92,"currentDepreciationAdjustment":0,"groupDep":170.64,"nci":3606.38},{"q":3,"contractId":"ASSET-UP","assetId":"T1-diesel-1","type":"vehicle_sale","sellerTeamId":"T1","buyerTeamId":"T2","periodId":"Y1Q2","originalBook":62.08,"price":80,"remainingAdjustment":17.58,"currentGainReduction":0,"currentDepreciationAdjustment":-0.34,"groupDep":170.64,"nci":3660.63},{"q":12,"contractId":"ASSET-UP","assetId":"T1-diesel-1","type":"vehicle_sale","sellerTeamId":"T1","buyerTeamId":"T2","periodId":"Y1Q2","originalBook":62.08,"price":80,"remainingAdjustment":14.52,"currentGainReduction":0,"currentDepreciationAdjustment":-0.34,"groupDep":170.64,"nci":5312.86},{"q":32,"contractId":"ASSET-UP","assetId":"T1-diesel-1","type":"vehicle_sale","sellerTeamId":"T1","buyerTeamId":"T2","periodId":"Y1Q2","originalBook":62.08,"price":80,"remainingAdjustment":7.72,"currentGainReduction":0,"currentDepreciationAdjustment":-0.34,"groupDep":170.64,"nci":17497.85}]
+# Subtest: PK03 upstream internal conventional vehicle sale eliminates gain and rolls forward original depreciation for eight years
+ok 1 - PK03 upstream internal conventional vehicle sale eliminates gain and rolls forward original depreciation for eight years
+  ---
+  duration_ms: 2057.622799
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2133.931059

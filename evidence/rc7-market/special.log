@@ -1,0 +1,45 @@
+TAP version 13
+# retention-season {"years":5,"quarters":20,"fastbusServed":4361249}
+# retention-season {"years":8,"quarters":32,"fastbusServed":7817909}
+# retention-season {"years":10,"quarters":40,"fastbusServed":10151769}
+# marketing-controlled [{"source":"controlled-engine-replay","openingHash":"6e3b99092e6eacbb6322fe1c69dd1283fe0ad83815d1fc6759ab844edb5fae98","teamId":"T1","baseline":{"period":"Y1Q1","revenueWan":487.37,"netProfitWan":-589.28,"operatingExpensesWan":105,"marketingWan":0,"fastbus":{"servedUnits":11216,"revenueWan":20.19,"contributionWan":-119.72}},"treatment":{"period":"Y1Q1","revenueWan":609.3,"netProfitWan":-477.35,"operatingExpensesWan":115,"marketingWan":10,"fastbus":{"servedUnits":14095,"revenueWan":25.37,"contributionWan":-114.54}},"netProfitDeltaWan":111.93,"netProfitDeltaPerExtraMarketing":11.193000000000001,"notice":"模拟当季净利润差已包含营销费用与税费；不是现实归因或长期投资回报，不写入赛局"},{"source":"controlled-engine-replay","openingHash":"6e3b99092e6eacbb6322fe1c69dd1283fe0ad83815d1fc6759ab844edb5fae98","teamId":"T1","baseline":{"period":"Y1Q1","revenueWan":487.37,"netProfitWan":-589.28,"operatingExpensesWan":105,"marketingWan":0,"fastbus":{"servedUnits":11216,"revenueWan":20.19,"contributionWan":-119.72}},"treatment":{"period":"Y1Q1","revenueWan":677.34,"netProfitWan":-419.31,"operatingExpensesWan":125,"marketingWan":20,"fastbus":{"servedUnits":15752,"revenueWan":28.35,"contributionWan":-111.56}},"netProfitDeltaWan":169.97,"netProfitDeltaPerExtraMarketing":8.4985,"notice":"模拟当季净利润差已包含营销费用与税费；不是现实归因或长期投资回报，不写入赛局"},{"source":"controlled-engine-replay","openingHash":"6e3b99092e6eacbb6322fe1c69dd1283fe0ad83815d1fc6759ab844edb5fae98","teamId":"T1","baseline":{"period":"Y1Q1","revenueWan":487.37,"netProfitWan":-589.28,"operatingExpensesWan":105,"marketingWan":0,"fastbus":{"servedUnits":11216,"revenueWan":20.19,"contributionWan":-119.72}},"treatment":{"period":"Y1Q1","revenueWan":774.3,"netProfitWan":-352.35,"operatingExpensesWan":155,"marketingWan":50,"fastbus":{"servedUnits":18104,"revenueWan":32.59,"contributionWan":-107.32}},"netProfitDeltaWan":236.93,"netProfitDeltaPerExtraMarketing":4.7386,"notice":"模拟当季净利润差已包含营销费用与税费；不是现实归因或长期投资回报，不写入赛局"}]
+# retention-controlled {"withFeedback":10823,"withoutFeedback":8270}
+# Subtest: retention proxy bounded by served volume, first period neutral, legacy unchanged
+ok 1 - retention proxy bounded by served volume, first period neutral, legacy unchanged
+  ---
+  duration_ms: 3.627137
+  type: 'test'
+  ...
+# Subtest: reject incomplete rates, invalid strength and missing customer mixes
+ok 2 - reject incomplete rates, invalid strength and missing customer mixes
+  ---
+  duration_ms: 3.423957
+  type: 'test'
+  ...
+# Subtest: actual settlement carries retention forward without adding demand or receipts; 5/8/10 years
+ok 3 - actual settlement carries retention forward without adding demand or receipts; 5/8/10 years
+  ---
+  duration_ms: 8742.237433
+  type: 'test'
+  ...
+# Subtest: controlled marketing replay isolates budget, preserves state and reconciles statements
+ok 4 - controlled marketing replay isolates budget, preserves state and reconciles statements
+  ---
+  duration_ms: 358.654898
+  type: 'test'
+  ...
+# Subtest: actual shared market reacts to prior retained-share only
+ok 5 - actual shared market reacts to prior retained-share only
+  ---
+  duration_ms: 193.280085
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9433.58293

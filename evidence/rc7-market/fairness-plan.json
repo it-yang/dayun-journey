@@ -1,0 +1,438 @@
+{
+  "plan": {
+    "settings": {
+      "years": 5,
+      "scenarios": [
+        {
+          "id": "demand-cost-shock",
+          "events": {
+            "5": {
+              "demand": 0.85,
+              "diesel": 1.2
+            }
+          }
+        }
+      ],
+      "seeds": [
+        17
+      ],
+      "parameterHash": "dfe620b5f4326f5210ada43e17041c6f451fd630b4563ab2448a2e39b2471c85",
+      "scoringHash": "829bb6de9ba6a0750c6684b6d0aca209bf40687cdc0a15b2bd5f312001d870ed",
+      "engineHash": "90f798ff852de8050fa7c7b6a79ce86cbb0e4285cce414a98709afce7b4d0ef2",
+      "seatGapLimit": 0.5,
+      "maxWinShare": 0.65
+    },
+    "planHash": "3d990c4ca5a3e42760a8f92420dfe0a3970d2c376d4323cfea8f453787d5aa1c",
+    "runs": [
+      {
+        "id": "demand-cost-shock:17:0",
+        "scenario": "demand-cost-shock",
+        "seed": 17,
+        "rotation": 0,
+        "years": 5,
+        "events": {
+          "5": {
+            "demand": 0.85,
+            "diesel": 1.2
+          }
+        },
+        "assignment": [
+          {
+            "seat": "T1",
+            "strategy": "balanced"
+          },
+          {
+            "seat": "T2",
+            "strategy": "cost-leadership"
+          },
+          {
+            "seat": "T3",
+            "strategy": "service-differentiation"
+          },
+          {
+            "seat": "T4",
+            "strategy": "scale-expansion"
+          },
+          {
+            "seat": "T5",
+            "strategy": "innovation"
+          },
+          {
+            "seat": "T6",
+            "strategy": "focused"
+          },
+          {
+            "seat": "T7",
+            "strategy": "asset-light"
+          },
+          {
+            "seat": "T8",
+            "strategy": "adaptive-ai"
+          }
+        ],
+        "parameterHash": "dfe620b5f4326f5210ada43e17041c6f451fd630b4563ab2448a2e39b2471c85",
+        "scoringHash": "829bb6de9ba6a0750c6684b6d0aca209bf40687cdc0a15b2bd5f312001d870ed",
+        "engineHash": "90f798ff852de8050fa7c7b6a79ce86cbb0e4285cce414a98709afce7b4d0ef2",
+        "planHash": "3d990c4ca5a3e42760a8f92420dfe0a3970d2c376d4323cfea8f453787d5aa1c"
+      },
+      {
+        "id": "demand-cost-shock:17:1",
+        "scenario": "demand-cost-shock",
+        "seed": 17,
+        "rotation": 1,
+        "years": 5,
+        "events": {
+          "5": {
+            "demand": 0.85,
+            "diesel": 1.2
+          }
+        },
+        "assignment": [
+          {
+            "seat": "T1",
+            "strategy": "cost-leadership"
+          },
+          {
+            "seat": "T2",
+            "strategy": "service-differentiation"
+          },
+          {
+            "seat": "T3",
+            "strategy": "scale-expansion"
+          },
+          {
+            "seat": "T4",
+            "strategy": "innovation"
+          },
+          {
+            "seat": "T5",
+            "strategy": "focused"
+          },
+          {
+            "seat": "T6",
+            "strategy": "asset-light"
+          },
+          {
+            "seat": "T7",
+            "strategy": "adaptive-ai"
+          },
+          {
+            "seat": "T8",
+            "strategy": "balanced"
+          }
+        ],
+        "parameterHash": "dfe620b5f4326f5210ada43e17041c6f451fd630b4563ab2448a2e39b2471c85",
+        "scoringHash": "829bb6de9ba6a0750c6684b6d0aca209bf40687cdc0a15b2bd5f312001d870ed",
+        "engineHash": "90f798ff852de8050fa7c7b6a79ce86cbb0e4285cce414a98709afce7b4d0ef2",
+        "planHash": "3d990c4ca5a3e42760a8f92420dfe0a3970d2c376d4323cfea8f453787d5aa1c"
+      },
+      {
+        "id": "demand-cost-shock:17:2",
+        "scenario": "demand-cost-shock",
+        "seed": 17,
+        "rotation": 2,
+        "years": 5,
+        "events": {
+          "5": {
+            "demand": 0.85,
+            "diesel": 1.2
+          }
+        },
+        "assignment": [
+          {
+            "seat": "T1",
+            "strategy": "service-differentiation"
+          },
+          {
+            "seat": "T2",
+            "strategy": "scale-expansion"
+          },
+          {
+            "seat": "T3",
+            "strategy": "innovation"
+          },
+          {
+            "seat": "T4",
+            "strategy": "focused"
+          },
+          {
+            "seat": "T5",
+            "strategy": "asset-light"
+          },
+          {
+            "seat": "T6",
+            "strategy": "adaptive-ai"
+          },
+          {
+            "seat": "T7",
+            "strategy": "balanced"
+          },
+          {
+            "seat": "T8",
+            "strategy": "cost-leadership"
+          }
+        ],
+        "parameterHash": "dfe620b5f4326f5210ada43e17041c6f451fd630b4563ab2448a2e39b2471c85",
+        "scoringHash": "829bb6de9ba6a0750c6684b6d0aca209bf40687cdc0a15b2bd5f312001d870ed",
+        "engineHash": "90f798ff852de8050fa7c7b6a79ce86cbb0e4285cce414a98709afce7b4d0ef2",
+        "planHash": "3d990c4ca5a3e42760a8f92420dfe0a3970d2c376d4323cfea8f453787d5aa1c"
+      },
+      {
+        "id": "demand-cost-shock:17:3",
+        "scenario": "demand-cost-shock",
+        "seed": 17,
+        "rotation": 3,
+        "years": 5,
+        "events": {
+          "5": {
+            "demand": 0.85,
+            "diesel": 1.2
+          }
+        },
+        "assignment": [
+          {
+            "seat": "T1",
+            "strategy": "scale-expansion"
+          },
+          {
+            "seat": "T2",
+            "strategy": "innovation"
+          },
+          {
+            "seat": "T3",
+            "strategy": "focused"
+          },
+          {
+            "seat": "T4",
+            "strategy": "asset-light"
+          },
+          {
+            "seat": "T5",
+            "strategy": "adaptive-ai"
+          },
+          {
+            "seat": "T6",
+            "strategy": "balanced"
+          },
+          {
+            "seat": "T7",
+            "strategy": "cost-leadership"
+          },
+          {
+            "seat": "T8",
+            "strategy": "service-differentiation"
+          }
+        ],
+        "parameterHash": "dfe620b5f4326f5210ada43e17041c6f451fd630b4563ab2448a2e39b2471c85",
+        "scoringHash": "829bb6de9ba6a0750c6684b6d0aca209bf40687cdc0a15b2bd5f312001d870ed",
+        "engineHash": "90f798ff852de8050fa7c7b6a79ce86cbb0e4285cce414a98709afce7b4d0ef2",
+        "planHash": "3d990c4ca5a3e42760a8f92420dfe0a3970d2c376d4323cfea8f453787d5aa1c"
+      },
+      {
+        "id": "demand-cost-shock:17:4",
+        "scenario": "demand-cost-shock",
+        "seed": 17,
+        "rotation": 4,
+        "years": 5,
+        "events": {
+          "5": {
+            "demand": 0.85,
+            "diesel": 1.2
+          }
+        },
+        "assignment": [
+          {
+            "seat": "T1",
+            "strategy": "innovation"
+          },
+          {
+            "seat": "T2",
+            "strategy": "focused"
+          },
+          {
+            "seat": "T3",
+            "strategy": "asset-light"
+          },
+          {
+            "seat": "T4",
+            "strategy": "adaptive-ai"
+          },
+          {
+            "seat": "T5",
+            "strategy": "balanced"
+          },
+          {
+            "seat": "T6",
+            "strategy": "cost-leadership"
+          },
+          {
+            "seat": "T7",
+            "strategy": "service-differentiation"
+          },
+          {
+            "seat": "T8",
+            "strategy": "scale-expansion"
+          }
+        ],
+        "parameterHash": "dfe620b5f4326f5210ada43e17041c6f451fd630b4563ab2448a2e39b2471c85",
+        "scoringHash": "829bb6de9ba6a0750c6684b6d0aca209bf40687cdc0a15b2bd5f312001d870ed",
+        "engineHash": "90f798ff852de8050fa7c7b6a79ce86cbb0e4285cce414a98709afce7b4d0ef2",
+        "planHash": "3d990c4ca5a3e42760a8f92420dfe0a3970d2c376d4323cfea8f453787d5aa1c"
+      },
+      {
+        "id": "demand-cost-shock:17:5",
+        "scenario": "demand-cost-shock",
+        "seed": 17,
+        "rotation": 5,
+        "years": 5,
+        "events": {
+          "5": {
+            "demand": 0.85,
+            "diesel": 1.2
+          }
+        },
+        "assignment": [
+          {
+            "seat": "T1",
+            "strategy": "focused"
+          },
+          {
+            "seat": "T2",
+            "strategy": "asset-light"
+          },
+          {
+            "seat": "T3",
+            "strategy": "adaptive-ai"
+          },
+          {
+            "seat": "T4",
+            "strategy": "balanced"
+          },
+          {
+            "seat": "T5",
+            "strategy": "cost-leadership"
+          },
+          {
+            "seat": "T6",
+            "strategy": "service-differentiation"
+          },
+          {
+            "seat": "T7",
+            "strategy": "scale-expansion"
+          },
+          {
+            "seat": "T8",
+            "strategy": "innovation"
+          }
+        ],
+        "parameterHash": "dfe620b5f4326f5210ada43e17041c6f451fd630b4563ab2448a2e39b2471c85",
+        "scoringHash": "829bb6de9ba6a0750c6684b6d0aca209bf40687cdc0a15b2bd5f312001d870ed",
+        "engineHash": "90f798ff852de8050fa7c7b6a79ce86cbb0e4285cce414a98709afce7b4d0ef2",
+        "planHash": "3d990c4ca5a3e42760a8f92420dfe0a3970d2c376d4323cfea8f453787d5aa1c"
+      },
+      {
+        "id": "demand-cost-shock:17:6",
+        "scenario": "demand-cost-shock",
+        "seed": 17,
+        "rotation": 6,
+        "years": 5,
+        "events": {
+          "5": {
+            "demand": 0.85,
+            "diesel": 1.2
+          }
+        },
+        "assignment": [
+          {
+            "seat": "T1",
+            "strategy": "asset-light"
+          },
+          {
+            "seat": "T2",
+            "strategy": "adaptive-ai"
+          },
+          {
+            "seat": "T3",
+            "strategy": "balanced"
+          },
+          {
+            "seat": "T4",
+            "strategy": "cost-leadership"
+          },
+          {
+            "seat": "T5",
+            "strategy": "service-differentiation"
+          },
+          {
+            "seat": "T6",
+            "strategy": "scale-expansion"
+          },
+          {
+            "seat": "T7",
+            "strategy": "innovation"
+          },
+          {
+            "seat": "T8",
+            "strategy": "focused"
+          }
+        ],
+        "parameterHash": "dfe620b5f4326f5210ada43e17041c6f451fd630b4563ab2448a2e39b2471c85",
+        "scoringHash": "829bb6de9ba6a0750c6684b6d0aca209bf40687cdc0a15b2bd5f312001d870ed",
+        "engineHash": "90f798ff852de8050fa7c7b6a79ce86cbb0e4285cce414a98709afce7b4d0ef2",
+        "planHash": "3d990c4ca5a3e42760a8f92420dfe0a3970d2c376d4323cfea8f453787d5aa1c"
+      },
+      {
+        "id": "demand-cost-shock:17:7",
+        "scenario": "demand-cost-shock",
+        "seed": 17,
+        "rotation": 7,
+        "years": 5,
+        "events": {
+          "5": {
+            "demand": 0.85,
+            "diesel": 1.2
+          }
+        },
+        "assignment": [
+          {
+            "seat": "T1",
+            "strategy": "adaptive-ai"
+          },
+          {
+            "seat": "T2",
+            "strategy": "balanced"
+          },
+          {
+            "seat": "T3",
+            "strategy": "cost-leadership"
+          },
+          {
+            "seat": "T4",
+            "strategy": "service-differentiation"
+          },
+          {
+            "seat": "T5",
+            "strategy": "scale-expansion"
+          },
+          {
+            "seat": "T6",
+            "strategy": "innovation"
+          },
+          {
+            "seat": "T7",
+            "strategy": "focused"
+          },
+          {
+            "seat": "T8",
+            "strategy": "asset-light"
+          }
+        ],
+        "parameterHash": "dfe620b5f4326f5210ada43e17041c6f451fd630b4563ab2448a2e39b2471c85",
+        "scoringHash": "829bb6de9ba6a0750c6684b6d0aca209bf40687cdc0a15b2bd5f312001d870ed",
+        "engineHash": "90f798ff852de8050fa7c7b6a79ce86cbb0e4285cce414a98709afce7b4d0ef2",
+        "planHash": "3d990c4ca5a3e42760a8f92420dfe0a3970d2c376d4323cfea8f453787d5aa1c"
+      }
+    ]
+  },
+  "scope": "deterministic five-year one-scenario eight rotations; seed label only, no random engine input; not full 360-game matrix"
+}

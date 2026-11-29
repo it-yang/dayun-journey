@@ -1,0 +1,4463 @@
+[
+  {
+    "mode": "original",
+    "parameterHash": "dfe620b5f4326f5210ada43e17041c6f451fd630b4563ab2448a2e39b2471c85",
+    "events": {
+      "5": {
+        "demand": 0.7
+      },
+      "9": {
+        "demand": 0.7,
+        "diesel": 1.2
+      },
+      "13": {
+        "demand": 0.85
+      },
+      "17": {
+        "diesel": 1.2
+      }
+    },
+    "records": [
+      {
+        "period": 1,
+        "gross": 900000,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 2,
+            "served": 11903,
+            "revenueWan": 26.19,
+            "contributionWan": -7.89,
+            "netProfitWan": 87.31
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 8,
+            "served": 29302,
+            "revenueWan": 52.74,
+            "contributionWan": -87.17,
+            "netProfitWan": 25.89
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 8,
+            "served": 29300,
+            "revenueWan": 52.74,
+            "contributionWan": -87.17,
+            "netProfitWan": 25.88
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 8,
+            "served": 29300,
+            "revenueWan": 52.74,
+            "contributionWan": -87.17,
+            "netProfitWan": 25.88
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 8,
+            "served": 29300,
+            "revenueWan": 52.74,
+            "contributionWan": -87.17,
+            "netProfitWan": 25.87
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 8,
+            "served": 29299,
+            "revenueWan": 52.74,
+            "contributionWan": -87.17,
+            "netProfitWan": 25.87
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 8,
+            "served": 29298,
+            "revenueWan": 52.74,
+            "contributionWan": -87.17,
+            "netProfitWan": 25.86
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 8,
+            "served": 29298,
+            "revenueWan": 52.74,
+            "contributionWan": -87.17,
+            "netProfitWan": 25.85
+          }
+        ]
+      },
+      {
+        "period": 2,
+        "gross": 900000,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 2,
+            "served": 11903,
+            "revenueWan": 26.19,
+            "contributionWan": -7.89,
+            "netProfitWan": 87.31
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 8,
+            "served": 29302,
+            "revenueWan": 52.74,
+            "contributionWan": -87.17,
+            "netProfitWan": 25.89
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 8,
+            "served": 29300,
+            "revenueWan": 52.74,
+            "contributionWan": -87.17,
+            "netProfitWan": 25.88
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 8,
+            "served": 29300,
+            "revenueWan": 52.74,
+            "contributionWan": -87.17,
+            "netProfitWan": 25.88
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 8,
+            "served": 29300,
+            "revenueWan": 52.74,
+            "contributionWan": -87.17,
+            "netProfitWan": 25.87
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 8,
+            "served": 29299,
+            "revenueWan": 52.74,
+            "contributionWan": -87.17,
+            "netProfitWan": 25.87
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 8,
+            "served": 29298,
+            "revenueWan": 52.74,
+            "contributionWan": -87.17,
+            "netProfitWan": 25.86
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 8,
+            "served": 29298,
+            "revenueWan": 52.74,
+            "contributionWan": -87.17,
+            "netProfitWan": 25.85
+          }
+        ]
+      },
+      {
+        "period": 3,
+        "gross": 1100000,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 2,
+            "served": 15240,
+            "revenueWan": 33.53,
+            "contributionWan": -0.55,
+            "netProfitWan": 123.52
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 8,
+            "served": 37205,
+            "revenueWan": 66.97,
+            "contributionWan": -72.94,
+            "netProfitWan": 64.45
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 8,
+            "served": 37205,
+            "revenueWan": 66.97,
+            "contributionWan": -72.94,
+            "netProfitWan": 64.45
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 8,
+            "served": 37205,
+            "revenueWan": 66.97,
+            "contributionWan": -72.94,
+            "netProfitWan": 64.44
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 8,
+            "served": 37205,
+            "revenueWan": 66.97,
+            "contributionWan": -72.94,
+            "netProfitWan": 64.44
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 8,
+            "served": 37205,
+            "revenueWan": 66.97,
+            "contributionWan": -72.94,
+            "netProfitWan": 64.43
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 8,
+            "served": 37204,
+            "revenueWan": 66.97,
+            "contributionWan": -72.94,
+            "netProfitWan": 64.42
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 8,
+            "served": 37204,
+            "revenueWan": 66.97,
+            "contributionWan": -72.94,
+            "netProfitWan": 64.42
+          }
+        ]
+      },
+      {
+        "period": 4,
+        "gross": 1100000,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 2,
+            "served": 15010,
+            "revenueWan": 33.02,
+            "contributionWan": -1.06,
+            "netProfitWan": 124.32
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 8,
+            "served": 36793,
+            "revenueWan": 66.23,
+            "contributionWan": -73.68,
+            "netProfitWan": 65.35
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 8,
+            "served": 36793,
+            "revenueWan": 66.23,
+            "contributionWan": -73.68,
+            "netProfitWan": 65.35
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 8,
+            "served": 36791,
+            "revenueWan": 66.22,
+            "contributionWan": -73.69,
+            "netProfitWan": 65.35
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 8,
+            "served": 36790,
+            "revenueWan": 66.22,
+            "contributionWan": -73.69,
+            "netProfitWan": 65.35
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 8,
+            "served": 36790,
+            "revenueWan": 66.22,
+            "contributionWan": -73.69,
+            "netProfitWan": 65.35
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 8,
+            "served": 36790,
+            "revenueWan": 66.22,
+            "contributionWan": -73.69,
+            "netProfitWan": 65.34
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 8,
+            "served": 36789,
+            "revenueWan": 66.22,
+            "contributionWan": -73.69,
+            "netProfitWan": 65.33
+          }
+        ]
+      },
+      {
+        "period": 5,
+        "gross": 661500,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 2,
+            "served": 7978,
+            "revenueWan": 17.55,
+            "contributionWan": -16.53,
+            "netProfitWan": 705.77
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 7,
+            "served": 20271,
+            "revenueWan": 36.49,
+            "contributionWan": -85.73,
+            "netProfitWan": 706.3
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 7,
+            "served": 20271,
+            "revenueWan": 36.49,
+            "contributionWan": -85.73,
+            "netProfitWan": 706.27
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 7,
+            "served": 20272,
+            "revenueWan": 36.49,
+            "contributionWan": -85.73,
+            "netProfitWan": 706.26
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 7,
+            "served": 20278,
+            "revenueWan": 36.5,
+            "contributionWan": -85.72,
+            "netProfitWan": 706.27
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 7,
+            "served": 20275,
+            "revenueWan": 36.49,
+            "contributionWan": -85.73,
+            "netProfitWan": 706.24
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 7,
+            "served": 20273,
+            "revenueWan": 36.49,
+            "contributionWan": -85.73,
+            "netProfitWan": 706.21
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 7,
+            "served": 20279,
+            "revenueWan": 36.5,
+            "contributionWan": -85.72,
+            "netProfitWan": 706.21
+          }
+        ]
+      },
+      {
+        "period": 6,
+        "gross": 945000,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 2,
+            "served": 12072,
+            "revenueWan": 26.56,
+            "contributionWan": -7.52,
+            "netProfitWan": 907.09
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 7,
+            "served": 29099,
+            "revenueWan": 52.38,
+            "contributionWan": -69.84,
+            "netProfitWan": 857.85
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 7,
+            "served": 29097,
+            "revenueWan": 52.37,
+            "contributionWan": -69.85,
+            "netProfitWan": 857.84
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 7,
+            "served": 29097,
+            "revenueWan": 52.37,
+            "contributionWan": -69.85,
+            "netProfitWan": 857.86
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 7,
+            "served": 29096,
+            "revenueWan": 52.37,
+            "contributionWan": -69.85,
+            "netProfitWan": 857.85
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 7,
+            "served": 29096,
+            "revenueWan": 52.37,
+            "contributionWan": -69.85,
+            "netProfitWan": 857.85
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 7,
+            "served": 29095,
+            "revenueWan": 52.37,
+            "contributionWan": -69.85,
+            "netProfitWan": 857.86
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 7,
+            "served": 29094,
+            "revenueWan": 52.37,
+            "contributionWan": -69.85,
+            "netProfitWan": 857.86
+          }
+        ]
+      },
+      {
+        "period": 7,
+        "gross": 1155000,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 2,
+            "served": 14197,
+            "revenueWan": 31.23,
+            "contributionWan": -2.85,
+            "netProfitWan": 978.57
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 7,
+            "served": 33828,
+            "revenueWan": 60.89,
+            "contributionWan": -61.33,
+            "netProfitWan": 928.71
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 7,
+            "served": 33829,
+            "revenueWan": 60.89,
+            "contributionWan": -61.33,
+            "netProfitWan": 928.69
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 7,
+            "served": 33829,
+            "revenueWan": 60.89,
+            "contributionWan": -61.33,
+            "netProfitWan": 928.68
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 7,
+            "served": 33834,
+            "revenueWan": 60.9,
+            "contributionWan": -61.32,
+            "netProfitWan": 928.68
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 7,
+            "served": 33830,
+            "revenueWan": 60.89,
+            "contributionWan": -61.33,
+            "netProfitWan": 928.69
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 7,
+            "served": 33830,
+            "revenueWan": 60.89,
+            "contributionWan": -61.33,
+            "netProfitWan": 928.7
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 7,
+            "served": 33835,
+            "revenueWan": 60.9,
+            "contributionWan": -61.32,
+            "netProfitWan": 928.69
+          }
+        ]
+      },
+      {
+        "period": 8,
+        "gross": 1155000,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 2,
+            "served": 14450,
+            "revenueWan": 31.79,
+            "contributionWan": -2.29,
+            "netProfitWan": 978.4
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 7,
+            "served": 34084,
+            "revenueWan": 61.35,
+            "contributionWan": -60.87,
+            "netProfitWan": 928.39
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 7,
+            "served": 34081,
+            "revenueWan": 61.35,
+            "contributionWan": -60.87,
+            "netProfitWan": 928.39
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 7,
+            "served": 34081,
+            "revenueWan": 61.35,
+            "contributionWan": -60.87,
+            "netProfitWan": 928.4
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 7,
+            "served": 34077,
+            "revenueWan": 61.34,
+            "contributionWan": -60.88,
+            "netProfitWan": 928.39
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 7,
+            "served": 34078,
+            "revenueWan": 61.34,
+            "contributionWan": -60.88,
+            "netProfitWan": 928.38
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 7,
+            "served": 34078,
+            "revenueWan": 61.34,
+            "contributionWan": -60.88,
+            "netProfitWan": 928.38
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 7,
+            "served": 34077,
+            "revenueWan": 61.34,
+            "contributionWan": -60.88,
+            "netProfitWan": 928.4
+          }
+        ]
+      },
+      {
+        "period": 9,
+        "gross": 694575,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 1,
+            "served": 9179,
+            "revenueWan": 20.19,
+            "contributionWan": 2.24,
+            "netProfitWan": 981.38
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 5,
+            "served": 17591,
+            "revenueWan": 31.66,
+            "contributionWan": -62.58,
+            "netProfitWan": 926.56
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 5,
+            "served": 17592,
+            "revenueWan": 31.67,
+            "contributionWan": -62.57,
+            "netProfitWan": 926.54
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 5,
+            "served": 17592,
+            "revenueWan": 31.67,
+            "contributionWan": -62.57,
+            "netProfitWan": 926.53
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 5,
+            "served": 17592,
+            "revenueWan": 31.67,
+            "contributionWan": -62.57,
+            "netProfitWan": 926.52
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 5,
+            "served": 17592,
+            "revenueWan": 31.67,
+            "contributionWan": -62.57,
+            "netProfitWan": 926.53
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 5,
+            "served": 17592,
+            "revenueWan": 31.67,
+            "contributionWan": -62.57,
+            "netProfitWan": 926.49
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 5,
+            "served": 17592,
+            "revenueWan": 31.67,
+            "contributionWan": -62.57,
+            "netProfitWan": 926.44
+          }
+        ]
+      },
+      {
+        "period": 10,
+        "gross": 992250,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 1,
+            "served": 9360,
+            "revenueWan": 20.59,
+            "contributionWan": 3.55,
+            "netProfitWan": 1205.25
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 5,
+            "served": 24564,
+            "revenueWan": 44.22,
+            "contributionWan": -44.88,
+            "netProfitWan": 1157.5
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 5,
+            "served": 24564,
+            "revenueWan": 44.22,
+            "contributionWan": -44.88,
+            "netProfitWan": 1157.44
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 5,
+            "served": 24564,
+            "revenueWan": 44.22,
+            "contributionWan": -44.88,
+            "netProfitWan": 1157.44
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 5,
+            "served": 24564,
+            "revenueWan": 44.22,
+            "contributionWan": -44.88,
+            "netProfitWan": 1157.43
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 5,
+            "served": 24564,
+            "revenueWan": 44.22,
+            "contributionWan": -44.88,
+            "netProfitWan": 1157.38
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 5,
+            "served": 24562,
+            "revenueWan": 44.21,
+            "contributionWan": -44.89,
+            "netProfitWan": 1157.36
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 5,
+            "served": 24562,
+            "revenueWan": 44.21,
+            "contributionWan": -44.89,
+            "netProfitWan": 1157.37
+          }
+        ]
+      },
+      {
+        "period": 11,
+        "gross": 1212750,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 1,
+            "served": 9360,
+            "revenueWan": 20.59,
+            "contributionWan": 3.55,
+            "netProfitWan": 1500.23
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 5,
+            "served": 28013,
+            "revenueWan": 50.42,
+            "contributionWan": -38.68,
+            "netProfitWan": 1444.96
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 5,
+            "served": 28014,
+            "revenueWan": 50.43,
+            "contributionWan": -38.67,
+            "netProfitWan": 1444.95
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 5,
+            "served": 28013,
+            "revenueWan": 50.42,
+            "contributionWan": -38.68,
+            "netProfitWan": 1444.95
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 5,
+            "served": 28013,
+            "revenueWan": 50.42,
+            "contributionWan": -38.68,
+            "netProfitWan": 1444.95
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 5,
+            "served": 28013,
+            "revenueWan": 50.42,
+            "contributionWan": -38.68,
+            "netProfitWan": 1445.04
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 5,
+            "served": 28014,
+            "revenueWan": 50.43,
+            "contributionWan": -38.67,
+            "netProfitWan": 1444.93
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 5,
+            "served": 28014,
+            "revenueWan": 50.43,
+            "contributionWan": -38.67,
+            "netProfitWan": 1444.92
+          }
+        ]
+      },
+      {
+        "period": 12,
+        "gross": 1212750,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 1,
+            "served": 9360,
+            "revenueWan": 20.59,
+            "contributionWan": 3.55,
+            "netProfitWan": 1498.08
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 5,
+            "served": 28249,
+            "revenueWan": 50.85,
+            "contributionWan": -38.25,
+            "netProfitWan": 1445.2
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 5,
+            "served": 28249,
+            "revenueWan": 50.85,
+            "contributionWan": -38.25,
+            "netProfitWan": 1445.22
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 5,
+            "served": 28249,
+            "revenueWan": 50.85,
+            "contributionWan": -38.25,
+            "netProfitWan": 1445.23
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 5,
+            "served": 28249,
+            "revenueWan": 50.85,
+            "contributionWan": -38.25,
+            "netProfitWan": 1445.19
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 5,
+            "served": 28249,
+            "revenueWan": 50.85,
+            "contributionWan": -38.25,
+            "netProfitWan": 1445.18
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 5,
+            "served": 28248,
+            "revenueWan": 50.85,
+            "contributionWan": -38.25,
+            "netProfitWan": 1445.18
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 5,
+            "served": 28248,
+            "revenueWan": 50.85,
+            "contributionWan": -38.25,
+            "netProfitWan": 1445.2
+          }
+        ]
+      },
+      {
+        "period": 13,
+        "gross": 885583,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 1,
+            "served": 9360,
+            "revenueWan": 20.59,
+            "contributionWan": 3.55,
+            "netProfitWan": 1143.02
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 5,
+            "served": 21880,
+            "revenueWan": 39.38,
+            "contributionWan": -49.72,
+            "netProfitWan": 1089.49
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 5,
+            "served": 21880,
+            "revenueWan": 39.38,
+            "contributionWan": -49.72,
+            "netProfitWan": 1089.42
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 5,
+            "served": 21880,
+            "revenueWan": 39.38,
+            "contributionWan": -49.72,
+            "netProfitWan": 1089.44
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 5,
+            "served": 21880,
+            "revenueWan": 39.38,
+            "contributionWan": -49.72,
+            "netProfitWan": 1089.49
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 5,
+            "served": 21880,
+            "revenueWan": 39.38,
+            "contributionWan": -49.72,
+            "netProfitWan": 1089.54
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 5,
+            "served": 21885,
+            "revenueWan": 39.39,
+            "contributionWan": -49.71,
+            "netProfitWan": 1089.47
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 5,
+            "served": 21884,
+            "revenueWan": 39.39,
+            "contributionWan": -49.71,
+            "netProfitWan": 1089.44
+          }
+        ]
+      },
+      {
+        "period": 14,
+        "gross": 1041862,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 1,
+            "served": 9360,
+            "revenueWan": 20.59,
+            "contributionWan": 3.55,
+            "netProfitWan": 1247.91
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 5,
+            "served": 25812,
+            "revenueWan": 46.46,
+            "contributionWan": -42.64,
+            "netProfitWan": 1196.56
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 5,
+            "served": 25812,
+            "revenueWan": 46.46,
+            "contributionWan": -42.64,
+            "netProfitWan": 1196.6
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 5,
+            "served": 25811,
+            "revenueWan": 46.46,
+            "contributionWan": -42.64,
+            "netProfitWan": 1196.62
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 5,
+            "served": 25810,
+            "revenueWan": 46.46,
+            "contributionWan": -42.64,
+            "netProfitWan": 1196.51
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 5,
+            "served": 25810,
+            "revenueWan": 46.46,
+            "contributionWan": -42.64,
+            "netProfitWan": 1196.49
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 5,
+            "served": 25809,
+            "revenueWan": 46.46,
+            "contributionWan": -42.64,
+            "netProfitWan": 1196.53
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 5,
+            "served": 25809,
+            "revenueWan": 46.46,
+            "contributionWan": -42.64,
+            "netProfitWan": 1196.53
+          }
+        ]
+      },
+      {
+        "period": 15,
+        "gross": 1273387,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 1,
+            "served": 9360,
+            "revenueWan": 20.59,
+            "contributionWan": 3.55,
+            "netProfitWan": 1546.26
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 5,
+            "served": 28789,
+            "revenueWan": 51.82,
+            "contributionWan": -37.28,
+            "netProfitWan": 1493.72
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 5,
+            "served": 28789,
+            "revenueWan": 51.82,
+            "contributionWan": -37.28,
+            "netProfitWan": 1493.56
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 5,
+            "served": 28789,
+            "revenueWan": 51.82,
+            "contributionWan": -37.28,
+            "netProfitWan": 1493.62
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 5,
+            "served": 28790,
+            "revenueWan": 51.82,
+            "contributionWan": -37.28,
+            "netProfitWan": 1493.7
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 5,
+            "served": 28790,
+            "revenueWan": 51.82,
+            "contributionWan": -37.28,
+            "netProfitWan": 1493.72
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 5,
+            "served": 28792,
+            "revenueWan": 51.83,
+            "contributionWan": -37.27,
+            "netProfitWan": 1493.68
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 5,
+            "served": 28792,
+            "revenueWan": 51.83,
+            "contributionWan": -37.27,
+            "netProfitWan": 1493.68
+          }
+        ]
+      },
+      {
+        "period": 16,
+        "gross": 1273387,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 1,
+            "served": 9360,
+            "revenueWan": 20.59,
+            "contributionWan": 3.55,
+            "netProfitWan": 1545.56
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 5,
+            "served": 29032,
+            "revenueWan": 52.26,
+            "contributionWan": -36.84,
+            "netProfitWan": 1493.62
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 5,
+            "served": 29032,
+            "revenueWan": 52.26,
+            "contributionWan": -36.84,
+            "netProfitWan": 1493.69
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 5,
+            "served": 29032,
+            "revenueWan": 52.26,
+            "contributionWan": -36.84,
+            "netProfitWan": 1493.68
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 5,
+            "served": 29030,
+            "revenueWan": 52.25,
+            "contributionWan": -36.85,
+            "netProfitWan": 1493.56
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 5,
+            "served": 29030,
+            "revenueWan": 52.25,
+            "contributionWan": -36.85,
+            "netProfitWan": 1493.53
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 5,
+            "served": 29030,
+            "revenueWan": 52.25,
+            "contributionWan": -36.85,
+            "netProfitWan": 1493.66
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 5,
+            "served": 29030,
+            "revenueWan": 52.25,
+            "contributionWan": -36.85,
+            "netProfitWan": 1493.62
+          }
+        ]
+      },
+      {
+        "period": 17,
+        "gross": 1093955,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 1,
+            "served": 9360,
+            "revenueWan": 20.59,
+            "contributionWan": 2.64,
+            "netProfitWan": 1264.85
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 5,
+            "served": 26842,
+            "revenueWan": 48.32,
+            "contributionWan": -45.92,
+            "netProfitWan": 1211.67
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 5,
+            "served": 26840,
+            "revenueWan": 48.31,
+            "contributionWan": -45.93,
+            "netProfitWan": 1211.6
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 5,
+            "served": 26840,
+            "revenueWan": 48.31,
+            "contributionWan": -45.93,
+            "netProfitWan": 1211.61
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 5,
+            "served": 26842,
+            "revenueWan": 48.32,
+            "contributionWan": -45.92,
+            "netProfitWan": 1211.7
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 5,
+            "served": 26842,
+            "revenueWan": 48.32,
+            "contributionWan": -45.92,
+            "netProfitWan": 1211.65
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 5,
+            "served": 26842,
+            "revenueWan": 48.32,
+            "contributionWan": -45.92,
+            "netProfitWan": 1211.61
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 5,
+            "served": 26842,
+            "revenueWan": 48.32,
+            "contributionWan": -45.92,
+            "netProfitWan": 1211.61
+          }
+        ]
+      },
+      {
+        "period": 18,
+        "gross": 1093955,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 1,
+            "served": 9360,
+            "revenueWan": 20.59,
+            "contributionWan": 3.55,
+            "netProfitWan": 1291.1
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 5,
+            "served": 26698,
+            "revenueWan": 48.06,
+            "contributionWan": -41.04,
+            "netProfitWan": 1239.31
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 5,
+            "served": 26699,
+            "revenueWan": 48.06,
+            "contributionWan": -41.04,
+            "netProfitWan": 1239.41
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 5,
+            "served": 26699,
+            "revenueWan": 48.06,
+            "contributionWan": -41.04,
+            "netProfitWan": 1239.39
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 5,
+            "served": 26697,
+            "revenueWan": 48.05,
+            "contributionWan": -41.05,
+            "netProfitWan": 1239.32
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 5,
+            "served": 26697,
+            "revenueWan": 48.05,
+            "contributionWan": -41.05,
+            "netProfitWan": 1239.37
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 5,
+            "served": 26697,
+            "revenueWan": 48.05,
+            "contributionWan": -41.05,
+            "netProfitWan": 1239.37
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 5,
+            "served": 26696,
+            "revenueWan": 48.05,
+            "contributionWan": -41.05,
+            "netProfitWan": 1239.35
+          }
+        ]
+      },
+      {
+        "period": 19,
+        "gross": 1337056,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 1,
+            "served": 9360,
+            "revenueWan": 20.59,
+            "contributionWan": 3.55,
+            "netProfitWan": 1600.4
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 5,
+            "served": 29700,
+            "revenueWan": 53.46,
+            "contributionWan": -35.64,
+            "netProfitWan": 1543.26
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 5,
+            "served": 29700,
+            "revenueWan": 53.46,
+            "contributionWan": -35.64,
+            "netProfitWan": 1543.21
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 5,
+            "served": 29700,
+            "revenueWan": 53.46,
+            "contributionWan": -35.64,
+            "netProfitWan": 1543.21
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 5,
+            "served": 29702,
+            "revenueWan": 53.46,
+            "contributionWan": -35.64,
+            "netProfitWan": 1543.27
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 5,
+            "served": 29702,
+            "revenueWan": 53.46,
+            "contributionWan": -35.64,
+            "netProfitWan": 1543.23
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 5,
+            "served": 29702,
+            "revenueWan": 53.46,
+            "contributionWan": -35.64,
+            "netProfitWan": 1543.19
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 5,
+            "served": 29702,
+            "revenueWan": 53.46,
+            "contributionWan": -35.64,
+            "netProfitWan": 1543.2
+          }
+        ]
+      },
+      {
+        "period": 20,
+        "gross": 1337056,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 1,
+            "served": 9360,
+            "revenueWan": 20.59,
+            "contributionWan": 3.55,
+            "netProfitWan": 1600.15
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 5,
+            "served": 29790,
+            "revenueWan": 53.62,
+            "contributionWan": -35.48,
+            "netProfitWan": 1543.43
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 5,
+            "served": 29792,
+            "revenueWan": 53.63,
+            "contributionWan": -35.47,
+            "netProfitWan": 1543.53
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 5,
+            "served": 29791,
+            "revenueWan": 53.62,
+            "contributionWan": -35.48,
+            "netProfitWan": 1543.46
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 5,
+            "served": 29788,
+            "revenueWan": 53.62,
+            "contributionWan": -35.48,
+            "netProfitWan": 1543.48
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 5,
+            "served": 29788,
+            "revenueWan": 53.62,
+            "contributionWan": -35.48,
+            "netProfitWan": 1543.45
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 5,
+            "served": 29788,
+            "revenueWan": 53.62,
+            "contributionWan": -35.48,
+            "netProfitWan": 1543.5
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 5,
+            "served": 29788,
+            "revenueWan": 53.62,
+            "contributionWan": -35.48,
+            "netProfitWan": 1543.5
+          }
+        ]
+      }
+    ],
+    "summary": [
+      {
+        "teamId": "T1",
+        "positiveQuarters": 12,
+        "contributionWan": -6.2,
+        "revenueWan": 472.74,
+        "served": 214892,
+        "netProfitWan": 20416.48
+      },
+      {
+        "teamId": "T2",
+        "positiveQuarters": 0,
+        "contributionWan": -1107.68,
+        "revenueWan": 1020.32,
+        "served": 566844,
+        "netProfitWan": 19388.11
+      },
+      {
+        "teamId": "T3",
+        "positiveQuarters": 0,
+        "contributionWan": -1107.67,
+        "revenueWan": 1020.33,
+        "served": 566839,
+        "netProfitWan": 19387.92
+      },
+      {
+        "teamId": "T4",
+        "positiveQuarters": 0,
+        "contributionWan": -1107.7,
+        "revenueWan": 1020.3,
+        "served": 566835,
+        "netProfitWan": 19387.93
+      },
+      {
+        "teamId": "T5",
+        "positiveQuarters": 0,
+        "contributionWan": -1107.7,
+        "revenueWan": 1020.3,
+        "served": 566837,
+        "netProfitWan": 19387.84
+      },
+      {
+        "teamId": "T6",
+        "positiveQuarters": 0,
+        "contributionWan": -1107.72,
+        "revenueWan": 1020.28,
+        "served": 566829,
+        "netProfitWan": 19387.79
+      },
+      {
+        "teamId": "T7",
+        "positiveQuarters": 0,
+        "contributionWan": -1107.7,
+        "revenueWan": 1020.3,
+        "served": 566827,
+        "netProfitWan": 19387.6
+      },
+      {
+        "teamId": "T8",
+        "positiveQuarters": 0,
+        "contributionWan": -1107.68,
+        "revenueWan": 1020.32,
+        "served": 566833,
+        "netProfitWan": 19387.47
+      }
+    ]
+  },
+  {
+    "mode": "single-local",
+    "parameterHash": "51b4d9fa9fc00efdda0e5a7a3bceeb79a9e983d9daba5420d975734de249afd4",
+    "events": {
+      "5": {
+        "demand": 0.7
+      },
+      "9": {
+        "demand": 0.7,
+        "diesel": 1.2
+      },
+      "13": {
+        "demand": 0.85
+      },
+      "17": {
+        "diesel": 1.2
+      }
+    },
+    "records": [
+      {
+        "period": 1,
+        "gross": 900000,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 2,
+            "served": 20666,
+            "revenueWan": 45.47,
+            "contributionWan": 17,
+            "netProfitWan": 105.43
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 8,
+            "served": 29867,
+            "revenueWan": 53.76,
+            "contributionWan": -87.61,
+            "netProfitWan": 25.88
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 8,
+            "served": 29865,
+            "revenueWan": 53.76,
+            "contributionWan": -87.61,
+            "netProfitWan": 25.87
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 8,
+            "served": 29864,
+            "revenueWan": 53.76,
+            "contributionWan": -87.61,
+            "netProfitWan": 25.87
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 8,
+            "served": 29864,
+            "revenueWan": 53.76,
+            "contributionWan": -87.61,
+            "netProfitWan": 25.86
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 8,
+            "served": 29863,
+            "revenueWan": 53.75,
+            "contributionWan": -87.62,
+            "netProfitWan": 25.85
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 8,
+            "served": 29861,
+            "revenueWan": 53.75,
+            "contributionWan": -87.62,
+            "netProfitWan": 25.84
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 8,
+            "served": 29861,
+            "revenueWan": 53.75,
+            "contributionWan": -87.62,
+            "netProfitWan": 25.84
+          }
+        ]
+      },
+      {
+        "period": 2,
+        "gross": 900000,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 2,
+            "served": 20666,
+            "revenueWan": 45.47,
+            "contributionWan": 17,
+            "netProfitWan": 105.43
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 8,
+            "served": 29867,
+            "revenueWan": 53.76,
+            "contributionWan": -87.61,
+            "netProfitWan": 25.88
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 8,
+            "served": 29865,
+            "revenueWan": 53.76,
+            "contributionWan": -87.61,
+            "netProfitWan": 25.87
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 8,
+            "served": 29864,
+            "revenueWan": 53.76,
+            "contributionWan": -87.61,
+            "netProfitWan": 25.87
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 8,
+            "served": 29864,
+            "revenueWan": 53.76,
+            "contributionWan": -87.61,
+            "netProfitWan": 25.86
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 8,
+            "served": 29863,
+            "revenueWan": 53.75,
+            "contributionWan": -87.62,
+            "netProfitWan": 25.85
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 8,
+            "served": 29861,
+            "revenueWan": 53.75,
+            "contributionWan": -87.62,
+            "netProfitWan": 25.84
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 8,
+            "served": 29861,
+            "revenueWan": 53.75,
+            "contributionWan": -87.62,
+            "netProfitWan": 25.84
+          }
+        ]
+      },
+      {
+        "period": 3,
+        "gross": 1100000,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 2,
+            "served": 24960,
+            "revenueWan": 54.91,
+            "contributionWan": 26.44,
+            "netProfitWan": 142.18
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 8,
+            "served": 38158,
+            "revenueWan": 68.68,
+            "contributionWan": -72.69,
+            "netProfitWan": 66.1
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 8,
+            "served": 38158,
+            "revenueWan": 68.68,
+            "contributionWan": -72.69,
+            "netProfitWan": 66.09
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 8,
+            "served": 38157,
+            "revenueWan": 68.68,
+            "contributionWan": -72.69,
+            "netProfitWan": 66.07
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 8,
+            "served": 38157,
+            "revenueWan": 68.68,
+            "contributionWan": -72.69,
+            "netProfitWan": 66.07
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 8,
+            "served": 38156,
+            "revenueWan": 68.68,
+            "contributionWan": -72.69,
+            "netProfitWan": 66.06
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 8,
+            "served": 38156,
+            "revenueWan": 68.68,
+            "contributionWan": -72.69,
+            "netProfitWan": 66.05
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 8,
+            "served": 38156,
+            "revenueWan": 68.68,
+            "contributionWan": -72.69,
+            "netProfitWan": 66.04
+          }
+        ]
+      },
+      {
+        "period": 4,
+        "gross": 1100000,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 2,
+            "served": 24960,
+            "revenueWan": 54.91,
+            "contributionWan": 26.44,
+            "netProfitWan": 143.47
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 8,
+            "served": 37737,
+            "revenueWan": 67.93,
+            "contributionWan": -73.44,
+            "netProfitWan": 66.79
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 8,
+            "served": 37736,
+            "revenueWan": 67.92,
+            "contributionWan": -73.45,
+            "netProfitWan": 66.78
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 8,
+            "served": 37735,
+            "revenueWan": 67.92,
+            "contributionWan": -73.45,
+            "netProfitWan": 66.8
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 8,
+            "served": 37733,
+            "revenueWan": 67.92,
+            "contributionWan": -73.45,
+            "netProfitWan": 66.79
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 8,
+            "served": 37733,
+            "revenueWan": 67.92,
+            "contributionWan": -73.45,
+            "netProfitWan": 66.78
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 8,
+            "served": 37730,
+            "revenueWan": 67.91,
+            "contributionWan": -73.46,
+            "netProfitWan": 66.77
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 8,
+            "served": 37729,
+            "revenueWan": 67.91,
+            "contributionWan": -73.46,
+            "netProfitWan": 66.77
+          }
+        ]
+      },
+      {
+        "period": 5,
+        "gross": 661500,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 2,
+            "served": 14725,
+            "revenueWan": 32.4,
+            "contributionWan": 3.93,
+            "netProfitWan": 721.1
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 7,
+            "served": 20850,
+            "revenueWan": 37.53,
+            "contributionWan": -84.85,
+            "netProfitWan": 709.52
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 7,
+            "served": 20851,
+            "revenueWan": 37.53,
+            "contributionWan": -84.85,
+            "netProfitWan": 709.5
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 7,
+            "served": 20852,
+            "revenueWan": 37.53,
+            "contributionWan": -84.85,
+            "netProfitWan": 709.46
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 7,
+            "served": 20853,
+            "revenueWan": 37.54,
+            "contributionWan": -84.84,
+            "netProfitWan": 709.47
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 7,
+            "served": 20853,
+            "revenueWan": 37.54,
+            "contributionWan": -84.84,
+            "netProfitWan": 709.47
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 7,
+            "served": 20854,
+            "revenueWan": 37.54,
+            "contributionWan": -84.84,
+            "netProfitWan": 709.45
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 7,
+            "served": 20855,
+            "revenueWan": 37.54,
+            "contributionWan": -84.84,
+            "netProfitWan": 709.42
+          }
+        ]
+      },
+      {
+        "period": 6,
+        "gross": 945000,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 2,
+            "served": 21735,
+            "revenueWan": 47.82,
+            "contributionWan": 19.35,
+            "netProfitWan": 923.68
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 7,
+            "served": 30571,
+            "revenueWan": 55.03,
+            "contributionWan": -67.35,
+            "netProfitWan": 859.36
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 7,
+            "served": 30571,
+            "revenueWan": 55.03,
+            "contributionWan": -67.35,
+            "netProfitWan": 859.36
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 7,
+            "served": 30570,
+            "revenueWan": 55.03,
+            "contributionWan": -67.35,
+            "netProfitWan": 859.39
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 7,
+            "served": 30570,
+            "revenueWan": 55.03,
+            "contributionWan": -67.35,
+            "netProfitWan": 859.38
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 7,
+            "served": 30569,
+            "revenueWan": 55.02,
+            "contributionWan": -67.36,
+            "netProfitWan": 859.36
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 7,
+            "served": 30568,
+            "revenueWan": 55.02,
+            "contributionWan": -67.36,
+            "netProfitWan": 859.36
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 7,
+            "served": 30567,
+            "revenueWan": 55.02,
+            "contributionWan": -67.36,
+            "netProfitWan": 859.38
+          }
+        ]
+      },
+      {
+        "period": 7,
+        "gross": 1155000,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 2,
+            "served": 24960,
+            "revenueWan": 54.91,
+            "contributionWan": 26.44,
+            "netProfitWan": 1002.44
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 7,
+            "served": 35228,
+            "revenueWan": 63.41,
+            "contributionWan": -58.97,
+            "netProfitWan": 937.92
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 7,
+            "served": 35228,
+            "revenueWan": 63.41,
+            "contributionWan": -58.97,
+            "netProfitWan": 937.88
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 7,
+            "served": 35229,
+            "revenueWan": 63.41,
+            "contributionWan": -58.97,
+            "netProfitWan": 937.84
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 7,
+            "served": 35229,
+            "revenueWan": 63.41,
+            "contributionWan": -58.97,
+            "netProfitWan": 937.83
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 7,
+            "served": 35229,
+            "revenueWan": 63.41,
+            "contributionWan": -58.97,
+            "netProfitWan": 937.88
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 7,
+            "served": 35229,
+            "revenueWan": 63.41,
+            "contributionWan": -58.97,
+            "netProfitWan": 937.87
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 7,
+            "served": 35229,
+            "revenueWan": 63.41,
+            "contributionWan": -58.97,
+            "netProfitWan": 937.84
+          }
+        ]
+      },
+      {
+        "period": 8,
+        "gross": 1155000,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 2,
+            "served": 24960,
+            "revenueWan": 54.91,
+            "contributionWan": 26.44,
+            "netProfitWan": 1001.66
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 7,
+            "served": 35590,
+            "revenueWan": 64.06,
+            "contributionWan": -58.32,
+            "netProfitWan": 937.22
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 7,
+            "served": 35589,
+            "revenueWan": 64.06,
+            "contributionWan": -58.32,
+            "netProfitWan": 937.23
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 7,
+            "served": 35589,
+            "revenueWan": 64.06,
+            "contributionWan": -58.32,
+            "netProfitWan": 937.27
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 7,
+            "served": 35589,
+            "revenueWan": 64.06,
+            "contributionWan": -58.32,
+            "netProfitWan": 937.27
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 7,
+            "served": 35587,
+            "revenueWan": 64.06,
+            "contributionWan": -58.32,
+            "netProfitWan": 937.22
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 7,
+            "served": 35587,
+            "revenueWan": 64.06,
+            "contributionWan": -58.32,
+            "netProfitWan": 937.24
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 7,
+            "served": 35586,
+            "revenueWan": 64.05,
+            "contributionWan": -58.33,
+            "netProfitWan": 937.26
+          }
+        ]
+      },
+      {
+        "period": 9,
+        "gross": 694575,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 1,
+            "served": 12480,
+            "revenueWan": 27.46,
+            "contributionWan": 12.76,
+            "netProfitWan": 983.35
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 5,
+            "served": 18060,
+            "revenueWan": 32.51,
+            "contributionWan": -63.23,
+            "netProfitWan": 920.9
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 5,
+            "served": 18060,
+            "revenueWan": 32.51,
+            "contributionWan": -63.23,
+            "netProfitWan": 920.88
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 5,
+            "served": 18063,
+            "revenueWan": 32.51,
+            "contributionWan": -63.23,
+            "netProfitWan": 920.85
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 5,
+            "served": 18062,
+            "revenueWan": 32.51,
+            "contributionWan": -63.23,
+            "netProfitWan": 920.83
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 5,
+            "served": 18066,
+            "revenueWan": 32.52,
+            "contributionWan": -63.22,
+            "netProfitWan": 920.88
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 5,
+            "served": 18065,
+            "revenueWan": 32.52,
+            "contributionWan": -63.22,
+            "netProfitWan": 920.83
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 5,
+            "served": 18066,
+            "revenueWan": 32.52,
+            "contributionWan": -63.22,
+            "netProfitWan": 920.76
+          }
+        ]
+      },
+      {
+        "period": 10,
+        "gross": 992250,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 1,
+            "served": 12480,
+            "revenueWan": 27.46,
+            "contributionWan": 13.23,
+            "netProfitWan": 1213.99
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 5,
+            "served": 25647,
+            "revenueWan": 46.16,
+            "contributionWan": -44.23,
+            "netProfitWan": 1156.61
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 5,
+            "served": 25647,
+            "revenueWan": 46.16,
+            "contributionWan": -44.23,
+            "netProfitWan": 1156.58
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 5,
+            "served": 25647,
+            "revenueWan": 46.16,
+            "contributionWan": -44.23,
+            "netProfitWan": 1156.57
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 5,
+            "served": 25647,
+            "revenueWan": 46.16,
+            "contributionWan": -44.23,
+            "netProfitWan": 1156.6
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 5,
+            "served": 25647,
+            "revenueWan": 46.16,
+            "contributionWan": -44.23,
+            "netProfitWan": 1156.51
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 5,
+            "served": 25647,
+            "revenueWan": 46.16,
+            "contributionWan": -44.23,
+            "netProfitWan": 1156.5
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 5,
+            "served": 25647,
+            "revenueWan": 46.16,
+            "contributionWan": -44.23,
+            "netProfitWan": 1156.54
+          }
+        ]
+      },
+      {
+        "period": 11,
+        "gross": 1212750,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 1,
+            "served": 12480,
+            "revenueWan": 27.46,
+            "contributionWan": 13.23,
+            "netProfitWan": 1503.11
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 5,
+            "served": 29775,
+            "revenueWan": 53.6,
+            "contributionWan": -36.79,
+            "netProfitWan": 1439.66
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 5,
+            "served": 29775,
+            "revenueWan": 53.6,
+            "contributionWan": -36.79,
+            "netProfitWan": 1439.64
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 5,
+            "served": 29777,
+            "revenueWan": 53.6,
+            "contributionWan": -36.79,
+            "netProfitWan": 1439.67
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 5,
+            "served": 29777,
+            "revenueWan": 53.6,
+            "contributionWan": -36.79,
+            "netProfitWan": 1439.63
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 5,
+            "served": 29778,
+            "revenueWan": 53.6,
+            "contributionWan": -36.79,
+            "netProfitWan": 1439.76
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 5,
+            "served": 29778,
+            "revenueWan": 53.6,
+            "contributionWan": -36.79,
+            "netProfitWan": 1439.65
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 5,
+            "served": 29778,
+            "revenueWan": 53.6,
+            "contributionWan": -36.79,
+            "netProfitWan": 1439.62
+          }
+        ]
+      },
+      {
+        "period": 12,
+        "gross": 1212750,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 1,
+            "served": 12480,
+            "revenueWan": 27.46,
+            "contributionWan": 13.23,
+            "netProfitWan": 1501.93
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 5,
+            "served": 29881,
+            "revenueWan": 53.79,
+            "contributionWan": -36.6,
+            "netProfitWan": 1439.57
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 5,
+            "served": 29881,
+            "revenueWan": 53.79,
+            "contributionWan": -36.6,
+            "netProfitWan": 1439.59
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 5,
+            "served": 29880,
+            "revenueWan": 53.78,
+            "contributionWan": -36.61,
+            "netProfitWan": 1439.62
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 5,
+            "served": 29880,
+            "revenueWan": 53.78,
+            "contributionWan": -36.61,
+            "netProfitWan": 1439.59
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 5,
+            "served": 29880,
+            "revenueWan": 53.78,
+            "contributionWan": -36.61,
+            "netProfitWan": 1439.55
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 5,
+            "served": 29879,
+            "revenueWan": 53.78,
+            "contributionWan": -36.61,
+            "netProfitWan": 1439.54
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 5,
+            "served": 29879,
+            "revenueWan": 53.78,
+            "contributionWan": -36.61,
+            "netProfitWan": 1439.57
+          }
+        ]
+      },
+      {
+        "period": 13,
+        "gross": 885583,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 1,
+            "served": 12480,
+            "revenueWan": 27.46,
+            "contributionWan": 13.23,
+            "netProfitWan": 1145.71
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 5,
+            "served": 23215,
+            "revenueWan": 41.79,
+            "contributionWan": -48.6,
+            "netProfitWan": 1087.18
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 5,
+            "served": 23215,
+            "revenueWan": 41.79,
+            "contributionWan": -48.6,
+            "netProfitWan": 1087.1
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 5,
+            "served": 23219,
+            "revenueWan": 41.79,
+            "contributionWan": -48.6,
+            "netProfitWan": 1087.14
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 5,
+            "served": 23217,
+            "revenueWan": 41.79,
+            "contributionWan": -48.6,
+            "netProfitWan": 1087.16
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 5,
+            "served": 23219,
+            "revenueWan": 41.79,
+            "contributionWan": -48.6,
+            "netProfitWan": 1087.24
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 5,
+            "served": 23220,
+            "revenueWan": 41.8,
+            "contributionWan": -48.59,
+            "netProfitWan": 1087.15
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 5,
+            "served": 23219,
+            "revenueWan": 41.79,
+            "contributionWan": -48.6,
+            "netProfitWan": 1087.12
+          }
+        ]
+      },
+      {
+        "period": 14,
+        "gross": 1041862,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 1,
+            "served": 12480,
+            "revenueWan": 27.46,
+            "contributionWan": 13.23,
+            "netProfitWan": 1256.22
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 5,
+            "served": 27325,
+            "revenueWan": 49.19,
+            "contributionWan": -41.2,
+            "netProfitWan": 1194.55
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 5,
+            "served": 27325,
+            "revenueWan": 49.19,
+            "contributionWan": -41.2,
+            "netProfitWan": 1194.58
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 5,
+            "served": 27324,
+            "revenueWan": 49.18,
+            "contributionWan": -41.21,
+            "netProfitWan": 1194.6
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 5,
+            "served": 27324,
+            "revenueWan": 49.18,
+            "contributionWan": -41.21,
+            "netProfitWan": 1194.52
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 5,
+            "served": 27324,
+            "revenueWan": 49.18,
+            "contributionWan": -41.21,
+            "netProfitWan": 1194.46
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 5,
+            "served": 27321,
+            "revenueWan": 49.18,
+            "contributionWan": -41.21,
+            "netProfitWan": 1194.5
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 5,
+            "served": 27323,
+            "revenueWan": 49.18,
+            "contributionWan": -41.21,
+            "netProfitWan": 1194.52
+          }
+        ]
+      },
+      {
+        "period": 15,
+        "gross": 1273387,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 1,
+            "served": 12480,
+            "revenueWan": 27.46,
+            "contributionWan": 13.23,
+            "netProfitWan": 1546.76
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 5,
+            "served": 30597,
+            "revenueWan": 55.07,
+            "contributionWan": -35.32,
+            "netProfitWan": 1486.1
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 5,
+            "served": 30597,
+            "revenueWan": 55.07,
+            "contributionWan": -35.32,
+            "netProfitWan": 1485.94
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 5,
+            "served": 30601,
+            "revenueWan": 55.08,
+            "contributionWan": -35.31,
+            "netProfitWan": 1486.02
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 5,
+            "served": 30598,
+            "revenueWan": 55.08,
+            "contributionWan": -35.31,
+            "netProfitWan": 1486.07
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 5,
+            "served": 30598,
+            "revenueWan": 55.08,
+            "contributionWan": -35.31,
+            "netProfitWan": 1486.13
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 5,
+            "served": 30602,
+            "revenueWan": 55.08,
+            "contributionWan": -35.31,
+            "netProfitWan": 1486.07
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 5,
+            "served": 30601,
+            "revenueWan": 55.08,
+            "contributionWan": -35.31,
+            "netProfitWan": 1486.06
+          }
+        ]
+      },
+      {
+        "period": 16,
+        "gross": 1273387,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 1,
+            "served": 12480,
+            "revenueWan": 27.46,
+            "contributionWan": 13.23,
+            "netProfitWan": 1546.77
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 5,
+            "served": 30744,
+            "revenueWan": 55.34,
+            "contributionWan": -35.05,
+            "netProfitWan": 1485.49
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 5,
+            "served": 30743,
+            "revenueWan": 55.34,
+            "contributionWan": -35.05,
+            "netProfitWan": 1485.55
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 5,
+            "served": 30741,
+            "revenueWan": 55.33,
+            "contributionWan": -35.06,
+            "netProfitWan": 1485.52
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 5,
+            "served": 30741,
+            "revenueWan": 55.33,
+            "contributionWan": -35.06,
+            "netProfitWan": 1485.42
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 5,
+            "served": 30741,
+            "revenueWan": 55.33,
+            "contributionWan": -35.06,
+            "netProfitWan": 1485.38
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 5,
+            "served": 30741,
+            "revenueWan": 55.33,
+            "contributionWan": -35.06,
+            "netProfitWan": 1485.51
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 5,
+            "served": 30741,
+            "revenueWan": 55.33,
+            "contributionWan": -35.06,
+            "netProfitWan": 1485.48
+          }
+        ]
+      },
+      {
+        "period": 17,
+        "gross": 1093955,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 1,
+            "served": 12480,
+            "revenueWan": 27.46,
+            "contributionWan": 12.76,
+            "netProfitWan": 1271.48
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 5,
+            "served": 28425,
+            "revenueWan": 51.17,
+            "contributionWan": -44.57,
+            "netProfitWan": 1209.17
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 5,
+            "served": 28425,
+            "revenueWan": 51.17,
+            "contributionWan": -44.57,
+            "netProfitWan": 1209.11
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 5,
+            "served": 28428,
+            "revenueWan": 51.17,
+            "contributionWan": -44.57,
+            "netProfitWan": 1209.13
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 5,
+            "served": 28427,
+            "revenueWan": 51.17,
+            "contributionWan": -44.57,
+            "netProfitWan": 1209.19
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 5,
+            "served": 28426,
+            "revenueWan": 51.17,
+            "contributionWan": -44.57,
+            "netProfitWan": 1209.18
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 5,
+            "served": 28429,
+            "revenueWan": 51.17,
+            "contributionWan": -44.57,
+            "netProfitWan": 1209.13
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 5,
+            "served": 28428,
+            "revenueWan": 51.17,
+            "contributionWan": -44.57,
+            "netProfitWan": 1209.12
+          }
+        ]
+      },
+      {
+        "period": 18,
+        "gross": 1093955,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 1,
+            "served": 12480,
+            "revenueWan": 27.46,
+            "contributionWan": 13.23,
+            "netProfitWan": 1297.63
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 5,
+            "served": 28390,
+            "revenueWan": 51.1,
+            "contributionWan": -39.29,
+            "netProfitWan": 1236.75
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 5,
+            "served": 28390,
+            "revenueWan": 51.1,
+            "contributionWan": -39.29,
+            "netProfitWan": 1236.85
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 5,
+            "served": 28386,
+            "revenueWan": 51.09,
+            "contributionWan": -39.3,
+            "netProfitWan": 1236.79
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 5,
+            "served": 28387,
+            "revenueWan": 51.1,
+            "contributionWan": -39.29,
+            "netProfitWan": 1236.77
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 5,
+            "served": 28388,
+            "revenueWan": 51.1,
+            "contributionWan": -39.29,
+            "netProfitWan": 1236.76
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 5,
+            "served": 28385,
+            "revenueWan": 51.09,
+            "contributionWan": -39.3,
+            "netProfitWan": 1236.79
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 5,
+            "served": 28385,
+            "revenueWan": 51.09,
+            "contributionWan": -39.3,
+            "netProfitWan": 1236.78
+          }
+        ]
+      },
+      {
+        "period": 19,
+        "gross": 1337056,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 1,
+            "served": 12480,
+            "revenueWan": 27.46,
+            "contributionWan": 13.23,
+            "netProfitWan": 1596.43
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 5,
+            "served": 31517,
+            "revenueWan": 56.73,
+            "contributionWan": -33.66,
+            "netProfitWan": 1533.4
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 5,
+            "served": 31517,
+            "revenueWan": 56.73,
+            "contributionWan": -33.66,
+            "netProfitWan": 1533.34
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 5,
+            "served": 31518,
+            "revenueWan": 56.73,
+            "contributionWan": -33.66,
+            "netProfitWan": 1533.38
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 5,
+            "served": 31518,
+            "revenueWan": 56.73,
+            "contributionWan": -33.66,
+            "netProfitWan": 1533.4
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 5,
+            "served": 31518,
+            "revenueWan": 56.73,
+            "contributionWan": -33.66,
+            "netProfitWan": 1533.4
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 5,
+            "served": 31519,
+            "revenueWan": 56.73,
+            "contributionWan": -33.66,
+            "netProfitWan": 1533.35
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 5,
+            "served": 31519,
+            "revenueWan": 56.73,
+            "contributionWan": -33.66,
+            "netProfitWan": 1533.35
+          }
+        ]
+      },
+      {
+        "period": 20,
+        "gross": 1337056,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 1,
+            "served": 12480,
+            "revenueWan": 27.46,
+            "contributionWan": 13.23,
+            "netProfitWan": 1596.57
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 5,
+            "served": 31558,
+            "revenueWan": 56.8,
+            "contributionWan": -33.59,
+            "netProfitWan": 1533.55
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 5,
+            "served": 31558,
+            "revenueWan": 56.8,
+            "contributionWan": -33.59,
+            "netProfitWan": 1533.64
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 5,
+            "served": 31557,
+            "revenueWan": 56.8,
+            "contributionWan": -33.59,
+            "netProfitWan": 1533.58
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 5,
+            "served": 31557,
+            "revenueWan": 56.8,
+            "contributionWan": -33.59,
+            "netProfitWan": 1533.6
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 5,
+            "served": 31558,
+            "revenueWan": 56.8,
+            "contributionWan": -33.59,
+            "netProfitWan": 1533.58
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 5,
+            "served": 31557,
+            "revenueWan": 56.8,
+            "contributionWan": -33.59,
+            "netProfitWan": 1533.62
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 5,
+            "served": 31557,
+            "revenueWan": 56.8,
+            "contributionWan": -33.59,
+            "netProfitWan": 1533.61
+          }
+        ]
+      }
+    ],
+    "summary": [
+      {
+        "teamId": "T1",
+        "positiveQuarters": 20,
+        "contributionWan": 320.86,
+        "revenueWan": 720.32,
+        "served": 327392,
+        "netProfitWan": 20605.34
+      },
+      {
+        "teamId": "T2",
+        "positiveQuarters": 0,
+        "contributionWan": -1082.97,
+        "revenueWan": 1067.41,
+        "served": 593002,
+        "netProfitWan": 19351.6
+      },
+      {
+        "teamId": "T3",
+        "positiveQuarters": 0,
+        "contributionWan": -1082.98,
+        "revenueWan": 1067.4,
+        "served": 592996,
+        "netProfitWan": 19351.38
+      },
+      {
+        "teamId": "T4",
+        "positiveQuarters": 0,
+        "contributionWan": -1083.01,
+        "revenueWan": 1067.37,
+        "served": 593001,
+        "netProfitWan": 19351.44
+      },
+      {
+        "teamId": "T5",
+        "positiveQuarters": 0,
+        "contributionWan": -1082.99,
+        "revenueWan": 1067.39,
+        "served": 592994,
+        "netProfitWan": 19351.31
+      },
+      {
+        "teamId": "T6",
+        "positiveQuarters": 0,
+        "contributionWan": -1083.01,
+        "revenueWan": 1067.37,
+        "served": 592996,
+        "netProfitWan": 19351.3
+      },
+      {
+        "teamId": "T7",
+        "positiveQuarters": 0,
+        "contributionWan": -1083.02,
+        "revenueWan": 1067.36,
+        "served": 592989,
+        "netProfitWan": 19351.06
+      },
+      {
+        "teamId": "T8",
+        "positiveQuarters": 0,
+        "contributionWan": -1083.04,
+        "revenueWan": 1067.34,
+        "served": 592987,
+        "netProfitWan": 19350.92
+      }
+    ]
+  },
+  {
+    "mode": "all-local",
+    "parameterHash": "51b4d9fa9fc00efdda0e5a7a3bceeb79a9e983d9daba5420d975734de249afd4",
+    "events": {
+      "5": {
+        "demand": 0.7
+      },
+      "9": {
+        "demand": 0.7,
+        "diesel": 1.2
+      },
+      "13": {
+        "demand": 0.85
+      },
+      "17": {
+        "diesel": 1.2
+      }
+    },
+    "records": [
+      {
+        "period": 1,
+        "gross": 900000,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 2,
+            "served": 5907,
+            "revenueWan": 13,
+            "contributionWan": -15.47,
+            "netProfitWan": 129.5
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 2,
+            "served": 5907,
+            "revenueWan": 13,
+            "contributionWan": -15.47,
+            "netProfitWan": 129.49
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 2,
+            "served": 5907,
+            "revenueWan": 13,
+            "contributionWan": -15.47,
+            "netProfitWan": 129.49
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 2,
+            "served": 5907,
+            "revenueWan": 13,
+            "contributionWan": -15.47,
+            "netProfitWan": 129.47
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 2,
+            "served": 5907,
+            "revenueWan": 13,
+            "contributionWan": -15.47,
+            "netProfitWan": 129.47
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 2,
+            "served": 5907,
+            "revenueWan": 13,
+            "contributionWan": -15.47,
+            "netProfitWan": 129.46
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 2,
+            "served": 5907,
+            "revenueWan": 13,
+            "contributionWan": -15.47,
+            "netProfitWan": 129.45
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 2,
+            "served": 5906,
+            "revenueWan": 12.99,
+            "contributionWan": -15.48,
+            "netProfitWan": 129.44
+          }
+        ]
+      },
+      {
+        "period": 2,
+        "gross": 900000,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 2,
+            "served": 5907,
+            "revenueWan": 13,
+            "contributionWan": -15.47,
+            "netProfitWan": 129.5
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 2,
+            "served": 5907,
+            "revenueWan": 13,
+            "contributionWan": -15.47,
+            "netProfitWan": 129.49
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 2,
+            "served": 5907,
+            "revenueWan": 13,
+            "contributionWan": -15.47,
+            "netProfitWan": 129.49
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 2,
+            "served": 5907,
+            "revenueWan": 13,
+            "contributionWan": -15.47,
+            "netProfitWan": 129.47
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 2,
+            "served": 5907,
+            "revenueWan": 13,
+            "contributionWan": -15.47,
+            "netProfitWan": 129.47
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 2,
+            "served": 5907,
+            "revenueWan": 13,
+            "contributionWan": -15.47,
+            "netProfitWan": 129.46
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 2,
+            "served": 5907,
+            "revenueWan": 13,
+            "contributionWan": -15.47,
+            "netProfitWan": 129.45
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 2,
+            "served": 5906,
+            "revenueWan": 12.99,
+            "contributionWan": -15.48,
+            "netProfitWan": 129.44
+          }
+        ]
+      },
+      {
+        "period": 3,
+        "gross": 1100000,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 2,
+            "served": 7287,
+            "revenueWan": 16.03,
+            "contributionWan": -12.44,
+            "netProfitWan": 171.54
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 2,
+            "served": 7287,
+            "revenueWan": 16.03,
+            "contributionWan": -12.44,
+            "netProfitWan": 171.52
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 2,
+            "served": 7287,
+            "revenueWan": 16.03,
+            "contributionWan": -12.44,
+            "netProfitWan": 171.52
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 2,
+            "served": 7287,
+            "revenueWan": 16.03,
+            "contributionWan": -12.44,
+            "netProfitWan": 171.51
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 2,
+            "served": 7286,
+            "revenueWan": 16.03,
+            "contributionWan": -12.44,
+            "netProfitWan": 171.51
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 2,
+            "served": 7286,
+            "revenueWan": 16.03,
+            "contributionWan": -12.44,
+            "netProfitWan": 171.5
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 2,
+            "served": 7286,
+            "revenueWan": 16.03,
+            "contributionWan": -12.44,
+            "netProfitWan": 171.5
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 2,
+            "served": 7286,
+            "revenueWan": 16.03,
+            "contributionWan": -12.44,
+            "netProfitWan": 171.49
+          }
+        ]
+      },
+      {
+        "period": 4,
+        "gross": 1100000,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 2,
+            "served": 7270,
+            "revenueWan": 15.99,
+            "contributionWan": -12.48,
+            "netProfitWan": 172.28
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 2,
+            "served": 7270,
+            "revenueWan": 15.99,
+            "contributionWan": -12.48,
+            "netProfitWan": 172.27
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 2,
+            "served": 7270,
+            "revenueWan": 15.99,
+            "contributionWan": -12.48,
+            "netProfitWan": 172.27
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 2,
+            "served": 7270,
+            "revenueWan": 15.99,
+            "contributionWan": -12.48,
+            "netProfitWan": 172.26
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 2,
+            "served": 7270,
+            "revenueWan": 15.99,
+            "contributionWan": -12.48,
+            "netProfitWan": 172.26
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 2,
+            "served": 7270,
+            "revenueWan": 15.99,
+            "contributionWan": -12.48,
+            "netProfitWan": 172.24
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 2,
+            "served": 7270,
+            "revenueWan": 15.99,
+            "contributionWan": -12.48,
+            "netProfitWan": 172.24
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 2,
+            "served": 7270,
+            "revenueWan": 15.99,
+            "contributionWan": -12.48,
+            "netProfitWan": 172.24
+          }
+        ]
+      },
+      {
+        "period": 5,
+        "gross": 661500,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 2,
+            "served": 4316,
+            "revenueWan": 9.5,
+            "contributionWan": -18.97,
+            "netProfitWan": 737.32
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 2,
+            "served": 4316,
+            "revenueWan": 9.5,
+            "contributionWan": -18.97,
+            "netProfitWan": 737.32
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 2,
+            "served": 4316,
+            "revenueWan": 9.5,
+            "contributionWan": -18.97,
+            "netProfitWan": 737.29
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 2,
+            "served": 4316,
+            "revenueWan": 9.5,
+            "contributionWan": -18.97,
+            "netProfitWan": 737.31
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 2,
+            "served": 4314,
+            "revenueWan": 9.49,
+            "contributionWan": -18.98,
+            "netProfitWan": 737.31
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 2,
+            "served": 4314,
+            "revenueWan": 9.49,
+            "contributionWan": -18.98,
+            "netProfitWan": 737.31
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 2,
+            "served": 4314,
+            "revenueWan": 9.49,
+            "contributionWan": -18.98,
+            "netProfitWan": 737.31
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 2,
+            "served": 4314,
+            "revenueWan": 9.49,
+            "contributionWan": -18.98,
+            "netProfitWan": 737.29
+          }
+        ]
+      },
+      {
+        "period": 6,
+        "gross": 945000,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 2,
+            "served": 6209,
+            "revenueWan": 13.66,
+            "contributionWan": -14.81,
+            "netProfitWan": 948.7
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 2,
+            "served": 6209,
+            "revenueWan": 13.66,
+            "contributionWan": -14.81,
+            "netProfitWan": 948.7
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 2,
+            "served": 6207,
+            "revenueWan": 13.66,
+            "contributionWan": -14.81,
+            "netProfitWan": 948.68
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 2,
+            "served": 6207,
+            "revenueWan": 13.66,
+            "contributionWan": -14.81,
+            "netProfitWan": 948.67
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 2,
+            "served": 6207,
+            "revenueWan": 13.66,
+            "contributionWan": -14.81,
+            "netProfitWan": 948.68
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 2,
+            "served": 6207,
+            "revenueWan": 13.66,
+            "contributionWan": -14.81,
+            "netProfitWan": 948.67
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 2,
+            "served": 6207,
+            "revenueWan": 13.66,
+            "contributionWan": -14.81,
+            "netProfitWan": 948.65
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 2,
+            "served": 6207,
+            "revenueWan": 13.66,
+            "contributionWan": -14.81,
+            "netProfitWan": 948.67
+          }
+        ]
+      },
+      {
+        "period": 7,
+        "gross": 1155000,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 2,
+            "served": 7505,
+            "revenueWan": 16.51,
+            "contributionWan": -11.96,
+            "netProfitWan": 1026.58
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 2,
+            "served": 7505,
+            "revenueWan": 16.51,
+            "contributionWan": -11.96,
+            "netProfitWan": 1026.55
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 2,
+            "served": 7506,
+            "revenueWan": 16.51,
+            "contributionWan": -11.96,
+            "netProfitWan": 1026.54
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 2,
+            "served": 7505,
+            "revenueWan": 16.51,
+            "contributionWan": -11.96,
+            "netProfitWan": 1026.55
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 2,
+            "served": 7505,
+            "revenueWan": 16.51,
+            "contributionWan": -11.96,
+            "netProfitWan": 1026.53
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 2,
+            "served": 7505,
+            "revenueWan": 16.51,
+            "contributionWan": -11.96,
+            "netProfitWan": 1026.57
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 2,
+            "served": 7505,
+            "revenueWan": 16.51,
+            "contributionWan": -11.96,
+            "netProfitWan": 1026.58
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 2,
+            "served": 7505,
+            "revenueWan": 16.51,
+            "contributionWan": -11.96,
+            "netProfitWan": 1026.55
+          }
+        ]
+      },
+      {
+        "period": 8,
+        "gross": 1155000,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 2,
+            "served": 7519,
+            "revenueWan": 16.54,
+            "contributionWan": -11.93,
+            "netProfitWan": 1026.16
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 2,
+            "served": 7519,
+            "revenueWan": 16.54,
+            "contributionWan": -11.93,
+            "netProfitWan": 1026.19
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 2,
+            "served": 7519,
+            "revenueWan": 16.54,
+            "contributionWan": -11.93,
+            "netProfitWan": 1026.19
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 2,
+            "served": 7519,
+            "revenueWan": 16.54,
+            "contributionWan": -11.93,
+            "netProfitWan": 1026.18
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 2,
+            "served": 7519,
+            "revenueWan": 16.54,
+            "contributionWan": -11.93,
+            "netProfitWan": 1026.19
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 2,
+            "served": 7519,
+            "revenueWan": 16.54,
+            "contributionWan": -11.93,
+            "netProfitWan": 1026.16
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 2,
+            "served": 7519,
+            "revenueWan": 16.54,
+            "contributionWan": -11.93,
+            "netProfitWan": 1026.15
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 2,
+            "served": 7519,
+            "revenueWan": 16.54,
+            "contributionWan": -11.93,
+            "netProfitWan": 1026.17
+          }
+        ]
+      },
+      {
+        "period": 9,
+        "gross": 694575,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 1,
+            "served": 5437,
+            "revenueWan": 11.96,
+            "contributionWan": -2.74,
+            "netProfitWan": 1003.85
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 1,
+            "served": 5437,
+            "revenueWan": 11.96,
+            "contributionWan": -2.74,
+            "netProfitWan": 1003.77
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 1,
+            "served": 5437,
+            "revenueWan": 11.96,
+            "contributionWan": -2.74,
+            "netProfitWan": 1003.75
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 1,
+            "served": 5437,
+            "revenueWan": 11.96,
+            "contributionWan": -2.74,
+            "netProfitWan": 1003.78
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 1,
+            "served": 5437,
+            "revenueWan": 11.96,
+            "contributionWan": -2.74,
+            "netProfitWan": 1003.76
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 1,
+            "served": 5436,
+            "revenueWan": 11.96,
+            "contributionWan": -2.74,
+            "netProfitWan": 1003.76
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 1,
+            "served": 5436,
+            "revenueWan": 11.96,
+            "contributionWan": -2.74,
+            "netProfitWan": 1003.73
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 1,
+            "served": 5436,
+            "revenueWan": 11.96,
+            "contributionWan": -2.74,
+            "netProfitWan": 1003.68
+          }
+        ]
+      },
+      {
+        "period": 10,
+        "gross": 992250,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 1,
+            "served": 7767,
+            "revenueWan": 17.09,
+            "contributionWan": 2.86,
+            "netProfitWan": 1247.17
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 1,
+            "served": 7767,
+            "revenueWan": 17.09,
+            "contributionWan": 2.86,
+            "netProfitWan": 1247.18
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 1,
+            "served": 7766,
+            "revenueWan": 17.09,
+            "contributionWan": 2.86,
+            "netProfitWan": 1247.12
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 1,
+            "served": 7766,
+            "revenueWan": 17.09,
+            "contributionWan": 2.86,
+            "netProfitWan": 1247.06
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 1,
+            "served": 7766,
+            "revenueWan": 17.09,
+            "contributionWan": 2.86,
+            "netProfitWan": 1247.11
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 1,
+            "served": 7767,
+            "revenueWan": 17.09,
+            "contributionWan": 2.86,
+            "netProfitWan": 1247.03
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 1,
+            "served": 7767,
+            "revenueWan": 17.09,
+            "contributionWan": 2.86,
+            "netProfitWan": 1247.02
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 1,
+            "served": 7767,
+            "revenueWan": 17.09,
+            "contributionWan": 2.86,
+            "netProfitWan": 1247.04
+          }
+        ]
+      },
+      {
+        "period": 11,
+        "gross": 1212750,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 1,
+            "served": 9493,
+            "revenueWan": 20.88,
+            "contributionWan": 6.65,
+            "netProfitWan": 1545.25
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 1,
+            "served": 9493,
+            "revenueWan": 20.88,
+            "contributionWan": 6.65,
+            "netProfitWan": 1545.19
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 1,
+            "served": 9494,
+            "revenueWan": 20.89,
+            "contributionWan": 6.66,
+            "netProfitWan": 1545.18
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 1,
+            "served": 9493,
+            "revenueWan": 20.88,
+            "contributionWan": 6.65,
+            "netProfitWan": 1545.22
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 1,
+            "served": 9493,
+            "revenueWan": 20.88,
+            "contributionWan": 6.65,
+            "netProfitWan": 1545.19
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 1,
+            "served": 9493,
+            "revenueWan": 20.88,
+            "contributionWan": 6.65,
+            "netProfitWan": 1545.31
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 1,
+            "served": 9491,
+            "revenueWan": 20.88,
+            "contributionWan": 6.65,
+            "netProfitWan": 1545.19
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 1,
+            "served": 9491,
+            "revenueWan": 20.88,
+            "contributionWan": 6.65,
+            "netProfitWan": 1545.17
+          }
+        ]
+      },
+      {
+        "period": 12,
+        "gross": 1212750,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 1,
+            "served": 9493,
+            "revenueWan": 20.88,
+            "contributionWan": 6.65,
+            "netProfitWan": 1544.83
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 1,
+            "served": 9493,
+            "revenueWan": 20.88,
+            "contributionWan": 6.65,
+            "netProfitWan": 1544.78
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 1,
+            "served": 9491,
+            "revenueWan": 20.88,
+            "contributionWan": 6.65,
+            "netProfitWan": 1544.8
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 1,
+            "served": 9493,
+            "revenueWan": 20.88,
+            "contributionWan": 6.65,
+            "netProfitWan": 1544.79
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 1,
+            "served": 9491,
+            "revenueWan": 20.88,
+            "contributionWan": 6.65,
+            "netProfitWan": 1544.76
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 1,
+            "served": 9493,
+            "revenueWan": 20.88,
+            "contributionWan": 6.65,
+            "netProfitWan": 1544.74
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 1,
+            "served": 9494,
+            "revenueWan": 20.89,
+            "contributionWan": 6.66,
+            "netProfitWan": 1544.74
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 1,
+            "served": 9493,
+            "revenueWan": 20.88,
+            "contributionWan": 6.65,
+            "netProfitWan": 1544.75
+          }
+        ]
+      },
+      {
+        "period": 13,
+        "gross": 885583,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 1,
+            "served": 6933,
+            "revenueWan": 15.25,
+            "contributionWan": 1.02,
+            "netProfitWan": 1176.8
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 1,
+            "served": 6933,
+            "revenueWan": 15.25,
+            "contributionWan": 1.02,
+            "netProfitWan": 1176.85
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 1,
+            "served": 6933,
+            "revenueWan": 15.25,
+            "contributionWan": 1.02,
+            "netProfitWan": 1176.79
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 1,
+            "served": 6931,
+            "revenueWan": 15.25,
+            "contributionWan": 1.02,
+            "netProfitWan": 1176.84
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 1,
+            "served": 6933,
+            "revenueWan": 15.25,
+            "contributionWan": 1.02,
+            "netProfitWan": 1176.85
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 1,
+            "served": 6931,
+            "revenueWan": 15.25,
+            "contributionWan": 1.02,
+            "netProfitWan": 1176.91
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 1,
+            "served": 6930,
+            "revenueWan": 15.25,
+            "contributionWan": 1.02,
+            "netProfitWan": 1176.84
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 1,
+            "served": 6930,
+            "revenueWan": 15.25,
+            "contributionWan": 1.02,
+            "netProfitWan": 1176.82
+          }
+        ]
+      },
+      {
+        "period": 14,
+        "gross": 1041862,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 1,
+            "served": 8154,
+            "revenueWan": 17.94,
+            "contributionWan": 3.71,
+            "netProfitWan": 1288.28
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 1,
+            "served": 8154,
+            "revenueWan": 17.94,
+            "contributionWan": 3.71,
+            "netProfitWan": 1288.29
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 1,
+            "served": 8154,
+            "revenueWan": 17.94,
+            "contributionWan": 3.71,
+            "netProfitWan": 1288.32
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 1,
+            "served": 8156,
+            "revenueWan": 17.94,
+            "contributionWan": 3.71,
+            "netProfitWan": 1288.3
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 1,
+            "served": 8153,
+            "revenueWan": 17.94,
+            "contributionWan": 3.71,
+            "netProfitWan": 1288.27
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 1,
+            "served": 8156,
+            "revenueWan": 17.94,
+            "contributionWan": 3.71,
+            "netProfitWan": 1288.2
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 1,
+            "served": 8157,
+            "revenueWan": 17.95,
+            "contributionWan": 3.72,
+            "netProfitWan": 1288.23
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 1,
+            "served": 8156,
+            "revenueWan": 17.94,
+            "contributionWan": 3.71,
+            "netProfitWan": 1288.24
+          }
+        ]
+      },
+      {
+        "period": 15,
+        "gross": 1273387,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 1,
+            "served": 9968,
+            "revenueWan": 21.93,
+            "contributionWan": 7.7,
+            "netProfitWan": 1588.67
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 1,
+            "served": 9967,
+            "revenueWan": 21.93,
+            "contributionWan": 7.7,
+            "netProfitWan": 1588.78
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 1,
+            "served": 9967,
+            "revenueWan": 21.93,
+            "contributionWan": 7.7,
+            "netProfitWan": 1588.63
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 1,
+            "served": 9967,
+            "revenueWan": 21.93,
+            "contributionWan": 7.7,
+            "netProfitWan": 1588.72
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 1,
+            "served": 9969,
+            "revenueWan": 21.93,
+            "contributionWan": 7.7,
+            "netProfitWan": 1588.78
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 1,
+            "served": 9967,
+            "revenueWan": 21.93,
+            "contributionWan": 7.7,
+            "netProfitWan": 1588.81
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 1,
+            "served": 9966,
+            "revenueWan": 21.93,
+            "contributionWan": 7.7,
+            "netProfitWan": 1588.77
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 1,
+            "served": 9967,
+            "revenueWan": 21.93,
+            "contributionWan": 7.7,
+            "netProfitWan": 1588.75
+          }
+        ]
+      },
+      {
+        "period": 16,
+        "gross": 1273387,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 1,
+            "served": 9967,
+            "revenueWan": 21.93,
+            "contributionWan": 7.7,
+            "netProfitWan": 1588.39
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 1,
+            "served": 9967,
+            "revenueWan": 21.93,
+            "contributionWan": 7.7,
+            "netProfitWan": 1588.36
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 1,
+            "served": 9967,
+            "revenueWan": 21.93,
+            "contributionWan": 7.7,
+            "netProfitWan": 1588.42
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 1,
+            "served": 9968,
+            "revenueWan": 21.93,
+            "contributionWan": 7.7,
+            "netProfitWan": 1588.36
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 1,
+            "served": 9966,
+            "revenueWan": 21.93,
+            "contributionWan": 7.7,
+            "netProfitWan": 1588.27
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 1,
+            "served": 9967,
+            "revenueWan": 21.93,
+            "contributionWan": 7.7,
+            "netProfitWan": 1588.24
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 1,
+            "served": 9969,
+            "revenueWan": 21.93,
+            "contributionWan": 7.7,
+            "netProfitWan": 1588.36
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 1,
+            "served": 9967,
+            "revenueWan": 21.93,
+            "contributionWan": 7.7,
+            "netProfitWan": 1588.33
+          }
+        ]
+      },
+      {
+        "period": 17,
+        "gross": 1093955,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 1,
+            "served": 8563,
+            "revenueWan": 18.84,
+            "contributionWan": 4.14,
+            "netProfitWan": 1303.34
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 1,
+            "served": 8563,
+            "revenueWan": 18.84,
+            "contributionWan": 4.14,
+            "netProfitWan": 1303.34
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 1,
+            "served": 8563,
+            "revenueWan": 18.84,
+            "contributionWan": 4.14,
+            "netProfitWan": 1303.28
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 1,
+            "served": 8562,
+            "revenueWan": 18.84,
+            "contributionWan": 4.14,
+            "netProfitWan": 1303.33
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 1,
+            "served": 8564,
+            "revenueWan": 18.84,
+            "contributionWan": 4.14,
+            "netProfitWan": 1303.39
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 1,
+            "served": 8563,
+            "revenueWan": 18.84,
+            "contributionWan": 4.14,
+            "netProfitWan": 1303.36
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 1,
+            "served": 8561,
+            "revenueWan": 18.83,
+            "contributionWan": 4.13,
+            "netProfitWan": 1303.32
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 1,
+            "served": 8563,
+            "revenueWan": 18.84,
+            "contributionWan": 4.14,
+            "netProfitWan": 1303.31
+          }
+        ]
+      },
+      {
+        "period": 18,
+        "gross": 1093955,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 1,
+            "served": 8563,
+            "revenueWan": 18.84,
+            "contributionWan": 4.61,
+            "netProfitWan": 1329.24
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 1,
+            "served": 8563,
+            "revenueWan": 18.84,
+            "contributionWan": 4.61,
+            "netProfitWan": 1329.21
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 1,
+            "served": 8563,
+            "revenueWan": 18.84,
+            "contributionWan": 4.61,
+            "netProfitWan": 1329.31
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 1,
+            "served": 8563,
+            "revenueWan": 18.84,
+            "contributionWan": 4.61,
+            "netProfitWan": 1329.23
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 1,
+            "served": 8561,
+            "revenueWan": 18.83,
+            "contributionWan": 4.6,
+            "netProfitWan": 1329.22
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 1,
+            "served": 8563,
+            "revenueWan": 18.84,
+            "contributionWan": 4.61,
+            "netProfitWan": 1329.23
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 1,
+            "served": 8564,
+            "revenueWan": 18.84,
+            "contributionWan": 4.61,
+            "netProfitWan": 1329.22
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 1,
+            "served": 8562,
+            "revenueWan": 18.84,
+            "contributionWan": 4.61,
+            "netProfitWan": 1329.22
+          }
+        ]
+      },
+      {
+        "period": 19,
+        "gross": 1337056,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 1,
+            "served": 10466,
+            "revenueWan": 23.03,
+            "contributionWan": 8.8,
+            "netProfitWan": 1634.18
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 1,
+            "served": 10466,
+            "revenueWan": 23.03,
+            "contributionWan": 8.8,
+            "netProfitWan": 1634.21
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 1,
+            "served": 10466,
+            "revenueWan": 23.03,
+            "contributionWan": 8.8,
+            "netProfitWan": 1634.14
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 1,
+            "served": 10464,
+            "revenueWan": 23.02,
+            "contributionWan": 8.79,
+            "netProfitWan": 1634.19
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 1,
+            "served": 10467,
+            "revenueWan": 23.03,
+            "contributionWan": 8.8,
+            "netProfitWan": 1634.21
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 1,
+            "served": 10465,
+            "revenueWan": 23.02,
+            "contributionWan": 8.79,
+            "netProfitWan": 1634.2
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 1,
+            "served": 10464,
+            "revenueWan": 23.02,
+            "contributionWan": 8.79,
+            "netProfitWan": 1634.16
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 1,
+            "served": 10467,
+            "revenueWan": 23.03,
+            "contributionWan": 8.8,
+            "netProfitWan": 1634.16
+          }
+        ]
+      },
+      {
+        "period": 20,
+        "gross": 1337056,
+        "teams": [
+          {
+            "teamId": "T1",
+            "vehicles": 1,
+            "served": 10466,
+            "revenueWan": 23.03,
+            "contributionWan": 8.8,
+            "netProfitWan": 1634.46
+          },
+          {
+            "teamId": "T2",
+            "vehicles": 1,
+            "served": 10466,
+            "revenueWan": 23.03,
+            "contributionWan": 8.8,
+            "netProfitWan": 1634.42
+          },
+          {
+            "teamId": "T3",
+            "vehicles": 1,
+            "served": 10465,
+            "revenueWan": 23.02,
+            "contributionWan": 8.79,
+            "netProfitWan": 1634.51
+          },
+          {
+            "teamId": "T4",
+            "vehicles": 1,
+            "served": 10467,
+            "revenueWan": 23.03,
+            "contributionWan": 8.8,
+            "netProfitWan": 1634.44
+          },
+          {
+            "teamId": "T5",
+            "vehicles": 1,
+            "served": 10464,
+            "revenueWan": 23.02,
+            "contributionWan": 8.79,
+            "netProfitWan": 1634.46
+          },
+          {
+            "teamId": "T6",
+            "vehicles": 1,
+            "served": 10466,
+            "revenueWan": 23.03,
+            "contributionWan": 8.8,
+            "netProfitWan": 1634.44
+          },
+          {
+            "teamId": "T7",
+            "vehicles": 1,
+            "served": 10467,
+            "revenueWan": 23.03,
+            "contributionWan": 8.8,
+            "netProfitWan": 1634.48
+          },
+          {
+            "teamId": "T8",
+            "vehicles": 1,
+            "served": 10464,
+            "revenueWan": 23.02,
+            "contributionWan": 8.79,
+            "netProfitWan": 1634.47
+          }
+        ]
+      }
+    ],
+    "summary": [
+      {
+        "teamId": "T1",
+        "positiveQuarters": 11,
+        "contributionWan": -53.63,
+        "revenueWan": 345.83,
+        "served": 157190,
+        "netProfitWan": 21226.04
+      },
+      {
+        "teamId": "T2",
+        "positiveQuarters": 11,
+        "contributionWan": -53.63,
+        "revenueWan": 345.83,
+        "served": 157189,
+        "netProfitWan": 21225.91
+      },
+      {
+        "teamId": "T3",
+        "positiveQuarters": 11,
+        "contributionWan": -53.63,
+        "revenueWan": 345.83,
+        "served": 157185,
+        "netProfitWan": 21225.72
+      },
+      {
+        "teamId": "T4",
+        "positiveQuarters": 11,
+        "contributionWan": -53.64,
+        "revenueWan": 345.82,
+        "served": 157185,
+        "netProfitWan": 21225.68
+      },
+      {
+        "teamId": "T5",
+        "positiveQuarters": 11,
+        "contributionWan": -53.66,
+        "revenueWan": 345.8,
+        "served": 157179,
+        "netProfitWan": 21225.69
+      },
+      {
+        "teamId": "T6",
+        "positiveQuarters": 11,
+        "contributionWan": -53.65,
+        "revenueWan": 345.81,
+        "served": 157182,
+        "netProfitWan": 21225.6
+      },
+      {
+        "teamId": "T7",
+        "positiveQuarters": 11,
+        "contributionWan": -53.64,
+        "revenueWan": 345.82,
+        "served": 157181,
+        "netProfitWan": 21225.39
+      },
+      {
+        "teamId": "T8",
+        "positiveQuarters": 11,
+        "contributionWan": -53.67,
+        "revenueWan": 345.79,
+        "served": 157176,
+        "netProfitWan": 21225.23
+      }
+    ]
+  }
+]

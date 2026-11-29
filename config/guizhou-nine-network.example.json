@@ -1,0 +1,88 @@
+{
+  "pools": {
+    "short_trip_shared": [
+      {
+        "id": "GY-AS",
+        "origin": "贵阳",
+        "destination": "安顺",
+        "distanceKm": 90,
+        "region": "贵阳都市圈",
+        "customer": "城市及商务出行",
+        "share": 0.25
+      },
+      {
+        "id": "GY-QN",
+        "origin": "贵阳",
+        "destination": "都匀",
+        "distanceKm": 110,
+        "region": "贵阳都市圈",
+        "customer": "城市及商务出行",
+        "share": 0.2
+      },
+      {
+        "id": "ZY-TR",
+        "origin": "遵义",
+        "destination": "铜仁",
+        "distanceKm": 240,
+        "region": "其他市州及县域",
+        "customer": "区域及城乡出行",
+        "share": 0.25
+      },
+      {
+        "id": "AS-LPS",
+        "origin": "安顺",
+        "destination": "六盘水",
+        "distanceKm": 150,
+        "region": "其他市州及县域",
+        "customer": "区域及城乡出行",
+        "share": 0.25
+      },
+      {
+        "id": "GY-ZY",
+        "origin": "贵阳",
+        "destination": "遵义",
+        "distanceKm": 150,
+        "region": "贵阳都市圈",
+        "customer": "城市及商务出行",
+        "share": 0.2
+      },
+      {
+        "id": "GY-BJ",
+        "origin": "贵阳",
+        "destination": "毕节",
+        "distanceKm": 180,
+        "region": "贵阳都市圈",
+        "customer": "城市及商务出行",
+        "share": 0.2
+      },
+      {
+        "id": "GY-QXN",
+        "origin": "贵阳",
+        "destination": "兴义",
+        "distanceKm": 300,
+        "region": "贵阳都市圈",
+        "customer": "城市及商务出行",
+        "share": 0.15
+      },
+      {
+        "id": "QN-QDN",
+        "origin": "都匀",
+        "destination": "凯里",
+        "distanceKm": 120,
+        "region": "其他市州及县域",
+        "customer": "区域及城乡出行",
+        "share": 0.25
+      },
+      {
+        "id": "QDN-TR",
+        "origin": "凯里",
+        "destination": "铜仁",
+        "distanceKm": 180,
+        "region": "其他市州及县域",
+        "customer": "区域及城乡出行",
+        "share": 0.25
+      }
+    ]
+  },
+  "vehicleRouting": "dedicated-quarter"
+}

@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: quarter transaction uses modeled energy subledger exactly once in three statements
+ok 1 - quarter transaction uses modeled energy subledger exactly once in three statements
+  ---
+  duration_ms: 71.963875
+  type: 'test'
+  ...
+# Subtest: energy subledger rejects duplicate assignment and missing vehicle mapping
+ok 2 - energy subledger rejects duplicate assignment and missing vehicle mapping
+  ---
+  duration_ms: 18.559209
+  type: 'test'
+  ...
+# Subtest: failed quarter leaves opening state and transaction ledger unchanged
+ok 3 - failed quarter leaves opening state and transaction ledger unchanged
+  ---
+  duration_ms: 15.875768
+  type: 'test'
+  ...
+# Subtest: all propulsion and fastbus modeled vehicle costs reconcile to the actual quarter, without new postings
+ok 4 - all propulsion and fastbus modeled vehicle costs reconcile to the actual quarter, without new postings
+  ---
+  duration_ms: 71.205362
+  type: 'test'
+  ...
+# Subtest: unallocated vehicles retain idle maintenance, insurance and depreciation; no fake operating mileage
+ok 5 - unallocated vehicles retain idle maintenance, insurance and depreciation; no fake operating mileage
+  ---
+  duration_ms: 13.176392
+  type: 'test'
+  ...
+# Subtest: PT20 quarterly allocation rejects duplicate vehicle IDs and nonledger depreciation
+ok 6 - PT20 quarterly allocation rejects duplicate vehicle IDs and nonledger depreciation
+  ---
+  duration_ms: 0.616749
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 167.776345

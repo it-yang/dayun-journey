@@ -1,0 +1,558 @@
+{
+  "parameterHash": "dfe620b5f4326f5210ada43e17041c6f451fd630b4563ab2448a2e39b2471c85",
+  "scoringHash": "829bb6de9ba6a0750c6684b6d0aca209bf40687cdc0a15b2bd5f312001d870ed",
+  "teams": [
+    {
+      "seat": "T1",
+      "strategy": "balanced",
+      "score": 28.57,
+      "status": "active",
+      "profitWan": 19052.76,
+      "cashWan": 26313.46,
+      "businesses": {
+        "provincial_route": {
+          "revenueWan": 12860.16,
+          "contributionWan": 6621.28,
+          "servedUnits": 1071680
+        },
+        "intercity_express": {
+          "revenueWan": 2773.11,
+          "contributionWan": -79.71,
+          "servedUnits": 693281
+        },
+        "county_route": {
+          "revenueWan": 1490.09,
+          "contributionWan": -1715.24,
+          "servedUnits": 745046
+        },
+        "airport_shuttle": {
+          "revenueWan": 2313.47,
+          "contributionWan": 1373.41,
+          "servedUnits": 257053
+        },
+        "tourism_route": {
+          "revenueWan": 2528.24,
+          "contributionWan": 1708.04,
+          "servedUnits": 361181
+        },
+        "fastbus": {
+          "revenueWan": 988.76,
+          "contributionWan": -1135.21,
+          "servedUnits": 549295
+        },
+        "custom_mobility_brokerage": {
+          "revenueWan": 53.8,
+          "contributionWan": -79.66,
+          "servedUnits": 44852
+        },
+        "enterprise_commute": {
+          "revenueWan": 25000,
+          "contributionWan": 16520,
+          "servedUnits": 100000
+        },
+        "digital_mobility_platform": {
+          "revenueWan": 381.36,
+          "contributionWan": 136.03,
+          "servedUnits": 953428
+        },
+        "tourism_charter": {
+          "revenueWan": 1965.6,
+          "contributionWan": -903,
+          "servedUnits": 10920
+        },
+        "study_tourism": {
+          "revenueWan": 13914.24,
+          "contributionWan": 5647.6,
+          "servedUnits": 115952
+        }
+      },
+      "ticketRevenueWan": 22953.83,
+      "newBusinessRevenueWan": 41315,
+      "revenueWan": 64268.89,
+      "fastbusIncludedInNewBusiness": false
+    },
+    {
+      "seat": "T2",
+      "strategy": "cost-leadership",
+      "score": 0,
+      "status": "active",
+      "profitWan": 14800.73,
+      "cashWan": 22141.35,
+      "businesses": {
+        "provincial_route": {
+          "revenueWan": 12345.72,
+          "contributionWan": 6106.84,
+          "servedUnits": 1071680
+        },
+        "intercity_express": {
+          "revenueWan": 2263.34,
+          "contributionWan": -589.48,
+          "servedUnits": 589410
+        },
+        "county_route": {
+          "revenueWan": 1289.15,
+          "contributionWan": -1916.18,
+          "servedUnits": 671425
+        },
+        "airport_shuttle": {
+          "revenueWan": 1453.5,
+          "contributionWan": 513.44,
+          "servedUnits": 168230
+        },
+        "tourism_route": {
+          "revenueWan": 2218.02,
+          "contributionWan": 1397.82,
+          "servedUnits": 330060
+        },
+        "fastbus": {
+          "revenueWan": 810.51,
+          "contributionWan": -1313.46,
+          "servedUnits": 469046
+        },
+        "custom_mobility_brokerage": {
+          "revenueWan": 33.99,
+          "contributionWan": -94.84,
+          "servedUnits": 29488
+        },
+        "enterprise_commute": {
+          "revenueWan": 24000,
+          "contributionWan": 15520,
+          "servedUnits": 100000
+        },
+        "digital_mobility_platform": {
+          "revenueWan": 290.02,
+          "contributionWan": 64.47,
+          "servedUnits": 755293
+        },
+        "tourism_charter": {
+          "revenueWan": 1887,
+          "contributionWan": -981.6,
+          "servedUnits": 10920
+        },
+        "study_tourism": {
+          "revenueWan": 9748.45,
+          "contributionWan": 3674.91,
+          "servedUnits": 84622
+        }
+      },
+      "ticketRevenueWan": 20380.24,
+      "newBusinessRevenueWan": 35959.46,
+      "revenueWan": 56339.69,
+      "fastbusIncludedInNewBusiness": false
+    },
+    {
+      "seat": "T3",
+      "strategy": "service-differentiation",
+      "score": 100,
+      "status": "active",
+      "profitWan": 26995.65,
+      "cashWan": 34075.63,
+      "businesses": {
+        "provincial_route": {
+          "revenueWan": 13374.6,
+          "contributionWan": 7135.72,
+          "servedUnits": 1071680
+        },
+        "intercity_express": {
+          "revenueWan": 3687.97,
+          "contributionWan": 835.15,
+          "servedUnits": 886531
+        },
+        "county_route": {
+          "revenueWan": 1897.13,
+          "contributionWan": -1308.2,
+          "servedUnits": 912076
+        },
+        "airport_shuttle": {
+          "revenueWan": 4694.43,
+          "contributionWan": 3754.37,
+          "servedUnits": 501542
+        },
+        "tourism_route": {
+          "revenueWan": 2866.44,
+          "contributionWan": 2046.24,
+          "servedUnits": 393744
+        },
+        "fastbus": {
+          "revenueWan": 1304.09,
+          "contributionWan": -819.88,
+          "servedUnits": 696634
+        },
+        "custom_mobility_brokerage": {
+          "revenueWan": 108.32,
+          "contributionWan": -37.73,
+          "servedUnits": 86800
+        },
+        "enterprise_commute": {
+          "revenueWan": 26000,
+          "contributionWan": 17520,
+          "servedUnits": 100000
+        },
+        "digital_mobility_platform": {
+          "revenueWan": 497.96,
+          "contributionWan": 228.26,
+          "servedUnits": 1197022
+        },
+        "tourism_charter": {
+          "revenueWan": 2044.2,
+          "contributionWan": -824.4,
+          "servedUnits": 10920
+        },
+        "study_tourism": {
+          "revenueWan": 24697.05,
+          "contributionWan": 10694.54,
+          "servedUnits": 197893
+        }
+      },
+      "ticketRevenueWan": 27824.66,
+      "newBusinessRevenueWan": 53347.53,
+      "revenueWan": 81172.22,
+      "fastbusIncludedInNewBusiness": false
+    },
+    {
+      "seat": "T4",
+      "strategy": "scale-expansion",
+      "score": 40,
+      "status": "active",
+      "profitWan": 19636.35,
+      "cashWan": 26712.84,
+      "businesses": {
+        "provincial_route": {
+          "revenueWan": 12900.24,
+          "contributionWan": 6577.08,
+          "servedUnits": 1096960
+        },
+        "intercity_express": {
+          "revenueWan": 3122.15,
+          "contributionWan": 138.69,
+          "servedUnits": 796467
+        },
+        "county_route": {
+          "revenueWan": 1592.31,
+          "contributionWan": -1613.02,
+          "servedUnits": 812404
+        },
+        "airport_shuttle": {
+          "revenueWan": 2624.88,
+          "contributionWan": 1684.82,
+          "servedUnits": 297607
+        },
+        "tourism_route": {
+          "revenueWan": 2629.41,
+          "contributionWan": 1809.21,
+          "servedUnits": 383297
+        },
+        "fastbus": {
+          "revenueWan": 1059.19,
+          "contributionWan": -1031.18,
+          "servedUnits": 600451
+        },
+        "custom_mobility_brokerage": {
+          "revenueWan": 61,
+          "contributionWan": -74.58,
+          "servedUnits": 51874
+        },
+        "enterprise_commute": {
+          "revenueWan": 24500,
+          "contributionWan": 16020,
+          "servedUnits": 100000
+        },
+        "digital_mobility_platform": {
+          "revenueWan": 432.43,
+          "contributionWan": 172.11,
+          "servedUnits": 1103160
+        },
+        "tourism_charter": {
+          "revenueWan": 2063.88,
+          "contributionWan": -1000.08,
+          "servedUnits": 11700
+        },
+        "study_tourism": {
+          "revenueWan": 16154.26,
+          "contributionWan": 6388.64,
+          "servedUnits": 137366
+        }
+      },
+      "ticketRevenueWan": 23928.18,
+      "newBusinessRevenueWan": 43211.57,
+      "revenueWan": 67139.8,
+      "fastbusIncludedInNewBusiness": false
+    },
+    {
+      "seat": "T5",
+      "strategy": "innovation",
+      "score": 57.14,
+      "status": "active",
+      "profitWan": 20961.14,
+      "cashWan": 27950.42,
+      "businesses": {
+        "provincial_route": {
+          "revenueWan": 11592.96,
+          "contributionWan": 5930.95,
+          "servedUnits": 966080
+        },
+        "intercity_express": {
+          "revenueWan": 3208.49,
+          "contributionWan": 419.21,
+          "servedUnits": 802126
+        },
+        "county_route": {
+          "revenueWan": 1621.67,
+          "contributionWan": -1344.5,
+          "servedUnits": 810839
+        },
+        "airport_shuttle": {
+          "revenueWan": 3288.17,
+          "contributionWan": 2137.93,
+          "servedUnits": 365352
+        },
+        "tourism_route": {
+          "revenueWan": 2457,
+          "contributionWan": 1785.72,
+          "servedUnits": 351000
+        },
+        "fastbus": {
+          "revenueWan": 1258.73,
+          "contributionWan": -1338.26,
+          "servedUnits": 699292
+        },
+        "custom_mobility_brokerage": {
+          "revenueWan": 76.08,
+          "contributionWan": -62.93,
+          "servedUnits": 63404
+        },
+        "enterprise_commute": {
+          "revenueWan": 25000,
+          "contributionWan": 16520,
+          "servedUnits": 100000
+        },
+        "digital_mobility_platform": {
+          "revenueWan": 457.59,
+          "contributionWan": 193.18,
+          "servedUnits": 1143984
+        },
+        "tourism_charter": {
+          "revenueWan": 2480.4,
+          "contributionWan": -1078.36,
+          "servedUnits": 13780
+        },
+        "study_tourism": {
+          "revenueWan": 18848.04,
+          "contributionWan": 7703.35,
+          "servedUnits": 157067
+        }
+      },
+      "ticketRevenueWan": 23427.02,
+      "newBusinessRevenueWan": 46862.11,
+      "revenueWan": 70289.12,
+      "fastbusIncludedInNewBusiness": false
+    },
+    {
+      "seat": "T6",
+      "strategy": "focused",
+      "score": 71.43,
+      "status": "active",
+      "profitWan": 22408.22,
+      "cashWan": 29628.35,
+      "businesses": {
+        "provincial_route": {
+          "revenueWan": 17368.32,
+          "contributionWan": 8990.18,
+          "servedUnits": 1447360
+        },
+        "intercity_express": {
+          "revenueWan": 3051.56,
+          "contributionWan": 8.08,
+          "servedUnits": 762888
+        },
+        "county_route": {
+          "revenueWan": 1160.25,
+          "contributionWan": -919.02,
+          "servedUnits": 580122
+        },
+        "airport_shuttle": {
+          "revenueWan": 2410.43,
+          "contributionWan": 1225.75,
+          "servedUnits": 267825
+        },
+        "tourism_route": {
+          "revenueWan": 3279.27,
+          "contributionWan": 2149.82,
+          "servedUnits": 468466
+        },
+        "fastbus": {
+          "revenueWan": 735.85,
+          "contributionWan": -657.03,
+          "servedUnits": 408800
+        },
+        "custom_mobility_brokerage": {
+          "revenueWan": 56.08,
+          "contributionWan": -77.94,
+          "servedUnits": 46731
+        },
+        "enterprise_commute": {
+          "revenueWan": 25000,
+          "contributionWan": 16520,
+          "servedUnits": 100000
+        },
+        "digital_mobility_platform": {
+          "revenueWan": 397.35,
+          "contributionWan": 148,
+          "servedUnits": 993353
+        },
+        "tourism_charter": {
+          "revenueWan": 1345.5,
+          "contributionWan": -660.37,
+          "servedUnits": 7475
+        },
+        "study_tourism": {
+          "revenueWan": 14496.48,
+          "contributionWan": 5890.2,
+          "servedUnits": 120804
+        }
+      },
+      "ticketRevenueWan": 28005.68,
+      "newBusinessRevenueWan": 41295.41,
+      "revenueWan": 69301.03,
+      "fastbusIncludedInNewBusiness": false
+    },
+    {
+      "seat": "T7",
+      "strategy": "asset-light",
+      "score": 17.15,
+      "status": "active",
+      "profitWan": 17374.64,
+      "cashWan": 24700.12,
+      "businesses": {
+        "provincial_route": {
+          "revenueWan": 16320,
+          "contributionWan": 8429.23,
+          "servedUnits": 1360000
+        },
+        "intercity_express": {
+          "revenueWan": 1714.79,
+          "contributionWan": -613.17,
+          "servedUnits": 428696
+        },
+        "county_route": {
+          "revenueWan": 1036.11,
+          "contributionWan": -1540.71,
+          "servedUnits": 518058
+        },
+        "airport_shuttle": {
+          "revenueWan": 1257.21,
+          "contributionWan": 156.43,
+          "servedUnits": 139692
+        },
+        "tourism_route": {
+          "revenueWan": 2483.8,
+          "contributionWan": 1495.72,
+          "servedUnits": 354826
+        },
+        "fastbus": {
+          "revenueWan": 611.46,
+          "contributionWan": -1091.32,
+          "servedUnits": 339704
+        },
+        "custom_mobility_brokerage": {
+          "revenueWan": 29.41,
+          "contributionWan": -97.94,
+          "servedUnits": 24524
+        },
+        "enterprise_commute": {
+          "revenueWan": 25000,
+          "contributionWan": 16520,
+          "servedUnits": 100000
+        },
+        "digital_mobility_platform": {
+          "revenueWan": 239.15,
+          "contributionWan": 29.36,
+          "servedUnits": 597885
+        },
+        "tourism_charter": {
+          "revenueWan": 1743.3,
+          "contributionWan": -814.63,
+          "servedUnits": 9685
+        },
+        "study_tourism": {
+          "revenueWan": 8042.04,
+          "contributionWan": 3200.85,
+          "servedUnits": 67017
+        }
+      },
+      "ticketRevenueWan": 23423.37,
+      "newBusinessRevenueWan": 35053.9,
+      "revenueWan": 58477.27,
+      "fastbusIncludedInNewBusiness": false
+    },
+    {
+      "seat": "T8",
+      "strategy": "adaptive-ai",
+      "score": 85.71,
+      "status": "active",
+      "profitWan": 23397.89,
+      "cashWan": 30596.56,
+      "businesses": {
+        "provincial_route": {
+          "revenueWan": 18125.48,
+          "contributionWan": 9531.47,
+          "servedUnits": 1484720
+        },
+        "intercity_express": {
+          "revenueWan": 3182.14,
+          "contributionWan": 26.49,
+          "servedUnits": 784218
+        },
+        "county_route": {
+          "revenueWan": 1128.04,
+          "contributionWan": -944.56,
+          "servedUnits": 559051
+        },
+        "airport_shuttle": {
+          "revenueWan": 2511.34,
+          "contributionWan": 1284.35,
+          "servedUnits": 280926
+        },
+        "tourism_route": {
+          "revenueWan": 3445.14,
+          "contributionWan": 2247.32,
+          "servedUnits": 489998
+        },
+        "fastbus": {
+          "revenueWan": 708.1,
+          "contributionWan": -553.2,
+          "servedUnits": 389081
+        },
+        "custom_mobility_brokerage": {
+          "revenueWan": 58.62,
+          "contributionWan": -75.99,
+          "servedUnits": 48712
+        },
+        "enterprise_commute": {
+          "revenueWan": 25531.25,
+          "contributionWan": 17051.25,
+          "servedUnits": 100000
+        },
+        "digital_mobility_platform": {
+          "revenueWan": 400.1,
+          "contributionWan": 149.15,
+          "servedUnits": 1009612
+        },
+        "tourism_charter": {
+          "revenueWan": 1099.8,
+          "contributionWan": -564.19,
+          "servedUnits": 6110
+        },
+        "study_tourism": {
+          "revenueWan": 14603.06,
+          "contributionWan": 5853.63,
+          "servedUnits": 122849
+        }
+      },
+      "ticketRevenueWan": 29100.24,
+      "newBusinessRevenueWan": 41692.83,
+      "revenueWan": 70793.08,
+      "fastbusIncludedInNewBusiness": false
+    }
+  ]
+}

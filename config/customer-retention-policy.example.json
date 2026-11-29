@@ -1,0 +1,26 @@
+{
+  "retention": 0.8,
+  "strength": 1,
+  "commercial": {
+    "maxMarketingWan": 50,
+    "serviceCostWan": 80,
+    "marketingStrength": 0.8,
+    "halfSaturationWan": 20
+  },
+  "retentionFeedback": {
+    "strength": 0.5,
+    "rates": {
+      "provincial_route": 0.35,
+      "intercity_express": 0.45,
+      "county_route": 0.55,
+      "airport_shuttle": 0.3,
+      "tourism_route": 0.25,
+      "fastbus": 0.6,
+      "custom_mobility_brokerage": 0.35,
+      "enterprise_commute": 0.8,
+      "digital_mobility_platform": 0.5,
+      "tourism_charter": 0.3,
+      "study_tourism": 0.25
+    }
+  }
+}

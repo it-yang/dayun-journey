@@ -1,0 +1,216 @@
+TAP version 13
+# Subtest: 自动授权仅主持人明确确认、未全部提交、限定时效，不绕过审批
+ok 1 - 自动授权仅主持人明确确认、未全部提交、限定时效，不绕过审批
+  ---
+  duration_ms: 360.828349
+  type: 'test'
+  ...
+# Subtest: 过期、事件变更、撤权和暂停均阻止自动结算，手工确认仍可用
+ok 2 - 过期、事件变更、撤权和暂停均阻止自动结算，手工确认仍可用
+  ---
+  duration_ms: 169.244715
+  type: 'test'
+  ...
+# RC12_HTTP {"firstQuarter":"automatic","secondQuarter":"awaiting-manual","teams":8,"walRestarts":2}
+# RC12_SEASON {"years":5,"quarters":20,"autoSettlements":1,"fastbusRevenueWan":10616.64}
+# RC12_SEASON {"years":8,"quarters":32,"autoSettlements":1,"fastbusRevenueWan":18385.600000000002}
+# RC12_SEASON {"years":10,"quarters":40,"autoSettlements":1,"fastbusRevenueWan":24264.480000000007}
+# Subtest: 真实HTTP末组提交自动结算、两次WAL重启不重复、未授权下季保持人工
+ok 3 - 真实HTTP末组提交自动结算、两次WAL重启不重复、未授权下季保持人工
+  ---
+  duration_ms: 1496.289643
+  type: 'test'
+  ...
+# Subtest: 已全部提交但正式引擎拒绝结算时停在人工处理，不覆盖提交或账目
+ok 4 - 已全部提交但正式引擎拒绝结算时停在人工处理，不覆盖提交或账目
+  ---
+  duration_ms: 56.85225
+  type: 'test'
+  ...
+# Subtest: 三种赛制最后季度自动授权执行一次且结束后不能再授权
+ok 5 - 三种赛制最后季度自动授权执行一次且结束后不能再授权
+  ---
+  duration_ms: 10484.746927
+  type: 'test'
+  ...
+# Subtest: 联合教学发布与授权原子提交一版，权限、过期预览、重复发布拦截
+ok 6 - 联合教学发布与授权原子提交一版，权限、过期预览、重复发布拦截
+  ---
+  duration_ms: 100.078243
+  type: 'test'
+  ...
+# Subtest: 恢复已提交未结算状态需明确确认；正式结算一次、下季不自动授权
+ok 7 - 恢复已提交未结算状态需明确确认；正式结算一次、下季不自动授权
+  ---
+  duration_ms: 148.405182
+  type: 'test'
+  ...
+# Subtest: 过期、撤销与暂停拒绝恢复，不覆盖原有教学记录
+ok 8 - 过期、撤销与暂停拒绝恢复，不覆盖原有教学记录
+  ---
+  duration_ms: 83.574057
+  type: 'test'
+  ...
+# RC15_RECOVERY {"period":1,"teams":8,"recovered":1,"duplicate":0,"preSettlementWalEntries":82}
+# RC15_SEASON {"years":5,"quarters":20,"teams":8,"tasks":11,"autoSettlements":20}
+# RC15_SEASON {"years":8,"quarters":32,"teams":8,"tasks":11,"autoSettlements":32}
+# RC15_SEASON {"years":10,"quarters":40,"teams":8,"tasks":11,"autoSettlements":40}
+# Subtest: 真实HTTP联合发布与WAL中断点：恢复后确认结算、重启后不重放
+ok 9 - 真实HTTP联合发布与WAL中断点：恢复后确认结算、重启后不重放
+  ---
+  duration_ms: 1078.619467
+  type: 'test'
+  ...
+# Subtest: 三赛制联合教学发布与自动结算每季度执行一次，覆盖六大核心及11类业务
+ok 10 - 三赛制联合教学发布与自动结算每季度执行一次，覆盖六大核心及11类业务
+  ---
+  duration_ms: 11011.222493
+  type: 'test'
+  ...
+# Subtest: demand_shock 调用原事件契约并同步任务，不提前结算
+ok 11 - demand_shock 调用原事件契约并同步任务，不提前结算
+  ---
+  duration_ms: 6.05421
+  type: 'test'
+  ...
+# Subtest: energy_cost 调用原事件契约并同步任务，不提前结算
+ok 12 - energy_cost 调用原事件契约并同步任务，不提前结算
+  ---
+  duration_ms: 2.103888
+  type: 'test'
+  ...
+# Subtest: operating_cost 调用原事件契约并同步任务，不提前结算
+ok 13 - operating_cost 调用原事件契约并同步任务，不提前结算
+  ---
+  duration_ms: 1.048925
+  type: 'test'
+  ...
+# Subtest: 非主持人及任意倍率注入被拒绝
+ok 14 - 非主持人及任意倍率注入被拒绝
+  ---
+  duration_ms: 1.158819
+  type: 'test'
+  ...
+# Subtest: 旧版本、参数变化、跨房间、错误事件及重复确认拒绝
+ok 15 - 旧版本、参数变化、跨房间、错误事件及重复确认拒绝
+  ---
+  duration_ms: 1.733485
+  type: 'test'
+  ...
+# Subtest: 已有事件不覆盖，审批门禁由原治理接口决定，失败不留半成品
+ok 16 - 已有事件不覆盖，审批门禁由原治理接口决定，失败不留半成品
+  ---
+  duration_ms: 0.84874
+  type: 'test'
+  ...
+# Subtest: 异常适配器修改后抛错，不污染输入；返回错误事件被拒绝
+ok 17 - 异常适配器修改后抛错，不污染输入；返回错误事件被拒绝
+  ---
+  duration_ms: 1.155994
+  type: 'test'
+  ...
+# Subtest: 快巴独立证据与真实结算事件核对，组间隔离
+ok 18 - 快巴独立证据与真实结算事件核对，组间隔离
+  ---
+  duration_ms: 3.952182
+  type: 'test'
+  ...
+# Subtest: 手动更改后明确标记，结算事件缺失不误报一致
+ok 19 - 手动更改后明确标记，结算事件缺失不误报一致
+  ---
+  duration_ms: 1.242269
+  type: 'test'
+  ...
+# Subtest: 5年全季轮换，11业务、八组视图、事件清空及回读
+ok 20 - 5年全季轮换，11业务、八组视图、事件清空及回读
+  ---
+  duration_ms: 27.35911
+  type: 'test'
+  ...
+# Subtest: 8年全季轮换，11业务、八组视图、事件清空及回读
+ok 21 - 8年全季轮换，11业务、八组视图、事件清空及回读
+  ---
+  duration_ms: 48.507914
+  type: 'test'
+  ...
+# Subtest: 10年全季轮换，11业务、八组视图、事件清空及回读
+ok 22 - 10年全季轮换，11业务、八组视图、事件清空及回读
+  ---
+  duration_ms: 50.792786
+  type: 'test'
+  ...
+# Subtest: 5年每季任务覆盖11业务及独立快巴
+ok 23 - 5年每季任务覆盖11业务及独立快巴
+  ---
+  duration_ms: 2.839722
+  type: 'test'
+  ...
+# Subtest: 8年每季任务覆盖11业务及独立快巴
+ok 24 - 8年每季任务覆盖11业务及独立快巴
+  ---
+  duration_ms: 0.811331
+  type: 'test'
+  ...
+# Subtest: 10年每季任务覆盖11业务及独立快巴
+ok 25 - 10年每季任务覆盖11业务及独立快巴
+  ---
+  duration_ms: 0.734527
+  type: 'test'
+  ...
+# Subtest: 禁止非主持人发布和匿名读取
+ok 26 - 禁止非主持人发布和匿名读取
+  ---
+  duration_ms: 1.594631
+  type: 'test'
+  ...
+# Subtest: 过期经营版本、参数指纹、未确认和过期教学版本均拒绝
+ok 27 - 过期经营版本、参数指纹、未确认和过期教学版本均拒绝
+  ---
+  duration_ms: 3.389925
+  type: 'test'
+  ...
+# Subtest: 公开情景是教学标签，指纹绑定，拒绝非白名单事件
+ok 28 - 公开情景是教学标签，指纹绑定，拒绝非白名单事件
+  ---
+  duration_ms: 0.620844
+  type: 'test'
+  ...
+# Subtest: 快巴只显示本企业结算记录，排除对手以及其他业务
+ok 29 - 快巴只显示本企业结算记录，排除对手以及其他业务
+  ---
+  duration_ms: 0.924557
+  type: 'test'
+  ...
+# Subtest: 不读取未结算证据、拒绝未来季度、无任务返回空
+ok 30 - 不读取未结算证据、拒绝未来季度、无任务返回空
+  ---
+  duration_ms: 0.310414
+  type: 'test'
+  ...
+# Subtest: 纯函数不修改赛局或旧教学状态；回读输出不可改变存档
+ok 31 - 纯函数不修改赛局或旧教学状态；回读输出不可改变存档
+  ---
+  duration_ms: 1.143203
+  type: 'test'
+  ...
+# Subtest: 序列化恢复后旧任务保持一致
+ok 32 - 序列化恢复后旧任务保持一致
+  ---
+  duration_ms: 1.829682
+  type: 'test'
+  ...
+# Subtest: 跨房间存档、指纹及任务访问隔离
+ok 33 - 跨房间存档、指纹及任务访问隔离
+  ---
+  duration_ms: 0.547416
+  type: 'test'
+  ...
+1..33
+# tests 33
+# suites 0
+# pass 33
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12764.558577

@@ -1,0 +1,69 @@
+TAP version 13
+# Subtest: 自动授权仅主持人明确确认、未全部提交、限定时效，不绕过审批
+ok 1 - 自动授权仅主持人明确确认、未全部提交、限定时效，不绕过审批
+  ---
+  duration_ms: 186.605835
+  type: 'test'
+  ...
+# Subtest: 过期、事件变更、撤权和暂停均阻止自动结算，手工确认仍可用
+ok 2 - 过期、事件变更、撤权和暂停均阻止自动结算，手工确认仍可用
+  ---
+  duration_ms: 103.835711
+  type: 'test'
+  ...
+# RC12_HTTP {"firstQuarter":"automatic","secondQuarter":"awaiting-manual","teams":8,"walRestarts":2}
+# RC12_SEASON {"years":5,"quarters":20,"autoSettlements":1,"fastbusRevenueWan":10616.64}
+# RC12_SEASON {"years":8,"quarters":32,"autoSettlements":1,"fastbusRevenueWan":18385.600000000002}
+# RC12_SEASON {"years":10,"quarters":40,"autoSettlements":1,"fastbusRevenueWan":24264.480000000007}
+# Subtest: 真实HTTP末组提交自动结算、两次WAL重启不重复、未授权下季保持人工
+ok 3 - 真实HTTP末组提交自动结算、两次WAL重启不重复、未授权下季保持人工
+  ---
+  duration_ms: 1573.542198
+  type: 'test'
+  ...
+# Subtest: 已全部提交但正式引擎拒绝结算时停在人工处理，不覆盖提交或账目
+ok 4 - 已全部提交但正式引擎拒绝结算时停在人工处理，不覆盖提交或账目
+  ---
+  duration_ms: 82.652518
+  type: 'test'
+  ...
+# Subtest: 三种赛制最后季度自动授权执行一次且结束后不能再授权
+ok 5 - 三种赛制最后季度自动授权执行一次且结束后不能再授权
+  ---
+  duration_ms: 15266.258112
+  type: 'test'
+  ...
+# Subtest: 联合教学发布与授权原子提交一版，权限、过期预览、重复发布拦截
+ok 6 - 联合教学发布与授权原子提交一版，权限、过期预览、重复发布拦截
+  ---
+  duration_ms: 59.350526
+  type: 'test'
+  ...
+# Subtest: 恢复已提交未结算状态需明确确认；正式结算一次、下季不自动授权
+ok 7 - 恢复已提交未结算状态需明确确认；正式结算一次、下季不自动授权
+  ---
+  duration_ms: 108.530901
+  type: 'test'
+  ...
+# Subtest: 过期、撤销与暂停拒绝恢复，不覆盖原有教学记录
+ok 8 - 过期、撤销与暂停拒绝恢复，不覆盖原有教学记录
+  ---
+  duration_ms: 36.909776
+  type: 'test'
+  ...
+# RC15_RECOVERY {"period":1,"teams":8,"recovered":1,"duplicate":0,"preSettlementWalEntries":82}
+# RC15_SEASON {"years":5,"quarters":20,"teams":8,"tasks":11,"autoSettlements":20}
+# RC15_SEASON {"years":8,"quarters":32,"teams":8,"tasks":11,"autoSettlements":32}
+# RC15_SEASON {"years":10,"quarters":40,"teams":8,"tasks":11,"autoSettlements":40}
+# Subtest: 真实HTTP联合发布与WAL中断点：恢复后确认结算、重启后不重放
+ok 9 - 真实HTTP联合发布与WAL中断点：恢复后确认结算、重启后不重放
+  ---
+  duration_ms: 1062.72046
+  type: 'test'
+  ...
+# Subtest: 三赛制联合教学发布与自动结算每季度执行一次，覆盖六大核心及11类业务
+ok 10 - 三赛制联合教学发布与自动结算每季度执行一次，覆盖六大核心及11类业务
+  ---
+  duration_ms: 16346.093557
+  type: 'test'
+  ...

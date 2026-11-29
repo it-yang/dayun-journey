@@ -1,0 +1,5 @@
+PASS: 10-year contract default and validity
+PASS: route_right_transfer Chromium create/offer/accept/approve/activate/stage and real HTTP settlement
+PASS: equity_transfer Chromium create/offer/accept/approve/activate/stage and real HTTP settlement
+PASS: joint_operation Chromium create/offer/accept/approve/activate/stage and real HTTP settlement
+TRANSPORT: Chromium + real HTTP bridge

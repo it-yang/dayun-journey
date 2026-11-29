@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: PT19八策略适配实际季度字段，六业务准入与收入边界
+ok 1 - PT19八策略适配实际季度字段，六业务准入与收入边界
+  ---
+  duration_ms: 23.135764
+  type: 'test'
+  ...
+# Subtest: CEO采纳只写草稿，拒绝他组、非CEO、过期或篡改指纹，仍需多数投票
+ok 2 - CEO采纳只写草稿，拒绝他组、非CEO、过期或篡改指纹，仍需多数投票
+  ---
+  duration_ms: 28.114231
+  type: 'test'
+  ...
+# Subtest: 自适应现金防守且对手草稿隔离
+ok 3 - 自适应现金防守且对手草稿隔离
+  ---
+  duration_ms: 11.587105
+  type: 'test'
+  ...
+# Subtest: 真实HTTP AI建议采纳、拒绝重放，结算仍须八组审批
+ok 4 - 真实HTTP AI建议采纳、拒绝重放，结算仍须八组审批
+  ---
+  duration_ms: 76.378411
+  type: 'test'
+  ...
+# Subtest: eight strategies through actual governance and shared market for six core businesses
+ok 5 - eight strategies through actual governance and shared market for six core businesses
+  ---
+  duration_ms: 5575.635286
+  type: 'test'
+  ...
+# Subtest: own settled team review is evidence not a score; rival data private
+ok 6 - own settled team review is evidence not a score; rival data private
+  ---
+  duration_ms: 49.111028
+  type: 'test'
+  ...
+# Subtest: unchanged focal team responds to seven rivals competing under constrained demand
+ok 7 - unchanged focal team responds to seven rivals competing under constrained demand
+  ---
+  duration_ms: 92.662977
+  type: 'test'
+  ...
+# Subtest: AI advisor remains available for read-only review after final quarter
+ok 8 - AI advisor remains available for read-only review after final quarter
+  ---
+  duration_ms: 6.425504
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5810.16836

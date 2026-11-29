@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "profileId": "mixed-fuel-v1",
+  "basis": "教学默认值；正式比赛前按实际车型、油耗、采购价和地区能源价格校准",
+  "gasolineFleetShare": 0.10,
+  "dieselFleetShareDerived": 0.90,
+  "dieselSeats": 39,
+  "gasolineSeats": 23,
+  "electricSeats": 39,
+  "diesel": {
+    "litresPer100Km": 28,
+    "priceYuanPerLitre": 7.5,
+    "vehiclePurchasePriceWan": 65
+  },
+  "gasoline": {
+    "litresPer100Km": 20,
+    "priceYuanPerLitre": 8.5,
+    "vehiclePurchasePriceWan": 65
+  },
+  "electric": {
+    "kwhPer100Km": 95,
+    "priceYuanPerKwh": 1.0,
+    "vehiclePurchasePriceWan": 85,
+    "chargerPurchasePriceWan": 5
+  },
+  "rules": [
+    "gasolineFleetShare 是非纯电燃油车辆中的汽油车型比例，柴油比例自动等于 1 - gasolineFleetShare",
+    "纯电车辆单独按 electricBuy 和 evRouteN 计入，不参与柴油/汽油比例分配",
+    "柴油与汽油分别计算升数、油价和成本，禁止混用油价字段",
+    "旧 diesel-only 参数通过 gasolineFleetShare=0 保持原有成本结果",
+    "汽油考斯特的实际百公里油耗、核定座位数和购置价必须按车辆台账校准；20 L/100km、23座与65万元仅为教学占位值"
+  ]
+}

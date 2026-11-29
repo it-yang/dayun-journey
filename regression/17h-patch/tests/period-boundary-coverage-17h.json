@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "release": "RC4.2.0-17H",
+  "purpose": "验证合同、资本、危机交易、存档和债务到期统一使用赛制期间策略",
+  "requiredSeasonYears": [5, 8, 10],
+  "requiredQuarterCounts": [20, 32, 40],
+  "validFinalPeriods": ["Y5Q4", "Y8Q4", "Y10Q4"],
+  "invalidPeriods": ["Y5Q5", "Y6Q1 for 5-year", "Y9Q1 for 8-year", "Y11Q1 for 10-year"],
+  "requiredAssertions": [
+    "period_number_20_32_40_roundtrip",
+    "contract_end_not_after_season_end",
+    "crisis_action_allowed_only_at_year_end",
+    "crisis_action_accepts_y5q4_y8q4_y10q4",
+    "default_debt_maturity_uses_selected_season_end",
+    "capital_operation_period_uses_selected_season_end",
+    "savegame_period_and_season_years_match",
+    "restart_and_replay_keep_same_season_policy"
+  ],
+  "status": "not_run_against_17g_main_engine",
+  "reason": "17G完整源码未能在当前工作环境取得可编辑字节；17C独立快照仍含32季度/Y8硬编码，需核对17G包内是否已替换"
+}

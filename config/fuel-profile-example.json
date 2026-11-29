@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "fuel-profile-1",
+  "description": "燃油车辆组合教学示例：90%柴油作为用户提供的经验起点，剩余10%汽油仅作为混配演示，不代表实际汽油车占比；纯电另行统计。仅应用到明确选择该配置的线路，不自动修改历史赛局。",
+  "source": {"dieselShare": "user_confirmed_approximate", "otherValues": "teaching_assumption"},
+  "powertrain": "fuel_mix",
+  "fuelMix": [
+    {"id":"diesel-coach","vehicleModel":"大型柴油客车","propulsion":"diesel","fuelGrade":"0#柴油（示例）","share":0.9,"seats":39,"litresPer100Km":28,"pricePerLitre":7.5},
+    {"id":"gasoline-coaster","vehicleModel":"汽油考斯特（示例）","propulsion":"gasoline","fuelGrade":"汽油标号按实际车型配置","share":0.1,"seats":19,"litresPer100Km":18,"pricePerLitre":8}
+  ]
+}

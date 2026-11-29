@@ -1,0 +1,4313 @@
+{
+  "scenario": "11类业务8市场池全量教学场景；所有参数均为教学假设",
+  "snapshot": {
+    "schemaVersion": "rc420-config-1.0.0",
+    "configId": "RC4209-FULL-11-BUSINESS-TEACHING",
+    "name": "11类业务8市场池全量教学情景",
+    "revision": 1,
+    "status": "draft",
+    "coverageMode": "full",
+    "game": {
+      "years": 8,
+      "teamCount": 8,
+      "minTeamSize": 6,
+      "maxTeamSize": 8,
+      "phaseCount": 4,
+      "decisionPeriodsPerYear": 2
+    },
+    "marketPools": {
+      "provincial_network": {
+        "annualDemand": 800000,
+        "annualGrowthRate": 0.03,
+        "externalChoiceShare": 0.15,
+        "priceElasticity": 0.8,
+        "h1DemandMultiplier": 0.95,
+        "h2DemandMultiplier": 1.05
+      },
+      "short_trip_shared": {
+        "annualDemand": 1000000,
+        "annualGrowthRate": 0.05,
+        "externalChoiceShare": 0.1,
+        "priceElasticity": 1.2,
+        "h1DemandMultiplier": 0.9,
+        "h2DemandMultiplier": 1.1
+      },
+      "airport_custom_shared": {
+        "annualDemand": 250000,
+        "annualGrowthRate": 0.04,
+        "externalChoiceShare": 0.12,
+        "priceElasticity": 1,
+        "h1DemandMultiplier": 0.85,
+        "h2DemandMultiplier": 1.15
+      },
+      "tourism_route": {
+        "annualDemand": 350000,
+        "annualGrowthRate": 0.06,
+        "externalChoiceShare": 0.18,
+        "priceElasticity": 1.3,
+        "h1DemandMultiplier": 0.65,
+        "h2DemandMultiplier": 1.35
+      },
+      "enterprise_commute": {
+        "annualDemand": 120000,
+        "annualGrowthRate": 0.02,
+        "externalChoiceShare": 0.1,
+        "priceElasticity": 0.5,
+        "h1DemandMultiplier": 1,
+        "h2DemandMultiplier": 1
+      },
+      "digital_platform": {
+        "annualDemand": 600000,
+        "annualGrowthRate": 0.08,
+        "externalChoiceShare": 0.25,
+        "priceElasticity": 1.5,
+        "h1DemandMultiplier": 1,
+        "h2DemandMultiplier": 1
+      },
+      "charter_service": {
+        "annualDemand": 60000,
+        "annualGrowthRate": 0.05,
+        "externalChoiceShare": 0.2,
+        "priceElasticity": 0.9,
+        "h1DemandMultiplier": 0.8,
+        "h2DemandMultiplier": 1.2
+      },
+      "study_product": {
+        "annualDemand": 80000,
+        "annualGrowthRate": 0.07,
+        "externalChoiceShare": 0.15,
+        "priceElasticity": 1.1,
+        "h1DemandMultiplier": 0.75,
+        "h2DemandMultiplier": 1.25
+      }
+    },
+    "businesses": {
+      "provincial_route": {
+        "enabled": true,
+        "marketShare": 0.6,
+        "unlock": {
+          "stage": 1,
+          "minOrganization": null,
+          "minDigital": null
+        },
+        "price": {
+          "basePrice": 120,
+          "minPrice": 80,
+          "maxPrice": 180
+        },
+        "capacity": {
+          "annualMaxUnits": 800000
+        },
+        "fleet": {
+          "mode": "owned",
+          "initialVehicles": 30,
+          "seats": 49,
+          "tripsPerVehiclePerDay": 3,
+          "operatingDays": 320,
+          "averageDistanceKm": 200,
+          "powertrain": "diesel"
+        },
+        "cost": {
+          "fuelPerVehicleKm": 2.2,
+          "laborPerVehicleYear": 160000,
+          "maintenancePerVehicleYear": 60000,
+          "insurancePerVehicleYear": 18000,
+          "tollPerVehicleKm": 1.4,
+          "stationFeePerVehicleYear": 10000,
+          "variableCostPerUnit": 0,
+          "fixedAnnualCost": 0,
+          "supplierPayoutRate": null,
+          "deliveryCostPerUnit": null,
+          "depreciationPerVehicleYear": 80000
+        },
+        "pricing": {
+          "commissionRate": null
+        },
+        "contract": {
+          "minTermYears": 1,
+          "maxTermYears": 1,
+          "penaltyRate": null
+        },
+        "investment": {
+          "annualCapabilityInvestment": null
+        },
+        "revenuePolicy": "ticket_gross",
+        "parameterStatus": "teaching_assumption_not_industry_calibrated",
+        "marketPoolId": "provincial_network"
+      },
+      "intercity_express": {
+        "enabled": true,
+        "marketShare": 0.35,
+        "unlock": {
+          "stage": 1,
+          "minOrganization": null,
+          "minDigital": null
+        },
+        "price": {
+          "basePrice": 40,
+          "minPrice": 20,
+          "maxPrice": 60
+        },
+        "capacity": {
+          "annualMaxUnits": 500000
+        },
+        "fleet": {
+          "mode": "owned",
+          "initialVehicles": 15,
+          "seats": 49,
+          "tripsPerVehiclePerDay": 4,
+          "operatingDays": 320,
+          "averageDistanceKm": 45,
+          "powertrain": "diesel"
+        },
+        "cost": {
+          "fuelPerVehicleKm": 0.9,
+          "laborPerVehicleYear": 120000,
+          "maintenancePerVehicleYear": 45000,
+          "insurancePerVehicleYear": 12000,
+          "tollPerVehicleKm": 0.7,
+          "stationFeePerVehicleYear": 8000,
+          "variableCostPerUnit": 0,
+          "fixedAnnualCost": 0,
+          "supplierPayoutRate": null,
+          "deliveryCostPerUnit": null,
+          "depreciationPerVehicleYear": 65000
+        },
+        "pricing": {
+          "commissionRate": null
+        },
+        "contract": {
+          "minTermYears": 1,
+          "maxTermYears": 1,
+          "penaltyRate": null
+        },
+        "investment": {
+          "annualCapabilityInvestment": null
+        },
+        "revenuePolicy": "ticket_gross",
+        "parameterStatus": "teaching_assumption_not_industry_calibrated",
+        "marketPoolId": "short_trip_shared"
+      },
+      "county_route": {
+        "enabled": true,
+        "marketShare": 0.25,
+        "unlock": {
+          "stage": 1,
+          "minOrganization": null,
+          "minDigital": null
+        },
+        "price": {
+          "basePrice": 20,
+          "minPrice": 10,
+          "maxPrice": 30
+        },
+        "capacity": {
+          "annualMaxUnits": 400000
+        },
+        "fleet": {
+          "mode": "owned",
+          "initialVehicles": 20,
+          "seats": 39,
+          "tripsPerVehiclePerDay": 5,
+          "operatingDays": 300,
+          "averageDistanceKm": 20,
+          "powertrain": "diesel"
+        },
+        "cost": {
+          "fuelPerVehicleKm": 0.8,
+          "laborPerVehicleYear": 100000,
+          "maintenancePerVehicleYear": 40000,
+          "insurancePerVehicleYear": 10000,
+          "tollPerVehicleKm": 0.1,
+          "stationFeePerVehicleYear": 5000,
+          "variableCostPerUnit": 0,
+          "fixedAnnualCost": 0,
+          "supplierPayoutRate": null,
+          "deliveryCostPerUnit": null,
+          "depreciationPerVehicleYear": 40000
+        },
+        "pricing": {
+          "commissionRate": null
+        },
+        "contract": {
+          "minTermYears": 1,
+          "maxTermYears": 1,
+          "penaltyRate": null
+        },
+        "investment": {
+          "annualCapabilityInvestment": null
+        },
+        "revenuePolicy": "ticket_gross",
+        "parameterStatus": "teaching_assumption_not_industry_calibrated",
+        "marketPoolId": "short_trip_shared"
+      },
+      "airport_shuttle": {
+        "enabled": true,
+        "marketShare": 0.45,
+        "unlock": {
+          "stage": 1,
+          "minOrganization": null,
+          "minDigital": null
+        },
+        "price": {
+          "basePrice": 90,
+          "minPrice": 50,
+          "maxPrice": 130
+        },
+        "capacity": {
+          "annualMaxUnits": 200000
+        },
+        "fleet": {
+          "mode": "owned",
+          "initialVehicles": 8,
+          "seats": 39,
+          "tripsPerVehiclePerDay": 5,
+          "operatingDays": 320,
+          "averageDistanceKm": 25,
+          "powertrain": "diesel"
+        },
+        "cost": {
+          "fuelPerVehicleKm": 1.3,
+          "laborPerVehicleYear": 130000,
+          "maintenancePerVehicleYear": 45000,
+          "insurancePerVehicleYear": 15000,
+          "tollPerVehicleKm": 0.8,
+          "stationFeePerVehicleYear": 10000,
+          "variableCostPerUnit": 0,
+          "fixedAnnualCost": 0,
+          "supplierPayoutRate": null,
+          "deliveryCostPerUnit": null,
+          "depreciationPerVehicleYear": 60000
+        },
+        "pricing": {
+          "commissionRate": null
+        },
+        "contract": {
+          "minTermYears": 1,
+          "maxTermYears": 1,
+          "penaltyRate": null
+        },
+        "investment": {
+          "annualCapabilityInvestment": null
+        },
+        "revenuePolicy": "ticket_gross",
+        "parameterStatus": "teaching_assumption_not_industry_calibrated",
+        "marketPoolId": "airport_custom_shared"
+      },
+      "tourism_route": {
+        "enabled": true,
+        "marketShare": 0.55,
+        "unlock": {
+          "stage": 1,
+          "minOrganization": null,
+          "minDigital": null
+        },
+        "price": {
+          "basePrice": 70,
+          "minPrice": 40,
+          "maxPrice": 120
+        },
+        "capacity": {
+          "annualMaxUnits": 300000
+        },
+        "fleet": {
+          "mode": "owned",
+          "initialVehicles": 10,
+          "seats": 45,
+          "tripsPerVehiclePerDay": 3,
+          "operatingDays": 250,
+          "averageDistanceKm": 60,
+          "powertrain": "diesel"
+        },
+        "cost": {
+          "fuelPerVehicleKm": 1.5,
+          "laborPerVehicleYear": 140000,
+          "maintenancePerVehicleYear": 50000,
+          "insurancePerVehicleYear": 15000,
+          "tollPerVehicleKm": 0.9,
+          "stationFeePerVehicleYear": 8000,
+          "variableCostPerUnit": 0,
+          "fixedAnnualCost": 0,
+          "supplierPayoutRate": null,
+          "deliveryCostPerUnit": null,
+          "depreciationPerVehicleYear": 60000
+        },
+        "pricing": {
+          "commissionRate": null
+        },
+        "contract": {
+          "minTermYears": 1,
+          "maxTermYears": 1,
+          "penaltyRate": null
+        },
+        "investment": {
+          "annualCapabilityInvestment": null
+        },
+        "revenuePolicy": "ticket_gross",
+        "parameterStatus": "teaching_assumption_not_industry_calibrated",
+        "marketPoolId": "tourism_route"
+      },
+      "fastbus": {
+        "enabled": true,
+        "marketShare": 0.25,
+        "unlock": {
+          "stage": 2,
+          "minOrganization": 45,
+          "minDigital": null
+        },
+        "price": {
+          "basePrice": 18,
+          "minPrice": 8,
+          "maxPrice": 28
+        },
+        "capacity": {
+          "annualMaxUnits": 300000
+        },
+        "fleet": {
+          "mode": "owned",
+          "initialVehicles": 10,
+          "seats": 39,
+          "tripsPerVehiclePerDay": 6,
+          "operatingDays": 320,
+          "averageDistanceKm": 35,
+          "powertrain": "diesel"
+        },
+        "cost": {
+          "fuelPerVehicleKm": 1.3,
+          "laborPerVehicleYear": 150000,
+          "maintenancePerVehicleYear": 50000,
+          "insurancePerVehicleYear": 15000,
+          "tollPerVehicleKm": 0.6,
+          "stationFeePerVehicleYear": 10000,
+          "variableCostPerUnit": 0,
+          "fixedAnnualCost": 0,
+          "supplierPayoutRate": null,
+          "deliveryCostPerUnit": null,
+          "depreciationPerVehicleYear": 50000
+        },
+        "pricing": {
+          "commissionRate": null
+        },
+        "contract": {
+          "minTermYears": 1,
+          "maxTermYears": 1,
+          "penaltyRate": null
+        },
+        "investment": {
+          "annualCapabilityInvestment": null
+        },
+        "revenuePolicy": "ticket_gross",
+        "parameterStatus": "teaching_assumption_not_industry_calibrated",
+        "marketPoolId": "short_trip_shared"
+      },
+      "custom_mobility_brokerage": {
+        "enabled": true,
+        "marketShare": 0.35,
+        "unlock": {
+          "stage": 1,
+          "minOrganization": null,
+          "minDigital": null
+        },
+        "price": {
+          "basePrice": 100,
+          "minPrice": 50,
+          "maxPrice": 200
+        },
+        "capacity": {
+          "annualMaxUnits": 50000
+        },
+        "fleet": {
+          "mode": "outsourced",
+          "initialVehicles": null,
+          "seats": null,
+          "tripsPerVehiclePerDay": null,
+          "operatingDays": null,
+          "averageDistanceKm": null
+        },
+        "cost": {
+          "fuelPerVehicleKm": null,
+          "laborPerVehicleYear": null,
+          "maintenancePerVehicleYear": null,
+          "insurancePerVehicleYear": null,
+          "tollPerVehicleKm": null,
+          "stationFeePerVehicleYear": null,
+          "variableCostPerUnit": 3,
+          "fixedAnnualCost": 300000,
+          "supplierPayoutRate": 0.88,
+          "deliveryCostPerUnit": null
+        },
+        "pricing": {
+          "commissionRate": 0.12
+        },
+        "contract": {
+          "minTermYears": 1,
+          "maxTermYears": 1,
+          "penaltyRate": null
+        },
+        "investment": {
+          "annualCapabilityInvestment": null
+        },
+        "revenuePolicy": "net_commission",
+        "parameterStatus": "teaching_assumption_not_industry_calibrated",
+        "marketPoolId": "airport_custom_shared"
+      },
+      "enterprise_commute": {
+        "enabled": true,
+        "marketShare": 0.6,
+        "unlock": {
+          "stage": 1,
+          "minOrganization": null,
+          "minDigital": null
+        },
+        "price": {
+          "basePrice": 2500,
+          "minPrice": 1500,
+          "maxPrice": 4000
+        },
+        "capacity": {
+          "annualMaxUnits": 25000
+        },
+        "fleet": {
+          "mode": "owned",
+          "initialVehicles": null,
+          "seats": null,
+          "tripsPerVehiclePerDay": null,
+          "operatingDays": null,
+          "averageDistanceKm": null
+        },
+        "cost": {
+          "fuelPerVehicleKm": null,
+          "laborPerVehicleYear": null,
+          "maintenancePerVehicleYear": null,
+          "insurancePerVehicleYear": null,
+          "tollPerVehicleKm": null,
+          "stationFeePerVehicleYear": null,
+          "variableCostPerUnit": 800,
+          "fixedAnnualCost": 1200000,
+          "supplierPayoutRate": null,
+          "deliveryCostPerUnit": null
+        },
+        "pricing": {
+          "commissionRate": null
+        },
+        "contract": {
+          "minTermYears": 1,
+          "maxTermYears": 3,
+          "penaltyRate": 0.1
+        },
+        "investment": {
+          "annualCapabilityInvestment": null
+        },
+        "revenuePolicy": "contract_service_gross",
+        "parameterStatus": "teaching_assumption_not_industry_calibrated",
+        "marketPoolId": "enterprise_commute"
+      },
+      "digital_mobility_platform": {
+        "enabled": true,
+        "marketShare": 0.55,
+        "unlock": {
+          "stage": 1,
+          "minOrganization": null,
+          "minDigital": null
+        },
+        "price": {
+          "basePrice": 50,
+          "minPrice": 20,
+          "maxPrice": 100
+        },
+        "capacity": {
+          "annualMaxUnits": 400000
+        },
+        "fleet": {
+          "mode": "outsourced",
+          "initialVehicles": null,
+          "seats": null,
+          "tripsPerVehiclePerDay": null,
+          "operatingDays": null,
+          "averageDistanceKm": null
+        },
+        "cost": {
+          "fuelPerVehicleKm": null,
+          "laborPerVehicleYear": null,
+          "maintenancePerVehicleYear": null,
+          "insurancePerVehicleYear": null,
+          "tollPerVehicleKm": null,
+          "stationFeePerVehicleYear": null,
+          "variableCostPerUnit": 1,
+          "fixedAnnualCost": 500000,
+          "supplierPayoutRate": 0.92,
+          "deliveryCostPerUnit": null
+        },
+        "pricing": {
+          "commissionRate": 0.08
+        },
+        "contract": {
+          "minTermYears": 1,
+          "maxTermYears": 1,
+          "penaltyRate": null
+        },
+        "investment": {
+          "annualCapabilityInvestment": null
+        },
+        "revenuePolicy": "net_commission",
+        "parameterStatus": "teaching_assumption_not_industry_calibrated",
+        "marketPoolId": "digital_platform"
+      },
+      "tourism_charter": {
+        "enabled": true,
+        "marketShare": 0.6,
+        "unlock": {
+          "stage": 1,
+          "minOrganization": null,
+          "minDigital": null
+        },
+        "price": {
+          "basePrice": 1800,
+          "minPrice": 1000,
+          "maxPrice": 3000
+        },
+        "capacity": {
+          "annualMaxUnits": 40000
+        },
+        "fleet": {
+          "mode": "owned",
+          "initialVehicles": 30,
+          "seats": 45,
+          "tripsPerVehiclePerDay": 1,
+          "operatingDays": 260,
+          "averageDistanceKm": 120,
+          "powertrain": "diesel"
+        },
+        "cost": {
+          "fuelPerVehicleKm": 1.5,
+          "laborPerVehicleYear": 140000,
+          "maintenancePerVehicleYear": 50000,
+          "insurancePerVehicleYear": 15000,
+          "tollPerVehicleKm": 1,
+          "stationFeePerVehicleYear": 8000,
+          "variableCostPerUnit": 500,
+          "fixedAnnualCost": 500000,
+          "supplierPayoutRate": 0.9,
+          "deliveryCostPerUnit": null,
+          "depreciationPerVehicleYear": 60000
+        },
+        "pricing": {
+          "commissionRate": 0.1
+        },
+        "contract": {
+          "minTermYears": 1,
+          "maxTermYears": 1,
+          "penaltyRate": null
+        },
+        "investment": {
+          "annualCapabilityInvestment": null
+        },
+        "revenuePolicy": "charter_principal_gross",
+        "parameterStatus": "teaching_assumption_not_industry_calibrated",
+        "marketPoolId": "charter_service"
+      },
+      "study_tourism": {
+        "enabled": true,
+        "marketShare": 0.65,
+        "unlock": {
+          "stage": 1,
+          "minOrganization": null,
+          "minDigital": null
+        },
+        "price": {
+          "basePrice": 1200,
+          "minPrice": 800,
+          "maxPrice": 2000
+        },
+        "capacity": {
+          "annualMaxUnits": 120000
+        },
+        "fleet": {
+          "mode": "outsourced",
+          "initialVehicles": null,
+          "seats": null,
+          "tripsPerVehiclePerDay": null,
+          "operatingDays": null,
+          "averageDistanceKm": null
+        },
+        "cost": {
+          "fuelPerVehicleKm": null,
+          "laborPerVehicleYear": null,
+          "maintenancePerVehicleYear": null,
+          "insurancePerVehicleYear": null,
+          "tollPerVehicleKm": null,
+          "stationFeePerVehicleYear": null,
+          "variableCostPerUnit": null,
+          "fixedAnnualCost": 500000,
+          "supplierPayoutRate": null,
+          "deliveryCostPerUnit": 700
+        },
+        "pricing": {
+          "commissionRate": null
+        },
+        "contract": {
+          "minTermYears": 1,
+          "maxTermYears": 1,
+          "penaltyRate": null
+        },
+        "investment": {
+          "annualCapabilityInvestment": 300000
+        },
+        "revenuePolicy": "study_principal_gross",
+        "parameterStatus": "teaching_assumption_not_industry_calibrated",
+        "marketPoolId": "study_product"
+      }
+    },
+    "notes": [
+      "本模板为配置骨架，不含未经校准的真实行业数据。",
+      "发布前必须补齐全部启用业务所需参数；full模式要求11类业务全部启用并完成配置。",
+      "快巴已知历史教学边界：票价8–28元、班次1–8班/车/日、组织能力45解锁条件；其他数值须按赛制模板与行业数据核验。",
+      "快巴39座、320运营天、35公里单班平均里程、6班/车/日均属于历史候选教学参考值，不代表行业实测或法定排班标准。"
+    ],
+    "sourceRegistry": {
+      "marketPools.provincial_network.annualDemand": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.provincial_network.annualGrowthRate": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.provincial_network.externalChoiceShare": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.provincial_network.priceElasticity": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.provincial_network.h1DemandMultiplier": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.provincial_network.h2DemandMultiplier": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.short_trip_shared.annualDemand": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.short_trip_shared.annualGrowthRate": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.short_trip_shared.externalChoiceShare": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.short_trip_shared.priceElasticity": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.short_trip_shared.h1DemandMultiplier": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.short_trip_shared.h2DemandMultiplier": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.airport_custom_shared.annualDemand": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.airport_custom_shared.annualGrowthRate": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.airport_custom_shared.externalChoiceShare": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.airport_custom_shared.priceElasticity": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.airport_custom_shared.h1DemandMultiplier": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.airport_custom_shared.h2DemandMultiplier": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.tourism_route.annualDemand": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.tourism_route.annualGrowthRate": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.tourism_route.externalChoiceShare": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.tourism_route.priceElasticity": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.tourism_route.h1DemandMultiplier": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.tourism_route.h2DemandMultiplier": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.enterprise_commute.annualDemand": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.enterprise_commute.annualGrowthRate": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.enterprise_commute.externalChoiceShare": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.enterprise_commute.priceElasticity": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.enterprise_commute.h1DemandMultiplier": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.enterprise_commute.h2DemandMultiplier": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.digital_platform.annualDemand": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.digital_platform.annualGrowthRate": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.digital_platform.externalChoiceShare": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.digital_platform.priceElasticity": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.digital_platform.h1DemandMultiplier": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.digital_platform.h2DemandMultiplier": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.charter_service.annualDemand": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.charter_service.annualGrowthRate": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.charter_service.externalChoiceShare": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.charter_service.priceElasticity": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.charter_service.h1DemandMultiplier": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.charter_service.h2DemandMultiplier": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.study_product.annualDemand": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.study_product.annualGrowthRate": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.study_product.externalChoiceShare": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.study_product.priceElasticity": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.study_product.h1DemandMultiplier": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "marketPools.study_product.h2DemandMultiplier": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.provincial_route.marketShare": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.provincial_route.unlock.stage": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.provincial_route.price.basePrice": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.provincial_route.price.minPrice": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.provincial_route.price.maxPrice": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.provincial_route.capacity.annualMaxUnits": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.provincial_route.fleet.initialVehicles": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.provincial_route.fleet.seats": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.provincial_route.fleet.tripsPerVehiclePerDay": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.provincial_route.fleet.operatingDays": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.provincial_route.fleet.averageDistanceKm": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.provincial_route.cost.fuelPerVehicleKm": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.provincial_route.cost.laborPerVehicleYear": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.provincial_route.cost.maintenancePerVehicleYear": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.provincial_route.cost.insurancePerVehicleYear": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.provincial_route.cost.tollPerVehicleKm": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.provincial_route.cost.stationFeePerVehicleYear": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.provincial_route.cost.variableCostPerUnit": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.provincial_route.cost.fixedAnnualCost": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.provincial_route.cost.depreciationPerVehicleYear": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.provincial_route.contract.minTermYears": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.provincial_route.contract.maxTermYears": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.intercity_express.marketShare": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.intercity_express.unlock.stage": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.intercity_express.price.basePrice": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.intercity_express.price.minPrice": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.intercity_express.price.maxPrice": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.intercity_express.capacity.annualMaxUnits": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.intercity_express.fleet.initialVehicles": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.intercity_express.fleet.seats": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.intercity_express.fleet.tripsPerVehiclePerDay": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.intercity_express.fleet.operatingDays": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.intercity_express.fleet.averageDistanceKm": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.intercity_express.cost.fuelPerVehicleKm": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.intercity_express.cost.laborPerVehicleYear": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.intercity_express.cost.maintenancePerVehicleYear": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.intercity_express.cost.insurancePerVehicleYear": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.intercity_express.cost.tollPerVehicleKm": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.intercity_express.cost.stationFeePerVehicleYear": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.intercity_express.cost.variableCostPerUnit": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.intercity_express.cost.fixedAnnualCost": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.intercity_express.cost.depreciationPerVehicleYear": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.intercity_express.contract.minTermYears": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.intercity_express.contract.maxTermYears": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.county_route.marketShare": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.county_route.unlock.stage": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.county_route.price.basePrice": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.county_route.price.minPrice": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.county_route.price.maxPrice": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.county_route.capacity.annualMaxUnits": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.county_route.fleet.initialVehicles": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.county_route.fleet.seats": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.county_route.fleet.tripsPerVehiclePerDay": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.county_route.fleet.operatingDays": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.county_route.fleet.averageDistanceKm": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.county_route.cost.fuelPerVehicleKm": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.county_route.cost.laborPerVehicleYear": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.county_route.cost.maintenancePerVehicleYear": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.county_route.cost.insurancePerVehicleYear": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.county_route.cost.tollPerVehicleKm": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.county_route.cost.stationFeePerVehicleYear": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.county_route.cost.variableCostPerUnit": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.county_route.cost.fixedAnnualCost": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.county_route.cost.depreciationPerVehicleYear": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.county_route.contract.minTermYears": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.county_route.contract.maxTermYears": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.airport_shuttle.marketShare": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.airport_shuttle.unlock.stage": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.airport_shuttle.price.basePrice": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.airport_shuttle.price.minPrice": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.airport_shuttle.price.maxPrice": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.airport_shuttle.capacity.annualMaxUnits": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.airport_shuttle.fleet.initialVehicles": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.airport_shuttle.fleet.seats": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.airport_shuttle.fleet.tripsPerVehiclePerDay": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.airport_shuttle.fleet.operatingDays": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.airport_shuttle.fleet.averageDistanceKm": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.airport_shuttle.cost.fuelPerVehicleKm": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.airport_shuttle.cost.laborPerVehicleYear": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.airport_shuttle.cost.maintenancePerVehicleYear": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.airport_shuttle.cost.insurancePerVehicleYear": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.airport_shuttle.cost.tollPerVehicleKm": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.airport_shuttle.cost.stationFeePerVehicleYear": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.airport_shuttle.cost.variableCostPerUnit": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.airport_shuttle.cost.fixedAnnualCost": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.airport_shuttle.cost.depreciationPerVehicleYear": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.airport_shuttle.contract.minTermYears": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.airport_shuttle.contract.maxTermYears": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_route.marketShare": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_route.unlock.stage": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_route.price.basePrice": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_route.price.minPrice": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_route.price.maxPrice": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_route.capacity.annualMaxUnits": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_route.fleet.initialVehicles": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_route.fleet.seats": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_route.fleet.tripsPerVehiclePerDay": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_route.fleet.operatingDays": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_route.fleet.averageDistanceKm": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_route.cost.fuelPerVehicleKm": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_route.cost.laborPerVehicleYear": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_route.cost.maintenancePerVehicleYear": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_route.cost.insurancePerVehicleYear": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_route.cost.tollPerVehicleKm": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_route.cost.stationFeePerVehicleYear": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_route.cost.variableCostPerUnit": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_route.cost.fixedAnnualCost": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_route.cost.depreciationPerVehicleYear": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_route.contract.minTermYears": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_route.contract.maxTermYears": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.fastbus.marketShare": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.fastbus.unlock.stage": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.fastbus.unlock.minOrganization": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.fastbus.price.basePrice": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.fastbus.price.minPrice": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.fastbus.price.maxPrice": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.fastbus.capacity.annualMaxUnits": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.fastbus.fleet.initialVehicles": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.fastbus.fleet.seats": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.fastbus.fleet.tripsPerVehiclePerDay": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.fastbus.fleet.operatingDays": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.fastbus.fleet.averageDistanceKm": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.fastbus.cost.fuelPerVehicleKm": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.fastbus.cost.laborPerVehicleYear": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.fastbus.cost.maintenancePerVehicleYear": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.fastbus.cost.insurancePerVehicleYear": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.fastbus.cost.tollPerVehicleKm": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.fastbus.cost.stationFeePerVehicleYear": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.fastbus.cost.variableCostPerUnit": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.fastbus.cost.fixedAnnualCost": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.fastbus.cost.depreciationPerVehicleYear": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.fastbus.contract.minTermYears": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.fastbus.contract.maxTermYears": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.custom_mobility_brokerage.marketShare": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.custom_mobility_brokerage.unlock.stage": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.custom_mobility_brokerage.price.basePrice": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.custom_mobility_brokerage.price.minPrice": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.custom_mobility_brokerage.price.maxPrice": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.custom_mobility_brokerage.capacity.annualMaxUnits": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.custom_mobility_brokerage.cost.variableCostPerUnit": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.custom_mobility_brokerage.cost.fixedAnnualCost": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.custom_mobility_brokerage.cost.supplierPayoutRate": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.custom_mobility_brokerage.pricing.commissionRate": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.custom_mobility_brokerage.contract.minTermYears": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.custom_mobility_brokerage.contract.maxTermYears": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.enterprise_commute.marketShare": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.enterprise_commute.unlock.stage": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.enterprise_commute.price.basePrice": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.enterprise_commute.price.minPrice": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.enterprise_commute.price.maxPrice": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.enterprise_commute.capacity.annualMaxUnits": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.enterprise_commute.cost.variableCostPerUnit": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.enterprise_commute.cost.fixedAnnualCost": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.enterprise_commute.contract.minTermYears": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.enterprise_commute.contract.maxTermYears": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.enterprise_commute.contract.penaltyRate": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.digital_mobility_platform.marketShare": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.digital_mobility_platform.unlock.stage": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.digital_mobility_platform.price.basePrice": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.digital_mobility_platform.price.minPrice": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.digital_mobility_platform.price.maxPrice": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.digital_mobility_platform.capacity.annualMaxUnits": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.digital_mobility_platform.cost.variableCostPerUnit": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.digital_mobility_platform.cost.fixedAnnualCost": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.digital_mobility_platform.cost.supplierPayoutRate": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.digital_mobility_platform.pricing.commissionRate": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.digital_mobility_platform.contract.minTermYears": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.digital_mobility_platform.contract.maxTermYears": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_charter.marketShare": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_charter.unlock.stage": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_charter.price.basePrice": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_charter.price.minPrice": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_charter.price.maxPrice": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_charter.capacity.annualMaxUnits": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_charter.fleet.initialVehicles": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_charter.fleet.seats": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_charter.fleet.tripsPerVehiclePerDay": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_charter.fleet.operatingDays": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_charter.fleet.averageDistanceKm": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_charter.cost.fuelPerVehicleKm": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_charter.cost.laborPerVehicleYear": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_charter.cost.maintenancePerVehicleYear": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_charter.cost.insurancePerVehicleYear": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_charter.cost.tollPerVehicleKm": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_charter.cost.stationFeePerVehicleYear": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_charter.cost.variableCostPerUnit": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_charter.cost.fixedAnnualCost": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_charter.cost.depreciationPerVehicleYear": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_charter.contract.minTermYears": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_charter.contract.maxTermYears": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.study_tourism.marketShare": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.study_tourism.unlock.stage": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.study_tourism.price.basePrice": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.study_tourism.price.minPrice": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.study_tourism.price.maxPrice": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.study_tourism.capacity.annualMaxUnits": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.study_tourism.cost.fixedAnnualCost": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.study_tourism.cost.deliveryCostPerUnit": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.study_tourism.contract.minTermYears": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.study_tourism.contract.maxTermYears": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.study_tourism.investment.annualCapabilityInvestment": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "用于11类业务全量流程验证，不代表行业实测",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_charter.pricing.commissionRate": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "包车外包模式佣金及供应商结算比例为教学假设",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      },
+      "businesses.tourism_charter.cost.supplierPayoutRate": {
+        "sourceType": "teaching_assumption",
+        "sourceRef": "RC4.2.0-10 all-business sample; not industry observed",
+        "approvedBy": "training-scenario",
+        "reason": "包车外包模式佣金及供应商结算比例为教学假设",
+        "effectiveVersion": "RC4209-FULL-11-BUSINESS-TEACHING"
+      }
+    }
+  },
+  "audit": {
+    "ok": true,
+    "mode": "full",
+    "enabledBusinessCount": 11,
+    "businessCount": 11,
+    "marketPoolCount": 8,
+    "errors": [],
+    "warnings": [],
+    "businessRows": [
+      {
+        "businessId": "provincial_route",
+        "name": "省际干线",
+        "enabled": true,
+        "marketPoolId": "provincial_network",
+        "unit": "人次",
+        "revenuePolicy": "ticket_gross",
+        "missingFields": [],
+        "status": "configured"
+      },
+      {
+        "businessId": "intercity_express",
+        "name": "城际快线",
+        "enabled": true,
+        "marketPoolId": "short_trip_shared",
+        "unit": "人次",
+        "revenuePolicy": "ticket_gross",
+        "missingFields": [],
+        "status": "configured"
+      },
+      {
+        "businessId": "county_route",
+        "name": "县域班线",
+        "enabled": true,
+        "marketPoolId": "short_trip_shared",
+        "unit": "人次",
+        "revenuePolicy": "ticket_gross",
+        "missingFields": [],
+        "status": "configured"
+      },
+      {
+        "businessId": "airport_shuttle",
+        "name": "机场接驳",
+        "enabled": true,
+        "marketPoolId": "airport_custom_shared",
+        "unit": "人次",
+        "revenuePolicy": "ticket_gross",
+        "missingFields": [],
+        "status": "configured"
+      },
+      {
+        "businessId": "tourism_route",
+        "name": "文旅专线",
+        "enabled": true,
+        "marketPoolId": "tourism_route",
+        "unit": "人次",
+        "revenuePolicy": "ticket_gross",
+        "missingFields": [],
+        "status": "configured"
+      },
+      {
+        "businessId": "fastbus",
+        "name": "便民快巴",
+        "enabled": true,
+        "marketPoolId": "short_trip_shared",
+        "unit": "人次",
+        "revenuePolicy": "ticket_gross",
+        "missingFields": [],
+        "status": "configured"
+      },
+      {
+        "businessId": "custom_mobility_brokerage",
+        "name": "定制出行撮合",
+        "enabled": true,
+        "marketPoolId": "airport_custom_shared",
+        "unit": "订单",
+        "revenuePolicy": "net_commission",
+        "missingFields": [],
+        "status": "configured"
+      },
+      {
+        "businessId": "enterprise_commute",
+        "name": "企业通勤",
+        "enabled": true,
+        "marketPoolId": "enterprise_commute",
+        "unit": "车辆月/服务单",
+        "revenuePolicy": "contract_service_gross",
+        "missingFields": [],
+        "status": "configured"
+      },
+      {
+        "businessId": "digital_mobility_platform",
+        "name": "数字出行平台",
+        "enabled": true,
+        "marketPoolId": "digital_platform",
+        "unit": "订单",
+        "revenuePolicy": "net_commission",
+        "missingFields": [],
+        "status": "configured"
+      },
+      {
+        "businessId": "tourism_charter",
+        "name": "旅游包车",
+        "enabled": true,
+        "marketPoolId": "charter_service",
+        "unit": "订单/车日",
+        "revenuePolicy": "charter_principal_gross",
+        "missingFields": [],
+        "status": "configured"
+      },
+      {
+        "businessId": "study_tourism",
+        "name": "研学文旅",
+        "enabled": true,
+        "marketPoolId": "study_product",
+        "unit": "人次",
+        "revenuePolicy": "study_principal_gross",
+        "missingFields": [],
+        "status": "configured"
+      }
+    ],
+    "poolRows": [
+      {
+        "poolId": "provincial_network",
+        "name": "省际干线市场",
+        "allocation": "independent",
+        "used": true,
+        "missingFields": []
+      },
+      {
+        "poolId": "short_trip_shared",
+        "name": "短途共享市场",
+        "allocation": "shared_once",
+        "used": true,
+        "missingFields": []
+      },
+      {
+        "poolId": "airport_custom_shared",
+        "name": "航旅/定制共享市场",
+        "allocation": "shared_once",
+        "used": true,
+        "missingFields": []
+      },
+      {
+        "poolId": "tourism_route",
+        "name": "文旅专线市场",
+        "allocation": "independent",
+        "used": true,
+        "missingFields": []
+      },
+      {
+        "poolId": "enterprise_commute",
+        "name": "企业通勤市场",
+        "allocation": "contracted",
+        "used": true,
+        "missingFields": []
+      },
+      {
+        "poolId": "digital_platform",
+        "name": "数字出行平台市场",
+        "allocation": "platform",
+        "used": true,
+        "missingFields": []
+      },
+      {
+        "poolId": "charter_service",
+        "name": "旅游包车市场",
+        "allocation": "service",
+        "used": true,
+        "missingFields": []
+      },
+      {
+        "poolId": "study_product",
+        "name": "研学文旅市场",
+        "allocation": "product",
+        "used": true,
+        "missingFields": []
+      }
+    ],
+    "shareByPool": {
+      "provincial_network": 0.6,
+      "short_trip_shared": 0.85,
+      "airport_custom_shared": 0.8,
+      "tourism_route": 0.55,
+      "enterprise_commute": 0.6,
+      "digital_platform": 0.55,
+      "charter_service": 0.6,
+      "study_product": 0.65
+    },
+    "sources": {
+      "configuredNumericParameters": 251,
+      "missingSourceTags": []
+    }
+  },
+  "h1": {
+    "halfYear": "H1",
+    "activeBusinessCount": 11,
+    "poolCount": 8,
+    "pools": [
+      {
+        "poolId": "provincial_network",
+        "halfYear": "H1",
+        "annualDemand": 800000,
+        "seasonalMultiplier": 0.95,
+        "annualGrowthRate": 0.03,
+        "externalChoiceShare": 0.15,
+        "priceElasticity": 0.8,
+        "availableDemand": 332690,
+        "weightTotal": 0.6,
+        "allocatedDemand": 199614,
+        "unallocatedDemand": 133076,
+        "allocations": [
+          {
+            "businessId": "provincial_route",
+            "share": 0.6,
+            "price": 120,
+            "priceFactor": 1,
+            "weight": 0.6,
+            "allocatedDemand": 199614
+          }
+        ]
+      },
+      {
+        "poolId": "short_trip_shared",
+        "halfYear": "H1",
+        "annualDemand": 1000000,
+        "seasonalMultiplier": 0.9,
+        "annualGrowthRate": 0.05,
+        "externalChoiceShare": 0.1,
+        "priceElasticity": 1.2,
+        "availableDemand": 425250,
+        "weightTotal": 0.85,
+        "allocatedDemand": 361462,
+        "unallocatedDemand": 63788,
+        "allocations": [
+          {
+            "businessId": "intercity_express",
+            "share": 0.35,
+            "price": 40,
+            "priceFactor": 1,
+            "weight": 0.35,
+            "allocatedDemand": 148837
+          },
+          {
+            "businessId": "county_route",
+            "share": 0.25,
+            "price": 20,
+            "priceFactor": 1,
+            "weight": 0.25,
+            "allocatedDemand": 106313
+          },
+          {
+            "businessId": "fastbus",
+            "share": 0.25,
+            "price": 18,
+            "priceFactor": 1,
+            "weight": 0.25,
+            "allocatedDemand": 106312
+          }
+        ]
+      },
+      {
+        "poolId": "airport_custom_shared",
+        "halfYear": "H1",
+        "annualDemand": 250000,
+        "seasonalMultiplier": 0.85,
+        "annualGrowthRate": 0.04,
+        "externalChoiceShare": 0.12,
+        "priceElasticity": 1,
+        "availableDemand": 97240,
+        "weightTotal": 0.8,
+        "allocatedDemand": 77792,
+        "unallocatedDemand": 19448,
+        "allocations": [
+          {
+            "businessId": "airport_shuttle",
+            "share": 0.45,
+            "price": 90,
+            "priceFactor": 1,
+            "weight": 0.45,
+            "allocatedDemand": 43758
+          },
+          {
+            "businessId": "custom_mobility_brokerage",
+            "share": 0.35,
+            "price": 100,
+            "priceFactor": 1,
+            "weight": 0.35,
+            "allocatedDemand": 34034
+          }
+        ]
+      },
+      {
+        "poolId": "tourism_route",
+        "halfYear": "H1",
+        "annualDemand": 350000,
+        "seasonalMultiplier": 0.65,
+        "annualGrowthRate": 0.06,
+        "externalChoiceShare": 0.18,
+        "priceElasticity": 1.3,
+        "availableDemand": 98871,
+        "weightTotal": 0.55,
+        "allocatedDemand": 54379,
+        "unallocatedDemand": 44492,
+        "allocations": [
+          {
+            "businessId": "tourism_route",
+            "share": 0.55,
+            "price": 70,
+            "priceFactor": 1,
+            "weight": 0.55,
+            "allocatedDemand": 54379
+          }
+        ]
+      },
+      {
+        "poolId": "enterprise_commute",
+        "halfYear": "H1",
+        "annualDemand": 120000,
+        "seasonalMultiplier": 1,
+        "annualGrowthRate": 0.02,
+        "externalChoiceShare": 0.1,
+        "priceElasticity": 0.5,
+        "availableDemand": 55080,
+        "weightTotal": 0.6,
+        "allocatedDemand": 33048,
+        "unallocatedDemand": 22032,
+        "allocations": [
+          {
+            "businessId": "enterprise_commute",
+            "share": 0.6,
+            "price": 2500,
+            "priceFactor": 1,
+            "weight": 0.6,
+            "allocatedDemand": 33048
+          }
+        ]
+      },
+      {
+        "poolId": "digital_platform",
+        "halfYear": "H1",
+        "annualDemand": 600000,
+        "seasonalMultiplier": 1,
+        "annualGrowthRate": 0.08,
+        "externalChoiceShare": 0.25,
+        "priceElasticity": 1.5,
+        "availableDemand": 243000,
+        "weightTotal": 0.55,
+        "allocatedDemand": 133650,
+        "unallocatedDemand": 109350,
+        "allocations": [
+          {
+            "businessId": "digital_mobility_platform",
+            "share": 0.55,
+            "price": 50,
+            "priceFactor": 1,
+            "weight": 0.55,
+            "allocatedDemand": 133650
+          }
+        ]
+      },
+      {
+        "poolId": "charter_service",
+        "halfYear": "H1",
+        "annualDemand": 60000,
+        "seasonalMultiplier": 0.8,
+        "annualGrowthRate": 0.05,
+        "externalChoiceShare": 0.2,
+        "priceElasticity": 0.9,
+        "availableDemand": 20160,
+        "weightTotal": 0.6,
+        "allocatedDemand": 12096,
+        "unallocatedDemand": 8064,
+        "allocations": [
+          {
+            "businessId": "tourism_charter",
+            "share": 0.6,
+            "price": 1800,
+            "priceFactor": 1,
+            "weight": 0.6,
+            "allocatedDemand": 12096
+          }
+        ]
+      },
+      {
+        "poolId": "study_product",
+        "halfYear": "H1",
+        "annualDemand": 80000,
+        "seasonalMultiplier": 0.75,
+        "annualGrowthRate": 0.07,
+        "externalChoiceShare": 0.15,
+        "priceElasticity": 1.1,
+        "availableDemand": 27285,
+        "weightTotal": 0.65,
+        "allocatedDemand": 17735,
+        "unallocatedDemand": 9550,
+        "allocations": [
+          {
+            "businessId": "study_tourism",
+            "share": 0.65,
+            "price": 1200,
+            "priceFactor": 1,
+            "weight": 0.65,
+            "allocatedDemand": 17735
+          }
+        ]
+      }
+    ],
+    "businesses": [
+      {
+        "businessId": "provincial_route",
+        "name": "省际干线",
+        "halfYear": "H1",
+        "marketPoolId": "provincial_network",
+        "revenuePolicy": "ticket_gross",
+        "fulfillmentMode": "self_operated",
+        "allocatedDemand": 199614,
+        "servedUnits": 199614,
+        "capacityUnits": 400000,
+        "unservedDemand": 0,
+        "price": 120,
+        "gmv": 23953680,
+        "recognizedRevenue": 23953680,
+        "commissionRate": 0,
+        "supplierSettlement": 0,
+        "vehicles": {
+          "total": 30,
+          "owned": 30,
+          "leased": 0
+        },
+        "vehicleKm": 2880000,
+        "energySupply": {
+          "requiredKwh": 0,
+          "availableKwh": null,
+          "capacityLimited": false
+        },
+        "costBreakdown": {
+          "fuel": 6336000,
+          "energy": 0,
+          "toll": 4032000,
+          "labor": 2400000,
+          "maintenance": 900000,
+          "insurance": 270000,
+          "station": 150000,
+          "lease": 0,
+          "depreciation": 1200000,
+          "batteryLease": 0,
+          "batteryReplacement": 0,
+          "chargingFacility": 0,
+          "variable": 0,
+          "delivery": 0,
+          "fixed": 0
+        },
+        "directCost": 15288000,
+        "variableCost": 10368000,
+        "contributionProfit": 13585680,
+        "operatingProfit": 8665680,
+        "ebitda": 9865680,
+        "capabilityInvestment": 0,
+        "vehicleKmCost": 3.6,
+        "powertrain": "diesel",
+        "moneyUnit": "元"
+      },
+      {
+        "businessId": "intercity_express",
+        "name": "城际快线",
+        "halfYear": "H1",
+        "marketPoolId": "short_trip_shared",
+        "revenuePolicy": "ticket_gross",
+        "fulfillmentMode": "self_operated",
+        "allocatedDemand": 148837,
+        "servedUnits": 148837,
+        "capacityUnits": 250000,
+        "unservedDemand": 0,
+        "price": 40,
+        "gmv": 5953480,
+        "recognizedRevenue": 5953480,
+        "commissionRate": 0,
+        "supplierSettlement": 0,
+        "vehicles": {
+          "total": 15,
+          "owned": 15,
+          "leased": 0
+        },
+        "vehicleKm": 432000,
+        "energySupply": {
+          "requiredKwh": 0,
+          "availableKwh": null,
+          "capacityLimited": false
+        },
+        "costBreakdown": {
+          "fuel": 388800,
+          "energy": 0,
+          "toll": 302400,
+          "labor": 900000,
+          "maintenance": 337500,
+          "insurance": 90000,
+          "station": 60000,
+          "lease": 0,
+          "depreciation": 487500,
+          "batteryLease": 0,
+          "batteryReplacement": 0,
+          "chargingFacility": 0,
+          "variable": 0,
+          "delivery": 0,
+          "fixed": 0
+        },
+        "directCost": 2566200,
+        "variableCost": 691200,
+        "contributionProfit": 5262280,
+        "operatingProfit": 3387280,
+        "ebitda": 3874780,
+        "capabilityInvestment": 0,
+        "vehicleKmCost": 1.6,
+        "powertrain": "diesel",
+        "moneyUnit": "元"
+      },
+      {
+        "businessId": "county_route",
+        "name": "县域班线",
+        "halfYear": "H1",
+        "marketPoolId": "short_trip_shared",
+        "revenuePolicy": "ticket_gross",
+        "fulfillmentMode": "self_operated",
+        "allocatedDemand": 106313,
+        "servedUnits": 106313,
+        "capacityUnits": 200000,
+        "unservedDemand": 0,
+        "price": 20,
+        "gmv": 2126260,
+        "recognizedRevenue": 2126260,
+        "commissionRate": 0,
+        "supplierSettlement": 0,
+        "vehicles": {
+          "total": 20,
+          "owned": 20,
+          "leased": 0
+        },
+        "vehicleKm": 300000,
+        "energySupply": {
+          "requiredKwh": 0,
+          "availableKwh": null,
+          "capacityLimited": false
+        },
+        "costBreakdown": {
+          "fuel": 240000,
+          "energy": 0,
+          "toll": 30000,
+          "labor": 1000000,
+          "maintenance": 400000,
+          "insurance": 100000,
+          "station": 50000,
+          "lease": 0,
+          "depreciation": 400000,
+          "batteryLease": 0,
+          "batteryReplacement": 0,
+          "chargingFacility": 0,
+          "variable": 0,
+          "delivery": 0,
+          "fixed": 0
+        },
+        "directCost": 2220000,
+        "variableCost": 270000,
+        "contributionProfit": 1856260,
+        "operatingProfit": -93740,
+        "ebitda": 306260,
+        "capabilityInvestment": 0,
+        "vehicleKmCost": 0.9,
+        "powertrain": "diesel",
+        "moneyUnit": "元"
+      },
+      {
+        "businessId": "fastbus",
+        "name": "便民快巴",
+        "halfYear": "H1",
+        "marketPoolId": "short_trip_shared",
+        "revenuePolicy": "ticket_gross",
+        "fulfillmentMode": "self_operated",
+        "allocatedDemand": 106312,
+        "servedUnits": 106312,
+        "capacityUnits": 150000,
+        "unservedDemand": 0,
+        "price": 18,
+        "gmv": 1913616,
+        "recognizedRevenue": 1913616,
+        "commissionRate": 0,
+        "supplierSettlement": 0,
+        "vehicles": {
+          "total": 10,
+          "owned": 10,
+          "leased": 0
+        },
+        "vehicleKm": 336000,
+        "energySupply": {
+          "requiredKwh": 0,
+          "availableKwh": null,
+          "capacityLimited": false
+        },
+        "costBreakdown": {
+          "fuel": 436800,
+          "energy": 0,
+          "toll": 201600,
+          "labor": 750000,
+          "maintenance": 250000,
+          "insurance": 75000,
+          "station": 50000,
+          "lease": 0,
+          "depreciation": 250000,
+          "batteryLease": 0,
+          "batteryReplacement": 0,
+          "chargingFacility": 0,
+          "variable": 0,
+          "delivery": 0,
+          "fixed": 0
+        },
+        "directCost": 2013400,
+        "variableCost": 638400,
+        "contributionProfit": 1275216,
+        "operatingProfit": -99784,
+        "ebitda": 150216,
+        "capabilityInvestment": 0,
+        "vehicleKmCost": 1.9,
+        "powertrain": "diesel",
+        "moneyUnit": "元"
+      },
+      {
+        "businessId": "airport_shuttle",
+        "name": "机场接驳",
+        "halfYear": "H1",
+        "marketPoolId": "airport_custom_shared",
+        "revenuePolicy": "ticket_gross",
+        "fulfillmentMode": "self_operated",
+        "allocatedDemand": 43758,
+        "servedUnits": 43758,
+        "capacityUnits": 100000,
+        "unservedDemand": 0,
+        "price": 90,
+        "gmv": 3938220,
+        "recognizedRevenue": 3938220,
+        "commissionRate": 0,
+        "supplierSettlement": 0,
+        "vehicles": {
+          "total": 8,
+          "owned": 8,
+          "leased": 0
+        },
+        "vehicleKm": 160000,
+        "energySupply": {
+          "requiredKwh": 0,
+          "availableKwh": null,
+          "capacityLimited": false
+        },
+        "costBreakdown": {
+          "fuel": 208000,
+          "energy": 0,
+          "toll": 128000,
+          "labor": 520000,
+          "maintenance": 180000,
+          "insurance": 60000,
+          "station": 40000,
+          "lease": 0,
+          "depreciation": 240000,
+          "batteryLease": 0,
+          "batteryReplacement": 0,
+          "chargingFacility": 0,
+          "variable": 0,
+          "delivery": 0,
+          "fixed": 0
+        },
+        "directCost": 1376000,
+        "variableCost": 336000,
+        "contributionProfit": 3602220,
+        "operatingProfit": 2562220,
+        "ebitda": 2802220,
+        "capabilityInvestment": 0,
+        "vehicleKmCost": 2.1,
+        "powertrain": "diesel",
+        "moneyUnit": "元"
+      },
+      {
+        "businessId": "custom_mobility_brokerage",
+        "name": "定制出行撮合",
+        "halfYear": "H1",
+        "marketPoolId": "airport_custom_shared",
+        "revenuePolicy": "net_commission",
+        "fulfillmentMode": "self_operated",
+        "allocatedDemand": 34034,
+        "servedUnits": 25000,
+        "capacityUnits": 25000,
+        "unservedDemand": 9034,
+        "price": 100,
+        "gmv": 2500000,
+        "recognizedRevenue": 300000,
+        "commissionRate": 0.12,
+        "supplierSettlement": 2200000,
+        "vehicles": {
+          "total": 0,
+          "owned": 0,
+          "leased": 0
+        },
+        "vehicleKm": 0,
+        "energySupply": {
+          "requiredKwh": 0,
+          "availableKwh": null,
+          "capacityLimited": false
+        },
+        "costBreakdown": {
+          "fuel": 0,
+          "energy": 0,
+          "toll": 0,
+          "labor": 0,
+          "maintenance": 0,
+          "insurance": 0,
+          "station": 0,
+          "lease": 0,
+          "depreciation": 0,
+          "batteryLease": 0,
+          "batteryReplacement": 0,
+          "chargingFacility": 0,
+          "variable": 75000,
+          "delivery": 0,
+          "fixed": 150000
+        },
+        "directCost": 225000,
+        "variableCost": 75000,
+        "contributionProfit": 225000,
+        "operatingProfit": 75000,
+        "ebitda": 75000,
+        "capabilityInvestment": 0,
+        "vehicleKmCost": 0,
+        "powertrain": "diesel",
+        "moneyUnit": "元"
+      },
+      {
+        "businessId": "tourism_route",
+        "name": "文旅专线",
+        "halfYear": "H1",
+        "marketPoolId": "tourism_route",
+        "revenuePolicy": "ticket_gross",
+        "fulfillmentMode": "self_operated",
+        "allocatedDemand": 54379,
+        "servedUnits": 54379,
+        "capacityUnits": 150000,
+        "unservedDemand": 0,
+        "price": 70,
+        "gmv": 3806530,
+        "recognizedRevenue": 3806530,
+        "commissionRate": 0,
+        "supplierSettlement": 0,
+        "vehicles": {
+          "total": 10,
+          "owned": 10,
+          "leased": 0
+        },
+        "vehicleKm": 225000,
+        "energySupply": {
+          "requiredKwh": 0,
+          "availableKwh": null,
+          "capacityLimited": false
+        },
+        "costBreakdown": {
+          "fuel": 337500,
+          "energy": 0,
+          "toll": 202500,
+          "labor": 700000,
+          "maintenance": 250000,
+          "insurance": 75000,
+          "station": 40000,
+          "lease": 0,
+          "depreciation": 300000,
+          "batteryLease": 0,
+          "batteryReplacement": 0,
+          "chargingFacility": 0,
+          "variable": 0,
+          "delivery": 0,
+          "fixed": 0
+        },
+        "directCost": 1905000,
+        "variableCost": 540000,
+        "contributionProfit": 3266530,
+        "operatingProfit": 1901530,
+        "ebitda": 2201530,
+        "capabilityInvestment": 0,
+        "vehicleKmCost": 2.4,
+        "powertrain": "diesel",
+        "moneyUnit": "元"
+      },
+      {
+        "businessId": "enterprise_commute",
+        "name": "企业通勤",
+        "halfYear": "H1",
+        "marketPoolId": "enterprise_commute",
+        "revenuePolicy": "contract_service_gross",
+        "fulfillmentMode": "self_operated",
+        "allocatedDemand": 33048,
+        "servedUnits": 12500,
+        "capacityUnits": 12500,
+        "unservedDemand": 20548,
+        "price": 2500,
+        "gmv": 31250000,
+        "recognizedRevenue": 31250000,
+        "commissionRate": 0,
+        "supplierSettlement": 0,
+        "vehicles": {
+          "total": 0,
+          "owned": 0,
+          "leased": 0
+        },
+        "vehicleKm": 0,
+        "energySupply": {
+          "requiredKwh": 0,
+          "availableKwh": null,
+          "capacityLimited": false
+        },
+        "costBreakdown": {
+          "fuel": 0,
+          "energy": 0,
+          "toll": 0,
+          "labor": 0,
+          "maintenance": 0,
+          "insurance": 0,
+          "station": 0,
+          "lease": 0,
+          "depreciation": 0,
+          "batteryLease": 0,
+          "batteryReplacement": 0,
+          "chargingFacility": 0,
+          "variable": 10000000,
+          "delivery": 0,
+          "fixed": 600000
+        },
+        "directCost": 10600000,
+        "variableCost": 10000000,
+        "contributionProfit": 21250000,
+        "operatingProfit": 20650000,
+        "ebitda": 20650000,
+        "capabilityInvestment": 0,
+        "vehicleKmCost": 0,
+        "powertrain": "diesel",
+        "moneyUnit": "元"
+      },
+      {
+        "businessId": "digital_mobility_platform",
+        "name": "数字出行平台",
+        "halfYear": "H1",
+        "marketPoolId": "digital_platform",
+        "revenuePolicy": "net_commission",
+        "fulfillmentMode": "self_operated",
+        "allocatedDemand": 133650,
+        "servedUnits": 133650,
+        "capacityUnits": 200000,
+        "unservedDemand": 0,
+        "price": 50,
+        "gmv": 6682500,
+        "recognizedRevenue": 534600,
+        "commissionRate": 0.08,
+        "supplierSettlement": 6147900,
+        "vehicles": {
+          "total": 0,
+          "owned": 0,
+          "leased": 0
+        },
+        "vehicleKm": 0,
+        "energySupply": {
+          "requiredKwh": 0,
+          "availableKwh": null,
+          "capacityLimited": false
+        },
+        "costBreakdown": {
+          "fuel": 0,
+          "energy": 0,
+          "toll": 0,
+          "labor": 0,
+          "maintenance": 0,
+          "insurance": 0,
+          "station": 0,
+          "lease": 0,
+          "depreciation": 0,
+          "batteryLease": 0,
+          "batteryReplacement": 0,
+          "chargingFacility": 0,
+          "variable": 133650,
+          "delivery": 0,
+          "fixed": 250000
+        },
+        "directCost": 383650,
+        "variableCost": 133650,
+        "contributionProfit": 400950,
+        "operatingProfit": 150950,
+        "ebitda": 150950,
+        "capabilityInvestment": 0,
+        "vehicleKmCost": 0,
+        "powertrain": "diesel",
+        "moneyUnit": "元"
+      },
+      {
+        "businessId": "tourism_charter",
+        "name": "旅游包车",
+        "halfYear": "H1",
+        "marketPoolId": "charter_service",
+        "revenuePolicy": "charter_principal_gross",
+        "fulfillmentMode": "self_operated",
+        "allocatedDemand": 12096,
+        "servedUnits": 3900,
+        "capacityUnits": 3900,
+        "unservedDemand": 8196,
+        "price": 1800,
+        "gmv": 7020000,
+        "recognizedRevenue": 7020000,
+        "commissionRate": 0,
+        "supplierSettlement": 0,
+        "vehicles": {
+          "total": 30,
+          "owned": 30,
+          "leased": 0
+        },
+        "vehicleKm": 468000,
+        "energySupply": {
+          "requiredKwh": 0,
+          "availableKwh": null,
+          "capacityLimited": false
+        },
+        "costBreakdown": {
+          "fuel": 702000,
+          "energy": 0,
+          "toll": 468000,
+          "labor": 2100000,
+          "maintenance": 750000,
+          "insurance": 225000,
+          "station": 120000,
+          "lease": 0,
+          "depreciation": 900000,
+          "batteryLease": 0,
+          "batteryReplacement": 0,
+          "chargingFacility": 0,
+          "variable": 1950000,
+          "delivery": 0,
+          "fixed": 250000
+        },
+        "directCost": 7465000,
+        "variableCost": 3120000,
+        "contributionProfit": 3900000,
+        "operatingProfit": -445000,
+        "ebitda": 455000,
+        "capabilityInvestment": 0,
+        "vehicleKmCost": 2.5,
+        "powertrain": "diesel",
+        "moneyUnit": "元"
+      },
+      {
+        "businessId": "study_tourism",
+        "name": "研学文旅",
+        "halfYear": "H1",
+        "marketPoolId": "study_product",
+        "revenuePolicy": "study_principal_gross",
+        "fulfillmentMode": "self_operated",
+        "allocatedDemand": 17735,
+        "servedUnits": 17735,
+        "capacityUnits": 60000,
+        "unservedDemand": 0,
+        "price": 1200,
+        "gmv": 21282000,
+        "recognizedRevenue": 21282000,
+        "commissionRate": 0,
+        "supplierSettlement": 0,
+        "vehicles": {
+          "total": 0,
+          "owned": 0,
+          "leased": 0
+        },
+        "vehicleKm": 0,
+        "energySupply": {
+          "requiredKwh": 0,
+          "availableKwh": null,
+          "capacityLimited": false
+        },
+        "costBreakdown": {
+          "fuel": 0,
+          "energy": 0,
+          "toll": 0,
+          "labor": 0,
+          "maintenance": 0,
+          "insurance": 0,
+          "station": 0,
+          "lease": 0,
+          "depreciation": 0,
+          "batteryLease": 0,
+          "batteryReplacement": 0,
+          "chargingFacility": 0,
+          "variable": 0,
+          "delivery": 12414500,
+          "fixed": 250000
+        },
+        "directCost": 12664500,
+        "variableCost": 12414500,
+        "contributionProfit": 8867500,
+        "operatingProfit": 8617500,
+        "ebitda": 8617500,
+        "capabilityInvestment": 150000,
+        "vehicleKmCost": 0,
+        "powertrain": "diesel",
+        "moneyUnit": "元"
+      }
+    ],
+    "totals": {
+      "gmv": 110426286,
+      "recognizedRevenue": 102078386,
+      "supplierSettlement": 8347900,
+      "directCost": 56706750,
+      "contributionProfit": 63491636,
+      "operatingProfit": 45371636,
+      "ebitda": 49149136,
+      "capabilityInvestment": 150000,
+      "servedUnits": 851998,
+      "vehicleKm": 4801000
+    },
+    "marketReconciliation": {
+      "poolDemand": 1299576,
+      "allocatedDemand": 889776,
+      "unallocatedDemand": 409800,
+      "ok": true
+    },
+    "revenueReconciliation": {
+      "gmv": 110426286,
+      "recognizedRevenue": 102078386,
+      "supplierSettlement": 8347900,
+      "netSettlement": 102078386,
+      "difference": 0,
+      "ok": true
+    },
+    "moneyUnit": "元"
+  },
+  "h2": {
+    "halfYear": "H2",
+    "activeBusinessCount": 11,
+    "poolCount": 8,
+    "pools": [
+      {
+        "poolId": "provincial_network",
+        "halfYear": "H2",
+        "annualDemand": 800000,
+        "seasonalMultiplier": 1.05,
+        "annualGrowthRate": 0.03,
+        "externalChoiceShare": 0.15,
+        "priceElasticity": 0.8,
+        "availableDemand": 367710,
+        "weightTotal": 0.6,
+        "allocatedDemand": 220626,
+        "unallocatedDemand": 147084,
+        "allocations": [
+          {
+            "businessId": "provincial_route",
+            "share": 0.6,
+            "price": 120,
+            "priceFactor": 1,
+            "weight": 0.6,
+            "allocatedDemand": 220626
+          }
+        ]
+      },
+      {
+        "poolId": "short_trip_shared",
+        "halfYear": "H2",
+        "annualDemand": 1000000,
+        "seasonalMultiplier": 1.1,
+        "annualGrowthRate": 0.05,
+        "externalChoiceShare": 0.1,
+        "priceElasticity": 1.2,
+        "availableDemand": 519750,
+        "weightTotal": 0.85,
+        "allocatedDemand": 441787,
+        "unallocatedDemand": 77963,
+        "allocations": [
+          {
+            "businessId": "intercity_express",
+            "share": 0.35,
+            "price": 40,
+            "priceFactor": 1,
+            "weight": 0.35,
+            "allocatedDemand": 181912
+          },
+          {
+            "businessId": "county_route",
+            "share": 0.25,
+            "price": 20,
+            "priceFactor": 1,
+            "weight": 0.25,
+            "allocatedDemand": 129938
+          },
+          {
+            "businessId": "fastbus",
+            "share": 0.25,
+            "price": 18,
+            "priceFactor": 1,
+            "weight": 0.25,
+            "allocatedDemand": 129937
+          }
+        ]
+      },
+      {
+        "poolId": "airport_custom_shared",
+        "halfYear": "H2",
+        "annualDemand": 250000,
+        "seasonalMultiplier": 1.15,
+        "annualGrowthRate": 0.04,
+        "externalChoiceShare": 0.12,
+        "priceElasticity": 1,
+        "availableDemand": 131560,
+        "weightTotal": 0.8,
+        "allocatedDemand": 105248,
+        "unallocatedDemand": 26312,
+        "allocations": [
+          {
+            "businessId": "airport_shuttle",
+            "share": 0.45,
+            "price": 90,
+            "priceFactor": 1,
+            "weight": 0.45,
+            "allocatedDemand": 59202
+          },
+          {
+            "businessId": "custom_mobility_brokerage",
+            "share": 0.35,
+            "price": 100,
+            "priceFactor": 1,
+            "weight": 0.35,
+            "allocatedDemand": 46046
+          }
+        ]
+      },
+      {
+        "poolId": "tourism_route",
+        "halfYear": "H2",
+        "annualDemand": 350000,
+        "seasonalMultiplier": 1.35,
+        "annualGrowthRate": 0.06,
+        "externalChoiceShare": 0.18,
+        "priceElasticity": 1.3,
+        "availableDemand": 205348,
+        "weightTotal": 0.55,
+        "allocatedDemand": 112941,
+        "unallocatedDemand": 92407,
+        "allocations": [
+          {
+            "businessId": "tourism_route",
+            "share": 0.55,
+            "price": 70,
+            "priceFactor": 1,
+            "weight": 0.55,
+            "allocatedDemand": 112941
+          }
+        ]
+      },
+      {
+        "poolId": "enterprise_commute",
+        "halfYear": "H2",
+        "annualDemand": 120000,
+        "seasonalMultiplier": 1,
+        "annualGrowthRate": 0.02,
+        "externalChoiceShare": 0.1,
+        "priceElasticity": 0.5,
+        "availableDemand": 55080,
+        "weightTotal": 0.6,
+        "allocatedDemand": 33048,
+        "unallocatedDemand": 22032,
+        "allocations": [
+          {
+            "businessId": "enterprise_commute",
+            "share": 0.6,
+            "price": 2500,
+            "priceFactor": 1,
+            "weight": 0.6,
+            "allocatedDemand": 33048
+          }
+        ]
+      },
+      {
+        "poolId": "digital_platform",
+        "halfYear": "H2",
+        "annualDemand": 600000,
+        "seasonalMultiplier": 1,
+        "annualGrowthRate": 0.08,
+        "externalChoiceShare": 0.25,
+        "priceElasticity": 1.5,
+        "availableDemand": 243000,
+        "weightTotal": 0.55,
+        "allocatedDemand": 133650,
+        "unallocatedDemand": 109350,
+        "allocations": [
+          {
+            "businessId": "digital_mobility_platform",
+            "share": 0.55,
+            "price": 50,
+            "priceFactor": 1,
+            "weight": 0.55,
+            "allocatedDemand": 133650
+          }
+        ]
+      },
+      {
+        "poolId": "charter_service",
+        "halfYear": "H2",
+        "annualDemand": 60000,
+        "seasonalMultiplier": 1.2,
+        "annualGrowthRate": 0.05,
+        "externalChoiceShare": 0.2,
+        "priceElasticity": 0.9,
+        "availableDemand": 30240,
+        "weightTotal": 0.6,
+        "allocatedDemand": 18144,
+        "unallocatedDemand": 12096,
+        "allocations": [
+          {
+            "businessId": "tourism_charter",
+            "share": 0.6,
+            "price": 1800,
+            "priceFactor": 1,
+            "weight": 0.6,
+            "allocatedDemand": 18144
+          }
+        ]
+      },
+      {
+        "poolId": "study_product",
+        "halfYear": "H2",
+        "annualDemand": 80000,
+        "seasonalMultiplier": 1.25,
+        "annualGrowthRate": 0.07,
+        "externalChoiceShare": 0.15,
+        "priceElasticity": 1.1,
+        "availableDemand": 45475,
+        "weightTotal": 0.65,
+        "allocatedDemand": 29558,
+        "unallocatedDemand": 15917,
+        "allocations": [
+          {
+            "businessId": "study_tourism",
+            "share": 0.65,
+            "price": 1200,
+            "priceFactor": 1,
+            "weight": 0.65,
+            "allocatedDemand": 29558
+          }
+        ]
+      }
+    ],
+    "businesses": [
+      {
+        "businessId": "provincial_route",
+        "name": "省际干线",
+        "halfYear": "H2",
+        "marketPoolId": "provincial_network",
+        "revenuePolicy": "ticket_gross",
+        "fulfillmentMode": "self_operated",
+        "allocatedDemand": 220626,
+        "servedUnits": 220626,
+        "capacityUnits": 400000,
+        "unservedDemand": 0,
+        "price": 120,
+        "gmv": 26475120,
+        "recognizedRevenue": 26475120,
+        "commissionRate": 0,
+        "supplierSettlement": 0,
+        "vehicles": {
+          "total": 30,
+          "owned": 30,
+          "leased": 0
+        },
+        "vehicleKm": 2880000,
+        "energySupply": {
+          "requiredKwh": 0,
+          "availableKwh": null,
+          "capacityLimited": false
+        },
+        "costBreakdown": {
+          "fuel": 6336000,
+          "energy": 0,
+          "toll": 4032000,
+          "labor": 2400000,
+          "maintenance": 900000,
+          "insurance": 270000,
+          "station": 150000,
+          "lease": 0,
+          "depreciation": 1200000,
+          "batteryLease": 0,
+          "batteryReplacement": 0,
+          "chargingFacility": 0,
+          "variable": 0,
+          "delivery": 0,
+          "fixed": 0
+        },
+        "directCost": 15288000,
+        "variableCost": 10368000,
+        "contributionProfit": 16107120,
+        "operatingProfit": 11187120,
+        "ebitda": 12387120,
+        "capabilityInvestment": 0,
+        "vehicleKmCost": 3.6,
+        "powertrain": "diesel",
+        "moneyUnit": "元"
+      },
+      {
+        "businessId": "intercity_express",
+        "name": "城际快线",
+        "halfYear": "H2",
+        "marketPoolId": "short_trip_shared",
+        "revenuePolicy": "ticket_gross",
+        "fulfillmentMode": "self_operated",
+        "allocatedDemand": 181912,
+        "servedUnits": 181912,
+        "capacityUnits": 250000,
+        "unservedDemand": 0,
+        "price": 40,
+        "gmv": 7276480,
+        "recognizedRevenue": 7276480,
+        "commissionRate": 0,
+        "supplierSettlement": 0,
+        "vehicles": {
+          "total": 15,
+          "owned": 15,
+          "leased": 0
+        },
+        "vehicleKm": 432000,
+        "energySupply": {
+          "requiredKwh": 0,
+          "availableKwh": null,
+          "capacityLimited": false
+        },
+        "costBreakdown": {
+          "fuel": 388800,
+          "energy": 0,
+          "toll": 302400,
+          "labor": 900000,
+          "maintenance": 337500,
+          "insurance": 90000,
+          "station": 60000,
+          "lease": 0,
+          "depreciation": 487500,
+          "batteryLease": 0,
+          "batteryReplacement": 0,
+          "chargingFacility": 0,
+          "variable": 0,
+          "delivery": 0,
+          "fixed": 0
+        },
+        "directCost": 2566200,
+        "variableCost": 691200,
+        "contributionProfit": 6585280,
+        "operatingProfit": 4710280,
+        "ebitda": 5197780,
+        "capabilityInvestment": 0,
+        "vehicleKmCost": 1.6,
+        "powertrain": "diesel",
+        "moneyUnit": "元"
+      },
+      {
+        "businessId": "county_route",
+        "name": "县域班线",
+        "halfYear": "H2",
+        "marketPoolId": "short_trip_shared",
+        "revenuePolicy": "ticket_gross",
+        "fulfillmentMode": "self_operated",
+        "allocatedDemand": 129938,
+        "servedUnits": 129938,
+        "capacityUnits": 200000,
+        "unservedDemand": 0,
+        "price": 20,
+        "gmv": 2598760,
+        "recognizedRevenue": 2598760,
+        "commissionRate": 0,
+        "supplierSettlement": 0,
+        "vehicles": {
+          "total": 20,
+          "owned": 20,
+          "leased": 0
+        },
+        "vehicleKm": 300000,
+        "energySupply": {
+          "requiredKwh": 0,
+          "availableKwh": null,
+          "capacityLimited": false
+        },
+        "costBreakdown": {
+          "fuel": 240000,
+          "energy": 0,
+          "toll": 30000,
+          "labor": 1000000,
+          "maintenance": 400000,
+          "insurance": 100000,
+          "station": 50000,
+          "lease": 0,
+          "depreciation": 400000,
+          "batteryLease": 0,
+          "batteryReplacement": 0,
+          "chargingFacility": 0,
+          "variable": 0,
+          "delivery": 0,
+          "fixed": 0
+        },
+        "directCost": 2220000,
+        "variableCost": 270000,
+        "contributionProfit": 2328760,
+        "operatingProfit": 378760,
+        "ebitda": 778760,
+        "capabilityInvestment": 0,
+        "vehicleKmCost": 0.9,
+        "powertrain": "diesel",
+        "moneyUnit": "元"
+      },
+      {
+        "businessId": "fastbus",
+        "name": "便民快巴",
+        "halfYear": "H2",
+        "marketPoolId": "short_trip_shared",
+        "revenuePolicy": "ticket_gross",
+        "fulfillmentMode": "self_operated",
+        "allocatedDemand": 129937,
+        "servedUnits": 129937,
+        "capacityUnits": 150000,
+        "unservedDemand": 0,
+        "price": 18,
+        "gmv": 2338866,
+        "recognizedRevenue": 2338866,
+        "commissionRate": 0,
+        "supplierSettlement": 0,
+        "vehicles": {
+          "total": 10,
+          "owned": 10,
+          "leased": 0
+        },
+        "vehicleKm": 336000,
+        "energySupply": {
+          "requiredKwh": 0,
+          "availableKwh": null,
+          "capacityLimited": false
+        },
+        "costBreakdown": {
+          "fuel": 436800,
+          "energy": 0,
+          "toll": 201600,
+          "labor": 750000,
+          "maintenance": 250000,
+          "insurance": 75000,
+          "station": 50000,
+          "lease": 0,
+          "depreciation": 250000,
+          "batteryLease": 0,
+          "batteryReplacement": 0,
+          "chargingFacility": 0,
+          "variable": 0,
+          "delivery": 0,
+          "fixed": 0
+        },
+        "directCost": 2013400,
+        "variableCost": 638400,
+        "contributionProfit": 1700466,
+        "operatingProfit": 325466,
+        "ebitda": 575466,
+        "capabilityInvestment": 0,
+        "vehicleKmCost": 1.9,
+        "powertrain": "diesel",
+        "moneyUnit": "元"
+      },
+      {
+        "businessId": "airport_shuttle",
+        "name": "机场接驳",
+        "halfYear": "H2",
+        "marketPoolId": "airport_custom_shared",
+        "revenuePolicy": "ticket_gross",
+        "fulfillmentMode": "self_operated",
+        "allocatedDemand": 59202,
+        "servedUnits": 59202,
+        "capacityUnits": 100000,
+        "unservedDemand": 0,
+        "price": 90,
+        "gmv": 5328180,
+        "recognizedRevenue": 5328180,
+        "commissionRate": 0,
+        "supplierSettlement": 0,
+        "vehicles": {
+          "total": 8,
+          "owned": 8,
+          "leased": 0
+        },
+        "vehicleKm": 160000,
+        "energySupply": {
+          "requiredKwh": 0,
+          "availableKwh": null,
+          "capacityLimited": false
+        },
+        "costBreakdown": {
+          "fuel": 208000,
+          "energy": 0,
+          "toll": 128000,
+          "labor": 520000,
+          "maintenance": 180000,
+          "insurance": 60000,
+          "station": 40000,
+          "lease": 0,
+          "depreciation": 240000,
+          "batteryLease": 0,
+          "batteryReplacement": 0,
+          "chargingFacility": 0,
+          "variable": 0,
+          "delivery": 0,
+          "fixed": 0
+        },
+        "directCost": 1376000,
+        "variableCost": 336000,
+        "contributionProfit": 4992180,
+        "operatingProfit": 3952180,
+        "ebitda": 4192180,
+        "capabilityInvestment": 0,
+        "vehicleKmCost": 2.1,
+        "powertrain": "diesel",
+        "moneyUnit": "元"
+      },
+      {
+        "businessId": "custom_mobility_brokerage",
+        "name": "定制出行撮合",
+        "halfYear": "H2",
+        "marketPoolId": "airport_custom_shared",
+        "revenuePolicy": "net_commission",
+        "fulfillmentMode": "self_operated",
+        "allocatedDemand": 46046,
+        "servedUnits": 25000,
+        "capacityUnits": 25000,
+        "unservedDemand": 21046,
+        "price": 100,
+        "gmv": 2500000,
+        "recognizedRevenue": 300000,
+        "commissionRate": 0.12,
+        "supplierSettlement": 2200000,
+        "vehicles": {
+          "total": 0,
+          "owned": 0,
+          "leased": 0
+        },
+        "vehicleKm": 0,
+        "energySupply": {
+          "requiredKwh": 0,
+          "availableKwh": null,
+          "capacityLimited": false
+        },
+        "costBreakdown": {
+          "fuel": 0,
+          "energy": 0,
+          "toll": 0,
+          "labor": 0,
+          "maintenance": 0,
+          "insurance": 0,
+          "station": 0,
+          "lease": 0,
+          "depreciation": 0,
+          "batteryLease": 0,
+          "batteryReplacement": 0,
+          "chargingFacility": 0,
+          "variable": 75000,
+          "delivery": 0,
+          "fixed": 150000
+        },
+        "directCost": 225000,
+        "variableCost": 75000,
+        "contributionProfit": 225000,
+        "operatingProfit": 75000,
+        "ebitda": 75000,
+        "capabilityInvestment": 0,
+        "vehicleKmCost": 0,
+        "powertrain": "diesel",
+        "moneyUnit": "元"
+      },
+      {
+        "businessId": "tourism_route",
+        "name": "文旅专线",
+        "halfYear": "H2",
+        "marketPoolId": "tourism_route",
+        "revenuePolicy": "ticket_gross",
+        "fulfillmentMode": "self_operated",
+        "allocatedDemand": 112941,
+        "servedUnits": 112941,
+        "capacityUnits": 150000,
+        "unservedDemand": 0,
+        "price": 70,
+        "gmv": 7905870,
+        "recognizedRevenue": 7905870,
+        "commissionRate": 0,
+        "supplierSettlement": 0,
+        "vehicles": {
+          "total": 10,
+          "owned": 10,
+          "leased": 0
+        },
+        "vehicleKm": 225000,
+        "energySupply": {
+          "requiredKwh": 0,
+          "availableKwh": null,
+          "capacityLimited": false
+        },
+        "costBreakdown": {
+          "fuel": 337500,
+          "energy": 0,
+          "toll": 202500,
+          "labor": 700000,
+          "maintenance": 250000,
+          "insurance": 75000,
+          "station": 40000,
+          "lease": 0,
+          "depreciation": 300000,
+          "batteryLease": 0,
+          "batteryReplacement": 0,
+          "chargingFacility": 0,
+          "variable": 0,
+          "delivery": 0,
+          "fixed": 0
+        },
+        "directCost": 1905000,
+        "variableCost": 540000,
+        "contributionProfit": 7365870,
+        "operatingProfit": 6000870,
+        "ebitda": 6300870,
+        "capabilityInvestment": 0,
+        "vehicleKmCost": 2.4,
+        "powertrain": "diesel",
+        "moneyUnit": "元"
+      },
+      {
+        "businessId": "enterprise_commute",
+        "name": "企业通勤",
+        "halfYear": "H2",
+        "marketPoolId": "enterprise_commute",
+        "revenuePolicy": "contract_service_gross",
+        "fulfillmentMode": "self_operated",
+        "allocatedDemand": 33048,
+        "servedUnits": 12500,
+        "capacityUnits": 12500,
+        "unservedDemand": 20548,
+        "price": 2500,
+        "gmv": 31250000,
+        "recognizedRevenue": 31250000,
+        "commissionRate": 0,
+        "supplierSettlement": 0,
+        "vehicles": {
+          "total": 0,
+          "owned": 0,
+          "leased": 0
+        },
+        "vehicleKm": 0,
+        "energySupply": {
+          "requiredKwh": 0,
+          "availableKwh": null,
+          "capacityLimited": false
+        },
+        "costBreakdown": {
+          "fuel": 0,
+          "energy": 0,
+          "toll": 0,
+          "labor": 0,
+          "maintenance": 0,
+          "insurance": 0,
+          "station": 0,
+          "lease": 0,
+          "depreciation": 0,
+          "batteryLease": 0,
+          "batteryReplacement": 0,
+          "chargingFacility": 0,
+          "variable": 10000000,
+          "delivery": 0,
+          "fixed": 600000
+        },
+        "directCost": 10600000,
+        "variableCost": 10000000,
+        "contributionProfit": 21250000,
+        "operatingProfit": 20650000,
+        "ebitda": 20650000,
+        "capabilityInvestment": 0,
+        "vehicleKmCost": 0,
+        "powertrain": "diesel",
+        "moneyUnit": "元"
+      },
+      {
+        "businessId": "digital_mobility_platform",
+        "name": "数字出行平台",
+        "halfYear": "H2",
+        "marketPoolId": "digital_platform",
+        "revenuePolicy": "net_commission",
+        "fulfillmentMode": "self_operated",
+        "allocatedDemand": 133650,
+        "servedUnits": 133650,
+        "capacityUnits": 200000,
+        "unservedDemand": 0,
+        "price": 50,
+        "gmv": 6682500,
+        "recognizedRevenue": 534600,
+        "commissionRate": 0.08,
+        "supplierSettlement": 6147900,
+        "vehicles": {
+          "total": 0,
+          "owned": 0,
+          "leased": 0
+        },
+        "vehicleKm": 0,
+        "energySupply": {
+          "requiredKwh": 0,
+          "availableKwh": null,
+          "capacityLimited": false
+        },
+        "costBreakdown": {
+          "fuel": 0,
+          "energy": 0,
+          "toll": 0,
+          "labor": 0,
+          "maintenance": 0,
+          "insurance": 0,
+          "station": 0,
+          "lease": 0,
+          "depreciation": 0,
+          "batteryLease": 0,
+          "batteryReplacement": 0,
+          "chargingFacility": 0,
+          "variable": 133650,
+          "delivery": 0,
+          "fixed": 250000
+        },
+        "directCost": 383650,
+        "variableCost": 133650,
+        "contributionProfit": 400950,
+        "operatingProfit": 150950,
+        "ebitda": 150950,
+        "capabilityInvestment": 0,
+        "vehicleKmCost": 0,
+        "powertrain": "diesel",
+        "moneyUnit": "元"
+      },
+      {
+        "businessId": "tourism_charter",
+        "name": "旅游包车",
+        "halfYear": "H2",
+        "marketPoolId": "charter_service",
+        "revenuePolicy": "charter_principal_gross",
+        "fulfillmentMode": "self_operated",
+        "allocatedDemand": 18144,
+        "servedUnits": 3900,
+        "capacityUnits": 3900,
+        "unservedDemand": 14244,
+        "price": 1800,
+        "gmv": 7020000,
+        "recognizedRevenue": 7020000,
+        "commissionRate": 0,
+        "supplierSettlement": 0,
+        "vehicles": {
+          "total": 30,
+          "owned": 30,
+          "leased": 0
+        },
+        "vehicleKm": 468000,
+        "energySupply": {
+          "requiredKwh": 0,
+          "availableKwh": null,
+          "capacityLimited": false
+        },
+        "costBreakdown": {
+          "fuel": 702000,
+          "energy": 0,
+          "toll": 468000,
+          "labor": 2100000,
+          "maintenance": 750000,
+          "insurance": 225000,
+          "station": 120000,
+          "lease": 0,
+          "depreciation": 900000,
+          "batteryLease": 0,
+          "batteryReplacement": 0,
+          "chargingFacility": 0,
+          "variable": 1950000,
+          "delivery": 0,
+          "fixed": 250000
+        },
+        "directCost": 7465000,
+        "variableCost": 3120000,
+        "contributionProfit": 3900000,
+        "operatingProfit": -445000,
+        "ebitda": 455000,
+        "capabilityInvestment": 0,
+        "vehicleKmCost": 2.5,
+        "powertrain": "diesel",
+        "moneyUnit": "元"
+      },
+      {
+        "businessId": "study_tourism",
+        "name": "研学文旅",
+        "halfYear": "H2",
+        "marketPoolId": "study_product",
+        "revenuePolicy": "study_principal_gross",
+        "fulfillmentMode": "self_operated",
+        "allocatedDemand": 29558,
+        "servedUnits": 29558,
+        "capacityUnits": 60000,
+        "unservedDemand": 0,
+        "price": 1200,
+        "gmv": 35469600,
+        "recognizedRevenue": 35469600,
+        "commissionRate": 0,
+        "supplierSettlement": 0,
+        "vehicles": {
+          "total": 0,
+          "owned": 0,
+          "leased": 0
+        },
+        "vehicleKm": 0,
+        "energySupply": {
+          "requiredKwh": 0,
+          "availableKwh": null,
+          "capacityLimited": false
+        },
+        "costBreakdown": {
+          "fuel": 0,
+          "energy": 0,
+          "toll": 0,
+          "labor": 0,
+          "maintenance": 0,
+          "insurance": 0,
+          "station": 0,
+          "lease": 0,
+          "depreciation": 0,
+          "batteryLease": 0,
+          "batteryReplacement": 0,
+          "chargingFacility": 0,
+          "variable": 0,
+          "delivery": 20690600,
+          "fixed": 250000
+        },
+        "directCost": 20940600,
+        "variableCost": 20690600,
+        "contributionProfit": 14779000,
+        "operatingProfit": 14529000,
+        "ebitda": 14529000,
+        "capabilityInvestment": 150000,
+        "vehicleKmCost": 0,
+        "powertrain": "diesel",
+        "moneyUnit": "元"
+      }
+    ],
+    "totals": {
+      "gmv": 134845376,
+      "recognizedRevenue": 126497476,
+      "supplierSettlement": 8347900,
+      "directCost": 64982850,
+      "contributionProfit": 79634626,
+      "operatingProfit": 61514626,
+      "ebitda": 65292126,
+      "capabilityInvestment": 150000,
+      "servedUnits": 1039164,
+      "vehicleKm": 4801000
+    },
+    "marketReconciliation": {
+      "poolDemand": 1598163,
+      "allocatedDemand": 1095002,
+      "unallocatedDemand": 503161,
+      "ok": true
+    },
+    "revenueReconciliation": {
+      "gmv": 134845376,
+      "recognizedRevenue": 126497476,
+      "supplierSettlement": 8347900,
+      "netSettlement": 126497476,
+      "difference": 0,
+      "ok": true
+    },
+    "moneyUnit": "元"
+  },
+  "annualTotals": {
+    "gmv": 245271662,
+    "recognizedRevenue": 228575862,
+    "supplierSettlement": 16695800,
+    "directCost": 121689600,
+    "contributionProfit": 143126262,
+    "operatingProfit": 106886262,
+    "ebitda": 114441262,
+    "capabilityInvestment": 300000,
+    "servedUnits": 1891162,
+    "vehicleKm": 9602000
+  },
+  "coverage": {
+    "businesses": 11,
+    "marketPools": 8,
+    "sourceTags": 0
+  }
+}

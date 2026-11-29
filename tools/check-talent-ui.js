@@ -1,0 +1,1 @@
+'use strict';const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');const html=fs.readFileSync(path.join(__dirname,'../public/talent.html'),'utf8');const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];if(!scripts.length)throw Error('missing talent script');scripts.forEach(x=>new vm.Script(x[1]));console.log('talent inline JS OK');

@@ -1,0 +1,28 @@
+# Linux/systemd template. Copy only after creating an unprivileged dayun user,
+# installing Node.js 22+ at /usr/bin/node, and preparing the paths below.
+[Unit]
+Description=Dayun Journey workshop governance service
+After=network.target
+
+[Service]
+Type=simple
+User=dayun
+Group=dayun
+WorkingDirectory=/opt/dayun
+EnvironmentFile=/etc/dayun/dayun.env
+ExecStartPre=/usr/bin/node /opt/dayun/deployment/preflight-440.js
+ExecStart=/usr/bin/node /opt/dayun/governance-server.js
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=30
+UMask=0077
+StateDirectory=dayun
+StateDirectoryMode=0700
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/dayun
+
+[Install]
+WantedBy=multi-user.target

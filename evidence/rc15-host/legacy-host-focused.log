@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: 主持单步预览默认关闭、六票及全部提交门禁、暂停失效、重放拦截、人工结算兼容
+ok 1 - 主持单步预览默认关闭、六票及全部提交门禁、暂停失效、重放拦截、人工结算兼容
+  ---
+  duration_ms: 309.648324
+  type: 'test'
+  ...
+# Subtest: HTTP主持权限、预览只读、持久化恢复和人工接管
+ok 2 - HTTP主持权限、预览只读、持久化恢复和人工接管
+  ---
+  duration_ms: 188.084943
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 612.506559

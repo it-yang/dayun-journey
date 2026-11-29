@@ -1,0 +1,2590 @@
+{
+  "profile": {
+    "years": 8,
+    "serviceCostWan": 240,
+    "marketingStrength": 0.4,
+    "events": {
+      "5": {
+        "demand": 1.35
+      },
+      "17": {
+        "demand": 1.3
+      }
+    }
+  },
+  "plan": {
+    "settings": {
+      "years": 8,
+      "scenarios": [
+        {
+          "id": "demand-expansion",
+          "events": {
+            "5": {
+              "demand": 1.35
+            },
+            "17": {
+              "demand": 1.3
+            }
+          }
+        }
+      ],
+      "seeds": [
+        17
+      ],
+      "parameterHash": "9cd1ad46eab815b112c261fc96fee23ff709165f786e67c56f76b846ff7cf2d4",
+      "scoringHash": "829bb6de9ba6a0750c6684b6d0aca209bf40687cdc0a15b2bd5f312001d870ed",
+      "engineHash": "90f798ff852de8050fa7c7b6a79ce86cbb0e4285cce414a98709afce7b4d0ef2",
+      "seatGapLimit": 0.5,
+      "maxWinShare": 0.65
+    },
+    "planHash": "43c4244fc833613244ba1582cb28f01e18d30524b2d87cf97d258942812b483e",
+    "runs": [
+      {
+        "id": "demand-expansion:17:0",
+        "scenario": "demand-expansion",
+        "seed": 17,
+        "rotation": 0,
+        "years": 8,
+        "events": {
+          "5": {
+            "demand": 1.35
+          },
+          "17": {
+            "demand": 1.3
+          }
+        },
+        "assignment": [
+          {
+            "seat": "T1",
+            "strategy": "balanced"
+          },
+          {
+            "seat": "T2",
+            "strategy": "cost-leadership"
+          },
+          {
+            "seat": "T3",
+            "strategy": "service-differentiation"
+          },
+          {
+            "seat": "T4",
+            "strategy": "scale-expansion"
+          },
+          {
+            "seat": "T5",
+            "strategy": "innovation"
+          },
+          {
+            "seat": "T6",
+            "strategy": "focused"
+          },
+          {
+            "seat": "T7",
+            "strategy": "asset-light"
+          },
+          {
+            "seat": "T8",
+            "strategy": "adaptive-ai"
+          }
+        ],
+        "parameterHash": "9cd1ad46eab815b112c261fc96fee23ff709165f786e67c56f76b846ff7cf2d4",
+        "scoringHash": "829bb6de9ba6a0750c6684b6d0aca209bf40687cdc0a15b2bd5f312001d870ed",
+        "engineHash": "90f798ff852de8050fa7c7b6a79ce86cbb0e4285cce414a98709afce7b4d0ef2",
+        "planHash": "43c4244fc833613244ba1582cb28f01e18d30524b2d87cf97d258942812b483e"
+      },
+      {
+        "id": "demand-expansion:17:1",
+        "scenario": "demand-expansion",
+        "seed": 17,
+        "rotation": 1,
+        "years": 8,
+        "events": {
+          "5": {
+            "demand": 1.35
+          },
+          "17": {
+            "demand": 1.3
+          }
+        },
+        "assignment": [
+          {
+            "seat": "T1",
+            "strategy": "cost-leadership"
+          },
+          {
+            "seat": "T2",
+            "strategy": "service-differentiation"
+          },
+          {
+            "seat": "T3",
+            "strategy": "scale-expansion"
+          },
+          {
+            "seat": "T4",
+            "strategy": "innovation"
+          },
+          {
+            "seat": "T5",
+            "strategy": "focused"
+          },
+          {
+            "seat": "T6",
+            "strategy": "asset-light"
+          },
+          {
+            "seat": "T7",
+            "strategy": "adaptive-ai"
+          },
+          {
+            "seat": "T8",
+            "strategy": "balanced"
+          }
+        ],
+        "parameterHash": "9cd1ad46eab815b112c261fc96fee23ff709165f786e67c56f76b846ff7cf2d4",
+        "scoringHash": "829bb6de9ba6a0750c6684b6d0aca209bf40687cdc0a15b2bd5f312001d870ed",
+        "engineHash": "90f798ff852de8050fa7c7b6a79ce86cbb0e4285cce414a98709afce7b4d0ef2",
+        "planHash": "43c4244fc833613244ba1582cb28f01e18d30524b2d87cf97d258942812b483e"
+      },
+      {
+        "id": "demand-expansion:17:2",
+        "scenario": "demand-expansion",
+        "seed": 17,
+        "rotation": 2,
+        "years": 8,
+        "events": {
+          "5": {
+            "demand": 1.35
+          },
+          "17": {
+            "demand": 1.3
+          }
+        },
+        "assignment": [
+          {
+            "seat": "T1",
+            "strategy": "service-differentiation"
+          },
+          {
+            "seat": "T2",
+            "strategy": "scale-expansion"
+          },
+          {
+            "seat": "T3",
+            "strategy": "innovation"
+          },
+          {
+            "seat": "T4",
+            "strategy": "focused"
+          },
+          {
+            "seat": "T5",
+            "strategy": "asset-light"
+          },
+          {
+            "seat": "T6",
+            "strategy": "adaptive-ai"
+          },
+          {
+            "seat": "T7",
+            "strategy": "balanced"
+          },
+          {
+            "seat": "T8",
+            "strategy": "cost-leadership"
+          }
+        ],
+        "parameterHash": "9cd1ad46eab815b112c261fc96fee23ff709165f786e67c56f76b846ff7cf2d4",
+        "scoringHash": "829bb6de9ba6a0750c6684b6d0aca209bf40687cdc0a15b2bd5f312001d870ed",
+        "engineHash": "90f798ff852de8050fa7c7b6a79ce86cbb0e4285cce414a98709afce7b4d0ef2",
+        "planHash": "43c4244fc833613244ba1582cb28f01e18d30524b2d87cf97d258942812b483e"
+      },
+      {
+        "id": "demand-expansion:17:3",
+        "scenario": "demand-expansion",
+        "seed": 17,
+        "rotation": 3,
+        "years": 8,
+        "events": {
+          "5": {
+            "demand": 1.35
+          },
+          "17": {
+            "demand": 1.3
+          }
+        },
+        "assignment": [
+          {
+            "seat": "T1",
+            "strategy": "scale-expansion"
+          },
+          {
+            "seat": "T2",
+            "strategy": "innovation"
+          },
+          {
+            "seat": "T3",
+            "strategy": "focused"
+          },
+          {
+            "seat": "T4",
+            "strategy": "asset-light"
+          },
+          {
+            "seat": "T5",
+            "strategy": "adaptive-ai"
+          },
+          {
+            "seat": "T6",
+            "strategy": "balanced"
+          },
+          {
+            "seat": "T7",
+            "strategy": "cost-leadership"
+          },
+          {
+            "seat": "T8",
+            "strategy": "service-differentiation"
+          }
+        ],
+        "parameterHash": "9cd1ad46eab815b112c261fc96fee23ff709165f786e67c56f76b846ff7cf2d4",
+        "scoringHash": "829bb6de9ba6a0750c6684b6d0aca209bf40687cdc0a15b2bd5f312001d870ed",
+        "engineHash": "90f798ff852de8050fa7c7b6a79ce86cbb0e4285cce414a98709afce7b4d0ef2",
+        "planHash": "43c4244fc833613244ba1582cb28f01e18d30524b2d87cf97d258942812b483e"
+      },
+      {
+        "id": "demand-expansion:17:4",
+        "scenario": "demand-expansion",
+        "seed": 17,
+        "rotation": 4,
+        "years": 8,
+        "events": {
+          "5": {
+            "demand": 1.35
+          },
+          "17": {
+            "demand": 1.3
+          }
+        },
+        "assignment": [
+          {
+            "seat": "T1",
+            "strategy": "innovation"
+          },
+          {
+            "seat": "T2",
+            "strategy": "focused"
+          },
+          {
+            "seat": "T3",
+            "strategy": "asset-light"
+          },
+          {
+            "seat": "T4",
+            "strategy": "adaptive-ai"
+          },
+          {
+            "seat": "T5",
+            "strategy": "balanced"
+          },
+          {
+            "seat": "T6",
+            "strategy": "cost-leadership"
+          },
+          {
+            "seat": "T7",
+            "strategy": "service-differentiation"
+          },
+          {
+            "seat": "T8",
+            "strategy": "scale-expansion"
+          }
+        ],
+        "parameterHash": "9cd1ad46eab815b112c261fc96fee23ff709165f786e67c56f76b846ff7cf2d4",
+        "scoringHash": "829bb6de9ba6a0750c6684b6d0aca209bf40687cdc0a15b2bd5f312001d870ed",
+        "engineHash": "90f798ff852de8050fa7c7b6a79ce86cbb0e4285cce414a98709afce7b4d0ef2",
+        "planHash": "43c4244fc833613244ba1582cb28f01e18d30524b2d87cf97d258942812b483e"
+      },
+      {
+        "id": "demand-expansion:17:5",
+        "scenario": "demand-expansion",
+        "seed": 17,
+        "rotation": 5,
+        "years": 8,
+        "events": {
+          "5": {
+            "demand": 1.35
+          },
+          "17": {
+            "demand": 1.3
+          }
+        },
+        "assignment": [
+          {
+            "seat": "T1",
+            "strategy": "focused"
+          },
+          {
+            "seat": "T2",
+            "strategy": "asset-light"
+          },
+          {
+            "seat": "T3",
+            "strategy": "adaptive-ai"
+          },
+          {
+            "seat": "T4",
+            "strategy": "balanced"
+          },
+          {
+            "seat": "T5",
+            "strategy": "cost-leadership"
+          },
+          {
+            "seat": "T6",
+            "strategy": "service-differentiation"
+          },
+          {
+            "seat": "T7",
+            "strategy": "scale-expansion"
+          },
+          {
+            "seat": "T8",
+            "strategy": "innovation"
+          }
+        ],
+        "parameterHash": "9cd1ad46eab815b112c261fc96fee23ff709165f786e67c56f76b846ff7cf2d4",
+        "scoringHash": "829bb6de9ba6a0750c6684b6d0aca209bf40687cdc0a15b2bd5f312001d870ed",
+        "engineHash": "90f798ff852de8050fa7c7b6a79ce86cbb0e4285cce414a98709afce7b4d0ef2",
+        "planHash": "43c4244fc833613244ba1582cb28f01e18d30524b2d87cf97d258942812b483e"
+      },
+      {
+        "id": "demand-expansion:17:6",
+        "scenario": "demand-expansion",
+        "seed": 17,
+        "rotation": 6,
+        "years": 8,
+        "events": {
+          "5": {
+            "demand": 1.35
+          },
+          "17": {
+            "demand": 1.3
+          }
+        },
+        "assignment": [
+          {
+            "seat": "T1",
+            "strategy": "asset-light"
+          },
+          {
+            "seat": "T2",
+            "strategy": "adaptive-ai"
+          },
+          {
+            "seat": "T3",
+            "strategy": "balanced"
+          },
+          {
+            "seat": "T4",
+            "strategy": "cost-leadership"
+          },
+          {
+            "seat": "T5",
+            "strategy": "service-differentiation"
+          },
+          {
+            "seat": "T6",
+            "strategy": "scale-expansion"
+          },
+          {
+            "seat": "T7",
+            "strategy": "innovation"
+          },
+          {
+            "seat": "T8",
+            "strategy": "focused"
+          }
+        ],
+        "parameterHash": "9cd1ad46eab815b112c261fc96fee23ff709165f786e67c56f76b846ff7cf2d4",
+        "scoringHash": "829bb6de9ba6a0750c6684b6d0aca209bf40687cdc0a15b2bd5f312001d870ed",
+        "engineHash": "90f798ff852de8050fa7c7b6a79ce86cbb0e4285cce414a98709afce7b4d0ef2",
+        "planHash": "43c4244fc833613244ba1582cb28f01e18d30524b2d87cf97d258942812b483e"
+      },
+      {
+        "id": "demand-expansion:17:7",
+        "scenario": "demand-expansion",
+        "seed": 17,
+        "rotation": 7,
+        "years": 8,
+        "events": {
+          "5": {
+            "demand": 1.35
+          },
+          "17": {
+            "demand": 1.3
+          }
+        },
+        "assignment": [
+          {
+            "seat": "T1",
+            "strategy": "adaptive-ai"
+          },
+          {
+            "seat": "T2",
+            "strategy": "balanced"
+          },
+          {
+            "seat": "T3",
+            "strategy": "cost-leadership"
+          },
+          {
+            "seat": "T4",
+            "strategy": "service-differentiation"
+          },
+          {
+            "seat": "T5",
+            "strategy": "scale-expansion"
+          },
+          {
+            "seat": "T6",
+            "strategy": "innovation"
+          },
+          {
+            "seat": "T7",
+            "strategy": "focused"
+          },
+          {
+            "seat": "T8",
+            "strategy": "asset-light"
+          }
+        ],
+        "parameterHash": "9cd1ad46eab815b112c261fc96fee23ff709165f786e67c56f76b846ff7cf2d4",
+        "scoringHash": "829bb6de9ba6a0750c6684b6d0aca209bf40687cdc0a15b2bd5f312001d870ed",
+        "engineHash": "90f798ff852de8050fa7c7b6a79ce86cbb0e4285cce414a98709afce7b4d0ef2",
+        "planHash": "43c4244fc833613244ba1582cb28f01e18d30524b2d87cf97d258942812b483e"
+      }
+    ]
+  },
+  "result": {
+    "runId": "demand-expansion:17:0",
+    "parameterHash": "9cd1ad46eab815b112c261fc96fee23ff709165f786e67c56f76b846ff7cf2d4",
+    "scoringHash": "829bb6de9ba6a0750c6684b6d0aca209bf40687cdc0a15b2bd5f312001d870ed",
+    "engineHash": "90f798ff852de8050fa7c7b6a79ce86cbb0e4285cce414a98709afce7b4d0ef2",
+    "planHash": "43c4244fc833613244ba1582cb28f01e18d30524b2d87cf97d258942812b483e",
+    "completedPeriods": 32,
+    "teams": [
+      {
+        "seat": "T1",
+        "strategy": "balanced",
+        "score": 38.57,
+        "status": "active",
+        "profitWan": 30385.43,
+        "cashWan": 38626.01,
+        "businesses": {
+          "provincial_route": {
+            "revenueWan": 21534.72,
+            "contributionWan": 11130.88,
+            "servedUnits": 1794560
+          },
+          "intercity_express": {
+            "revenueWan": 4916.28,
+            "contributionWan": 133.24,
+            "servedUnits": 1229081
+          },
+          "county_route": {
+            "revenueWan": 2605.3,
+            "contributionWan": -2712.86,
+            "servedUnits": 1302652
+          },
+          "airport_shuttle": {
+            "revenueWan": 3933.06,
+            "contributionWan": 2476.66,
+            "servedUnits": 437005
+          },
+          "tourism_route": {
+            "revenueWan": 3596.22,
+            "contributionWan": 2502.62,
+            "servedUnits": 513752
+          },
+          "fastbus": {
+            "revenueWan": 1775.89,
+            "contributionWan": -1746.75,
+            "servedUnits": 986621
+          },
+          "custom_mobility_brokerage": {
+            "revenueWan": 91.62,
+            "contributionWan": -111.29,
+            "servedUnits": 76332
+          },
+          "enterprise_commute": {
+            "revenueWan": 37500,
+            "contributionWan": 24780,
+            "servedUnits": 150000
+          },
+          "digital_mobility_platform": {
+            "revenueWan": 624.66,
+            "contributionWan": 268.5,
+            "servedUnits": 1561635
+          },
+          "tourism_charter": {
+            "revenueWan": 2620.8,
+            "contributionWan": -1204,
+            "servedUnits": 14560
+          },
+          "study_tourism": {
+            "revenueWan": 22744.2,
+            "contributionWan": 9276.75,
+            "servedUnits": 189535
+          }
+        },
+        "ticketRevenueWan": 38361.47,
+        "newBusinessRevenueWan": 63581.28,
+        "revenueWan": 101942.82,
+        "revenueRoundingWan": 0.07,
+        "quarterRevenueReconciliation": [
+          {
+            "period": 1,
+            "statementWan": 1100.48,
+            "businessWan": 1100.48,
+            "roundingWan": 0
+          },
+          {
+            "period": 2,
+            "statementWan": 1101.93,
+            "businessWan": 1101.93,
+            "roundingWan": 0
+          },
+          {
+            "period": 3,
+            "statementWan": 1149.44,
+            "businessWan": 1149.43,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 4,
+            "statementWan": 1149.66,
+            "businessWan": 1149.66,
+            "roundingWan": 0
+          },
+          {
+            "period": 5,
+            "statementWan": 1199.55,
+            "businessWan": 1199.55,
+            "roundingWan": 0
+          },
+          {
+            "period": 6,
+            "statementWan": 1112.57,
+            "businessWan": 1112.57,
+            "roundingWan": 0
+          },
+          {
+            "period": 7,
+            "statementWan": 1168.26,
+            "businessWan": 1168.25,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 8,
+            "statementWan": 1172.21,
+            "businessWan": 1172.22,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 9,
+            "statementWan": 2746.1,
+            "businessWan": 2746.11,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 10,
+            "statementWan": 2748.61,
+            "businessWan": 2748.6,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 11,
+            "statementWan": 2832.31,
+            "businessWan": 2832.32,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 12,
+            "statementWan": 2834.95,
+            "businessWan": 2834.94,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 13,
+            "statementWan": 2760.89,
+            "businessWan": 2760.89,
+            "roundingWan": 0
+          },
+          {
+            "period": 14,
+            "statementWan": 2761.55,
+            "businessWan": 2761.56,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 15,
+            "statementWan": 2849.57,
+            "businessWan": 2849.57,
+            "roundingWan": 0
+          },
+          {
+            "period": 16,
+            "statementWan": 2852.04,
+            "businessWan": 2852.03,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 17,
+            "statementWan": 4255.15,
+            "businessWan": 4255.15,
+            "roundingWan": 0
+          },
+          {
+            "period": 18,
+            "statementWan": 3827.4,
+            "businessWan": 3827.39,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 19,
+            "statementWan": 4585.76,
+            "businessWan": 4585.76,
+            "roundingWan": 0
+          },
+          {
+            "period": 20,
+            "statementWan": 4582.46,
+            "businessWan": 4582.45,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 21,
+            "statementWan": 3931.4,
+            "businessWan": 3931.4,
+            "roundingWan": 0
+          },
+          {
+            "period": 22,
+            "statementWan": 3916.18,
+            "businessWan": 3916.18,
+            "roundingWan": 0
+          },
+          {
+            "period": 23,
+            "statementWan": 4704.26,
+            "businessWan": 4704.25,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 24,
+            "statementWan": 4705.83,
+            "businessWan": 4705.83,
+            "roundingWan": 0
+          },
+          {
+            "period": 25,
+            "statementWan": 4027.87,
+            "businessWan": 4027.87,
+            "roundingWan": 0
+          },
+          {
+            "period": 26,
+            "statementWan": 4022.31,
+            "businessWan": 4022.32,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 27,
+            "statementWan": 4832.34,
+            "businessWan": 4832.34,
+            "roundingWan": 0
+          },
+          {
+            "period": 28,
+            "statementWan": 4833.7,
+            "businessWan": 4833.68,
+            "roundingWan": 0.02
+          },
+          {
+            "period": 29,
+            "statementWan": 4116.94,
+            "businessWan": 4116.93,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 30,
+            "statementWan": 4116.11,
+            "businessWan": 4116.1,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 31,
+            "statementWan": 4972.46,
+            "businessWan": 4972.46,
+            "roundingWan": 0
+          },
+          {
+            "period": 32,
+            "statementWan": 4972.53,
+            "businessWan": 4972.53,
+            "roundingWan": 0
+          }
+        ],
+        "fastbusIncludedInNewBusiness": false
+      },
+      {
+        "seat": "T2",
+        "strategy": "cost-leadership",
+        "score": 0,
+        "status": "active",
+        "profitWan": 24127.95,
+        "cashWan": 32453.56,
+        "businesses": {
+          "provincial_route": {
+            "revenueWan": 20673.28,
+            "contributionWan": 10269.44,
+            "servedUnits": 1794560
+          },
+          "intercity_express": {
+            "revenueWan": 4191.54,
+            "contributionWan": -591.5,
+            "servedUnits": 1091548
+          },
+          "county_route": {
+            "revenueWan": 2307.67,
+            "contributionWan": -3010.49,
+            "servedUnits": 1201924
+          },
+          "airport_shuttle": {
+            "revenueWan": 2582.59,
+            "contributionWan": 1126.19,
+            "servedUnits": 298912
+          },
+          "tourism_route": {
+            "revenueWan": 3260.66,
+            "contributionWan": 2167.06,
+            "servedUnits": 485215
+          },
+          "fastbus": {
+            "revenueWan": 1509.44,
+            "contributionWan": -2013.2,
+            "servedUnits": 873503
+          },
+          "custom_mobility_brokerage": {
+            "revenueWan": 60.44,
+            "contributionWan": -135.29,
+            "servedUnits": 52456
+          },
+          "enterprise_commute": {
+            "revenueWan": 36000,
+            "contributionWan": 23280,
+            "servedUnits": 150000
+          },
+          "digital_mobility_platform": {
+            "revenueWan": 570.61,
+            "contributionWan": 222.01,
+            "servedUnits": 1485990
+          },
+          "tourism_charter": {
+            "revenueWan": 2516,
+            "contributionWan": -1308.8,
+            "servedUnits": 14560
+          },
+          "study_tourism": {
+            "revenueWan": 16677.84,
+            "contributionWan": 6343.73,
+            "servedUnits": 144773
+          }
+        },
+        "ticketRevenueWan": 34525.18,
+        "newBusinessRevenueWan": 55824.89,
+        "revenueWan": 90350.12,
+        "revenueRoundingWan": 0.05,
+        "quarterRevenueReconciliation": [
+          {
+            "period": 1,
+            "statementWan": 1031.9,
+            "businessWan": 1031.9,
+            "roundingWan": 0
+          },
+          {
+            "period": 2,
+            "statementWan": 1029.45,
+            "businessWan": 1029.45,
+            "roundingWan": 0
+          },
+          {
+            "period": 3,
+            "statementWan": 1073.68,
+            "businessWan": 1073.68,
+            "roundingWan": 0
+          },
+          {
+            "period": 4,
+            "statementWan": 1068.56,
+            "businessWan": 1068.56,
+            "roundingWan": 0
+          },
+          {
+            "period": 5,
+            "statementWan": 1117.06,
+            "businessWan": 1117.05,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 6,
+            "statementWan": 1028.55,
+            "businessWan": 1028.55,
+            "roundingWan": 0
+          },
+          {
+            "period": 7,
+            "statementWan": 1086.8,
+            "businessWan": 1086.79,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 8,
+            "statementWan": 1082.13,
+            "businessWan": 1082.13,
+            "roundingWan": 0
+          },
+          {
+            "period": 9,
+            "statementWan": 2571.28,
+            "businessWan": 2571.27,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 10,
+            "statementWan": 2570.21,
+            "businessWan": 2570.21,
+            "roundingWan": 0
+          },
+          {
+            "period": 11,
+            "statementWan": 2637.98,
+            "businessWan": 2637.97,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 12,
+            "statementWan": 2638.35,
+            "businessWan": 2638.34,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 13,
+            "statementWan": 2580.7,
+            "businessWan": 2580.7,
+            "roundingWan": 0
+          },
+          {
+            "period": 14,
+            "statementWan": 2576.88,
+            "businessWan": 2576.88,
+            "roundingWan": 0
+          },
+          {
+            "period": 15,
+            "statementWan": 2646.34,
+            "businessWan": 2646.34,
+            "roundingWan": 0
+          },
+          {
+            "period": 16,
+            "statementWan": 2646.9,
+            "businessWan": 2646.9,
+            "roundingWan": 0
+          },
+          {
+            "period": 17,
+            "statementWan": 3792.66,
+            "businessWan": 3792.65,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 18,
+            "statementWan": 3389.82,
+            "businessWan": 3389.81,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 19,
+            "statementWan": 4003.23,
+            "businessWan": 4003.22,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 20,
+            "statementWan": 3978.74,
+            "businessWan": 3978.75,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 21,
+            "statementWan": 3442.69,
+            "businessWan": 3442.69,
+            "roundingWan": 0
+          },
+          {
+            "period": 22,
+            "statementWan": 3428.7,
+            "businessWan": 3428.71,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 23,
+            "statementWan": 4045,
+            "businessWan": 4045,
+            "roundingWan": 0
+          },
+          {
+            "period": 24,
+            "statementWan": 4038.69,
+            "businessWan": 4038.69,
+            "roundingWan": 0
+          },
+          {
+            "period": 25,
+            "statementWan": 3503.96,
+            "businessWan": 3503.97,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 26,
+            "statementWan": 3497.3,
+            "businessWan": 3497.29,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 27,
+            "statementWan": 4123.29,
+            "businessWan": 4123.3,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 28,
+            "statementWan": 4120.84,
+            "businessWan": 4120.85,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 29,
+            "statementWan": 3588.22,
+            "businessWan": 3588.2,
+            "roundingWan": 0.02
+          },
+          {
+            "period": 30,
+            "statementWan": 3580.04,
+            "businessWan": 3580.04,
+            "roundingWan": 0
+          },
+          {
+            "period": 31,
+            "statementWan": 4215.95,
+            "businessWan": 4215.96,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 32,
+            "statementWan": 4214.22,
+            "businessWan": 4214.22,
+            "roundingWan": 0
+          }
+        ],
+        "fastbusIncludedInNewBusiness": false
+      },
+      {
+        "seat": "T3",
+        "strategy": "service-differentiation",
+        "score": 98.57,
+        "status": "active",
+        "profitWan": 40767.07,
+        "cashWan": 48824.71,
+        "businesses": {
+          "provincial_route": {
+            "revenueWan": 22396.16,
+            "contributionWan": 11992.32,
+            "servedUnits": 1794560
+          },
+          "intercity_express": {
+            "revenueWan": 6191.34,
+            "contributionWan": 1408.3,
+            "servedUnits": 1488300
+          },
+          "county_route": {
+            "revenueWan": 3171.48,
+            "contributionWan": -2146.68,
+            "servedUnits": 1524762
+          },
+          "airport_shuttle": {
+            "revenueWan": 7403.07,
+            "contributionWan": 5946.67,
+            "servedUnits": 790927
+          },
+          "tourism_route": {
+            "revenueWan": 3821.92,
+            "contributionWan": 2728.32,
+            "servedUnits": 524992
+          },
+          "fastbus": {
+            "revenueWan": 2214.75,
+            "contributionWan": -1307.89,
+            "servedUnits": 1183097
+          },
+          "custom_mobility_brokerage": {
+            "revenueWan": 171,
+            "contributionWan": -50.11,
+            "servedUnits": 137021
+          },
+          "enterprise_commute": {
+            "revenueWan": 39000,
+            "contributionWan": 26280,
+            "servedUnits": 150000
+          },
+          "digital_mobility_platform": {
+            "revenueWan": 665.6,
+            "contributionWan": 305.6,
+            "servedUnits": 1600000
+          },
+          "tourism_charter": {
+            "revenueWan": 2725.6,
+            "contributionWan": -1099.2,
+            "servedUnits": 14560
+          },
+          "study_tourism": {
+            "revenueWan": 37373.23,
+            "contributionWan": 16210.68,
+            "servedUnits": 299465
+          }
+        },
+        "ticketRevenueWan": 45198.72,
+        "newBusinessRevenueWan": 79935.43,
+        "revenueWan": 125134.19,
+        "revenueRoundingWan": 0.04,
+        "quarterRevenueReconciliation": [
+          {
+            "period": 1,
+            "statementWan": 1205.19,
+            "businessWan": 1205.19,
+            "roundingWan": 0
+          },
+          {
+            "period": 2,
+            "statementWan": 1212.49,
+            "businessWan": 1212.49,
+            "roundingWan": 0
+          },
+          {
+            "period": 3,
+            "statementWan": 1265.34,
+            "businessWan": 1265.34,
+            "roundingWan": 0
+          },
+          {
+            "period": 4,
+            "statementWan": 1275.52,
+            "businessWan": 1275.52,
+            "roundingWan": 0
+          },
+          {
+            "period": 5,
+            "statementWan": 1323.42,
+            "businessWan": 1323.42,
+            "roundingWan": 0
+          },
+          {
+            "period": 6,
+            "statementWan": 1243.87,
+            "businessWan": 1243.87,
+            "roundingWan": 0
+          },
+          {
+            "period": 7,
+            "statementWan": 1293.6,
+            "businessWan": 1293.61,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 8,
+            "statementWan": 1310.39,
+            "businessWan": 1310.4,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 9,
+            "statementWan": 3011.95,
+            "businessWan": 3011.95,
+            "roundingWan": 0
+          },
+          {
+            "period": 10,
+            "statementWan": 3021.73,
+            "businessWan": 3021.72,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 11,
+            "statementWan": 3150.24,
+            "businessWan": 3150.23,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 12,
+            "statementWan": 3157.38,
+            "businessWan": 3157.38,
+            "roundingWan": 0
+          },
+          {
+            "period": 13,
+            "statementWan": 3050.73,
+            "businessWan": 3050.72,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 14,
+            "statementWan": 3054.01,
+            "businessWan": 3054.01,
+            "roundingWan": 0
+          },
+          {
+            "period": 15,
+            "statementWan": 3193.27,
+            "businessWan": 3193.27,
+            "roundingWan": 0
+          },
+          {
+            "period": 16,
+            "statementWan": 3195.74,
+            "businessWan": 3195.75,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 17,
+            "statementWan": 5162.48,
+            "businessWan": 5162.48,
+            "roundingWan": 0
+          },
+          {
+            "period": 18,
+            "statementWan": 4659.17,
+            "businessWan": 4659.16,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 19,
+            "statementWan": 5789.96,
+            "businessWan": 5789.96,
+            "roundingWan": 0
+          },
+          {
+            "period": 20,
+            "statementWan": 5843.49,
+            "businessWan": 5843.48,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 21,
+            "statementWan": 4859.59,
+            "businessWan": 4859.59,
+            "roundingWan": 0
+          },
+          {
+            "period": 22,
+            "statementWan": 4873.22,
+            "businessWan": 4873.22,
+            "roundingWan": 0
+          },
+          {
+            "period": 23,
+            "statementWan": 6126.77,
+            "businessWan": 6126.77,
+            "roundingWan": 0
+          },
+          {
+            "period": 24,
+            "statementWan": 6150.99,
+            "businessWan": 6150.99,
+            "roundingWan": 0
+          },
+          {
+            "period": 25,
+            "statementWan": 5049.66,
+            "businessWan": 5049.66,
+            "roundingWan": 0
+          },
+          {
+            "period": 26,
+            "statementWan": 5054.61,
+            "businessWan": 5054.61,
+            "roundingWan": 0
+          },
+          {
+            "period": 27,
+            "statementWan": 6403.87,
+            "businessWan": 6403.87,
+            "roundingWan": 0
+          },
+          {
+            "period": 28,
+            "statementWan": 6415.57,
+            "businessWan": 6415.57,
+            "roundingWan": 0
+          },
+          {
+            "period": 29,
+            "statementWan": 5220.31,
+            "businessWan": 5220.3,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 30,
+            "statementWan": 5221.95,
+            "businessWan": 5221.93,
+            "roundingWan": 0.02
+          },
+          {
+            "period": 31,
+            "statementWan": 6666.27,
+            "businessWan": 6666.28,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 32,
+            "statementWan": 6671.41,
+            "businessWan": 6671.41,
+            "roundingWan": 0
+          }
+        ],
+        "fastbusIncludedInNewBusiness": false
+      },
+      {
+        "seat": "T4",
+        "strategy": "scale-expansion",
+        "score": 28.57,
+        "status": "active",
+        "profitWan": 30337.87,
+        "cashWan": 38268.57,
+        "businesses": {
+          "provincial_route": {
+            "revenueWan": 21984.68,
+            "contributionWan": 11165.4,
+            "servedUnits": 1869440
+          },
+          "intercity_express": {
+            "revenueWan": 5337.94,
+            "contributionWan": 293.62,
+            "servedUnits": 1361721
+          },
+          "county_route": {
+            "revenueWan": 2734.13,
+            "contributionWan": -2854.15,
+            "servedUnits": 1394962
+          },
+          "airport_shuttle": {
+            "revenueWan": 4174.55,
+            "contributionWan": 2718.15,
+            "servedUnits": 473306
+          },
+          "tourism_route": {
+            "revenueWan": 4142.98,
+            "contributionWan": 2924.82,
+            "servedUnits": 603930
+          },
+          "fastbus": {
+            "revenueWan": 1894.68,
+            "contributionWan": -1769.48,
+            "servedUnits": 1074072
+          },
+          "custom_mobility_brokerage": {
+            "revenueWan": 97.12,
+            "contributionWan": -107.64,
+            "servedUnits": 82593
+          },
+          "enterprise_commute": {
+            "revenueWan": 36750,
+            "contributionWan": 24030,
+            "servedUnits": 150000
+          },
+          "digital_mobility_platform": {
+            "revenueWan": 622.47,
+            "contributionWan": 263.68,
+            "servedUnits": 1587938
+          },
+          "tourism_charter": {
+            "revenueWan": 2935.36,
+            "contributionWan": -1399.52,
+            "servedUnits": 16640
+          },
+          "study_tourism": {
+            "revenueWan": 24702.22,
+            "contributionWan": 9798.51,
+            "servedUnits": 210053
+          }
+        },
+        "ticketRevenueWan": 40268.96,
+        "newBusinessRevenueWan": 65107.17,
+        "revenueWan": 105375.99,
+        "revenueRoundingWan": -0.14,
+        "quarterRevenueReconciliation": [
+          {
+            "period": 1,
+            "statementWan": 1102.06,
+            "businessWan": 1102.06,
+            "roundingWan": 0
+          },
+          {
+            "period": 2,
+            "statementWan": 1103.12,
+            "businessWan": 1103.13,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 3,
+            "statementWan": 1148.82,
+            "businessWan": 1148.82,
+            "roundingWan": 0
+          },
+          {
+            "period": 4,
+            "statementWan": 1150.88,
+            "businessWan": 1150.88,
+            "roundingWan": 0
+          },
+          {
+            "period": 5,
+            "statementWan": 1233.57,
+            "businessWan": 1233.58,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 6,
+            "statementWan": 1149.48,
+            "businessWan": 1149.47,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 7,
+            "statementWan": 1201.88,
+            "businessWan": 1201.88,
+            "roundingWan": 0
+          },
+          {
+            "period": 8,
+            "statementWan": 1209.13,
+            "businessWan": 1209.13,
+            "roundingWan": 0
+          },
+          {
+            "period": 9,
+            "statementWan": 2726.93,
+            "businessWan": 2726.93,
+            "roundingWan": 0
+          },
+          {
+            "period": 10,
+            "statementWan": 2727.93,
+            "businessWan": 2727.93,
+            "roundingWan": 0
+          },
+          {
+            "period": 11,
+            "statementWan": 2817.36,
+            "businessWan": 2817.36,
+            "roundingWan": 0
+          },
+          {
+            "period": 12,
+            "statementWan": 2820.25,
+            "businessWan": 2820.25,
+            "roundingWan": 0
+          },
+          {
+            "period": 13,
+            "statementWan": 2777.64,
+            "businessWan": 2777.64,
+            "roundingWan": 0
+          },
+          {
+            "period": 14,
+            "statementWan": 2778.46,
+            "businessWan": 2778.46,
+            "roundingWan": 0
+          },
+          {
+            "period": 15,
+            "statementWan": 2872.34,
+            "businessWan": 2872.35,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 16,
+            "statementWan": 2875.73,
+            "businessWan": 2875.75,
+            "roundingWan": -0.02
+          },
+          {
+            "period": 17,
+            "statementWan": 4431,
+            "businessWan": 4431,
+            "roundingWan": 0
+          },
+          {
+            "period": 18,
+            "statementWan": 3994.63,
+            "businessWan": 3994.64,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 19,
+            "statementWan": 4792.84,
+            "businessWan": 4792.85,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 20,
+            "statementWan": 4792.33,
+            "businessWan": 4792.34,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 21,
+            "statementWan": 4102.75,
+            "businessWan": 4102.76,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 22,
+            "statementWan": 4087.32,
+            "businessWan": 4087.33,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 23,
+            "statementWan": 4920.74,
+            "businessWan": 4920.75,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 24,
+            "statementWan": 4922.22,
+            "businessWan": 4922.24,
+            "roundingWan": -0.02
+          },
+          {
+            "period": 25,
+            "statementWan": 4200.78,
+            "businessWan": 4200.78,
+            "roundingWan": 0
+          },
+          {
+            "period": 26,
+            "statementWan": 4186.36,
+            "businessWan": 4186.36,
+            "roundingWan": 0
+          },
+          {
+            "period": 27,
+            "statementWan": 5082.37,
+            "businessWan": 5082.38,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 28,
+            "statementWan": 5083.57,
+            "businessWan": 5083.57,
+            "roundingWan": 0
+          },
+          {
+            "period": 29,
+            "statementWan": 4308.67,
+            "businessWan": 4308.68,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 30,
+            "statementWan": 4307.43,
+            "businessWan": 4307.43,
+            "roundingWan": 0
+          },
+          {
+            "period": 31,
+            "statementWan": 5233.65,
+            "businessWan": 5233.65,
+            "roundingWan": 0
+          },
+          {
+            "period": 32,
+            "statementWan": 5233.75,
+            "businessWan": 5233.75,
+            "roundingWan": 0
+          }
+        ],
+        "fastbusIncludedInNewBusiness": false
+      },
+      {
+        "seat": "T5",
+        "strategy": "innovation",
+        "score": 54.28,
+        "status": "active",
+        "profitWan": 32279.82,
+        "cashWan": 40073.02,
+        "businesses": {
+          "provincial_route": {
+            "revenueWan": 19595.52,
+            "contributionWan": 9870.2,
+            "servedUnits": 1632960
+          },
+          "intercity_express": {
+            "revenueWan": 5133.79,
+            "contributionWan": 467.99,
+            "servedUnits": 1283444
+          },
+          "county_route": {
+            "revenueWan": 2810.89,
+            "contributionWan": -2284.15,
+            "servedUnits": 1405454
+          },
+          "airport_shuttle": {
+            "revenueWan": 5420.24,
+            "contributionWan": 3612.96,
+            "servedUnits": 602246
+          },
+          "tourism_route": {
+            "revenueWan": 3989.59,
+            "contributionWan": 2877.03,
+            "servedUnits": 569950
+          },
+          "fastbus": {
+            "revenueWan": 2181.94,
+            "contributionWan": -2135.5,
+            "servedUnits": 1212183
+          },
+          "custom_mobility_brokerage": {
+            "revenueWan": 125.56,
+            "contributionWan": -85.83,
+            "servedUnits": 104642
+          },
+          "enterprise_commute": {
+            "revenueWan": 37500,
+            "contributionWan": 24780,
+            "servedUnits": 150000
+          },
+          "digital_mobility_platform": {
+            "revenueWan": 639.89,
+            "contributionWan": 279.92,
+            "servedUnits": 1599714
+          },
+          "tourism_charter": {
+            "revenueWan": 3463.2,
+            "contributionWan": -1492.32,
+            "servedUnits": 19240
+          },
+          "study_tourism": {
+            "revenueWan": 29841.84,
+            "contributionWan": 12234.1,
+            "servedUnits": 248682
+          }
+        },
+        "ticketRevenueWan": 39131.97,
+        "newBusinessRevenueWan": 71570.49,
+        "revenueWan": 110702.49,
+        "revenueRoundingWan": 0.03,
+        "quarterRevenueReconciliation": [
+          {
+            "period": 1,
+            "statementWan": 1104.13,
+            "businessWan": 1104.13,
+            "roundingWan": 0
+          },
+          {
+            "period": 2,
+            "statementWan": 1108.4,
+            "businessWan": 1108.4,
+            "roundingWan": 0
+          },
+          {
+            "period": 3,
+            "statementWan": 1156.85,
+            "businessWan": 1156.86,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 4,
+            "statementWan": 1164.31,
+            "businessWan": 1164.3,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 5,
+            "statementWan": 1172.88,
+            "businessWan": 1172.88,
+            "roundingWan": 0
+          },
+          {
+            "period": 6,
+            "statementWan": 1091.45,
+            "businessWan": 1091.46,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 7,
+            "statementWan": 1143.66,
+            "businessWan": 1143.66,
+            "roundingWan": 0
+          },
+          {
+            "period": 8,
+            "statementWan": 1154.42,
+            "businessWan": 1154.42,
+            "roundingWan": 0
+          },
+          {
+            "period": 9,
+            "statementWan": 2758.63,
+            "businessWan": 2758.62,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 10,
+            "statementWan": 2763.7,
+            "businessWan": 2763.71,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 11,
+            "statementWan": 2867.79,
+            "businessWan": 2867.78,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 12,
+            "statementWan": 2874.76,
+            "businessWan": 2874.75,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 13,
+            "statementWan": 2781.43,
+            "businessWan": 2781.43,
+            "roundingWan": 0
+          },
+          {
+            "period": 14,
+            "statementWan": 2786.08,
+            "businessWan": 2786.08,
+            "roundingWan": 0
+          },
+          {
+            "period": 15,
+            "statementWan": 2897.09,
+            "businessWan": 2897.09,
+            "roundingWan": 0
+          },
+          {
+            "period": 16,
+            "statementWan": 2900.18,
+            "businessWan": 2900.17,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 17,
+            "statementWan": 4635.28,
+            "businessWan": 4635.28,
+            "roundingWan": 0
+          },
+          {
+            "period": 18,
+            "statementWan": 4194.58,
+            "businessWan": 4194.58,
+            "roundingWan": 0
+          },
+          {
+            "period": 19,
+            "statementWan": 5110.46,
+            "businessWan": 5110.46,
+            "roundingWan": 0
+          },
+          {
+            "period": 20,
+            "statementWan": 5131.57,
+            "businessWan": 5131.56,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 21,
+            "statementWan": 4330.39,
+            "businessWan": 4330.39,
+            "roundingWan": 0
+          },
+          {
+            "period": 22,
+            "statementWan": 4328.1,
+            "businessWan": 4328.09,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 23,
+            "statementWan": 5329.55,
+            "businessWan": 5329.56,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 24,
+            "statementWan": 5340.23,
+            "businessWan": 5340.23,
+            "roundingWan": 0
+          },
+          {
+            "period": 25,
+            "statementWan": 4470.68,
+            "businessWan": 4470.67,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 26,
+            "statementWan": 4471.04,
+            "businessWan": 4471.04,
+            "roundingWan": 0
+          },
+          {
+            "period": 27,
+            "statementWan": 5536.74,
+            "businessWan": 5536.74,
+            "roundingWan": 0
+          },
+          {
+            "period": 28,
+            "statementWan": 5542.25,
+            "businessWan": 5542.25,
+            "roundingWan": 0
+          },
+          {
+            "period": 29,
+            "statementWan": 4569.68,
+            "businessWan": 4569.68,
+            "roundingWan": 0
+          },
+          {
+            "period": 30,
+            "statementWan": 4569.96,
+            "businessWan": 4569.96,
+            "roundingWan": 0
+          },
+          {
+            "period": 31,
+            "statementWan": 5707.1,
+            "businessWan": 5707.11,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 32,
+            "statementWan": 5709.12,
+            "businessWan": 5709.12,
+            "roundingWan": 0
+          }
+        ],
+        "fastbusIncludedInNewBusiness": false
+      },
+      {
+        "seat": "T6",
+        "strategy": "focused",
+        "score": 71.43,
+        "status": "active",
+        "profitWan": 35496.31,
+        "cashWan": 43700.13,
+        "businesses": {
+          "provincial_route": {
+            "revenueWan": 28809.6,
+            "contributionWan": 14937.49,
+            "servedUnits": 2400800
+          },
+          "intercity_express": {
+            "revenueWan": 5435.28,
+            "contributionWan": 117.83,
+            "servedUnits": 1358822
+          },
+          "county_route": {
+            "revenueWan": 2018.41,
+            "contributionWan": -1306.84,
+            "servedUnits": 1009207
+          },
+          "airport_shuttle": {
+            "revenueWan": 4014.7,
+            "contributionWan": 2217.44,
+            "servedUnits": 446077
+          },
+          "tourism_route": {
+            "revenueWan": 4677.71,
+            "contributionWan": 3162.98,
+            "servedUnits": 668244
+          },
+          "fastbus": {
+            "revenueWan": 1292.66,
+            "contributionWan": -984.99,
+            "servedUnits": 718120
+          },
+          "custom_mobility_brokerage": {
+            "revenueWan": 93.48,
+            "contributionWan": -109.88,
+            "servedUnits": 77912
+          },
+          "enterprise_commute": {
+            "revenueWan": 37500,
+            "contributionWan": 24780,
+            "servedUnits": 150000
+          },
+          "digital_mobility_platform": {
+            "revenueWan": 626.67,
+            "contributionWan": 270,
+            "servedUnits": 1566679
+          },
+          "tourism_charter": {
+            "revenueWan": 1766.7,
+            "contributionWan": -868.46,
+            "servedUnits": 9815
+          },
+          "study_tourism": {
+            "revenueWan": 23214.96,
+            "contributionWan": 9472.9,
+            "servedUnits": 193458
+          }
+        },
+        "ticketRevenueWan": 46248.36,
+        "newBusinessRevenueWan": 63201.81,
+        "revenueWan": 109450.15,
+        "revenueRoundingWan": -0.02,
+        "quarterRevenueReconciliation": [
+          {
+            "period": 1,
+            "statementWan": 1105.08,
+            "businessWan": 1105.08,
+            "roundingWan": 0
+          },
+          {
+            "period": 2,
+            "statementWan": 1482.67,
+            "businessWan": 1482.67,
+            "roundingWan": 0
+          },
+          {
+            "period": 3,
+            "statementWan": 1521.45,
+            "businessWan": 1521.44,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 4,
+            "statementWan": 1384.94,
+            "businessWan": 1384.95,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 5,
+            "statementWan": 1555.44,
+            "businessWan": 1555.44,
+            "roundingWan": 0
+          },
+          {
+            "period": 6,
+            "statementWan": 1351.68,
+            "businessWan": 1351.68,
+            "roundingWan": 0
+          },
+          {
+            "period": 7,
+            "statementWan": 1526.86,
+            "businessWan": 1526.85,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 8,
+            "statementWan": 1407.37,
+            "businessWan": 1407.37,
+            "roundingWan": 0
+          },
+          {
+            "period": 9,
+            "statementWan": 3065.28,
+            "businessWan": 3065.29,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 10,
+            "statementWan": 2912.27,
+            "businessWan": 2912.26,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 11,
+            "statementWan": 3108.34,
+            "businessWan": 3108.34,
+            "roundingWan": 0
+          },
+          {
+            "period": 12,
+            "statementWan": 2998.32,
+            "businessWan": 2998.32,
+            "roundingWan": 0
+          },
+          {
+            "period": 13,
+            "statementWan": 3036.02,
+            "businessWan": 3036.02,
+            "roundingWan": 0
+          },
+          {
+            "period": 14,
+            "statementWan": 2927.39,
+            "businessWan": 2927.4,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 15,
+            "statementWan": 3123.67,
+            "businessWan": 3123.67,
+            "roundingWan": 0
+          },
+          {
+            "period": 16,
+            "statementWan": 3015.14,
+            "businessWan": 3015.16,
+            "roundingWan": -0.02
+          },
+          {
+            "period": 17,
+            "statementWan": 4423.79,
+            "businessWan": 4423.78,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 18,
+            "statementWan": 4002.58,
+            "businessWan": 4002.57,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 19,
+            "statementWan": 4838.76,
+            "businessWan": 4838.76,
+            "roundingWan": 0
+          },
+          {
+            "period": 20,
+            "statementWan": 4842.67,
+            "businessWan": 4842.65,
+            "roundingWan": 0.02
+          },
+          {
+            "period": 21,
+            "statementWan": 4093.29,
+            "businessWan": 4093.29,
+            "roundingWan": 0
+          },
+          {
+            "period": 22,
+            "statementWan": 4087.02,
+            "businessWan": 4087.04,
+            "roundingWan": -0.02
+          },
+          {
+            "period": 23,
+            "statementWan": 4966.31,
+            "businessWan": 4966.3,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 24,
+            "statementWan": 4968.15,
+            "businessWan": 4968.15,
+            "roundingWan": 0
+          },
+          {
+            "period": 25,
+            "statementWan": 4200.46,
+            "businessWan": 4200.46,
+            "roundingWan": 0
+          },
+          {
+            "period": 26,
+            "statementWan": 4195.65,
+            "businessWan": 4195.66,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 27,
+            "statementWan": 5094.87,
+            "businessWan": 5094.87,
+            "roundingWan": 0
+          },
+          {
+            "period": 28,
+            "statementWan": 5095.36,
+            "businessWan": 5095.37,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 29,
+            "statementWan": 4327.81,
+            "businessWan": 4327.8,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 30,
+            "statementWan": 4320.66,
+            "businessWan": 4320.66,
+            "roundingWan": 0
+          },
+          {
+            "period": 31,
+            "statementWan": 5235.29,
+            "businessWan": 5235.3,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 32,
+            "statementWan": 5235.56,
+            "businessWan": 5235.57,
+            "roundingWan": -0.01
+          }
+        ],
+        "fastbusIncludedInNewBusiness": false
+      },
+      {
+        "seat": "T7",
+        "strategy": "asset-light",
+        "score": 21.43,
+        "status": "active",
+        "profitWan": 29254.41,
+        "cashWan": 37556.03,
+        "businesses": {
+          "provincial_route": {
+            "revenueWan": 27199.68,
+            "contributionWan": 14071.9,
+            "servedUnits": 2266640
+          },
+          "intercity_express": {
+            "revenueWan": 3997.38,
+            "contributionWan": -268.46,
+            "servedUnits": 999345
+          },
+          "county_route": {
+            "revenueWan": 1917.29,
+            "contributionWan": -2225.5,
+            "servedUnits": 958650
+          },
+          "airport_shuttle": {
+            "revenueWan": 2419.9,
+            "contributionWan": 698.32,
+            "servedUnits": 268877
+          },
+          "tourism_route": {
+            "revenueWan": 3759.28,
+            "contributionWan": 2441.84,
+            "servedUnits": 537039
+          },
+          "fastbus": {
+            "revenueWan": 1243.25,
+            "contributionWan": -1579,
+            "servedUnits": 690678
+          },
+          "custom_mobility_brokerage": {
+            "revenueWan": 56.74,
+            "contributionWan": -137.43,
+            "servedUnits": 47268
+          },
+          "enterprise_commute": {
+            "revenueWan": 37500,
+            "contributionWan": 24780,
+            "servedUnits": 150000
+          },
+          "digital_mobility_platform": {
+            "revenueWan": 562.69,
+            "contributionWan": 222,
+            "servedUnits": 1406739
+          },
+          "tourism_charter": {
+            "revenueWan": 2199.6,
+            "contributionWan": -1037.77,
+            "servedUnits": 12220
+          },
+          "study_tourism": {
+            "revenueWan": 14904.36,
+            "contributionWan": 6010.15,
+            "servedUnits": 124203
+          }
+        },
+        "ticketRevenueWan": 40536.78,
+        "newBusinessRevenueWan": 55223.39,
+        "revenueWan": 95760.16,
+        "revenueRoundingWan": -0.01,
+        "quarterRevenueReconciliation": [
+          {
+            "period": 1,
+            "statementWan": 1046.57,
+            "businessWan": 1046.57,
+            "roundingWan": 0
+          },
+          {
+            "period": 2,
+            "statementWan": 1322.11,
+            "businessWan": 1322.1,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 3,
+            "statementWan": 1358.94,
+            "businessWan": 1358.94,
+            "roundingWan": 0
+          },
+          {
+            "period": 4,
+            "statementWan": 1354.31,
+            "businessWan": 1354.31,
+            "roundingWan": 0
+          },
+          {
+            "period": 5,
+            "statementWan": 1397.55,
+            "businessWan": 1397.55,
+            "roundingWan": 0
+          },
+          {
+            "period": 6,
+            "statementWan": 1320.22,
+            "businessWan": 1320.22,
+            "roundingWan": 0
+          },
+          {
+            "period": 7,
+            "statementWan": 1369.35,
+            "businessWan": 1369.36,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 8,
+            "statementWan": 1366.04,
+            "businessWan": 1366.04,
+            "roundingWan": 0
+          },
+          {
+            "period": 9,
+            "statementWan": 2829.92,
+            "businessWan": 2829.92,
+            "roundingWan": 0
+          },
+          {
+            "period": 10,
+            "statementWan": 2877.43,
+            "businessWan": 2877.43,
+            "roundingWan": 0
+          },
+          {
+            "period": 11,
+            "statementWan": 2891.35,
+            "businessWan": 2891.35,
+            "roundingWan": 0
+          },
+          {
+            "period": 12,
+            "statementWan": 2892.93,
+            "businessWan": 2892.93,
+            "roundingWan": 0
+          },
+          {
+            "period": 13,
+            "statementWan": 2836.66,
+            "businessWan": 2836.67,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 14,
+            "statementWan": 2883.74,
+            "businessWan": 2883.73,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 15,
+            "statementWan": 2899.25,
+            "businessWan": 2899.25,
+            "roundingWan": 0
+          },
+          {
+            "period": 16,
+            "statementWan": 2902.72,
+            "businessWan": 2902.71,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 17,
+            "statementWan": 3864.96,
+            "businessWan": 3864.97,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 18,
+            "statementWan": 3463.45,
+            "businessWan": 3463.46,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 19,
+            "statementWan": 4079.81,
+            "businessWan": 4079.81,
+            "roundingWan": 0
+          },
+          {
+            "period": 20,
+            "statementWan": 4074.15,
+            "businessWan": 4074.14,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 21,
+            "statementWan": 3503.4,
+            "businessWan": 3503.4,
+            "roundingWan": 0
+          },
+          {
+            "period": 22,
+            "statementWan": 3497.8,
+            "businessWan": 3497.81,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 23,
+            "statementWan": 4133.84,
+            "businessWan": 4133.84,
+            "roundingWan": 0
+          },
+          {
+            "period": 24,
+            "statementWan": 4128.12,
+            "businessWan": 4128.12,
+            "roundingWan": 0
+          },
+          {
+            "period": 25,
+            "statementWan": 3566.06,
+            "businessWan": 3566.06,
+            "roundingWan": 0
+          },
+          {
+            "period": 26,
+            "statementWan": 3572.86,
+            "businessWan": 3572.86,
+            "roundingWan": 0
+          },
+          {
+            "period": 27,
+            "statementWan": 4208.85,
+            "businessWan": 4208.85,
+            "roundingWan": 0
+          },
+          {
+            "period": 28,
+            "statementWan": 4213.23,
+            "businessWan": 4213.24,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 29,
+            "statementWan": 3651.67,
+            "businessWan": 3651.67,
+            "roundingWan": 0
+          },
+          {
+            "period": 30,
+            "statementWan": 3656.16,
+            "businessWan": 3656.16,
+            "roundingWan": 0
+          },
+          {
+            "period": 31,
+            "statementWan": 4299.14,
+            "businessWan": 4299.14,
+            "roundingWan": 0
+          },
+          {
+            "period": 32,
+            "statementWan": 4297.57,
+            "businessWan": 4297.56,
+            "roundingWan": 0.01
+          }
+        ],
+        "fastbusIncludedInNewBusiness": false
+      },
+      {
+        "seat": "T8",
+        "strategy": "adaptive-ai",
+        "score": 87.14,
+        "status": "active",
+        "profitWan": 36622.66,
+        "cashWan": 44804.08,
+        "businesses": {
+          "provincial_route": {
+            "revenueWan": 29960.04,
+            "contributionWan": 15743.62,
+            "servedUnits": 2461600
+          },
+          "intercity_express": {
+            "revenueWan": 5482.21,
+            "contributionWan": 133.5,
+            "servedUnits": 1355055
+          },
+          "county_route": {
+            "revenueWan": 1930.48,
+            "contributionWan": -1449.13,
+            "servedUnits": 961868
+          },
+          "airport_shuttle": {
+            "revenueWan": 3997.58,
+            "contributionWan": 2096.93,
+            "servedUnits": 448518
+          },
+          "tourism_route": {
+            "revenueWan": 4893.18,
+            "contributionWan": 3282.1,
+            "servedUnits": 695526
+          },
+          "fastbus": {
+            "revenueWan": 1179.6,
+            "contributionWan": -871.87,
+            "servedUnits": 652261
+          },
+          "custom_mobility_brokerage": {
+            "revenueWan": 93.4,
+            "contributionWan": -109.93,
+            "servedUnits": 77849
+          },
+          "enterprise_commute": {
+            "revenueWan": 38218.75,
+            "contributionWan": 25498.75,
+            "servedUnits": 150000
+          },
+          "digital_mobility_platform": {
+            "revenueWan": 623.46,
+            "contributionWan": 266.51,
+            "servedUnits": 1569471
+          },
+          "tourism_charter": {
+            "revenueWan": 1415.7,
+            "contributionWan": -732.41,
+            "servedUnits": 7865
+          },
+          "study_tourism": {
+            "revenueWan": 23386.59,
+            "contributionWan": 9414.16,
+            "servedUnits": 196749
+          }
+        },
+        "ticketRevenueWan": 47443.09,
+        "newBusinessRevenueWan": 63737.9,
+        "revenueWan": 111181.09,
+        "revenueRoundingWan": 0.1,
+        "quarterRevenueReconciliation": [
+          {
+            "period": 1,
+            "statementWan": 1100.47,
+            "businessWan": 1100.47,
+            "roundingWan": 0
+          },
+          {
+            "period": 2,
+            "statementWan": 1194.17,
+            "businessWan": 1194.17,
+            "roundingWan": 0
+          },
+          {
+            "period": 3,
+            "statementWan": 1334.83,
+            "businessWan": 1334.83,
+            "roundingWan": 0
+          },
+          {
+            "period": 4,
+            "statementWan": 1314.12,
+            "businessWan": 1314.11,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 5,
+            "statementWan": 1295.9,
+            "businessWan": 1295.89,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 6,
+            "statementWan": 1485.08,
+            "businessWan": 1485.08,
+            "roundingWan": 0
+          },
+          {
+            "period": 7,
+            "statementWan": 1270.08,
+            "businessWan": 1270.08,
+            "roundingWan": 0
+          },
+          {
+            "period": 8,
+            "statementWan": 1261.94,
+            "businessWan": 1261.93,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 9,
+            "statementWan": 2822.45,
+            "businessWan": 2822.46,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 10,
+            "statementWan": 3107.96,
+            "businessWan": 3107.96,
+            "roundingWan": 0
+          },
+          {
+            "period": 11,
+            "statementWan": 3055.78,
+            "businessWan": 3055.79,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 12,
+            "statementWan": 3276.04,
+            "businessWan": 3276.04,
+            "roundingWan": 0
+          },
+          {
+            "period": 13,
+            "statementWan": 3076.91,
+            "businessWan": 3076.9,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 14,
+            "statementWan": 3114.51,
+            "businessWan": 3114.5,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 15,
+            "statementWan": 3073.18,
+            "businessWan": 3073.17,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 16,
+            "statementWan": 3288.86,
+            "businessWan": 3288.87,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 17,
+            "statementWan": 4525.99,
+            "businessWan": 4525.97,
+            "roundingWan": 0.02
+          },
+          {
+            "period": 18,
+            "statementWan": 4111.52,
+            "businessWan": 4111.51,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 19,
+            "statementWan": 5002.2,
+            "businessWan": 5002.19,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 20,
+            "statementWan": 5010.38,
+            "businessWan": 5010.38,
+            "roundingWan": 0
+          },
+          {
+            "period": 21,
+            "statementWan": 4174.15,
+            "businessWan": 4174.15,
+            "roundingWan": 0
+          },
+          {
+            "period": 22,
+            "statementWan": 4267.11,
+            "businessWan": 4267.1,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 23,
+            "statementWan": 5111.38,
+            "businessWan": 5111.38,
+            "roundingWan": 0
+          },
+          {
+            "period": 24,
+            "statementWan": 5121.24,
+            "businessWan": 5121.26,
+            "roundingWan": -0.02
+          },
+          {
+            "period": 25,
+            "statementWan": 4294.57,
+            "businessWan": 4294.58,
+            "roundingWan": -0.01
+          },
+          {
+            "period": 26,
+            "statementWan": 4337.53,
+            "businessWan": 4337.51,
+            "roundingWan": 0.02
+          },
+          {
+            "period": 27,
+            "statementWan": 5233.19,
+            "businessWan": 5233.19,
+            "roundingWan": 0
+          },
+          {
+            "period": 28,
+            "statementWan": 5257.68,
+            "businessWan": 5257.68,
+            "roundingWan": 0
+          },
+          {
+            "period": 29,
+            "statementWan": 4422.96,
+            "businessWan": 4422.96,
+            "roundingWan": 0
+          },
+          {
+            "period": 30,
+            "statementWan": 4465.97,
+            "businessWan": 4465.96,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 31,
+            "statementWan": 5374.49,
+            "businessWan": 5374.48,
+            "roundingWan": 0.01
+          },
+          {
+            "period": 32,
+            "statementWan": 5398.45,
+            "businessWan": 5398.44,
+            "roundingWan": 0.01
+          }
+        ],
+        "fastbusIncludedInNewBusiness": false
+      }
+    ]
+  }
+}

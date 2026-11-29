@@ -1,0 +1,14 @@
+fixture ready 30 37321439
+TypeError: fetch failed
+    at node:internal/deps/undici/undici:13510:13
+    at async req (/mnt/data/dayun-v5-pk04-growth/tools/late-season-market-v5.js:3:1632)
+    at async /mnt/data/dayun-v5-pk04-growth/tools/late-season-market-v5.js:4:85
+    at async Promise.all (index 7)
+    at async main (/mnt/data/dayun-v5-pk04-growth/tools/late-season-market-v5.js:4:16) {
+  [cause]: Error: read ECONNRESET
+      at TCP.onStreamRead (node:internal/stream_base_commons:216:20) {
+    errno: -104,
+    code: 'ECONNRESET',
+    syscall: 'read'
+  }
+}

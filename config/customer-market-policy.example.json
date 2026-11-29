@@ -1,0 +1,654 @@
+{
+  "pools": {
+    "provincial_network": [
+      {
+        "region": "贵阳都市圈",
+        "customer": "城市及商务出行",
+        "share": 0.55,
+        "external": {
+          "rail": 0.0975,
+          "ridehail": 0.075
+        },
+        "customerMix": [
+          {
+            "id": "商务",
+            "share": 0.5,
+            "priceSensitivity": 0.6,
+            "serviceSensitivity": 2.5
+          },
+          {
+            "id": "探亲",
+            "share": 0.5,
+            "priceSensitivity": 2.5,
+            "serviceSensitivity": 1
+          }
+        ],
+        "competition": {
+          "priceSensitivity": 2,
+          "modes": {
+            "rail": {
+              "attractiveness": 1,
+              "quarterCapacity": 30000
+            },
+            "ridehail": {
+              "attractiveness": 1,
+              "quarterCapacity": 30000
+            }
+          }
+        }
+      },
+      {
+        "region": "其他市州及县域",
+        "customer": "区域及城乡出行",
+        "share": 0.45,
+        "external": {
+          "privateCar": 0.0825,
+          "ridehail": 0.0375
+        },
+        "customerMix": [
+          {
+            "id": "商务",
+            "share": 0.5,
+            "priceSensitivity": 0.6,
+            "serviceSensitivity": 2.5
+          },
+          {
+            "id": "探亲",
+            "share": 0.5,
+            "priceSensitivity": 2.5,
+            "serviceSensitivity": 1
+          }
+        ],
+        "competition": {
+          "priceSensitivity": 2,
+          "modes": {
+            "privateCar": {
+              "attractiveness": 1,
+              "quarterCapacity": 30000
+            },
+            "ridehail": {
+              "attractiveness": 1,
+              "quarterCapacity": 30000
+            }
+          }
+        }
+      }
+    ],
+    "short_trip_shared": [
+      {
+        "region": "贵阳都市圈",
+        "customer": "城市及商务出行",
+        "share": 0.55,
+        "external": {
+          "rail": 0.065,
+          "ridehail": 0.05
+        },
+        "customerMix": [
+          {
+            "id": "商务",
+            "share": 0.3,
+            "priceSensitivity": 0.5,
+            "serviceSensitivity": 2.5,
+            "businessPreference": {
+              "intercity_express": 1.3,
+              "fastbus": 1.1,
+              "county_route": 0.8
+            }
+          },
+          {
+            "id": "学生",
+            "share": 0.3,
+            "priceSensitivity": 3,
+            "serviceSensitivity": 0.7,
+            "businessPreference": {
+              "fastbus": 1.3,
+              "county_route": 1.2,
+              "intercity_express": 0.8
+            }
+          },
+          {
+            "id": "城乡居民",
+            "share": 0.4,
+            "priceSensitivity": 2,
+            "serviceSensitivity": 1.2,
+            "businessPreference": {
+              "county_route": 1.3,
+              "fastbus": 1.2,
+              "intercity_express": 0.8
+            }
+          }
+        ],
+        "competition": {
+          "priceSensitivity": 2,
+          "modes": {
+            "rail": {
+              "attractiveness": 1,
+              "quarterCapacity": 30000
+            },
+            "ridehail": {
+              "attractiveness": 1,
+              "quarterCapacity": 30000
+            }
+          }
+        }
+      },
+      {
+        "region": "其他市州及县域",
+        "customer": "区域及城乡出行",
+        "share": 0.45,
+        "external": {
+          "privateCar": 0.055,
+          "ridehail": 0.025
+        },
+        "customerMix": [
+          {
+            "id": "商务",
+            "share": 0.3,
+            "priceSensitivity": 0.5,
+            "serviceSensitivity": 2.5,
+            "businessPreference": {
+              "intercity_express": 1.3,
+              "fastbus": 1.1,
+              "county_route": 0.8
+            }
+          },
+          {
+            "id": "学生",
+            "share": 0.3,
+            "priceSensitivity": 3,
+            "serviceSensitivity": 0.7,
+            "businessPreference": {
+              "fastbus": 1.3,
+              "county_route": 1.2,
+              "intercity_express": 0.8
+            }
+          },
+          {
+            "id": "城乡居民",
+            "share": 0.4,
+            "priceSensitivity": 2,
+            "serviceSensitivity": 1.2,
+            "businessPreference": {
+              "county_route": 1.3,
+              "fastbus": 1.2,
+              "intercity_express": 0.8
+            }
+          }
+        ],
+        "competition": {
+          "priceSensitivity": 2,
+          "modes": {
+            "privateCar": {
+              "attractiveness": 1,
+              "quarterCapacity": 30000
+            },
+            "ridehail": {
+              "attractiveness": 1,
+              "quarterCapacity": 30000
+            }
+          }
+        }
+      }
+    ],
+    "airport_custom_shared": [
+      {
+        "region": "贵阳都市圈",
+        "customer": "城市及商务出行",
+        "share": 0.55,
+        "external": {
+          "rail": 0.078,
+          "ridehail": 0.06
+        },
+        "customerMix": [
+          {
+            "id": "机场旅客",
+            "share": 0.65,
+            "priceSensitivity": 0.7,
+            "serviceSensitivity": 2.8,
+            "businessPreference": {
+              "airport_shuttle": 1.3,
+              "custom_mobility_brokerage": 0.8
+            }
+          },
+          {
+            "id": "商务定制",
+            "share": 0.35,
+            "priceSensitivity": 0.5,
+            "serviceSensitivity": 2.5,
+            "businessPreference": {
+              "airport_shuttle": 0.8,
+              "custom_mobility_brokerage": 1.3
+            }
+          }
+        ],
+        "competition": {
+          "priceSensitivity": 2,
+          "modes": {
+            "rail": {
+              "attractiveness": 1,
+              "quarterCapacity": 30000
+            },
+            "ridehail": {
+              "attractiveness": 1,
+              "quarterCapacity": 30000
+            }
+          }
+        }
+      },
+      {
+        "region": "其他市州及县域",
+        "customer": "区域及城乡出行",
+        "share": 0.45,
+        "external": {
+          "privateCar": 0.066,
+          "ridehail": 0.03
+        },
+        "customerMix": [
+          {
+            "id": "机场旅客",
+            "share": 0.65,
+            "priceSensitivity": 0.7,
+            "serviceSensitivity": 2.8,
+            "businessPreference": {
+              "airport_shuttle": 1.3,
+              "custom_mobility_brokerage": 0.8
+            }
+          },
+          {
+            "id": "商务定制",
+            "share": 0.35,
+            "priceSensitivity": 0.5,
+            "serviceSensitivity": 2.5,
+            "businessPreference": {
+              "airport_shuttle": 0.8,
+              "custom_mobility_brokerage": 1.3
+            }
+          }
+        ],
+        "competition": {
+          "priceSensitivity": 2,
+          "modes": {
+            "privateCar": {
+              "attractiveness": 1,
+              "quarterCapacity": 30000
+            },
+            "ridehail": {
+              "attractiveness": 1,
+              "quarterCapacity": 30000
+            }
+          }
+        }
+      }
+    ],
+    "tourism_route": [
+      {
+        "region": "贵阳都市圈",
+        "customer": "城市及商务出行",
+        "share": 0.55,
+        "external": {
+          "rail": 0.117,
+          "ridehail": 0.09
+        },
+        "customerMix": [
+          {
+            "id": "旅游",
+            "share": 0.7,
+            "priceSensitivity": 1.2,
+            "serviceSensitivity": 2
+          },
+          {
+            "id": "学生",
+            "share": 0.3,
+            "priceSensitivity": 3,
+            "serviceSensitivity": 1
+          }
+        ],
+        "competition": {
+          "priceSensitivity": 2,
+          "modes": {
+            "rail": {
+              "attractiveness": 1,
+              "quarterCapacity": 30000
+            },
+            "ridehail": {
+              "attractiveness": 1,
+              "quarterCapacity": 30000
+            }
+          }
+        }
+      },
+      {
+        "region": "其他市州及县域",
+        "customer": "区域及城乡出行",
+        "share": 0.45,
+        "external": {
+          "privateCar": 0.099,
+          "ridehail": 0.045
+        },
+        "customerMix": [
+          {
+            "id": "旅游",
+            "share": 0.7,
+            "priceSensitivity": 1.2,
+            "serviceSensitivity": 2
+          },
+          {
+            "id": "学生",
+            "share": 0.3,
+            "priceSensitivity": 3,
+            "serviceSensitivity": 1
+          }
+        ],
+        "competition": {
+          "priceSensitivity": 2,
+          "modes": {
+            "privateCar": {
+              "attractiveness": 1,
+              "quarterCapacity": 30000
+            },
+            "ridehail": {
+              "attractiveness": 1,
+              "quarterCapacity": 30000
+            }
+          }
+        }
+      }
+    ],
+    "enterprise_commute": [
+      {
+        "region": "贵阳都市圈",
+        "customer": "城市及商务出行",
+        "share": 0.55,
+        "external": {
+          "rail": 0.065,
+          "ridehail": 0.05
+        },
+        "customerMix": [
+          {
+            "id": "企业通勤",
+            "share": 0.75,
+            "priceSensitivity": 1,
+            "serviceSensitivity": 2.5
+          },
+          {
+            "id": "灵活通勤",
+            "share": 0.25,
+            "priceSensitivity": 2,
+            "serviceSensitivity": 1.5
+          }
+        ],
+        "competition": {
+          "priceSensitivity": 2,
+          "modes": {
+            "rail": {
+              "attractiveness": 1,
+              "quarterCapacity": 30000
+            },
+            "ridehail": {
+              "attractiveness": 1,
+              "quarterCapacity": 30000
+            }
+          }
+        }
+      },
+      {
+        "region": "其他市州及县域",
+        "customer": "区域及城乡出行",
+        "share": 0.45,
+        "external": {
+          "privateCar": 0.055,
+          "ridehail": 0.025
+        },
+        "customerMix": [
+          {
+            "id": "企业通勤",
+            "share": 0.75,
+            "priceSensitivity": 1,
+            "serviceSensitivity": 2.5
+          },
+          {
+            "id": "灵活通勤",
+            "share": 0.25,
+            "priceSensitivity": 2,
+            "serviceSensitivity": 1.5
+          }
+        ],
+        "competition": {
+          "priceSensitivity": 2,
+          "modes": {
+            "privateCar": {
+              "attractiveness": 1,
+              "quarterCapacity": 30000
+            },
+            "ridehail": {
+              "attractiveness": 1,
+              "quarterCapacity": 30000
+            }
+          }
+        }
+      }
+    ],
+    "digital_platform": [
+      {
+        "region": "贵阳都市圈",
+        "customer": "城市及商务出行",
+        "share": 0.55,
+        "external": {
+          "rail": 0.1625,
+          "ridehail": 0.125
+        },
+        "customerMix": [
+          {
+            "id": "商务",
+            "share": 0.4,
+            "priceSensitivity": 0.7,
+            "serviceSensitivity": 2
+          },
+          {
+            "id": "城乡居民",
+            "share": 0.6,
+            "priceSensitivity": 2.5,
+            "serviceSensitivity": 1
+          }
+        ],
+        "competition": {
+          "priceSensitivity": 2,
+          "modes": {
+            "rail": {
+              "attractiveness": 1,
+              "quarterCapacity": 30000
+            },
+            "ridehail": {
+              "attractiveness": 1,
+              "quarterCapacity": 30000
+            }
+          }
+        }
+      },
+      {
+        "region": "其他市州及县域",
+        "customer": "区域及城乡出行",
+        "share": 0.45,
+        "external": {
+          "privateCar": 0.1375,
+          "ridehail": 0.0625
+        },
+        "customerMix": [
+          {
+            "id": "商务",
+            "share": 0.4,
+            "priceSensitivity": 0.7,
+            "serviceSensitivity": 2
+          },
+          {
+            "id": "城乡居民",
+            "share": 0.6,
+            "priceSensitivity": 2.5,
+            "serviceSensitivity": 1
+          }
+        ],
+        "competition": {
+          "priceSensitivity": 2,
+          "modes": {
+            "privateCar": {
+              "attractiveness": 1,
+              "quarterCapacity": 30000
+            },
+            "ridehail": {
+              "attractiveness": 1,
+              "quarterCapacity": 30000
+            }
+          }
+        }
+      }
+    ],
+    "charter_service": [
+      {
+        "region": "贵阳都市圈",
+        "customer": "城市及商务出行",
+        "share": 0.55,
+        "external": {
+          "rail": 0.13,
+          "ridehail": 0.1
+        },
+        "customerMix": [
+          {
+            "id": "旅游团体",
+            "share": 0.7,
+            "priceSensitivity": 1,
+            "serviceSensitivity": 2
+          },
+          {
+            "id": "商务团体",
+            "share": 0.3,
+            "priceSensitivity": 0.5,
+            "serviceSensitivity": 2.5
+          }
+        ],
+        "competition": {
+          "priceSensitivity": 2,
+          "modes": {
+            "rail": {
+              "attractiveness": 1,
+              "quarterCapacity": 30000
+            },
+            "ridehail": {
+              "attractiveness": 1,
+              "quarterCapacity": 30000
+            }
+          }
+        }
+      },
+      {
+        "region": "其他市州及县域",
+        "customer": "区域及城乡出行",
+        "share": 0.45,
+        "external": {
+          "privateCar": 0.11,
+          "ridehail": 0.05
+        },
+        "customerMix": [
+          {
+            "id": "旅游团体",
+            "share": 0.7,
+            "priceSensitivity": 1,
+            "serviceSensitivity": 2
+          },
+          {
+            "id": "商务团体",
+            "share": 0.3,
+            "priceSensitivity": 0.5,
+            "serviceSensitivity": 2.5
+          }
+        ],
+        "competition": {
+          "priceSensitivity": 2,
+          "modes": {
+            "privateCar": {
+              "attractiveness": 1,
+              "quarterCapacity": 30000
+            },
+            "ridehail": {
+              "attractiveness": 1,
+              "quarterCapacity": 30000
+            }
+          }
+        }
+      }
+    ],
+    "study_product": [
+      {
+        "region": "贵阳都市圈",
+        "customer": "城市及商务出行",
+        "share": 0.55,
+        "external": {
+          "rail": 0.0975,
+          "ridehail": 0.075
+        },
+        "customerMix": [
+          {
+            "id": "研学",
+            "share": 0.7,
+            "priceSensitivity": 1.5,
+            "serviceSensitivity": 2.5
+          },
+          {
+            "id": "学生团体",
+            "share": 0.3,
+            "priceSensitivity": 2.5,
+            "serviceSensitivity": 1.5
+          }
+        ],
+        "competition": {
+          "priceSensitivity": 2,
+          "modes": {
+            "rail": {
+              "attractiveness": 1,
+              "quarterCapacity": 30000
+            },
+            "ridehail": {
+              "attractiveness": 1,
+              "quarterCapacity": 30000
+            }
+          }
+        }
+      },
+      {
+        "region": "其他市州及县域",
+        "customer": "区域及城乡出行",
+        "share": 0.45,
+        "external": {
+          "privateCar": 0.0825,
+          "ridehail": 0.0375
+        },
+        "customerMix": [
+          {
+            "id": "研学",
+            "share": 0.7,
+            "priceSensitivity": 1.5,
+            "serviceSensitivity": 2.5
+          },
+          {
+            "id": "学生团体",
+            "share": 0.3,
+            "priceSensitivity": 2.5,
+            "serviceSensitivity": 1.5
+          }
+        ],
+        "competition": {
+          "priceSensitivity": 2,
+          "modes": {
+            "privateCar": {
+              "attractiveness": 1,
+              "quarterCapacity": 30000
+            },
+            "ridehail": {
+              "attractiveness": 1,
+              "quarterCapacity": 30000
+            }
+          }
+        }
+      }
+    ]
+  }
+}

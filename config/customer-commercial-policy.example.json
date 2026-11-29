@@ -1,0 +1,1 @@
+{ "retention": 0.8, "strength": 1, "commercial": { "maxMarketingWan": 50, "serviceCostWan": 80, "marketingStrength": 0.8, "halfSaturationWan": 20 } }

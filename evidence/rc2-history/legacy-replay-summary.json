@@ -1,0 +1,159 @@
+{
+  "originalTestPrograms": [
+    {
+      "args": [
+        "test_416_health.js"
+      ],
+      "exitCode": 0,
+      "seconds": 0.12
+    },
+    {
+      "args": [
+        "test_seasonal.js"
+      ],
+      "exitCode": 0,
+      "seconds": 0.22
+    },
+    {
+      "args": [
+        "test_416_02_network.js"
+      ],
+      "exitCode": 0,
+      "seconds": 0.27
+    },
+    {
+      "args": [
+        "test_crisis_protection.js"
+      ],
+      "exitCode": 0,
+      "seconds": 0.32
+    },
+    {
+      "args": [
+        "test_market_intelligence.js"
+      ],
+      "exitCode": 0,
+      "seconds": 0.22
+    },
+    {
+      "args": [
+        "test_fastbus_joint_api.js"
+      ],
+      "exitCode": 0,
+      "seconds": 0.52
+    },
+    {
+      "args": [
+        "test_closeC_config_api.js"
+      ],
+      "exitCode": 0,
+      "seconds": 0.37
+    },
+    {
+      "args": [
+        "test_market_intelligence_api.js"
+      ],
+      "exitCode": 0,
+      "seconds": 0.37
+    },
+    {
+      "args": [
+        "test_security.js"
+      ],
+      "exitCode": 0,
+      "seconds": 0.47
+    },
+    {
+      "args": [
+        "test_416_02_compat.js"
+      ],
+      "exitCode": 0,
+      "seconds": 0.62
+    },
+    {
+      "args": [
+        "test_model_version_custom_api.js"
+      ],
+      "exitCode": 0,
+      "seconds": 0.77
+    },
+    {
+      "args": [
+        "test_model_version_migration.js"
+      ],
+      "exitCode": 0,
+      "seconds": 1.07
+    },
+    {
+      "args": [
+        "test_model_version_api.js"
+      ],
+      "exitCode": 0,
+      "seconds": 2.59
+    },
+    {
+      "args": [
+        "test_416_02_api.js"
+      ],
+      "exitCode": 0,
+      "seconds": 3.76
+    },
+    {
+      "args": [
+        "test_416_02_sim.js",
+        "2",
+        "20261127",
+        "rc2-replay"
+      ],
+      "exitCode": 0,
+      "seconds": 1.89
+    }
+  ],
+  "goldSamples": [
+    {
+      "label": "paired",
+      "years": 8,
+      "games": 18,
+      "teamYearRows": 1152,
+      "sha256": "20ced892d6412ff30c6ae3e1a6ef5f0fe2a0b2e77d2e39fee35d2f4d2e0902dd",
+      "originalSha256": "20ced892d6412ff30c6ae3e1a6ef5f0fe2a0b2e77d2e39fee35d2f4d2e0902dd",
+      "originalByteMatch": true,
+      "scope": "original archived experiment reproduced exactly"
+    },
+    {
+      "label": "holdout",
+      "years": 8,
+      "games": 18,
+      "teamYearRows": 1152,
+      "sha256": "e1702f8269fc3123e569f5d819d87599747f2898407e120a80598a8f0c4a6697",
+      "originalSha256": "e1702f8269fc3123e569f5d819d87599747f2898407e120a80598a8f0c4a6697",
+      "originalByteMatch": true,
+      "scope": "original archived experiment reproduced exactly"
+    },
+    {
+      "label": "five",
+      "years": 5,
+      "games": 2,
+      "teamYearRows": 80,
+      "sha256": "c9e46e032cb9af67443334ef82e3edce0583035680df55129b1731fcb548c2a9",
+      "originalSha256": null,
+      "originalByteMatch": null,
+      "scope": "representative pure legacy annual engine run, adjusted years"
+    },
+    {
+      "label": "ten",
+      "years": 10,
+      "games": 2,
+      "teamYearRows": 160,
+      "sha256": "b7e99ef046efba4a9e1015bd59bf7162c1a9a379f7a315d408fbd1922e57c79e",
+      "originalSha256": null,
+      "originalByteMatch": null,
+      "scope": "representative pure legacy annual engine run, adjusted years"
+    }
+  ],
+  "goldGames": 40,
+  "teamYearRows": 2544,
+  "reproducedOriginalGames": 36,
+  "reproducedOriginalRows": 2304,
+  "note": "原年度模型独立运行，不证明当前季度模型数值等价，不包含真实学员/浏览器验收；额外缩样12场程序通过，未计入40场金样本。"
+}

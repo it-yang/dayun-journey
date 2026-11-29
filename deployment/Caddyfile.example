@@ -1,0 +1,7 @@
+# Template; substitute the organizer-controlled TLS hostname. Restrict access
+# to the approved workshop network or VPN using the deployment firewall.
+# A public hostname needs DNS and an appropriate TLS certificate; internal
+# certificates require trusted roots on the participant devices.
+{$DAYUN_HOST} {
+    reverse_proxy 127.0.0.1:8790
+}

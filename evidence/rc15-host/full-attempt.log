@@ -1,0 +1,179 @@
+TAP version 13
+# SEASON {"periods":32,"choices":[{"period":1,"choice":"balanced","profit":-32.07,"cash":5989.28},{"period":2,"choice":"asset-light","profit":195.16,"cash":6237.6},{"period":3,"choice":"service-differentiation","profit":136.69,"cash":6477.98},{"period":4,"choice":"service-differentiation","profit":125.19,"cash":6702.27},{"period":5,"choice":"asset-light","profit":-550.64,"cash":6359.34},{"period":6,"choice":"asset-light","profit":-74.86,"cash":6312.64},{"period":7,"choice":"asset-light","profit":235.76,"cash":6585.52},{"period":8,"choice":"balanced","profit":82.93,"cash":6795.06},{"period":9,"choice":"balanced","profit":887.14,"cash":7592.13},{"period":10,"choice":"focused","profit":1130.56,"cash":8769.58},{"period":11,"choice":"focused","profit":1030.92,"cash":9917.35},{"period":12,"choice":"focused","profit":1184.37,"cash":11167.66},{"period":13,"choice":"focused","profit":1037.65,"cash":12331.45},{"period":14,"choice":"focused","profit":1138.68,"cash":13546.69},{"period":15,"choice":"focused","profit":1043.5,"cash":14706.16},{"period":16,"choice":"focused","profit":1194.13,"cash":15966.79},{"period":17,"choice":"asset-light","profit":864.29,"cash":16979.57},{"period":18,"choice":"focused","profit":1414.98,"cash":18363.67},{"period":19,"choice":"focused","profit":1696.12,"cash":20081.43},{"period":20,"choice":"focused","profit":1717.96,"cash":21891.98},{"period":21,"choice":"focused","profit":1385.51,"cash":23457.8},{"period":22,"choice":"focused","profit":1410.56,"cash":24959.97},{"period":23,"choice":"focused","profit":1744.72,"cash":26714.3},{"period":24,"choice":"focused","profit":1765.12,"cash":28572.3},{"period":25,"choice":"asset-light","profit":913.77,"cash":29792.39},{"period":26,"choice":"focused","profit":1500.88,"cash":31251.85},{"period":27,"choice":"focused","profit":1781.16,"cash":33052.32},{"period":28,"choice":"focused","profit":1803.75,"cash":34948.35},{"period":29,"choice":"focused","profit":1482.53,"cash":36611.07},{"period":30,"choice":"focused","profit":1505.08,"cash":38208.2},{"period":31,"choice":"focused","profit":1838.14,"cash":40053.33},{"period":32,"choice":"focused","profit":1859.2,"cash":42005.2}],"fastbusServed":6983590,"fastbusRevenueWan":12541.99,"coreBusinesses":6}
+# Subtest: 公开市场需求、正贡献、亏损及冲击触发差异化自适应，价格有界
+ok 1 - 公开市场需求、正贡献、亏损及冲击触发差异化自适应，价格有界
+  ---
+  duration_ms: 1.816775
+  type: 'test'
+  ...
+# Subtest: 实际顾问读取公开池与自身历史、对手私有信息隔离、采纳仍需审批
+ok 2 - 实际顾问读取公开池与自身历史、对手私有信息隔离、采纳仍需审批
+  ---
+  duration_ms: 933.648349
+  type: 'test'
+  ...
+# Subtest: 八组八年六票审批真实竞争，公开冲击下自适应策略响应及快巴独立收入
+ok 3 - 八组八年六票审批真实竞争，公开冲击下自适应策略响应及快巴独立收入
+  ---
+  duration_ms: 18973.906063
+  type: 'test'
+  ...
+# Subtest: 八类角色均可读取授权证据，主办角色隔离，全部只读
+ok 4 - 八类角色均可读取授权证据，主办角色隔离，全部只读
+  ---
+  duration_ms: 91.72209
+  type: 'test'
+  ...
+# Subtest: 拒绝未登记角色和无效策略
+ok 5 - 拒绝未登记角色和无效策略
+  ---
+  duration_ms: 14.095693
+  type: 'test'
+  ...
+# Subtest: 跨企业草稿、个人自评、互评和讨论内容不进入顾问上下文
+ok 6 - 跨企业草稿、个人自评、互评和讨论内容不进入顾问上下文
+  ---
+  duration_ms: 27.831098
+  type: 'test'
+  ...
+# Subtest: 快巴锁定、零投放和新解锁状态正确表达
+ok 7 - 快巴锁定、零投放和新解锁状态正确表达
+  ---
+  duration_ms: 234.366222
+  type: 'test'
+  ...
+# Subtest: 柴油汽油电价事件分别作用于各车型能源成本
+ok 8 - 柴油汽油电价事件分别作用于各车型能源成本
+  ---
+  duration_ms: 12.354235
+  type: 'test'
+  ...
+# Subtest: 现金优先策略不买车，输出不突破业务准入和票价边界
+ok 9 - 现金优先策略不买车，输出不突破业务准入和票价边界
+  ---
+  duration_ms: 10.29392
+  type: 'test'
+  ...
+# Subtest: 八组规则对手独立实验连续32季度、配置混合车队验证快巴三种动力和财务
+ok 10 - 八组规则对手独立实验连续32季度、配置混合车队验证快巴三种动力和财务
+  ---
+  duration_ms: 750.670406
+  type: 'test'
+  ...
+# Subtest: 极端需求冲击如实保留失败季度，不自动救助
+ok 11 - 极端需求冲击如实保留失败季度，不自动救助
+  ---
+  duration_ms: 152.989264
+  type: 'test'
+  ...
+# Subtest: 外部模型缺省不发送，明确同意后才调用，额度限制
+ok 12 - 外部模型缺省不发送，明确同意后才调用，额度限制
+  ---
+  duration_ms: 14.745971
+  type: 'test'
+  ...
+# Subtest: 外部模型失败降级、禁止教练和虚拟企业外发
+ok 13 - 外部模型失败降级、禁止教练和虚拟企业外发
+  ---
+  duration_ms: 40.069915
+  type: 'test'
+  ...
+# Subtest: HTTPS模型协议与最小发送字段、拒绝重定向
+ok 14 - HTTPS模型协议与最小发送字段、拒绝重定向
+  ---
+  duration_ms: 31.901694
+  type: 'test'
+  ...
+# Subtest: 真实HTTP顾问接口身份隔离、不修改治理存档、无法注入操作字段
+ok 15 - 真实HTTP顾问接口身份隔离、不修改治理存档、无法注入操作字段
+  ---
+  duration_ms: 94.366245
+  type: 'test'
+  ...
+# diagnostic {"period":"Y1Q1","fastbus":{"id":"fastbus","name":"便民快巴","revenuePolicy":"ticket_gross","active":true,"servedUnits":30970,"revenueWan":55.75,"directCostWan":139.1,"depreciationWan":13.21,"contributionWan":-96.56,"sharedPool":{"poolId":"short_trip_shared","gross":900000,"external":87150,"served":795173,"unmet":17677,"unit":"人次"},"note":"独立票务收入，不叠加撮合佣金；共享市场需求不重复相加"},"lines":[{"lineId":"GY-AS","name":"贵阳—安顺","businessId":"fastbus","distanceKm":90,"marketUnmet":0,"capacityUnits":16013,"servedUnits":5214,"utilizationPct":32.56,"revenueWan":9.39,"directCostWan":39.78,"depreciationWan":4.45,"contributionWan":-34.84,"basis":"含逐车折旧直接收益","breakEvenFareAtHeldVolumeYuan":84.83,"scenarios":[{"fareYuan":16.2,"heldServedUnits":5214,"revenueWan":8.45,"directContributionWan":-35.78},{"fareYuan":18,"heldServedUnits":5214,"revenueWan":9.39,"directContributionWan":-34.84},{"fareYuan":19.8,"heldServedUnits":5214,"revenueWan":10.32,"directContributionWan":-33.91}]},{"lineId":"GY-QN","name":"贵阳—都匀","businessId":"fastbus","distanceKm":110,"marketUnmet":0,"capacityUnits":8333,"servedUnits":4933,"utilizationPct":59.2,"revenueWan":8.88,"directCostWan":16.88,"depreciationWan":1.46,"contributionWan":-9.46,"basis":"含逐车折旧直接收益","breakEvenFareAtHeldVolumeYuan":37.17,"scenarios":[{"fareYuan":16.2,"heldServedUnits":4933,"revenueWan":7.99,"directContributionWan":-10.35},{"fareYuan":18,"heldServedUnits":4933,"revenueWan":8.88,"directContributionWan":-9.46},{"fareYuan":19.8,"heldServedUnits":4933,"revenueWan":9.77,"directContributionWan":-8.57}]},{"lineId":"GY-ZY","name":"贵阳—遵义","businessId":"fastbus","distanceKm":150,"marketUnmet":0,"capacityUnits":6240,"servedUnits":4933,"utilizationPct":79.05,"revenueWan":8.88,"directCostWan":16.23,"depreciationWan":1.46,"contributionWan":-8.81,"basis":"含逐车折旧直接收益","breakEvenFareAtHeldVolumeYuan":35.86,"scenarios":[{"fareYuan":16.2,"heldServedUnits":4933,"revenueWan":7.99,"directContributionWan":-9.7},{"fareYuan":18,"heldServedUnits":4933,"revenueWan":8.88,"directContributionWan":-8.81},{"fareYuan":19.8,"heldServedUnits":4933,"revenueWan":9.77,"directContributionWan":-7.92}]},{"lineId":"ZY-TR","name":"遵义—铜仁","businessId":"fastbus","distanceKm":240,"marketUnmet":0,"capacityUnits":3120,"servedUnits":2963,"utilizationPct":94.97,"revenueWan":5.33,"directCostWan":14.93,"depreciationWan":1.46,"contributionWan":-11.06,"basis":"含逐车折旧直接收益","breakEvenFareAtHeldVolumeYuan":55.33,"scenarios":[{"fareYuan":16.2,"heldServedUnits":2963,"revenueWan":4.8,"directContributionWan":-11.59},{"fareYuan":18,"heldServedUnits":2963,"revenueWan":5.33,"directContributionWan":-11.06},{"fareYuan":19.8,"heldServedUnits":2963,"revenueWan":5.87,"directContributionWan":-10.53}]},{"lineId":"AS-LPS","name":"安顺—六盘水","businessId":"fastbus","distanceKm":150,"marketUnmet":0,"capacityUnits":6240,"servedUnits":4309,"utilizationPct":69.05,"revenueWan":7.76,"directCostWan":16.23,"depreciationWan":1.46,"contributionWan":-9.93,"basis":"含逐车折旧直接收益","breakEvenFareAtHeldVolumeYuan":41.05,"scenarios":[{"fareYuan":16.2,"heldServedUnits":4309,"revenueWan":6.98,"directContributionWan":-10.71},{"fareYuan":18,"heldServedUnits":4309,"revenueWan":7.76,"directContributionWan":-9.93},{"fareYuan":19.8,"heldServedUnits":4309,"revenueWan":8.53,"directContributionWan":-9.16}]},{"lineId":"QN-QDN","name":"都匀—凯里","businessId":"fastbus","distanceKm":120,"marketUnmet":0,"capacityUnits":8333,"servedUnits":4309,"utilizationPct":51.71,"revenueWan":7.76,"directCostWan":17.53,"depreciationWan":1.46,"contributionWan":-11.23,"basis":"含逐车折旧直接收益","breakEvenFareAtHeldVolumeYuan":44.06,"scenarios":[{"fareYuan":16.2,"heldServedUnits":4309,"revenueWan":6.98,"directContributionWan":-12.01},{"fareYuan":18,"heldServedUnits":4309,"revenueWan":7.76,"directContributionWan":-11.23},{"fareYuan":19.8,"heldServedUnits":4309,"revenueWan":8.53,"directContributionWan":-10.45}]},{"lineId":"QDN-TR","name":"凯里—铜仁","businessId":"fastbus","distanceKm":180,"marketUnmet":0,"capacityUnits":6240,"servedUnits":4309,"utilizationPct":69.05,"revenueWan":7.76,"directCostWan":17.53,"depreciationWan":1.46,"contributionWan":-11.23,"basis":"含逐车折旧直接收益","breakEvenFareAtHeldVolumeYuan":44.06,"scenarios":[{"fareYuan":16.2,"heldServedUnits":4309,"revenueWan":6.98,"directContributionWan":-12.01},{"fareYuan":18,"heldServedUnits":4309,"revenueWan":7.76,"directContributionWan":-11.23},{"fareYuan":19.8,"heldServedUnits":4309,"revenueWan":8.53,"directContributionWan":-10.45}]}],"risks":27}
+# Subtest: 真实九线路结算：11业务、快巴收入与逐车成本、固定量价格情景、真实审批门槛
+ok 16 - 真实九线路结算：11业务、快巴收入与逐车成本、固定量价格情景、真实审批门槛
+  ---
+  duration_ms: 902.366444
+  type: 'test'
+  ...
+# Subtest: 已结算竞争对手私有成本隔离、个人档案隔离、外部服务最小发送
+ok 17 - 已结算竞争对手私有成本隔离、个人档案隔离、外部服务最小发送
+  ---
+  duration_ms: 313.063188
+  type: 'test'
+  ...
+# Subtest: 真实HTTP顾问只读及本组诊断，未结算不伪造数据
+ok 18 - 真实HTTP顾问只读及本组诊断，未结算不伪造数据
+  ---
+  duration_ms: 156.994224
+  type: 'test'
+  ...
+# Subtest: 自动授权仅主持人明确确认、未全部提交、限定时效，不绕过审批
+ok 19 - 自动授权仅主持人明确确认、未全部提交、限定时效，不绕过审批
+  ---
+  duration_ms: 479.602776
+  type: 'test'
+  ...
+# Subtest: 过期、事件变更、撤权和暂停均阻止自动结算，手工确认仍可用
+ok 20 - 过期、事件变更、撤权和暂停均阻止自动结算，手工确认仍可用
+  ---
+  duration_ms: 131.028106
+  type: 'test'
+  ...
+# RC12_HTTP {"firstQuarter":"automatic","secondQuarter":"awaiting-manual","teams":8,"walRestarts":2}
+# RC12_SEASON {"years":5,"quarters":20,"autoSettlements":1,"fastbusRevenueWan":10616.64}
+# RC12_SEASON {"years":8,"quarters":32,"autoSettlements":1,"fastbusRevenueWan":18385.600000000002}
+# RC12_SEASON {"years":10,"quarters":40,"autoSettlements":1,"fastbusRevenueWan":24264.480000000007}
+# Subtest: 真实HTTP末组提交自动结算、两次WAL重启不重复、未授权下季保持人工
+ok 21 - 真实HTTP末组提交自动结算、两次WAL重启不重复、未授权下季保持人工
+  ---
+  duration_ms: 2515.43107
+  type: 'test'
+  ...
+# Subtest: 已全部提交但正式引擎拒绝结算时停在人工处理，不覆盖提交或账目
+ok 22 - 已全部提交但正式引擎拒绝结算时停在人工处理，不覆盖提交或账目
+  ---
+  duration_ms: 81.97145
+  type: 'test'
+  ...
+# Subtest: 三种赛制最后季度自动授权执行一次且结束后不能再授权
+ok 23 - 三种赛制最后季度自动授权执行一次且结束后不能再授权
+  ---
+  duration_ms: 21588.380821
+  type: 'test'
+  ...
+# Subtest: 联合教学发布与授权原子提交一版，权限、过期预览、重复发布拦截
+ok 24 - 联合教学发布与授权原子提交一版，权限、过期预览、重复发布拦截
+  ---
+  duration_ms: 115.998666
+  type: 'test'
+  ...
+# Subtest: 恢复已提交未结算状态需明确确认；正式结算一次、下季不自动授权
+ok 25 - 恢复已提交未结算状态需明确确认；正式结算一次、下季不自动授权
+  ---
+  duration_ms: 307.287189
+  type: 'test'
+  ...
+# Subtest: 过期、撤销与暂停拒绝恢复，不覆盖原有教学记录
+ok 26 - 过期、撤销与暂停拒绝恢复，不覆盖原有教学记录
+  ---
+  duration_ms: 104.821068
+  type: 'test'
+  ...
+# RC15_RECOVERY {"period":1,"teams":8,"recovered":1,"duplicate":0,"preSettlementWalEntries":82}
+# RC15_SEASON {"years":5,"quarters":20,"teams":8,"tasks":11,"autoSettlements":20}
+# RC15_SEASON {"years":8,"quarters":32,"teams":8,"tasks":11,"autoSettlements":32}
+# RC15_SEASON {"years":10,"quarters":40,"teams":8,"tasks":11,"autoSettlements":40}
+# Subtest: 真实HTTP联合发布与WAL中断点：恢复后确认结算、重启后不重放
+ok 27 - 真实HTTP联合发布与WAL中断点：恢复后确认结算、重启后不重放
+  ---
+  duration_ms: 1255.374937
+  type: 'test'
+  ...
+# Subtest: 三赛制联合教学发布与自动结算每季度执行一次，覆盖六大核心及11类业务
+ok 28 - 三赛制联合教学发布与自动结算每季度执行一次，覆盖六大核心及11类业务
+  ---
+  duration_ms: 19470.404447
+  type: 'test'
+  ...

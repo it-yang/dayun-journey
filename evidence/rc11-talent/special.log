@@ -1,0 +1,35 @@
+TAP version 13
+# training-evidence {"trainingWan":20,"savingsWan":13.55,"netExpenseWan":6.45,"closingIndex":0.18225}
+# Subtest: 个人成长跟踪绑定本人复盘及后续结算，不计分、不冒充因果，撤回档案后不可见
+ok 1 - 个人成长跟踪绑定本人复盘及后续结算，不计分、不冒充因果，撤回档案后不可见
+  ---
+  duration_ms: 334.687365
+  type: 'test'
+  ...
+# Subtest: 培训投入与跨季节约仅读取结算，缺口与未启用不得伪造零，八组审批及快巴核算
+ok 2 - 培训投入与跨季节约仅读取结算，缺口与未启用不得伪造零，八组审批及快巴核算
+  ---
+  duration_ms: 302.409885
+  type: 'test'
+  ...
+# Subtest: 赛前唯一互评通道阻止旧接口绕过双向授权，未授权和撤回均不可互评
+ok 3 - 赛前唯一互评通道阻止旧接口绕过双向授权，未授权和撤回均不可互评
+  ---
+  duration_ms: 221.8677
+  type: 'test'
+  ...
+# Subtest: 真实HTTP：统一互评通道、培训结算、本人跟踪记录及WAL重启隔离
+ok 4 - 真实HTTP：统一互评通道、培训结算、本人跟踪记录及WAL重启隔离
+  ---
+  duration_ms: 1190.754871
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2187.650569

@@ -1,0 +1,7 @@
+[
+ {"id":"baseline","events":{}},
+ {"id":"demand_down","events":{"5":{"demand":0.8},"6":{"demand":0.8},"7":{"demand":0.8},"8":{"demand":0.8}}},
+ {"id":"energy_up","events":{"9":{"diesel":1.2,"gasoline":1.15,"electric":1.1},"10":{"diesel":1.2,"gasoline":1.15,"electric":1.1}}},
+ {"id":"recovery","events":{"13":{"demand":1.15},"14":{"demand":1.15},"15":{"demand":1.15},"16":{"demand":1.15}}},
+ {"id":"compound","events":{"17":{"demand":0.75,"diesel":1.25,"gasoline":1.2,"electric":1.15,"operatingCost":1.1},"18":{"demand":0.75,"diesel":1.25,"gasoline":1.2,"electric":1.15,"operatingCost":1.1}}}
+]

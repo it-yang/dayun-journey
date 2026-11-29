@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "pt20-revenue-bucket-v1",
+  "ticketRevenue": ["regular-road-ticket", "airport-shuttle-ticket", "fastbus-ticket"],
+  "independentNewBusinessRevenue": ["custom-mobility", "enterprise-commute", "tourism-charter", "study-tourism"],
+  "auxiliaryCapabilitiesNotCoreBusiness": ["digital-platform"],
+  "rules": [
+    "机场接驳票务收入归票务收入，不再重复进入独立新业务收入。",
+    "便民快巴票务收入归便民快巴票务，不再重复进入独立新业务收入。",
+    "数字出行平台为辅助能力，不作为第七项核心业务重复计分。"
+  ]
+}

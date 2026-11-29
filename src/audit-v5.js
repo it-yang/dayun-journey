@@ -1,0 +1,30 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const root=path.resolve(__dirname,'..');
+const read=(p)=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
+const hash=(p)=>crypto.createHash('sha256').update(fs.readFileSync(path.join(root,p))).digest('hex');
+const count=rs=>rs.reduce((a,r)=>(a[r.status]=(a[r.status]||0)+1,a),{});
+const same=(a,b)=>JSON.stringify([...a].sort())===JSON.stringify([...b].sort());
+function validate(d,{checkFiles=true}={}){
+ const errors=[],require=(ok,msg)=>{if(!ok)errors.push(msg)};
+ const sets={requirements:read('config/requirements-audit-17e.json').items.map(x=>'Q'+String(x.id).padStart(2,'0')),tasks:read('config/release-backlog-17e.json').tasks.map(x=>x.id),fastbus:read('config/fastbus-regression-matrix.json').checks.map(x=>x.id),transactions:read('config/transaction-coverage-17j.json').items.map(x=>x.id)};
+ for(const [k,ids] of Object.entries(sets)){
+  const rs=d[k]||[];require(same(rs.map(r=>r.id),ids),k+' missing/duplicate ID');
+  const c=count(rs);require(same(Object.entries(c).map(x=>x.join(':')),Object.entries(d.counts[k]||{}).map(x=>x.join(':'))),k+' stale counts');
+  for(const r of rs){require(Object.hasOwn(d.statusLegend,r.status),r.id+' invalid status');require(Boolean(r.remaining),r.id+' missing remaining/scope');if(r.status==='closed_software')require(r.closure?.decision&&r.closure?.scope&&r.closure?.review&&r.closure?.evidence?.length&&r.evidence?.length,r.id+' closure lacks review/evidence');if(r.status==='representative_pass')require(r.evidence?.length,r.id+' representative pass lacks evidence');for(const p of [...(r.evidence||[]),...(r.closure?.evidence||[])])require(Object.hasOwn(d.evidenceSha256,p),r.id+' unregistered evidence '+p);}
+ }
+ const pk=d.packets||[],pids=Array.from({length:10},(_,i)=>'PK-'+String(i+1).padStart(2,'0'));
+ require(same(pk.map(p=>p.id),pids),'packet IDs');require(same(pk.flatMap(p=>p.taskIds),sets.tasks),'tasks must have one primary packet');
+ for(const t of d.tasks)require(pk.find(p=>p.id===t.packet)?.taskIds.includes(t.id),t.id+' packet mapping');
+ for(const q of d.requirements){require(q.relatedTasks?.length&&q.relatedTasks.every(id=>sets.tasks.includes(id)),q.id+' orphan task');require(q.packets?.length&&q.packets.every(id=>pk.find(p=>p.id===id)?.requirementIds.includes(q.id)),q.id+' missing packet');}
+ for(const p of pk)require(same(p.requirementIds,d.requirements.filter(q=>q.packets.includes(p.id)).map(q=>q.id)),p.id+' reverse Q mapping');
+ require(d.fastbus.every(r=>pids.includes(r.packet)), 'fastbus orphan packet');
+ require(d.transactions.every(r=>pids.includes(r.packet)&&r.nativeBrowser==='pending'&&r.negativePaths==='pending_full_matrix'),'transaction acceptance boundary');
+ require(d.releaseStatus==='candidate_only','candidate audit cannot authorize formal release');
+ require(same((d.releaseGates||[]).map(g=>g.id),['G-01','G-02','G-03'])&&d.releaseGates.every(g=>g.status==='pending'),'external gates cannot be closed by this audit');
+ const hist=['config/requirements-audit-17e.json','config/release-backlog-17e.json','config/fastbus-regression-matrix.json','config/transaction-coverage-17e.json','config/transaction-coverage-17j.json','docs/17J-融合验收状态.json'];
+ require(same(Object.keys(d.historicalSources||{}),hist),'historical source registry');
+ if(checkFiles) for(const [p,h] of Object.entries({...d.historicalSources,...d.evidenceSha256})){try{const resolved=path.resolve(root,p);require(resolved.startsWith(root+path.sep)&&fs.realpathSync(resolved).startsWith(root+path.sep)&&hash(p)===h,'hash mismatch '+p)}catch{errors.push('missing evidence '+p)}}
+ return {ok:!errors.length,errors,counts:Object.fromEntries(Object.keys(sets).map(k=>[k,count(d[k])]))};
+}
+module.exports={validate,load:()=>read('config/audit-v5.json')};

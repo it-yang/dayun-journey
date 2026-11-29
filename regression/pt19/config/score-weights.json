@@ -1,0 +1,19 @@
+{
+  "version": "PT18-score-v1",
+  "default": {
+    "financial": 25,
+    "cashSafety": 15,
+    "capitalEfficiency": 10,
+    "businessPortfolio": 20,
+    "serviceCapability": 10,
+    "teamwork": 10,
+    "reflection": 10
+  },
+  "profiles": {
+    "balanced": {"financial":25,"cashSafety":15,"capitalEfficiency":10,"businessPortfolio":20,"serviceCapability":10,"teamwork":10,"reflection":10},
+    "growth": {"financial":22,"cashSafety":12,"capitalEfficiency":8,"businessPortfolio":28,"serviceCapability":10,"teamwork":10,"reflection":10},
+    "service": {"financial":22,"cashSafety":12,"capitalEfficiency":8,"businessPortfolio":20,"serviceCapability":18,"teamwork":10,"reflection":10},
+    "stability": {"financial":30,"cashSafety":20,"capitalEfficiency":15,"businessPortfolio":12,"serviceCapability":8,"teamwork":8,"reflection":7}
+  },
+  "riskDeductions": {"negativeCash":8,"nonPositiveEquity":8,"perRescue":2,"rescueCap":4,"totalCap":20}
+}

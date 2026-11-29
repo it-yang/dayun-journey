@@ -1,0 +1,427 @@
+{
+  "catalogVersion": "rc420-business-catalog-1.0.0",
+  "businessCount": 11,
+  "marketPoolCount": 8,
+  "businesses": [
+    {
+      "id": "provincial_route",
+      "name": "省际干线",
+      "group": "traditional_route",
+      "marketPoolId": "provincial_network",
+      "marketModel": "route_ticket_market",
+      "unit": "人次",
+      "revenuePolicy": "ticket_gross",
+      "fleetModes": [
+        "owned",
+        "leased",
+        "mixed"
+      ],
+      "requiredFields": [
+        "marketShare",
+        "price.basePrice",
+        "price.minPrice",
+        "price.maxPrice",
+        "capacity.annualMaxUnits",
+        "fleet.initialVehicles",
+        "fleet.seats",
+        "fleet.tripsPerVehiclePerDay",
+        "fleet.operatingDays",
+        "fleet.averageDistanceKm",
+        "cost.fuelPerVehicleKm",
+        "cost.laborPerVehicleYear",
+        "cost.maintenancePerVehicleYear",
+        "cost.insurancePerVehicleYear",
+        "cost.tollPerVehicleKm",
+        "cost.stationFeePerVehicleYear"
+      ],
+      "status": "partial",
+      "note": "传统道路班线；线路网络、开线许可和实际成本仍需主工程适配及行业校准。"
+    },
+    {
+      "id": "intercity_express",
+      "name": "城际快线",
+      "group": "traditional_route",
+      "marketPoolId": "short_trip_shared",
+      "marketModel": "shared_short_trip_market",
+      "unit": "人次",
+      "revenuePolicy": "ticket_gross",
+      "fleetModes": [
+        "owned",
+        "leased",
+        "mixed"
+      ],
+      "requiredFields": [
+        "marketShare",
+        "price.basePrice",
+        "price.minPrice",
+        "price.maxPrice",
+        "capacity.annualMaxUnits",
+        "fleet.initialVehicles",
+        "fleet.seats",
+        "fleet.tripsPerVehiclePerDay",
+        "fleet.operatingDays",
+        "fleet.averageDistanceKm",
+        "cost.fuelPerVehicleKm",
+        "cost.laborPerVehicleYear",
+        "cost.maintenancePerVehicleYear",
+        "cost.insurancePerVehicleYear",
+        "cost.tollPerVehicleKm",
+        "cost.stationFeePerVehicleYear"
+      ],
+      "status": "partial",
+      "note": "与县域班线、便民快巴共享短途市场；市场需求只能在共享池配置一次。"
+    },
+    {
+      "id": "county_route",
+      "name": "县域班线",
+      "group": "traditional_route",
+      "marketPoolId": "short_trip_shared",
+      "marketModel": "shared_short_trip_market",
+      "unit": "人次",
+      "revenuePolicy": "ticket_gross",
+      "fleetModes": [
+        "owned",
+        "leased",
+        "mixed"
+      ],
+      "requiredFields": [
+        "marketShare",
+        "price.basePrice",
+        "price.minPrice",
+        "price.maxPrice",
+        "capacity.annualMaxUnits",
+        "fleet.initialVehicles",
+        "fleet.seats",
+        "fleet.tripsPerVehiclePerDay",
+        "fleet.operatingDays",
+        "fleet.averageDistanceKm",
+        "cost.fuelPerVehicleKm",
+        "cost.laborPerVehicleYear",
+        "cost.maintenancePerVehicleYear",
+        "cost.insurancePerVehicleYear",
+        "cost.tollPerVehicleKm",
+        "cost.stationFeePerVehicleYear"
+      ],
+      "status": "partial",
+      "note": "与城际快线、便民快巴共享短途市场；不能重复扩张共享需求。"
+    },
+    {
+      "id": "airport_shuttle",
+      "name": "机场接驳",
+      "group": "traditional_route",
+      "marketPoolId": "airport_custom_shared",
+      "marketModel": "shared_air_travel_market",
+      "unit": "人次",
+      "revenuePolicy": "ticket_gross",
+      "fleetModes": [
+        "owned",
+        "leased",
+        "mixed"
+      ],
+      "requiredFields": [
+        "marketShare",
+        "price.basePrice",
+        "price.minPrice",
+        "price.maxPrice",
+        "capacity.annualMaxUnits",
+        "fleet.initialVehicles",
+        "fleet.seats",
+        "fleet.tripsPerVehiclePerDay",
+        "fleet.operatingDays",
+        "fleet.averageDistanceKm",
+        "cost.fuelPerVehicleKm",
+        "cost.laborPerVehicleYear",
+        "cost.maintenancePerVehicleYear",
+        "cost.insurancePerVehicleYear",
+        "cost.tollPerVehicleKm",
+        "cost.stationFeePerVehicleYear"
+      ],
+      "status": "partial",
+      "note": "机场枢纽、时刻和真实航旅客流模型尚需完善。"
+    },
+    {
+      "id": "tourism_route",
+      "name": "文旅专线",
+      "group": "traditional_route",
+      "marketPoolId": "tourism_route",
+      "marketModel": "tourism_route_market",
+      "unit": "人次",
+      "revenuePolicy": "ticket_gross",
+      "fleetModes": [
+        "owned",
+        "leased",
+        "mixed"
+      ],
+      "requiredFields": [
+        "marketShare",
+        "price.basePrice",
+        "price.minPrice",
+        "price.maxPrice",
+        "capacity.annualMaxUnits",
+        "fleet.initialVehicles",
+        "fleet.seats",
+        "fleet.tripsPerVehiclePerDay",
+        "fleet.operatingDays",
+        "fleet.averageDistanceKm",
+        "cost.fuelPerVehicleKm",
+        "cost.laborPerVehicleYear",
+        "cost.maintenancePerVehicleYear",
+        "cost.insurancePerVehicleYear",
+        "cost.tollPerVehicleKm",
+        "cost.stationFeePerVehicleYear"
+      ],
+      "status": "partial",
+      "note": "旅游景区节点、季节性需求和真实线路成本待校准。"
+    },
+    {
+      "id": "fastbus",
+      "name": "便民快巴",
+      "group": "core_special",
+      "marketPoolId": "short_trip_shared",
+      "marketModel": "shared_short_trip_market",
+      "unit": "人次",
+      "revenuePolicy": "ticket_gross",
+      "fleetModes": [
+        "owned",
+        "leased",
+        "mixed"
+      ],
+      "requiredFields": [
+        "marketShare",
+        "price.basePrice",
+        "price.minPrice",
+        "price.maxPrice",
+        "capacity.annualMaxUnits",
+        "fleet.initialVehicles",
+        "fleet.seats",
+        "fleet.tripsPerVehiclePerDay",
+        "fleet.operatingDays",
+        "fleet.averageDistanceKm",
+        "cost.fuelPerVehicleKm",
+        "cost.laborPerVehicleYear",
+        "cost.maintenancePerVehicleYear",
+        "cost.insurancePerVehicleYear",
+        "cost.tollPerVehicleKm",
+        "cost.stationFeePerVehicleYear"
+      ],
+      "status": "partial",
+      "note": "独立核心业务；已知历史候选参数：票价8–28元、班次1–8班/车/日、组织能力达到45后可解锁；新能源配套、行业校准仍待完善。",
+      "knownConstraints": {
+        "priceMin": 8,
+        "priceMax": 28,
+        "tripsMin": 1,
+        "tripsMax": 8,
+        "unlockStage": 2,
+        "minOrganization": 45,
+        "seatCountTeachingReference": 39,
+        "operatingDaysTeachingReference": 320,
+        "distanceKmTeachingReference": 35,
+        "tripsPerVehiclePerDayTeachingReference": 6
+      }
+    },
+    {
+      "id": "custom_mobility_brokerage",
+      "name": "定制出行撮合",
+      "group": "innovation_business",
+      "marketPoolId": "airport_custom_shared",
+      "marketModel": "shared_air_travel_market",
+      "unit": "订单",
+      "revenuePolicy": "net_commission",
+      "fleetModes": [
+        "outsourced",
+        "mixed"
+      ],
+      "requiredFields": [
+        "marketShare",
+        "price.basePrice",
+        "price.minPrice",
+        "price.maxPrice",
+        "capacity.annualMaxUnits",
+        "pricing.commissionRate",
+        "cost.supplierPayoutRate",
+        "cost.fixedAnnualCost"
+      ],
+      "status": "partial",
+      "note": "撮合业务按佣金/服务费确认收入，GMV不得直接作为营业收入。"
+    },
+    {
+      "id": "enterprise_commute",
+      "name": "企业通勤",
+      "group": "innovation_business",
+      "marketPoolId": "enterprise_commute",
+      "marketModel": "contracted_commute_market",
+      "unit": "车辆月/服务单",
+      "revenuePolicy": "contract_service_gross",
+      "fleetModes": [
+        "owned",
+        "leased",
+        "outsourced",
+        "mixed"
+      ],
+      "requiredFields": [
+        "marketShare",
+        "price.basePrice",
+        "price.minPrice",
+        "price.maxPrice",
+        "capacity.annualMaxUnits",
+        "contract.minTermYears",
+        "contract.maxTermYears",
+        "contract.penaltyRate",
+        "cost.variableCostPerUnit",
+        "cost.fixedAnnualCost"
+      ],
+      "status": "partial",
+      "note": "合同锁价锁量、期限、履约及违约规则需要逐客户合同系统承接。"
+    },
+    {
+      "id": "digital_mobility_platform",
+      "name": "数字出行平台",
+      "group": "innovation_business",
+      "marketPoolId": "digital_platform",
+      "marketModel": "platform_transaction_market",
+      "unit": "订单",
+      "revenuePolicy": "net_commission",
+      "fleetModes": [
+        "outsourced",
+        "none"
+      ],
+      "requiredFields": [
+        "marketShare",
+        "price.basePrice",
+        "price.minPrice",
+        "price.maxPrice",
+        "capacity.annualMaxUnits",
+        "pricing.commissionRate",
+        "cost.variableCostPerUnit",
+        "cost.fixedAnnualCost"
+      ],
+      "status": "partial",
+      "note": "平台GMV、供应商结算额、佣金净收入必须分开记录。"
+    },
+    {
+      "id": "tourism_charter",
+      "name": "旅游包车",
+      "group": "innovation_business",
+      "marketPoolId": "charter_service",
+      "marketModel": "charter_service_market",
+      "unit": "订单/车日",
+      "revenuePolicy": "charter_principal_gross",
+      "fleetModes": [
+        "owned",
+        "leased",
+        "outsourced",
+        "mixed"
+      ],
+      "requiredFields": [
+        "marketShare",
+        "price.basePrice",
+        "price.minPrice",
+        "price.maxPrice",
+        "capacity.annualMaxUnits",
+        "fleet.initialVehicles",
+        "fleet.seats",
+        "fleet.operatingDays",
+        "cost.variableCostPerUnit",
+        "cost.fixedAnnualCost"
+      ],
+      "status": "partial",
+      "note": "自营与外采撮合需区分收入确认；共享车队不得重复占用。"
+    },
+    {
+      "id": "study_tourism",
+      "name": "研学文旅",
+      "group": "innovation_business",
+      "marketPoolId": "study_product",
+      "marketModel": "study_product_market",
+      "unit": "人次",
+      "revenuePolicy": "study_principal_gross",
+      "fleetModes": [
+        "outsourced",
+        "mixed"
+      ],
+      "requiredFields": [
+        "marketShare",
+        "price.basePrice",
+        "price.minPrice",
+        "price.maxPrice",
+        "capacity.annualMaxUnits",
+        "cost.deliveryCostPerUnit",
+        "cost.fixedAnnualCost",
+        "investment.annualCapabilityInvestment"
+      ],
+      "status": "partial",
+      "note": "产品档次、供应商履约容量、专项能力投资的时滞需要保留。"
+    }
+  ],
+  "marketPools": [
+    {
+      "id": "provincial_network",
+      "name": "省际干线市场",
+      "businessIds": [
+        "provincial_route"
+      ],
+      "allocation": "independent"
+    },
+    {
+      "id": "short_trip_shared",
+      "name": "短途共享市场",
+      "businessIds": [
+        "intercity_express",
+        "county_route",
+        "fastbus"
+      ],
+      "allocation": "shared_once",
+      "note": "需求只录入一次，按各业务marketShare分配。"
+    },
+    {
+      "id": "airport_custom_shared",
+      "name": "航旅/定制共享市场",
+      "businessIds": [
+        "airport_shuttle",
+        "custom_mobility_brokerage"
+      ],
+      "allocation": "shared_once",
+      "note": "机场接驳与定制出行共享池需求只录入一次。"
+    },
+    {
+      "id": "tourism_route",
+      "name": "文旅专线市场",
+      "businessIds": [
+        "tourism_route"
+      ],
+      "allocation": "independent"
+    },
+    {
+      "id": "enterprise_commute",
+      "name": "企业通勤市场",
+      "businessIds": [
+        "enterprise_commute"
+      ],
+      "allocation": "contracted"
+    },
+    {
+      "id": "digital_platform",
+      "name": "数字出行平台市场",
+      "businessIds": [
+        "digital_mobility_platform"
+      ],
+      "allocation": "platform"
+    },
+    {
+      "id": "charter_service",
+      "name": "旅游包车市场",
+      "businessIds": [
+        "tourism_charter"
+      ],
+      "allocation": "service"
+    },
+    {
+      "id": "study_product",
+      "name": "研学文旅市场",
+      "businessIds": [
+        "study_tourism"
+      ],
+      "allocation": "product"
+    }
+  ]
+}

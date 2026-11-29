@@ -1,0 +1,29 @@
+TAP version 13
+# diagnostic {"period":"Y1Q1","fastbus":{"id":"fastbus","name":"便民快巴","revenuePolicy":"ticket_gross","active":true,"servedUnits":30970,"revenueWan":55.75,"directCostWan":139.1,"depreciationWan":13.21,"contributionWan":-96.56,"sharedPool":{"poolId":"short_trip_shared","gross":900000,"external":87150,"served":795173,"unmet":17677,"unit":"人次"},"note":"独立票务收入，不叠加撮合佣金；共享市场需求不重复相加"},"lines":[{"lineId":"GY-AS","name":"贵阳—安顺","businessId":"fastbus","distanceKm":90,"marketUnmet":0,"capacityUnits":16013,"servedUnits":5214,"utilizationPct":32.56,"revenueWan":9.39,"directCostWan":39.78,"depreciationWan":4.45,"contributionWan":-34.84,"basis":"含逐车折旧直接收益","breakEvenFareAtHeldVolumeYuan":84.83,"scenarios":[{"fareYuan":16.2,"heldServedUnits":5214,"revenueWan":8.45,"directContributionWan":-35.78},{"fareYuan":18,"heldServedUnits":5214,"revenueWan":9.39,"directContributionWan":-34.84},{"fareYuan":19.8,"heldServedUnits":5214,"revenueWan":10.32,"directContributionWan":-33.91}]},{"lineId":"GY-QN","name":"贵阳—都匀","businessId":"fastbus","distanceKm":110,"marketUnmet":0,"capacityUnits":8333,"servedUnits":4933,"utilizationPct":59.2,"revenueWan":8.88,"directCostWan":16.88,"depreciationWan":1.46,"contributionWan":-9.46,"basis":"含逐车折旧直接收益","breakEvenFareAtHeldVolumeYuan":37.17,"scenarios":[{"fareYuan":16.2,"heldServedUnits":4933,"revenueWan":7.99,"directContributionWan":-10.35},{"fareYuan":18,"heldServedUnits":4933,"revenueWan":8.88,"directContributionWan":-9.46},{"fareYuan":19.8,"heldServedUnits":4933,"revenueWan":9.77,"directContributionWan":-8.57}]},{"lineId":"GY-ZY","name":"贵阳—遵义","businessId":"fastbus","distanceKm":150,"marketUnmet":0,"capacityUnits":6240,"servedUnits":4933,"utilizationPct":79.05,"revenueWan":8.88,"directCostWan":16.23,"depreciationWan":1.46,"contributionWan":-8.81,"basis":"含逐车折旧直接收益","breakEvenFareAtHeldVolumeYuan":35.86,"scenarios":[{"fareYuan":16.2,"heldServedUnits":4933,"revenueWan":7.99,"directContributionWan":-9.7},{"fareYuan":18,"heldServedUnits":4933,"revenueWan":8.88,"directContributionWan":-8.81},{"fareYuan":19.8,"heldServedUnits":4933,"revenueWan":9.77,"directContributionWan":-7.92}]},{"lineId":"ZY-TR","name":"遵义—铜仁","businessId":"fastbus","distanceKm":240,"marketUnmet":0,"capacityUnits":3120,"servedUnits":2963,"utilizationPct":94.97,"revenueWan":5.33,"directCostWan":14.93,"depreciationWan":1.46,"contributionWan":-11.06,"basis":"含逐车折旧直接收益","breakEvenFareAtHeldVolumeYuan":55.33,"scenarios":[{"fareYuan":16.2,"heldServedUnits":2963,"revenueWan":4.8,"directContributionWan":-11.59},{"fareYuan":18,"heldServedUnits":2963,"revenueWan":5.33,"directContributionWan":-11.06},{"fareYuan":19.8,"heldServedUnits":2963,"revenueWan":5.87,"directContributionWan":-10.53}]},{"lineId":"AS-LPS","name":"安顺—六盘水","businessId":"fastbus","distanceKm":150,"marketUnmet":0,"capacityUnits":6240,"servedUnits":4309,"utilizationPct":69.05,"revenueWan":7.76,"directCostWan":16.23,"depreciationWan":1.46,"contributionWan":-9.93,"basis":"含逐车折旧直接收益","breakEvenFareAtHeldVolumeYuan":41.05,"scenarios":[{"fareYuan":16.2,"heldServedUnits":4309,"revenueWan":6.98,"directContributionWan":-10.71},{"fareYuan":18,"heldServedUnits":4309,"revenueWan":7.76,"directContributionWan":-9.93},{"fareYuan":19.8,"heldServedUnits":4309,"revenueWan":8.53,"directContributionWan":-9.16}]},{"lineId":"QN-QDN","name":"都匀—凯里","businessId":"fastbus","distanceKm":120,"marketUnmet":0,"capacityUnits":8333,"servedUnits":4309,"utilizationPct":51.71,"revenueWan":7.76,"directCostWan":17.53,"depreciationWan":1.46,"contributionWan":-11.23,"basis":"含逐车折旧直接收益","breakEvenFareAtHeldVolumeYuan":44.06,"scenarios":[{"fareYuan":16.2,"heldServedUnits":4309,"revenueWan":6.98,"directContributionWan":-12.01},{"fareYuan":18,"heldServedUnits":4309,"revenueWan":7.76,"directContributionWan":-11.23},{"fareYuan":19.8,"heldServedUnits":4309,"revenueWan":8.53,"directContributionWan":-10.45}]},{"lineId":"QDN-TR","name":"凯里—铜仁","businessId":"fastbus","distanceKm":180,"marketUnmet":0,"capacityUnits":6240,"servedUnits":4309,"utilizationPct":69.05,"revenueWan":7.76,"directCostWan":17.53,"depreciationWan":1.46,"contributionWan":-11.23,"basis":"含逐车折旧直接收益","breakEvenFareAtHeldVolumeYuan":44.06,"scenarios":[{"fareYuan":16.2,"heldServedUnits":4309,"revenueWan":6.98,"directContributionWan":-12.01},{"fareYuan":18,"heldServedUnits":4309,"revenueWan":7.76,"directContributionWan":-11.23},{"fareYuan":19.8,"heldServedUnits":4309,"revenueWan":8.53,"directContributionWan":-10.45}]}],"risks":27}
+# Subtest: 真实九线路结算：11业务、快巴收入与逐车成本、固定量价格情景、真实审批门槛
+ok 1 - 真实九线路结算：11业务、快巴收入与逐车成本、固定量价格情景、真实审批门槛
+  ---
+  duration_ms: 299.010367
+  type: 'test'
+  ...
+# Subtest: 已结算竞争对手私有成本隔离、个人档案隔离、外部服务最小发送
+ok 2 - 已结算竞争对手私有成本隔离、个人档案隔离、外部服务最小发送
+  ---
+  duration_ms: 87.659951
+  type: 'test'
+  ...
+# Subtest: 真实HTTP顾问只读及本组诊断，未结算不伪造数据
+ok 3 - 真实HTTP顾问只读及本组诊断，未结算不伪造数据
+  ---
+  duration_ms: 59.059903
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 589.488121

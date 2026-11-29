@@ -1,0 +1,7 @@
+{
+  "maintenanceIntervalKm": 30000,
+  "maintenanceServiceWan": 0.5,
+  "batteryDegradationPer10000Km": 2,
+  "batteryReplacementThreshold": 70,
+  "batteryExchangeServiceWan": 5
+}

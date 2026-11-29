@@ -1,0 +1,74 @@
+{
+  "legacy": {
+    "archive": "大运征途_RC4.1.6_02新业务规模化经营网络候选版(1).zip",
+    "sha256": "99824a43030f164953e02551035bd04f64b668025fde44727fb71c107a33b226",
+    "files": 1307,
+    "crc": "pass",
+    "safePaths": true,
+    "uniquePaths": true,
+    "rootPrefix": "",
+    "internalSha256Verified": 0,
+    "internalManifestPresent": false,
+    "engineSha256": "823b43bcb5cd929baebe9fc68821e65719d7e305e26c4d199b25f85efdc919b8",
+    "serverSha256": "07ce1a5c62b54046a44d138e5ea7e4880f0341a29019a6425649eb90c80547b7",
+    "scope": "received bytes verified; no independent publisher digest supplied; source ZIP unchanged"
+  },
+  "checkpoints": [
+    {
+      "archive": "RC4.2.0-17J-R5-交易验收与功能冻结候选包(1).zip",
+      "files": 324,
+      "internalSha256Verified": 323,
+      "developmentCounts": {
+        "identical": 95,
+        "changed": 27
+      }
+    },
+    {
+      "archive": "RC4.3.0-AI投资财务联动候选包(1).zip",
+      "files": 343,
+      "internalSha256Verified": 342,
+      "developmentCounts": {
+        "identical": 101,
+        "changed": 26
+      }
+    },
+    {
+      "archive": "RC4.4.0-经营校准与部署交付候选包(1).zip",
+      "files": 503,
+      "internalSha256Verified": 502,
+      "developmentCounts": {
+        "changed": 33,
+        "identical": 129
+      }
+    },
+    {
+      "archive": "大运征途-V5.0-发布候选交付包(1).zip",
+      "files": 307,
+      "internalSha256Verified": 306,
+      "developmentCounts": {
+        "identical": 143,
+        "changed": 22
+      }
+    },
+    {
+      "archive": "大运征途-V5.0-历史遗留专项03-集团财务集中补齐候选包(1).zip",
+      "files": 528,
+      "internalSha256Verified": 527,
+      "developmentCounts": {
+        "identical": 184,
+        "changed": 24
+      }
+    },
+    {
+      "archive": "大运征途-V5.0-专项04客户经营与战略竞争阶段候选包(1).zip",
+      "files": 721,
+      "internalSha256Verified": 720,
+      "developmentCounts": {
+        "identical": 213,
+        "changed": 16
+      }
+    }
+  ],
+  "distinctChangedPaths": 42,
+  "missingEvidencePaths": 353
+}

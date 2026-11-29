@@ -1,0 +1,52 @@
+{
+  "version": "customer-value-teaching-v1",
+  "source": "teaching-assumption",
+  "horizonQuarters": 8,
+  "quarterDiscountRate": 0.02,
+  "businesses": {
+    "provincial_route": {
+      "unitsPerEquivalent": 2,
+      "retentionRate": 0.35
+    },
+    "intercity_express": {
+      "unitsPerEquivalent": 4,
+      "retentionRate": 0.45
+    },
+    "county_route": {
+      "unitsPerEquivalent": 6,
+      "retentionRate": 0.55
+    },
+    "airport_shuttle": {
+      "unitsPerEquivalent": 2,
+      "retentionRate": 0.3
+    },
+    "tourism_route": {
+      "unitsPerEquivalent": 1,
+      "retentionRate": 0.25
+    },
+    "fastbus": {
+      "unitsPerEquivalent": 12,
+      "retentionRate": 0.6
+    },
+    "custom_mobility_brokerage": {
+      "unitsPerEquivalent": 1,
+      "retentionRate": 0.35
+    },
+    "enterprise_commute": {
+      "unitsPerEquivalent": 20,
+      "retentionRate": 0.8
+    },
+    "digital_mobility_platform": {
+      "unitsPerEquivalent": 4,
+      "retentionRate": 0.5
+    },
+    "tourism_charter": {
+      "unitsPerEquivalent": 1,
+      "retentionRate": 0.3
+    },
+    "study_tourism": {
+      "unitsPerEquivalent": 1,
+      "retentionRate": 0.25
+    }
+  }
+}

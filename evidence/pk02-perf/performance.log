@@ -1,0 +1,79 @@
+fixture quarter 5
+fixture quarter 10
+fixture quarter 15
+fixture quarter 20
+fixture quarter 25
+fixture quarter 30
+fixture ready 30 20207419
+{
+  "scope": "启用调度、生命周期、保险、租赁、电池组件与混合采购；单机回环真实HTTP、64个脚本身份；第31—32季度，额外192次完整工作台读取；增量日志同步落盘、季度快照；非实际64设备或公网性能承诺",
+  "node": "v22.16.0",
+  "requests": 485,
+  "fastbus": 8086082,
+  "replacements": 42,
+  "businesses": [
+    "provincial_route",
+    "intercity_express",
+    "county_route",
+    "fastbus",
+    "airport_shuttle",
+    "custom_mobility_brokerage",
+    "enterprise_commute",
+    "tourism_route",
+    "digital_mobility_platform",
+    "tourism_charter",
+    "study_tourism"
+  ],
+  "quarters": 2,
+  "approvedDecisions": 16,
+  "votes": 128,
+  "p95Ms": 1287,
+  "maxMs": 1475,
+  "phaseMetrics": {
+    "workspaceRead": {
+      "count": 192,
+      "p95Ms": 163,
+      "maxMs": 182
+    },
+    "stateRead": {
+      "count": 131,
+      "p95Ms": 1328,
+      "maxMs": 1386
+    },
+    "propose": {
+      "count": 16,
+      "p95Ms": 163,
+      "maxMs": 163
+    },
+    "vote": {
+      "count": 128,
+      "p95Ms": 1344,
+      "maxMs": 1406
+    },
+    "submit": {
+      "count": 16,
+      "p95Ms": 152,
+      "maxMs": 152
+    },
+    "settle": {
+      "count": 2,
+      "p95Ms": 1475,
+      "maxMs": 1475
+    }
+  },
+  "totalRoundMs": 14547,
+  "rounds": [
+    {
+      "period": 31,
+      "elapsedMs": 7185,
+      "saveBytes": 20912926
+    },
+    {
+      "period": 32,
+      "elapsedMs": 7362,
+      "saveBytes": 21623993
+    }
+  ],
+  "restartAtQuarter": 31,
+  "backupVerified": true
+}

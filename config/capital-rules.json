@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "unit": "万元",
+  "moneyPrecision": 0.01,
+  "governance": {
+    "defaultQuorumPct": 50,
+    "defaultApprovalPct": 50.01,
+    "votingBasis": "share-weighted",
+    "oneVotePerHolderPerResolution": true,
+    "resolutionTypes": ["capital_increase", "share_transfer", "share_acquisition", "asset_acquisition", "debt_restructure", "liquidation"]
+  },
+  "valuationTeachingDefaults": {
+    "multiples": {"revenue": 0.5, "ebitda": 5, "profit": 8},
+    "weights": {"netAssetValue": 0.4, "revenueValue": 0.2, "ebitdaValue": 0.3, "profitValue": 0.1},
+    "note": "所有倍数和权重均为教学参数，正式赛局由主持人配置，不代表行业估值基准。"
+  },
+  "debtRestructuring": {
+    "quarterlyPeriodsPerYear": 4,
+    "methods": ["equal_principal", "annuity", "interest_only"],
+    "requiresCreditorConsent": true,
+    "requiresHostApproval": true,
+    "debtToEquityRequiresApprovedShareholderResolution": true
+  },
+  "liquidationTeachingPriority": ["secured", "employee", "tax", "ordinary", "subordinated"],
+  "liquidationDisclaimer": "此顺序仅为游戏教学情景配置，不代表任何司法辖区的法定清偿顺位。正式应用须按适用法律及专业意见配置。",
+  "integrationGates": {
+    "originalMainEngineRequired": true,
+    "masterLedgerMustBeSourceOfTruth": true,
+    "capitalSubledgerMustNotOverwriteMasterBalances": true,
+    "requiresIdempotency": true,
+    "requiresJournalBalance": true,
+    "requiresShareholdingTotal100Pct": true
+  }
+}

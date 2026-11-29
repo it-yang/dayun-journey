@@ -1,0 +1,13 @@
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const html = fs.readFileSync(path.join(__dirname, '../public/project-audit.html'), 'utf8');
+const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x => x[1]);
+if (scripts.length !== 1) throw new Error(`Expected one audit script, got ${scripts.length}`);
+new vm.Script(scripts[0], {filename:'project-audit.inline.js'});
+const audit = require('../config/requirements-audit-17e.json');
+const backlog = require('../config/release-backlog-17e.json');
+if (audit.total !== 47 || audit.items.length !== 47) throw new Error('Requirement audit count mismatch');
+if (backlog.taskCount !== 36 || backlog.tasks.length !== 36) throw new Error('Backlog count mismatch');
+process.stdout.write('Project audit dashboard syntax and data integrity PASS\n');

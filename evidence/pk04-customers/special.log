@@ -1,0 +1,36 @@
+TAP version 13
+# customer-choice [{"region":"R","parentCustomer":"C","customer":"student","available":500,"served":500,"unmet":0,"byBusiness":[{"teamId":"T1","businessId":"bus","servedUnits":471},{"teamId":"T2","businessId":"bus","servedUnits":29}]},{"region":"R","parentCustomer":"C","customer":"business","available":500,"served":500,"unmet":0,"byBusiness":[{"teamId":"T1","businessId":"bus","servedUnits":29},{"teamId":"T2","businessId":"bus","servedUnits":471}]}]
+# customer-season {"quarters":32,"fastbusServed":8185975,"customerTypes":["商务","探亲","学生","城乡居民","机场旅客","商务定制","旅游","企业通勤","灵活通勤","旅游团体","商务团体","研学","学生团体"],"final":{"pool":{"gross":1547810,"external":107458,"served":894178,"unmet":546174},"customerAssets":[{"teamId":"T1","fastbus":{"id":"fastbus","openingIndex":0.5,"serviceTarget":0.5,"closingIndex":0.5,"servedUnits":27644}},{"teamId":"T2","fastbus":{"id":"fastbus","openingIndex":0.519981,"serviceTarget":0.52,"closingIndex":0.519985,"servedUnits":50827}},{"teamId":"T3","fastbus":{"id":"fastbus","openingIndex":0.46004,"serviceTarget":0.45999999999999996,"closingIndex":0.460032,"servedUnits":25251}},{"teamId":"T4","fastbus":{"id":"fastbus","openingIndex":0.54995,"serviceTarget":0.55,"closingIndex":0.54996,"servedUnits":18527}},{"teamId":"T5","fastbus":{"id":"fastbus","openingIndex":0.5,"serviceTarget":0.5,"closingIndex":0.5,"servedUnits":27644}},{"teamId":"T6","fastbus":{"id":"fastbus","openingIndex":0.519981,"serviceTarget":0.52,"closingIndex":0.519985,"servedUnits":50825}},{"teamId":"T7","fastbus":{"id":"fastbus","openingIndex":0.46004,"serviceTarget":0.45999999999999996,"closingIndex":0.460032,"servedUnits":25251}},{"teamId":"T8","fastbus":{"id":"fastbus","openingIndex":0.54995,"serviceTarget":0.55,"closingIndex":0.54996,"servedUnits":18527}}]}}
+# Subtest: customer choice independently responds to price and service; simultaneous allocation shares capacity and respects order units
+ok 1 - customer choice independently responds to price and service; simultaneous allocation shares capacity and respects order units
+  ---
+  duration_ms: 3.030668
+  type: 'test'
+  ...
+# Subtest: customer business preference and historical reputation affect actual allocation, zero preference is respected
+ok 2 - customer business preference and historical reputation affect actual allocation, zero preference is respected
+  ---
+  duration_ms: 1.05102
+  type: 'test'
+  ...
+# Subtest: invalid customer parameters reject before season start
+ok 3 - invalid customer parameters reject before season start
+  ---
+  duration_ms: 3.025641
+  type: 'test'
+  ...
+# Subtest: all eight pools and nine lines: customer allocation, brand carry-forward and 32-quarter financial reconciliation
+ok 4 - all eight pools and nine lines: customer allocation, brand carry-forward and 32-quarter financial reconciliation
+  ---
+  duration_ms: 1588.853002
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1704.453743

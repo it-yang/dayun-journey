@@ -1,0 +1,3 @@
+PASS: acquireAsset Chromium shareholder resolution, vote, host close, stage and real HTTP settlement
+PASS: debtRestructure Chromium shareholder resolution, vote, host close, stage and real HTTP settlement
+TRANSPORT: Chromium + real HTTP bridge

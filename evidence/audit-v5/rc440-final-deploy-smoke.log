@@ -1,0 +1,16 @@
+{
+  "scope": "single-process loopback CLI deployment; temporary synthetic credentials; no external AI; not a real multi-device or public deployment",
+  "checks": {
+    "restricted_data_and_credentials_permissions": "pass",
+    "64_distinct_member_credentials": "pass",
+    "calibration_profile_in_actual_cli_workspace": "pass",
+    "anonymous_private_files_and_host_action_denied": "pass",
+    "same_origin_embedding_http_headers": "pass",
+    "native_browser_login": "not_passed",
+    "64_votes_8_submissions_1_quarter": "pass",
+    "restart_same_profile_and_credentials": "pass",
+    "reject_mismatched_profile_existing_season": "pass",
+    "original_season_unchanged_after_rejected_launch": "pass"
+  },
+  "native_browser_blocker": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:33965/\nCall log:\n  - navigating to \"http://127.0.0.1:33965/\", waiting until \"load\"\n"
+}

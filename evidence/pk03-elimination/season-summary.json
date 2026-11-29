@@ -1,0 +1,53 @@
+{
+  "periods": 32,
+  "trade": {
+    "period": "Y3Q1",
+    "revenue": 59.1,
+    "cost": 98.44
+  },
+  "closingEliminations": {
+    "reasons": [],
+    "rent": 0,
+    "deposit": 0,
+    "joint": 63.02,
+    "otherBalance": 63.02,
+    "entries": [
+      {
+        "contractId": "GROUP-FASTBUS",
+        "periodId": "Y3Q1",
+        "type": "joint_operation",
+        "sourceSettlementId": "Y3Q1:T1:fastbus",
+        "reallocatedRevenue": 23.64,
+        "reallocatedCost": 39.38
+      }
+    ],
+    "balances": {
+      "T1": {
+        "otherLiabilities": 23.64,
+        "otherAssets": 39.38
+      },
+      "T2": {
+        "otherAssets": 23.64,
+        "otherLiabilities": 39.38
+      }
+    }
+  },
+  "closingBalance": {
+    "cash": 97962.18,
+    "accountsReceivable": 1815.4,
+    "inventory": 0,
+    "prepayments": 0,
+    "netPPE": 2135.52,
+    "investments": 0,
+    "otherAssets": 0,
+    "accountsPayable": 546.84,
+    "otherLiabilities": 0,
+    "debt": 2000,
+    "taxPayable": 0,
+    "accruedLiabilities": 0,
+    "goodwill": 0,
+    "totalAssets": 101913.1,
+    "totalLiabilities": 2546.84,
+    "totalEquity": 99366.26
+  }
+}

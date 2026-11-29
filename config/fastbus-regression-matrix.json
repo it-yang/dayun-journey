@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "businessId": "fastbus",
+  "businessName": "便民快巴",
+  "coverageCount": 30,
+  "checks": [
+    {
+      "id": "FB-01",
+      "domain": "业务目录",
+      "requirement": "便民快巴必须独立业务ID fastbus",
+      "module": "business-catalog",
+      "status": "integration_or_calibration_pending"
+    },
+    {
+      "id": "FB-02",
+      "domain": "市场映射",
+      "requirement": "快巴与城际、县域共用short_trip_shared",
+      "module": "market-pool-mapping",
+      "status": "integration_or_calibration_pending"
+    },
+    {
+      "id": "FB-03",
+      "domain": "需求守恒",
+      "requirement": "共享短途市场需求只生成一次",
+      "module": "market-engine",
+      "status": "candidate_tested"
+    },
+    {
+      "id": "FB-04",
+      "domain": "价格边界",
+      "requirement": "票价8至28元",
+      "module": "config-audit",
+      "status": "candidate_tested"
+    },
+    {
+      "id": "FB-05",
+      "domain": "班次边界",
+      "requirement": "每日1至8班",
+      "module": "config-audit",
+      "status": "candidate_tested"
+    },
+    {
+      "id": "FB-06",
+      "domain": "解锁条件",
+      "requirement": "阶段至少2且组织能力至少45",
+      "module": "config-audit",
+      "status": "candidate_tested"
+    },
+    {
+      "id": "FB-07",
+      "domain": "座位容量",
+      "requirement": "39座教学参考进入容量模型",
+      "module": "capacity",
+      "status": "candidate_tested"
+    },
+    {
+      "id": "FB-08",
+      "domain": "运营天数",
+      "requirement": "320天教学参考进入季度/半年容量",
+      "module": "capacity",
+      "status": "candidate_tested"
+    },
+    {
+      "id": "FB-09",
+      "domain": "线路距离",
+      "requirement": "35公里教学参考进入车公里成本",
+      "module": "vehicle-km",
+      "status": "candidate_tested"
+    },
+    {
+      "id": "FB-10",
+      "domain": "班次容量",
+      "requirement": "6班/日教学参考进入运力容量",
+      "module": "capacity",
+      "status": "candidate_tested"
+    },
+    {
+      "id": "FB-11",
+      "domain": "票务收入",
+      "requirement": "票款按ticket_gross确认",
+      "module": "revenue",
+      "status": "candidate_tested"
+    },
+    {
+      "id": "FB-12",
+      "domain": "收入防重",
+      "requirement": "快巴票务不计入平台GMV佣金收入",
+      "module": "revenue",
+      "status": "candidate_tested"
+    },
+    {
+      "id": "FB-13",
+      "domain": "车辆成本",
+      "requirement": "燃料/电费/通行费/人工/维修/保险/站点/折旧",
+      "module": "cost-engine",
+      "status": "candidate_tested"
+    },
+    {
+      "id": "FB-14",
+      "domain": "车辆唯一性",
+      "requirement": "同一车辆同一期间不可跨业务重复占用",
+      "module": "fleet-assignment",
+      "status": "candidate_tested"
+    },
+    {
+      "id": "FB-15",
+      "domain": "共享成本",
+      "requirement": "共享车队成本按vehicleKm分摊并对账",
+      "module": "cost-allocation",
+      "status": "candidate_tested"
+    },
+    {
+      "id": "FB-16",
+      "domain": "季节变化",
+      "requirement": "H1/H2分别使用季节需求倍率",
+      "module": "seasonality",
+      "status": "candidate_tested"
+    },
+    {
+      "id": "FB-17",
+      "domain": "新能源能耗",
+      "requirement": "车公里×kWh/km计算电量需求",
+      "module": "energy",
+      "status": "candidate_tested"
+    },
+    {
+      "id": "FB-18",
+      "domain": "充电容量",
+      "requirement": "充电桩功率、时长、可用率约束",
+      "module": "charging",
+      "status": "candidate_tested"
+    },
+    {
+      "id": "FB-19",
+      "domain": "换电容量",
+      "requirement": "换电站数量、日换电次数、电池容量约束",
+      "module": "battery-swap",
+      "status": "candidate_tested"
+    },
+    {
+      "id": "FB-20",
+      "domain": "电池租赁",
+      "requirement": "电池租赁费用单独归集",
+      "module": "battery-lease",
+      "status": "candidate_tested"
+    },
+    {
+      "id": "FB-21",
+      "domain": "电池更换",
+      "requirement": "自有电池更换成本单独归集",
+      "module": "battery-replacement",
+      "status": "candidate_tested"
+    },
+    {
+      "id": "FB-22",
+      "domain": "车辆租赁",
+      "requirement": "租赁车辆租金计成本、不重复计提承租方折旧",
+      "module": "lease",
+      "status": "candidate_tested"
+    },
+    {
+      "id": "FB-23",
+      "domain": "资本开支",
+      "requirement": "能力建设投资与营业成本分离",
+      "module": "capex",
+      "status": "candidate_tested"
+    },
+    {
+      "id": "FB-24",
+      "domain": "投资回报",
+      "requirement": "NPV/IRR/回收期用于快巴车辆投资比较",
+      "module": "investment-return",
+      "status": "candidate_tested"
+    },
+    {
+      "id": "FB-25",
+      "domain": "压力测试",
+      "requirement": "需求下降、价格战、燃油/通行涨价、组合冲击",
+      "module": "stress-test",
+      "status": "candidate_tested"
+    },
+    {
+      "id": "FB-26",
+      "domain": "独立损益",
+      "requirement": "快巴GMV、营业收入、成本、EBITDA、经营利润独立输出",
+      "module": "P&L",
+      "status": "candidate_tested"
+    },
+    {
+      "id": "FB-27",
+      "domain": "配置来源",
+      "requirement": "快巴数值参数标注来源类型和版本",
+      "module": "source-registry",
+      "status": "candidate_tested"
+    },
+    {
+      "id": "FB-28",
+      "domain": "行业校准",
+      "requirement": "实测行业值、用户确认值、教学假设分层管理",
+      "module": "calibration",
+      "status": "integration_or_calibration_pending"
+    },
+    {
+      "id": "FB-29",
+      "domain": "财务衔接",
+      "requirement": "收入成本与RC4.2.0-08三表模型口径一致",
+      "module": "finance",
+      "status": "integration_or_calibration_pending"
+    },
+    {
+      "id": "FB-30",
+      "domain": "历史兼容",
+      "requirement": "原主工程接入前仅影子计算，不覆盖旧结算",
+      "module": "migration-gate",
+      "status": "integration_or_calibration_pending"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "baselineFiles": 868,
+  "missing": [],
+  "modified": [
+    {
+      "path": "README.md",
+      "before": "ea8c98ece789b29712bfdb7f1899dfa55c6bddc27455077b6317ac5615605b17",
+      "after": "40ab73ce85971311b5afc97d66a2d4e371fff412e18cd43e261cc5b41a56b00a"
+    },
+    {
+      "path": "config/audit-v5.json",
+      "before": "3d7df5d49e001d649db1efe13889ccf8b9281ce8cc1c630aa8225c801511dfc9",
+      "after": "6cd1dafea94bf598022ad63d6b2be4ef2edc96d3e76e538171e47775d377446e"
+    },
+    {
+      "path": "governance-server.js",
+      "before": "c342290abbf54575041f61c7e7822bc69c2e5ead1feff76eb84e6bed5f5f4b9d",
+      "after": "0450179dc8c3c7a99107d561880c193dc20a0fa8ca1a734a885a86d336d10618"
+    },
+    {
+      "path": "public/project-audit-v5.html",
+      "before": "f82d6ac22417fac1f4a50c8c79bca261dc8e1deb18a8b74d87963e0af744a2c1",
+      "after": "d7cc68fad874ede991e54b22e5ee4fd7b43ea44b0ca135d0dc0a9d15ad8ed543"
+    },
+    {
+      "path": "public/workspace.js",
+      "before": "f15800746037e1192a27ad61e5196154eb60399f88fa7c5b558ee2c95c1043d1",
+      "after": "dbbc3126f30cd638e59385000ca6f92a7704b07f1bff88c8e6efd8619916d91c"
+    },
+    {
+      "path": "src/championship.js",
+      "before": "151cbeb68fcfc91339f1c7b64f9a3069be55f0bd23b3505da63c26c192173c5d",
+      "after": "f87097cb65c00d5e3eaf32f2b4ea8eb46249a1f32ddb0f7fde73a06e6e288e29"
+    },
+    {
+      "path": "src/teaching.js",
+      "before": "5eedd5691832339accc8473d8f16549e8ba64f231b9342f0e6c78c36a140eddb",
+      "after": "bbb31c0acbc5865aa038df5d072a1ef3858a4e60a6e690aa34f26c571bd63f4a"
+    }
+  ],
+  "addedBeforeDeltaAndChecksum": [
+    "config/customer-value.example.json",
+    "config/provider.example.json",
+    "config/ranking.example.json",
+    "config/scenarios.json",
+    "config/tasks.json",
+    "config/v5-unified-release.json",
+    "docs/V5-统一主工程融合报告.md",
+    "evidence/v5-merge/added-static.log",
+    "evidence/v5-merge/archive-provenance.json",
+    "evidence/v5-merge/audit.json",
+    "evidence/v5-merge/baseline-SHA256SUMS.txt",
+    "evidence/v5-merge/baseline-audit.json",
+    "evidence/v5-merge/baseline-hash-verification.log",
+    "evidence/v5-merge/browser-bridge.log",
+    "evidence/v5-merge/browser-native-blocked.log",
+    "evidence/v5-merge/changed-evidence.json",
+    "evidence/v5-merge/final-audit.log",
+    "evidence/v5-merge/full.log",
+    "evidence/v5-merge/increment.log",
+    "evidence/v5-merge/replayed-championship-demo.json",
+    "evidence/v5-merge/replayed-natural-season-430.json",
+    "evidence/v5-merge/replayed-workshop-rehearsal-440.json",
+    "evidence/v5-merge/special.log",
+    "evidence/v5-merge/static.log",
+    "public/v5-center.html",
+    "scripts/inspect-main.cjs",
+    "scripts/prepare-legacy-patch.cjs",
+    "scripts/run-replay.cjs",
+    "src/ai-provider-v5.js",
+    "src/customer-value-v5.js",
+    "src/fairness-v5.js",
+    "src/methodology-v5.js",
+    "src/rankings-v5.js",
+    "src/season-compat-v5.js",
+    "src/season-teaching-v5.js",
+    "src/takeover-plan-v5.js",
+    "src/teaching-event-v5.js",
+    "src/teaching-schedule-v5.js",
+    "src/v5-integration.js",
+    "tests/increment-customer-value.test.js",
+    "tests/increment-event.test.js",
+    "tests/increment-fairness.test.js",
+    "tests/increment-methodology.test.js",
+    "tests/increment-provider.test.js",
+    "tests/increment-rankings.test.js",
+    "tests/increment-season-compat.test.js",
+    "tests/increment-takeover.test.js",
+    "tests/increment-teaching.test.js",
+    "tests/v5-merge-integration.test.js",
+    "tools/browser-v5-merge-bridge.py",
+    "tools/browser-v5-merge.py",
+    "tools/check-v5-merge.js"
+  ]
+}

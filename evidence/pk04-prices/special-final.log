@@ -1,0 +1,104 @@
+TAP version 13
+# line-season {"quarters":32,"fastbusServed":8051452,"lines":[{"id":"GY-AS","origin":"贵阳","destination":"安顺","distanceKm":90,"region":"贵阳都市圈","customer":"城市及商务出行","share":0.6,"available":452038,"external":58739,"gross":510777,"served":452038,"unmet":0,"fastbus":136334},{"id":"GY-QN","origin":"贵阳","destination":"都匀","distanceKm":110,"region":"贵阳都市圈","customer":"城市及商务出行","share":0.4,"available":301359,"external":39160,"gross":340519,"served":301359,"unmet":0,"fastbus":90888},{"id":"ZY-TR","origin":"遵义","destination":"铜仁","distanceKm":240,"region":"其他市州及县域","customer":"区域及城乡出行","share":0.45,"available":288357,"external":25074,"gross":313431,"served":288357,"unmet":0,"fastbus":86965},{"id":"AS-LPS","origin":"安顺","destination":"六盘水","distanceKm":150,"region":"其他市州及县域","customer":"区域及城乡出行","share":0.55,"available":352436,"external":30647,"gross":383083,"served":352436,"unmet":0,"fastbus":106297}]}
+# approved-line-choice [{"id":"GY-AS","served":13690},{"id":"GY-QN","served":0},{"id":"ZY-TR","served":0},{"id":"AS-LPS","served":0}]
+# price-scenario [{"price":10,"served":18832,"revenue":188320,"cost":448731.89},{"price":10,"served":2354,"revenue":23540,"cost":49956.64},{"price":30,"served":3341,"revenue":100230,"cost":299149.4},{"price":30,"served":418,"revenue":12540,"cost":33313.67},{"price":20,"served":7742,"revenue":154840,"cost":286257.31},{"price":20,"served":968,"revenue":19360,"cost":31871.28},{"price":20,"served":9462,"revenue":189240,"cost":349861.4},{"price":20,"served":1183,"revenue":23660,"cost":38958.41}]
+# priced-fastbus 8189174
+# Subtest: line capacity is partitioned once, not duplicated across lines
+ok 1 - line capacity is partitioned once, not duplicated across lines
+  ---
+  duration_ms: 1.683805
+  type: 'test'
+  ...
+# Subtest: invalid line policy rejected at initialization
+ok 2 - invalid line policy rejected at initialization
+  ---
+  duration_ms: 1.171964
+  type: 'test'
+  ...
+# Subtest: 32 quarters line demand, capacity, fastbus and financial conservation
+ok 3 - 32 quarters line demand, capacity, fastbus and financial conservation
+  ---
+  duration_ms: 1001.843112
+  type: 'test'
+  ...
+# Subtest: explicit line weights close routes and concentrate finite capacity
+ok 4 - explicit line weights close routes and concentrate finite capacity
+  ---
+  duration_ms: 0.328595
+  type: 'test'
+  ...
+# Subtest: real quarter fastbus route closure and invalid route rejection
+ok 5 - real quarter fastbus route closure and invalid route rejection
+  ---
+  duration_ms: 555.984576
+  type: 'test'
+  ...
+# Subtest: governance route choices are role-limited and approved settlement controls capacity
+ok 6 - governance route choices are role-limited and approved settlement controls capacity
+  ---
+  duration_ms: 76.935197
+  type: 'test'
+  ...
+# Subtest: route prices change competition and booked ticket revenue; allocated costs reconcile
+ok 7 - route prices change competition and booked ticket revenue; allocated costs reconcile
+  ---
+  duration_ms: 24.385695
+  type: 'test'
+  ...
+# Subtest: line ticket price permissions and fastbus independent revenue over 32 quarters
+ok 8 - line ticket price permissions and fastbus independent revenue over 32 quarters
+  ---
+  duration_ms: 335.514155
+  type: 'test'
+  ...
+# Subtest: approved route ticket pricing reaches settlement and other teams cannot see line cost in workspace
+ok 9 - approved route ticket pricing reaches settlement and other teams cannot see line cost in workspace
+  ---
+  duration_ms: 63.011386
+  type: 'test'
+  ...
+# Subtest: 统一视图：11业务、8市场池、快巴准入、车型、未结算明确空值
+ok 10 - 统一视图：11业务、8市场池、快巴准入、车型、未结算明确空值
+  ---
+  duration_ms: 98.221686
+  type: 'test'
+  ...
+# Subtest: 只读投影及企业隔离：不泄露凭证、他组资产、草稿与评价
+ok 11 - 只读投影及企业隔离：不泄露凭证、他组资产、草稿与评价
+  ---
+  duration_ms: 129.22991
+  type: 'test'
+  ...
+# Subtest: 真实联算后看板数据来自结算：快巴、三动力、三表、GMV、市场单位与准入
+ok 12 - 真实联算后看板数据来自结算：快巴、三动力、三表、GMV、市场单位与准入
+  ---
+  duration_ms: 266.097506
+  type: 'test'
+  ...
+# Subtest: 统一入口HTTP、静态资源、同源嵌入与权限，读取不改变赛局
+ok 13 - 统一入口HTTP、静态资源、同源嵌入与权限，读取不改变赛局
+  ---
+  duration_ms: 325.045585
+  type: 'test'
+  ...
+# Subtest: 嵌入认证消息拒绝错误源、错误父窗口及重复注入（JS隔离测试）
+ok 14 - 嵌入认证消息拒绝错误源、错误父窗口及重复注入（JS隔离测试）
+  ---
+  duration_ms: 2.960076
+  type: 'test'
+  ...
+# Subtest: 交易中心显示已接入状态，主持人总览与学员本企业合同严格隔离
+ok 15 - 交易中心显示已接入状态，主持人总览与学员本企业合同严格隔离
+  ---
+  duration_ms: 27.718267
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2171.878909

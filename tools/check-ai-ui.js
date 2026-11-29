@@ -1,0 +1,1 @@
+const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');new vm.Script(fs.readFileSync(path.join(__dirname,'../public/ai.html'),'utf8').match(/<script>([\s\S]*?)<\/script>/)[1]);console.log('AI UI syntax OK');

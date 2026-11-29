@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: V5 audit preserves all 129 trace records, historical sources and evidence hashes
+ok 1 - V5 audit preserves all 129 trace records, historical sources and evidence hashes
+  ---
+  duration_ms: 53.393715
+  type: 'test'
+  ...
+# Subtest: audit rejects dropped or duplicated IDs and orphan requirements
+ok 2 - audit rejects dropped or duplicated IDs and orphan requirements
+  ---
+  duration_ms: 4.39665
+  type: 'test'
+  ...
+# Subtest: audit rejects unsupported closure and stale counts
+ok 3 - audit rejects unsupported closure and stale counts
+  ---
+  duration_ms: 4.112723
+  type: 'test'
+  ...
+# Subtest: audit prevents duplicate assignment, formal release and hidden external gates
+ok 4 - audit prevents duplicate assignment, formal release and hidden external gates
+  ---
+  duration_ms: 4.072246
+  type: 'test'
+  ...
+# Subtest: audit catches evidence tampering
+ok 5 - audit catches evidence tampering
+  ---
+  duration_ms: 21.789723
+  type: 'test'
+  ...
+# Subtest: 17E audit contains all 47 original requirement IDs with conservative status counts
+ok 6 - 17E audit contains all 47 original requirement IDs with conservative status counts
+  ---
+  duration_ms: 3.834674
+  type: 'test'
+  ...
+# Subtest: 17E backlog has 36 traceable tasks with dependencies and acceptance criteria
+ok 7 - 17E backlog has 36 traceable tasks with dependencies and acceptance criteria
+  ---
+  duration_ms: 0.810871
+  type: 'test'
+  ...
+# Subtest: 17E transaction coverage distinguishes engine coverage from browser end-to-end coverage
+ok 8 - 17E transaction coverage distinguishes engine coverage from browser end-to-end coverage
+  ---
+  duration_ms: 0.278883
+  type: 'test'
+  ...
+# Subtest: 17E fastbus matrix keeps the five integration/calibration gates visible
+ok 9 - 17E fastbus matrix keeps the five integration/calibration gates visible
+  ---
+  duration_ms: 0.314013
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 153.902307

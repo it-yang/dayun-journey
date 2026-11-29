@@ -1,0 +1,29 @@
+TAP version 13
+# SEASON {"periods":32,"teams":8,"authorizedSettlements":32,"businesses":11,"fastbusServed":7591350,"fastbusRevenueWan":13664.419999999982}
+# Subtest: 主持单步预览默认关闭、六票及全部提交门禁、暂停失效、重放拦截、人工结算兼容
+ok 1 - 主持单步预览默认关闭、六票及全部提交门禁、暂停失效、重放拦截、人工结算兼容
+  ---
+  duration_ms: 206.469256
+  type: 'test'
+  ...
+# Subtest: 八组32季度单步授权主持，便民快巴独立收入及财务勾稽
+ok 2 - 八组32季度单步授权主持，便民快巴独立收入及财务勾稽
+  ---
+  duration_ms: 32086.508812
+  type: 'test'
+  ...
+# Subtest: HTTP主持权限、预览只读、持久化恢复和人工接管
+ok 3 - HTTP主持权限、预览只读、持久化恢复和人工接管
+  ---
+  duration_ms: 124.168461
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 32503.973346

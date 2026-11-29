@@ -1,0 +1,14 @@
+{
+  "archive": "大运征途_RC4.1.6_02新业务规模化经营网络候选版(1).zip",
+  "sha256": "99824a43030f164953e02551035bd04f64b668025fde44727fb71c107a33b226",
+  "files": 1307,
+  "crc": "pass",
+  "safePaths": true,
+  "uniquePaths": true,
+  "rootPrefix": "",
+  "internalSha256Verified": 0,
+  "internalManifestPresent": false,
+  "engineSha256": "823b43bcb5cd929baebe9fc68821e65719d7e305e26c4d199b25f85efdc919b8",
+  "serverSha256": "07ce1a5c62b54046a44d138e5ea7e4880f0341a29019a6425649eb90c80547b7",
+  "scope": "received bytes verified; no independent publisher digest supplied; source ZIP unchanged"
+}

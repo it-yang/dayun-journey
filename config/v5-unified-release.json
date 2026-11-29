@@ -1,0 +1,38 @@
+{
+  "name": "大运征途 V5.0 统一主工程 RC15",
+  "releaseStatus": "candidate_only",
+  "engineVersion": "4.4.0-rc.1",
+  "baselineArchiveSha256": "44fc0d2019beb94b9018af8d0d8ac4792dd52669415b2aa7e8dfd616ff68f512",
+  "fullRegression": {
+    "version": "RC14",
+    "files": 105,
+    "tests": 934,
+    "pass": 934,
+    "fail": 0,
+    "skip": 0,
+    "durationMs": 140729.262291
+  },
+  "verifiedArchives": 10,
+  "mergedPaths": 15,
+  "historicalOpenTasks": 31,
+  "externalReleaseGates": 3,
+  "nativeBrowser": "blocked",
+  "bridgeBrowser": "pass",
+  "liveModel": "not-tested",
+  "fullFairnessMatrix": "not-run; RC7 and RC8 each completed one eight-seat block; concentration unresolved",
+  "calibration": "108 single-quarter experiments, 60 longitudinal quarters; teaching assumptions only",
+  "auditScope": "RC15 主持教学联动及异常恢复专项完成；AUD-20仍开放，31项未关单；真实外部模型及正式发布仍待验收",
+  "currentRegression": {
+    "version": "RC15",
+    "status": "focused_pass_full_pending",
+    "focusedTests": 35,
+    "focusedPass": 35,
+    "focusedFail": 0,
+    "priorFullVersion": "RC14",
+    "auditTests": 5,
+    "auditPass": 5,
+    "fullAttempt": "stopped_before_summary",
+    "fullAttemptOutputPass": 28,
+    "fullAttemptOutputFail": 0
+  }
+}

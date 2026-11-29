@@ -1,0 +1,1 @@
+{"organizationPolicy":{"roleTitles":{"CEO":"总经理","CFO":"财务负责人","CMO":"市场负责人","COO":"运营负责人","HR":"组织人才负责人","STRATEGY":"战略研究负责人","DIGITAL":"数字化负责人","SERVICE":"客户服务负责人"},"editDelegation":true,"requiredApproverRoles":["CFO","COO"],"votingRecusal":true}}

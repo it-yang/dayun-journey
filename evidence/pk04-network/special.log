@@ -1,0 +1,23 @@
+TAP version 13
+# nine-network {"quarters":32,"fastbusServed":7712572,"final":[{"id":"GY-AS","gross":212824,"served":200324,"external":12500,"unmet":0,"fastbus":61456},{"id":"GY-QN","gross":170259,"served":103920,"external":10000,"unmet":56339,"fastbus":15000},{"id":"GY-ZY","gross":170259,"served":59280,"external":10000,"unmet":100979,"fastbus":12480},{"id":"GY-BJ","gross":170259,"served":35880,"external":10000,"unmet":124379,"fastbus":12480},{"id":"GY-QXN","gross":127695,"served":5850,"external":7500,"unmet":114345,"fastbus":0},{"id":"ZY-TR","gross":174130,"served":73320,"external":13967,"unmet":86843,"fastbus":24960},{"id":"AS-LPS","gross":174128,"served":146640,"external":13966,"unmet":13522,"fastbus":49920},{"id":"QN-QDN","gross":174128,"served":160162,"external":13966,"unmet":0,"fastbus":47331},{"id":"QDN-TR","gross":174128,"served":109200,"external":13966,"unmet":50962,"fastbus":12480}],"types":["diesel","gasoline","electric"]}
+# Subtest: nine city representative network is connected and covers all nine nodes
+ok 1 - nine city representative network is connected and covers all nine nodes
+  ---
+  duration_ms: 15.787945
+  type: 'test'
+  ...
+# Subtest: nine corridor dynamic competition with dedicated vehicles: 32 quarters and fastbus revenue conservation
+ok 2 - nine corridor dynamic competition with dedicated vehicles: 32 quarters and fastbus revenue conservation
+  ---
+  duration_ms: 1444.866705
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1594.199919
