@@ -2494,7 +2494,7 @@
       "historicalAcceptance": "FB-28/29/30关闭；票务、平台GMV佣金、成本、EBITDA、折旧不重复",
       "packet": "PK-09",
       "status": "external",
-      "evidenceSummary": "快巴教学口径与导入已验证；RC8真实108组单季度模拟校准，原90km零正贡献，35km虚拟走廊14组正贡献；非实测数据。 真实引擎三种五年经营对照：单组短程走廊20/20季度正直接贡献，八组集中后8组累计贡献均不为正。；快巴独立线路只读诊断及AI接入候选，三项专项待实际CI；真实数据门禁不变。",
+      "evidenceSummary": "快巴教学口径与导入已验证；RC8真实108组单季度模拟校准，原90km零正贡献，35km虚拟走廊14组正贡献；非实测数据。 真实引擎三种五年经营对照：单组短程走廊20/20季度正直接贡献，八组集中后8组累计贡献均不为正。；快巴独立线路只读诊断及AI接入候选，三项专项待实际CI；真实数据门禁不变。；快巴线路诊断首批实际990/990，新增AI中心可视化表格与空值/安全文本渲染专项，待CI，不关外部校准。",
       "remaining": "提供真实客流、票价、班次、成本、车辆数据并对账",
       "evidence": [
         "tests/calibration-440.test.js",
@@ -2511,7 +2511,9 @@
         "src/fastbus-line-insight-v5.js",
         "src/advisors.js",
         "tests/fastbus-line-insight-v5.test.js",
-        "docs/AUD30-fastbus-line-insight.md"
+        "docs/AUD30-fastbus-line-insight.md",
+        "public/ai.html",
+        "tests/fastbus-line-insight-ui-v5.test.js"
       ],
       "scope": "open",
       "closure": null
@@ -4175,7 +4177,7 @@
     "evidence/pk05-team/check.log": "7f0b2738592803cb2457002af368b3573e9cedcd7208cfe5abc6c18e34dfbbcc",
     "src/ai-diagnostics-v5.js": "905fecec921a0332f1f4616ddab31e032c2cf40844db8f0ce9e6614fb2433607",
     "tests/ai-diagnostics-v5.test.js": "5be10d1fed6463665a12f1dd78f32ddb017ce4d18803ce48c71f39a28875f788",
-    "public/ai.html": "d16ec0102968b195598d3a1aca8ef233d7c7ed6d848e06112e98a454d0fdecea",
+    "public/ai.html": "a4cd3c03bfcd12a676fa4eb38c43ee0c4d9f269939a3d5c530b7fa2d74442114",
     "evidence/pk06-advice/special.log": "133beac83614bb6e9b71ce3ab1bbdd009f4b6274bbef3df048da9f2cd4dfc4f4",
     "docs/PK06-diagnostics.md": "4087434cb740a264eb3c29a77ca4c0e556fb38c7f0a96e55b174c7ab8463d3e0",
     "tools/ai-diagnostic-season-v5.js": "b44e7b027c4ebe5aff3d7d1075fb11359a490512cf9a5e2856c76ae2b0b77196",
@@ -4503,7 +4505,8 @@
     "docs/AUD03-innovation-pilot-stage3.md": "0bd9efb3d77d97b067db670f12c91a5fd950b2cc8aa55d40aa4879219b8e4bb0",
     "src/fastbus-line-insight-v5.js": "4d7b07192435215fe2d9a0ffb94e10b868efdfbbf82669e565330f93a83be3d4",
     "tests/fastbus-line-insight-v5.test.js": "1d63c0a2e7308c2fc9c1c31b9027f5e4ec55a1efdecad17bc0a0d298d56b20d2",
-    "docs/AUD30-fastbus-line-insight.md": "9499d986b93e6991c8bc7bfd875f83156a80ebb1ffda2272c6ce0368d7dfbc20"
+    "docs/AUD30-fastbus-line-insight.md": "9499d986b93e6991c8bc7bfd875f83156a80ebb1ffda2272c6ce0368d7dfbc20",
+    "tests/fastbus-line-insight-ui-v5.test.js": "47e93a1d9082006c9fc79c74c8249edb4a837176e6c3f14baf9ae911f5cd9c4b"
   },
   "counts": {
     "requirements": {
