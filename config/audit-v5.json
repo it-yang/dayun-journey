@@ -1383,9 +1383,9 @@
       "historicalDependency": "当前候选工程",
       "historicalAcceptance": "三种年限完整运行；终局排名、业务解锁、教学任务、事件和存档边界一致",
       "packet": "PK-07",
-      "status": "partial",
-      "evidenceSummary": "三赛制引擎已运行至终局；统一主工程RC1实际运行时融合及专项证据已补，保留原验收范围。；92季度736组完整治理实际通过，新增主持人课堂计时及动态赛制显示候选，3项专项待CI。；3秒跨端只读同步、过期季度防误操作及WAL重启原生浏览器专项候选，待实际CI。",
-      "remaining": "计时原生浏览器、存档恢复及完整验收；真实课堂另属AUD-29。",
+      "status": "closed_software",
+      "evidenceSummary": "三赛制引擎已运行至终局；统一主工程RC1实际运行时融合及专项证据已补，保留原验收范围。；92季度736组完整治理实际通过，新增主持人课堂计时及动态赛制显示候选，3项专项待CI。；3秒跨端只读同步、过期季度防误操作及WAL重启原生浏览器专项候选，待实际CI。；PR46合并前1000/1000，原生计时9项及真实WAL恢复全部通过，三赛制92季度736组完整治理；软件范围关单候选。",
+      "remaining": "教学软件范围关闭；真实课堂、网络负载、教学效果归AUD-24/AUD-29，三项发布门禁仍待。",
       "evidence": [
         "tests/season-integration-430.test.js",
         "tests/season-format.test.js",
@@ -1400,10 +1400,25 @@
         "tests/classroom-clock-v5.test.js",
         "docs/AUD04-classroom-clock.md",
         "tools/browser-aud04-clock.py",
-        ".github/workflows/aud04-clock-browser.yml"
+        ".github/workflows/aud04-clock-browser.yml",
+        "tools/aud04-governance-season.js",
+        "docs/AUD04-AUD22-results-and-sensitivity.md",
+        "docs/AUD04-software-closure.md"
       ],
-      "scope": "open",
-      "closure": null
+      "scope": "software_only",
+      "closure": {
+        "decision": "教学软件范围关闭，非正式发布",
+        "scope": "三赛制20/32/40季度、四阶段门禁、教学日程、终局榜单、存档边界及主持人辅助计时。真实课堂与网络验收不在此次软件范围。",
+        "review": "逐项复核原历史验收标准、实际三赛制治理、1000项回归及9项真实浏览器检查",
+        "evidence": [
+          "docs/AUD04-software-closure.md",
+          "tools/aud04-governance-season.js",
+          "docs/AUD04-AUD22-results-and-sensitivity.md",
+          "tests/season-format.test.js",
+          "tests/season-integration-430.test.js",
+          "docs/AUD04-classroom-clock.md"
+        ]
+      }
     },
     {
       "id": "AUD-05",
@@ -4607,12 +4622,15 @@
     "tests/innovation-retention-ui-v5.test.js": "22246f19f7909301582cd3b941949eca2b394c86024c832b94752a1ea05fdbbb",
     "docs/AUD07-native-representative-evidence.md": "92b7f48e33cfea92ff158ae27b55a97d844dd9f09806d32f073efc44e9b859b5",
     "src/audit-v5.js": "fd73ea043d96112044e0f0c22edcb9ce8a7fb3bd3701e488ed22311457b20046",
-    "tests/audit-v5.test.js": "f5a719abbcddf235ff5a1a2c6bac8dbae6193c2edf5d14ee363f36b5f6254a62",
+    "tests/audit-v5.test.js": "1e8fb6d027911bfc18bb2c3a79694f927c7c0bc766bbdc06594c990d0ebf869d",
     "src/classroom-clock-v5.js": "76ba34da6f675def7124d4563bcf83847ce2479e1dbf38009da306f90d3875b5",
     "tests/classroom-clock-v5.test.js": "65788a317d188e6698e889ad3ff3a90df30a7f3ce654d2f44ddb05be8be1cea0",
     "docs/AUD04-classroom-clock.md": "4031830ac43a7503f450e313e7d26c5e6b294c9dc89e345e6d57a3c22fb958ad",
     "tools/browser-aud04-clock.py": "83f19af61f7d731353ce488ad4738c4af9962e81797ee0ef00db66a56bee42a4",
-    ".github/workflows/aud04-clock-browser.yml": "9bfd0f5365747bca5089687762f2443fedbb359443787e9f4e503942f54644b6"
+    ".github/workflows/aud04-clock-browser.yml": "9bfd0f5365747bca5089687762f2443fedbb359443787e9f4e503942f54644b6",
+    "tools/aud04-governance-season.js": "166cda6b7ab3a875cfdba7c3f5c6c3e888a5d1a8fe7fa5ce63704fa3bb46b63b",
+    "docs/AUD04-AUD22-results-and-sensitivity.md": "b0477bf11aa2be5b2a7ae6a98c11aa3c04a63173da42347a0e9f67226a837aa3",
+    "docs/AUD04-software-closure.md": "6a155a92947e9b9b742ce6b7359db008af2ecdcc83757706b96bd3a3386f5433"
   },
   "counts": {
     "requirements": {
@@ -4620,8 +4638,8 @@
       "confirm": 1
     },
     "tasks": {
-      "closed_software": 5,
-      "partial": 22,
+      "closed_software": 6,
+      "partial": 21,
       "external": 5,
       "verify": 1,
       "confirm": 3
@@ -4702,6 +4720,7 @@
     "INT-01已合并main b0cef757：CI 46217733361实测965/965，失败/跳过/取消0；浏览器CI 46217733228真实Chromium/HTTP 9/9、页面错误0。AUD-33在原候选78cacc9基础融合该main，保留双方源码与台账，重新计算两个共享源码指纹；待融合后CI，不关单。",
     "AUD-03首批981/981通过；第二批可选正式非票务创新市场治理及主账联动，未实际验收、不关单；原11类及快巴独立核算不变。",
     "AUD-03第二批985/985通过，第三批创新经营页面与可选冻结配置候选，未验收、不关单。",
-    "AUD-07三批代表性原生浏览器16/16，996项回归基线；新增台账证据字段及防提前关单校验。正式发布门禁保持pending。"
+    "AUD-07三批代表性原生浏览器16/16，996项回归基线；新增台账证据字段及防提前关单校验。正式发布门禁保持pending。",
+    "AUD-04 软件范围关单候选，5→6项关闭、31→30项未关闭；待本台账CI及合并；正式发布门禁不变。"
   ]
 }
