@@ -57,4 +57,25 @@ function contractAttribution({row,periodId,contracts,results,refs,journals}){
  const r=sum(rows,x=>cents(x.revenueWan)),e=sum(rows,x=>cents(x.ebitDeltaWan));
  return {status:issues.length?'review_required':'source_verified',rows,issues,remainingUnattributed:{revenueWan:money(cents(bridge.unattributedDelta.revenue)-r),ebitWan:money(cents(bridge.unattributedDelta.ebit)-e),receivableWan:money(cents(bridge.unattributedDelta.receivables)-r)},notice:'合同收入、应收与赔付仅作交易归属补充；不再次计入票务或原分业务报表，不计算交易后分业务ROIC。'};
 }
-module.exports={derive,split,postTransactionBridge,contractAttribution};
+// Reallocation of the existing market revenue/cost only, separate from customer contracts.
+function jointAttribution({row,periodId,contracts,results,refs,journals,settledRows}){
+ const bridge=row.managementMetrics?.businessCapitalBridge,segment=row.managementMetrics?.businessCapitalReturn;
+ const out={status:'source_verified',rows:[],issues:[],notice:'联营仅重分配已确认的收入与直接成本；不新增市场票务收入，不重复确认客户应收，不分摊资产或折旧。'};
+ if(!bridge||row.financialCloseAudit?.status!=='reconciled')return {...out,status:'review_required'};
+ const seen=new Set(),catalog=require('./business-economics').CATALOG.businesses;
+ for(const x of results.filter(x=>x.kind==='contract'&&x.settlement?.type==='joint_operation')){
+  const c=contracts[x.contractId],v=x.settlement,own=v.allocations?.find(a=>a.teamId===row.teamId);
+  if(!own)continue;const t=c?.terms,b=catalog.find(b=>b.id===t?.businessId),sourceId=v.recognizedByTeamId,source=settledRows?.find(r=>r.teamId===sourceId)?.byBusiness.find(k=>k.id===b?.id),ref=refs.find(r=>r.contractId===x.contractId);
+  if(!b||b.marketPoolId!==t.marketPoolId||!segment.rows.some(r=>r.id===b.id)||!source||sourceId!==v.costRecognizedByTeamId||v.periodId!==periodId||v.sourceSettlementId!==periodId+':'+sourceId+':'+b.id||seen.has(v.sourceSettlementId)||!ref||!Array.isArray(v.allocations)||v.allocations.length!==2||new Set(v.allocations.map(a=>a.teamId)).size!==2||!v.allocations.every(a=>t.partners.some(p=>p.teamId===a.teamId)&&[a.revenue,a.directCost].every(n=>Number.isFinite(n)&&n>=0))||cents(source.revenueWan)!==cents(v.grossRevenue)||cents(source.costWan)!==cents(v.directCost)||sum(v.allocations,a=>cents(a.revenue))!==cents(v.grossRevenue)||sum(v.allocations,a=>cents(a.directCost))!==cents(v.directCost)){out.issues.push(x.contractId);continue;}
+  seen.add(v.sourceSettlementId);
+  const rev=cents(own.revenue)-(row.teamId===sourceId?cents(v.grossRevenue):0),cost=cents(own.directCost)-(row.teamId===sourceId?cents(v.directCost):0),src=journals.filter(j=>ref.journalIds.includes(j.id)&&j.periodId===periodId),entries=src.flatMap(j=>j.entries);
+  const signed=(account,positive)=>sum(entries.filter(e=>e.teamId===row.teamId&&e.account===account),e=>(e.side===positive?1:-1)*cents(e.amount));
+  const postedRev=signed('JointOperationRevenueShare','credit')+signed('MarketRevenueReallocation','credit'),postedCost=signed('JointOperationDirectCost','debit')+signed('OperatingCostReallocation','debit'),ar=signed('IntercompanyReceivable','debit'),ap=signed('IntercompanyPayable','credit');
+  if(new Set(ref.journalIds).size!==ref.journalIds.length||src.length!==ref.journalIds.length||postedRev!==rev||postedCost!==cost||ar!==(Math.max(0,rev)+Math.max(0,-cost))||ap!==(Math.max(0,-rev)+Math.max(0,cost))){out.issues.push(x.contractId);continue;}
+  out.rows.push({contractId:x.contractId,businessId:b.id,sourceSettlementId:v.sourceSettlementId,revenueDeltaWan:money(rev),directCostDeltaWan:money(cost),ebitDeltaWan:money(rev-cost),intercompanyReceivableDeltaWan:money(ar),intercompanyPayableDeltaWan:money(ap),journalIds:[...ref.journalIds],revenueClass:'existing_market_reallocation_not_new_revenue'});
+ }
+ out.status=out.issues.length?'review_required':'source_verified';
+ const customer=row.managementMetrics.businessContractAttribution?.rows??[],rev=sum(customer,r=>cents(r.revenueWan))+sum(out.rows,r=>cents(r.revenueDeltaWan)),ebit=sum(customer,r=>cents(r.ebitDeltaWan))+sum(out.rows,r=>cents(r.ebitDeltaWan));
+ out.remainingUnattributed={revenueWan:money(cents(bridge.unattributedDelta.revenue)-rev),ebitWan:money(cents(bridge.unattributedDelta.ebit)-ebit)};return out;
+}
+module.exports={derive,split,postTransactionBridge,contractAttribution,jointAttribution};
