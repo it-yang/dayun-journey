@@ -2274,8 +2274,8 @@
       "historicalAcceptance": "AI仅执行被授权的赛事推进动作；所有动作可预览、审计、撤销；人工随时接管",
       "packet": "PK-06",
       "status": "partial",
-      "evidenceSummary": "新增单步授权主持状态机、版本预览、暂停接管、审计及32季度专项；保留原未完成状态。；统一主工程RC1实际运行时融合及专项证据已补，保留原验收范围。；RC12已接入主持人限时当季自动授权、末组真实提交触发、审批/事件/撤权门禁、失败停机及WAL恢复。；RC15 联合教学发布及结算授权、主持人确认中断恢复、92季度专项与HTTP/WAL恢复通过。；复核云初始化 RC15 完整回归939/939。主持人可预览、审计和撤销当季未冻结事件，事件变更失效的自动授权不会因撤销恢复。 事件控制交付复跑专项12/12、全量941/941。；本轮提交可选教学事件剧本与本地规则建议、版本指纹确认及HTTP/WAL专项代码；尚待独立CI验证，不提前计为通过。；新增自由文本经营假设与明确经营参数受控只读沙盒，基线/方案/需求压力三个真实季度引擎情景，专项待CI。；独立CI 46210129490 确认944/944；第三批CI 46210505218 实测946/947，唯一失败为沙盒资产负债差额-0与0严格比较，已提交仅规范化负零的输出修复，原断言不变。；修复后独立CI 46211032692 实测947/947、失败/跳过/取消0；PR #33已合并至main（9cd6295）。；V5.0-INT-01 增量融合分支新增复合韧性剧本、主持人自定义事件指纹预览和专项测试；首次CI 46217143332 静态检查通过，审计因4项源码指纹未更新而失败，全量未运行。本次仅同步实测指纹并登记新增证据，待独立CI和浏览器验收，不提前关单。；INT-01独立CI 965/965及真实浏览器9/9，已合并main b0cef757；原开放事项保留。；新增自动主持交易上下文治理版本绑定，正式交易变更永久使旧授权失效、旧存档缺绑定须重新授权，2项专项候选待CI。",
-      "remaining": "交易上下文授权门禁候选待CI；已执行动作不可撤销规则确认、真实AI及正式现场验收仍开放。",
+      "evidenceSummary": "新增单步授权主持状态机、版本预览、暂停接管、审计及32季度专项；保留原未完成状态。；统一主工程RC1实际运行时融合及专项证据已补，保留原验收范围。；RC12已接入主持人限时当季自动授权、末组真实提交触发、审批/事件/撤权门禁、失败停机及WAL恢复。；RC15 联合教学发布及结算授权、主持人确认中断恢复、92季度专项与HTTP/WAL恢复通过。；复核云初始化 RC15 完整回归939/939。主持人可预览、审计和撤销当季未冻结事件，事件变更失效的自动授权不会因撤销恢复。 事件控制交付复跑专项12/12、全量941/941。；本轮提交可选教学事件剧本与本地规则建议、版本指纹确认及HTTP/WAL专项代码；尚待独立CI验证，不提前计为通过。；新增自由文本经营假设与明确经营参数受控只读沙盒，基线/方案/需求压力三个真实季度引擎情景，专项待CI。；独立CI 46210129490 确认944/944；第三批CI 46210505218 实测946/947，唯一失败为沙盒资产负债差额-0与0严格比较，已提交仅规范化负零的输出修复，原断言不变。；修复后独立CI 46211032692 实测947/947、失败/跳过/取消0；PR #33已合并至main（9cd6295）。；V5.0-INT-01 增量融合分支新增复合韧性剧本、主持人自定义事件指纹预览和专项测试；首次CI 46217143332 静态检查通过，审计因4项源码指纹未更新而失败，全量未运行。本次仅同步实测指纹并登记新增证据，待独立CI和浏览器验收，不提前关单。；INT-01独立CI 965/965及真实浏览器9/9，已合并main b0cef757；原开放事项保留。；新增自动主持交易上下文治理版本绑定，正式交易变更永久使旧授权失效、旧存档缺绑定须重新授权，2项专项候选待CI。；PR63融合9b8d80e八条CI全绿、1065/1065、审计8/8，合并95219da；两项自动授权交易上下文专项通过。",
+      "remaining": "交易上下文授权门禁已通过；已执行动作不可撤销规则确认、真实AI与现场验收仍开放。",
       "evidence": [
         "src/governance.js",
         "src/ai-host-v5.js",
@@ -2429,8 +2429,8 @@
       "historicalAcceptance": "赛季创建、复制模板、归档、恢复、对比和权限隔离",
       "packet": "PK-08",
       "status": "partial",
-      "evidenceSummary": "单赛局目录及存档已支持；首批本地管理器与CLI独立942/942已核实；网页本机管理、独立管理员鉴权及启动停止已提交；本人逐赛季授权、凭证隔离及最小化跨赛季学习指标对照已提交待CI。；综合CI 46211857170 实测954/954，失败/跳过/取消0；PR #34已合并main d0b8873。",
-      "remaining": "跨场次实名身份关联规则确认及正式现场验收；现有最小化本人档案对照与本机管理已融合。",
+      "evidenceSummary": "单赛局目录及存档已支持；首批本地管理器与CLI独立942/942已核实；网页本机管理、独立管理员鉴权及启动停止已提交；本人逐赛季授权、凭证隔离及最小化跨赛季学习指标对照已提交待CI。；综合CI 46211857170 实测954/954，失败/跳过/取消0；PR #34已合并main d0b8873。；第二批原生浏览器管理/本人授权闭环与比较口径提示候选待CI。",
+      "remaining": "原生浏览器多赛季管理与逐赛季本人授权闭环候选待CI；跨场次实名关联规则及实际现场验收仍待。",
       "evidence": [
         "src/durable-store.js",
         "docs/AUD23-season-manager-stage1.md",
@@ -2443,7 +2443,10 @@
         "tools/season-admin-web-v5.js",
         "src/talent-v5.js",
         "public/talent.html",
-        "tests/season-personal-compare-v5.test.js"
+        "tests/season-personal-compare-v5.test.js",
+        "tools/browser-aud23-season-management.py",
+        ".github/workflows/aud23-browser.yml",
+        "docs/AUD23-native-season-management-stage2.md"
       ],
       "scope": "open",
       "closure": null
@@ -4922,7 +4925,7 @@
     "src/proposal-sandbox-v5.js": "9265c32bebd33d5c4e7260f286c34f1541a20b210b403cbe4f4a934489d13f2c",
     "tests/proposal-sandbox-v5.test.js": "377236a1ef2db00ca3b9bfe0acdd9e026fad11bcc041e59e1f5df9fa099b742b",
     "docs/AUD23-season-manager-stage1.md": "58cf0e41135c1661ddc75147c2c0fe2514fa9a3f7722756c4b6dabce3da86873",
-    "public/season-admin-v5.html": "25cbbaea9cfe20dc429fb47d86c7a82d82388f2df93002c2e6b8c60ec2e468a8",
+    "public/season-admin-v5.html": "e7e75ca96b73594f56ddb061a809d00f5b5abe929bf37158ed14f976b5fc8c82",
     "src/season-admin-http-v5.js": "bb30185be2b706106831027bf267305766b7f41b5cbbf793bd5abba24d5a659f",
     "src/season-manager-v5.js": "b16d979e28cef70758037b6aefcdbf83dc88f3b12945002996854e6ca7c7cc96",
     "tests/season-admin-http-v5.test.js": "cd7a3e85027620c1d0a52847fe69ec3694886a7a7b9e0f8dd2a0e5f83c1fafed",
@@ -5008,7 +5011,10 @@
     "tools/browser-aud15-line-network.py": "52cfe813798278bea94fb04b02e6397857a4ed85912de890ac1abd5b49c9492c",
     ".github/workflows/aud15-browser.yml": "967b7979ceedd3e22d09d7a06d7cc468e48d71fea82cd0ba440a7ae3fcef2c0c",
     "docs/AUD15-native-line-network-stage1.md": "4d6aeee10e0054787de86b1fcb9742cee31c50f06548c271771720adcc300ed5",
-    "docs/AUD20-transaction-authorization-stage4.md": "6862e11153e855fc0dc9ec719cd60cb07d29c682e33c5a83c87c5a66d5f4240d"
+    "docs/AUD20-transaction-authorization-stage4.md": "6862e11153e855fc0dc9ec719cd60cb07d29c682e33c5a83c87c5a66d5f4240d",
+    "tools/browser-aud23-season-management.py": "289d0cc67c4fc830f8d5f6bc3d65a61e1e82242d25f542894494ffc30f8f8a8a",
+    ".github/workflows/aud23-browser.yml": "9e66fbecc16b592d7e085752e21632042c85e128312d7183be6857b4da90e208",
+    "docs/AUD23-native-season-management-stage2.md": "d0e516ac9beeddfcdd6db39fb94c5e5956052d4bcd188b711a415b99f8550edf"
   },
   "counts": {
     "requirements": {

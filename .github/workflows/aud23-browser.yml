@@ -1,0 +1,44 @@
+name: AUD-23 native season management acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/browser-aud23-season-management.py'
+      - 'public/season-admin-v5.html'
+      - 'public/talent.html'
+      - 'src/season-admin-http-v5.js'
+      - 'src/season-manager-v5.js'
+      - 'src/talent-v5.js'
+      - 'governance-server.js'
+      - '.github/workflows/aud23-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium
+      - name: Native season administration and learner consent
+        shell: bash
+        run: |
+          set -o pipefail
+          python tools/browser-aud23-season-management.py 2>&1 | tee "${RUNNER_TEMP}/aud23-browser.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aud23-browser-evidence
+          path: ${{ runner.temp }}/aud23-browser.log
+          if-no-files-found: warn
