@@ -1,0 +1,71 @@
+{
+  "version": "RC4.2.0-12-teaching-v1",
+  "source": "虚拟问题企业教学开局：同条件八组；低现金、高债务、车队结构受限，非真实数据",
+  "teams": 8,
+  "years": 8,
+  "initialVehicles": {
+    "diesel": 36,
+    "gasoline": 4,
+    "electric": 0
+  },
+  "initialCashWan": 300,
+  "initialDebtWan": 2400,
+  "creditLimitWan": 3000,
+  "annualInterestRate": 0.06,
+  "taxRate": 0.25,
+  "marketScale": 4,
+  "headquartersAnnualWan": 320,
+  "marketingAnnualWan": 100,
+  "receivableRatio": 0.15,
+  "payableRatio": 0.1,
+  "quarterlyChargeKwhPerTeam": 650000,
+  "customPassengersPerOrder": 4,
+  "models": {
+    "diesel": {
+      "name": "大型柴油客车",
+      "seats": 39,
+      "purchaseWan": 65,
+      "lifeYears": 10,
+      "residualRate": 0.1,
+      "litresPer100Km": 28,
+      "pricePerLitre": 7.5,
+      "maintenanceAnnualYuan": 55000,
+      "insuranceAnnualYuan": 15000
+    },
+    "gasoline": {
+      "name": "汽油考斯特",
+      "seats": 19,
+      "purchaseWan": 48,
+      "lifeYears": 10,
+      "residualRate": 0.1,
+      "litresPer100Km": 18,
+      "pricePerLitre": 8,
+      "maintenanceAnnualYuan": 40000,
+      "insuranceAnnualYuan": 12000
+    },
+    "electric": {
+      "name": "纯电客车",
+      "seats": 39,
+      "purchaseWan": 85,
+      "lifeYears": 10,
+      "residualRate": 0.1,
+      "energyKwhPerKm": 0.95,
+      "pricePerKwh": 1,
+      "maintenanceAnnualYuan": 40000,
+      "insuranceAnnualYuan": 15000
+    }
+  },
+  "gates": {
+    "provincial_route": 1,
+    "intercity_express": 1,
+    "county_route": 1,
+    "airport_shuttle": 2,
+    "tourism_route": 3,
+    "fastbus": 2,
+    "custom_mobility_brokerage": 2,
+    "enterprise_commute": 2,
+    "digital_mobility_platform": 3,
+    "tourism_charter": 3,
+    "study_tourism": 3
+  }
+}
