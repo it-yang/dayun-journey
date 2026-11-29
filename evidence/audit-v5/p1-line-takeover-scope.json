@@ -1,0 +1,59 @@
+{
+  "line": {
+    "head": "fa2c6c9d7d175aff1b490f634a00e200e8b1bba0",
+    "merged": "cb5e4a3e946174f817b6acf98f9107d1ccdfd577",
+    "sourceRunId": 46237362713,
+    "sourceJobId": 141266246182,
+    "tests": 1063,
+    "passed": 1063,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "auditPassed": 8,
+    "browserRunId": 46237362740,
+    "browserJobId": 141266246111,
+    "browser": {
+      "status": "PASS",
+      "transport": "native Chromium loopback",
+      "seedUnchanged": true,
+      "exportedLines": 10,
+      "fixtureFastbusGate": 1,
+      "quarters": 2,
+      "eightTeamsApproved": true,
+      "closed": "closed",
+      "reopened": "operating",
+      "marketConservation": true,
+      "ownPortfolioIsolation": true,
+      "financialReconciliation": true,
+      "pageErrors": 0
+    },
+    "realRegionalVerified": false
+  },
+  "takeover": {
+    "head": "e779536983f146a4fb991a6d3f192d28966d6e87",
+    "browserRunId": 46256821806,
+    "browserJobId": 141327198220,
+    "browser": {
+      "status": "PASS",
+      "nativeBrowser": true,
+      "consentingFixtureMembers": 48,
+      "nativeGroupSave": true,
+      "nativeGroupWithdrawal": true,
+      "actualQuarterSettled": 1,
+      "nativeTakeoverReview": true,
+      "nativeCredentialStop": true,
+      "reissueAPI": true,
+      "pageErrors": 0
+    },
+    "latestPriorRegression": {
+      "head": "905429ee1f73a4d5b1fd1d1bca92b163218b13d3",
+      "runId": 46255997503,
+      "jobId": 141324608095,
+      "tests": 1112,
+      "passed": 1112
+    },
+    "realHistoricalDataVerified": false,
+    "liveWorkshopVerified": false,
+    "notice": "PR87 browser verified; PR87 full regression and integration not yet verified at authoring time. Closure candidate must not merge before both dependencies and own CI pass."
+  }
+}
