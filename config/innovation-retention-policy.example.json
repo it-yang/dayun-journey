@@ -1,0 +1,14 @@
+{
+  "version": "innovation-pilot-v2",
+  "source": "teaching-assumption",
+  "marketId": "innovation_luggage_storage",
+  "unit": "寄存单",
+  "quarterDemand": 8000,
+  "minPriceYuan": 5,
+  "maxPriceYuan": 20,
+  "variableCostYuan": 3,
+  "fixedCostYuan": 1500,
+  "maxCapacity": 3000,
+  "maxQuarterCostYuan": 15000,
+  "retentionRatePct": 30
+}

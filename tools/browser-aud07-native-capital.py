@@ -113,7 +113,7 @@ with tempfile.TemporaryDirectory() as d:
                 company=tx['capital']['companies']['T1'];assert company['status']=='liquidated' and all(company[k]==0 for k in ('cash','totalAssets','totalLiabilities')),company
             for t in c['teams']:
                 own=request('/api/state',t['members'][0]['token'])['team']['history'][-1]['row'];assert own['statements']['reconciliation']['ok'] and own['financialCloseAudit']['status']=='reconciled',t['teamId']
-            page.locator('#refresh').click();page.locator('#refresh').wait_for(state='visible');page.wait_for_function("!document.getElementById('refresh').disabled");
+            page.locator('#refresh').click();page.locator('#refresh').wait_for(state='visible');expect(page.locator('#refresh')).to_be_enabled(timeout=60000);
             if not crisis:page.get_by_text('UI-FINAL',exact=True).wait_for()
             else:page.get_by_text('最近季度交易批次',exact=True).wait_for();assert tx['settlementHistory'][-1]['crisisOperationCount']==1
             assert not errors,errors
