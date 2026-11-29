@@ -30,6 +30,32 @@ function validateValue(p,v){
  if(b.integer&&!Number.isInteger(v))throw Error('须为整数 '+p);
 }
 function validDate(v){if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;const t=new Date(v+'T00:00:00Z');return Number.isFinite(+t)&&t.toISOString().slice(0,10)===v;}
+// Read-only cross-field review. Reuse the same rules and order as calibration import.
+function reviewCrossFields(config,snapshot){
+ const checks=[];
+ const add=(id,label,ok,message,details={})=>checks.push({id,label,status:ok?'pass':'fail',message:ok?'':message,...details});
+ try{L.validateConfig(config);add('league_config','赛制、授信及车型配置',true,'');}catch(e){add('league_config','赛制、授信及车型配置',false,e.message);}
+ for(const [id,b] of Object.entries(snapshot.businesses)){
+  if(b.revenuePolicy==='net_commission'&&b.cost?.supplierPayoutRate!=null){
+   const commission=b.pricing.commissionRate,payout=b.cost.supplierPayoutRate;
+   add('commission:'+id,'净佣金与供应商结算 · '+id,!(Math.abs(payout-(1-commission))>0.010001),'佣金与供应商结算比例不匹配 '+id,{businessId:id,values:{commission,payout},paths:['snapshot.businesses.'+id+'.pricing.commissionRate','snapshot.businesses.'+id+'.cost.supplierPayoutRate']});
+  }
+ }
+ const fb=snapshot.businesses.fastbus;
+ add('fastbus_ticket_bounds','便民快巴教学票价边界',!(fb.price.minPrice<8||fb.price.maxPrice>28),'便民快巴仍须遵守教学票价范围8—28元',{businessId:'fastbus',values:{min:fb.price.minPrice,base:fb.price.basePrice,max:fb.price.maxPrice},paths:['snapshot.businesses.fastbus.price.minPrice','snapshot.businesses.fastbus.price.basePrice','snapshot.businesses.fastbus.price.maxPrice']});
+ const audit=E.auditConfig(snapshot,{mode:'full',stage:4,orgCapability:100});
+ // Split the existing authoritative business audit into display groups; do not invent a second validator.
+ const groups=[
+  ['price_order','各业务最低价≤基准价≤最高价',e=>e.code==='PRICE_BOUNDS_INVALID'],
+  ['shared_pool','共享市场业务份额合计≤100%',e=>e.code==='SHARED_MARKET_SHARES_EXCEED_100'],
+  ['business_config','业务准入、收入政策、运力、油电及市场池配置',e=>!['PRICE_BOUNDS_INVALID','SHARED_MARKET_SHARES_EXCEED_100'].includes(e.code)]
+ ];
+ for(const [id,label,select] of groups){
+  const errors=audit.errors.filter(select);
+  add(id,label,!errors.length,errors.length?'业务校准错误 '+JSON.stringify(errors):'',{errors,...(id==='shared_pool'?{values:audit.shareByPool}:{}),...(id==='price_order'?{values:Object.fromEntries(Object.entries(snapshot.businesses).map(([k,b])=>[k,b.price]))}:{})});
+ }
+ return {ok:checks.every(x=>x.status==='pass'),scope:'teaching_config_validation_only',checks,audit,productionReady:false,independentApproval:false};
+}
 function build(profile={schema:1,profileId:'teaching-default',changes:[]},years=8){if(profile.schema!==1||typeof profile.profileId!=='string'||!profile.profileId.trim()||!Array.isArray(profile.changes))throw Error('校准包格式错误');const config=structuredClone(defaultLeague),snapshot=structuredClone(defaultSnapshot),targets={league:config,snapshot},registry=Object.fromEntries(fields().map(f=>[f.path,{...f}]));const seen=new Set();for(const x of profile.changes){const p=x.path;if(!Object.hasOwn(registry,p)||seen.has(p))throw Error('未支持或重复校准参数 '+p);if(registry[p].modelUsage!=='quarter_model_candidate')throw Error('当前季度引擎未直接使用该参数，请校准车型或对应主工程字段 '+p);seen.add(p);validateValue(p,x.value);if(!['teaching_assumption','scenario_override','industry_observed','user_confirmed'].includes(x.sourceType))throw Error('来源类型错误 '+p);if(typeof x.sourceRef!=='string'||!x.sourceRef.trim()||typeof x.reason!=='string'||!x.reason.trim())throw Error('来源及说明必填 '+p);if(['industry_observed','user_confirmed'].includes(x.sourceType)&&(!validDate(x.effectiveDate)||typeof x.approvedBy!=='string'||!x.approvedBy.trim()))throw Error('行业或企业数据须有日期和审核人 '+p);const [root,...keys]=p.split('.');const key=keys.pop(),parent=keys.length?get(targets[root],keys.join('.')):targets[root];parent[key]=x.value;registry[p]={...registry[p],value:x.value,sourceType:x.sourceType,sourceRef:x.sourceRef,reason:x.reason,effectiveDate:x.effectiveDate??null,approvedBy:x.approvedBy??null,status:'declared_not_independently_verified'};if(root==='snapshot')snapshot.sourceRegistry[keys.concat(key).join('.')]={sourceType:x.sourceType,sourceRef:x.sourceRef,reason:x.reason,approvedBy:x.approvedBy??'',effectiveVersion:profile.profileId};}
-config.years=years;snapshot.game.years=years;snapshot.game.decisionPeriodsPerYear=4;config.calibration={profileId:profile.profileId,changesHash:L.hash(profile.changes),changes:structuredClone(profile.changes),status:'candidate_not_independently_verified'};L.validateConfig(config);for(const [id,b] of Object.entries(snapshot.businesses)){if(b.revenuePolicy==='net_commission'&&b.cost?.supplierPayoutRate!=null&&Math.abs(b.cost.supplierPayoutRate-(1-b.pricing.commissionRate))>0.010001)throw Error('佣金与供应商结算比例不匹配 '+id);}const fb=snapshot.businesses.fastbus;if(fb.price.minPrice<8||fb.price.maxPrice>28)throw Error('便民快巴仍须遵守教学票价范围8—28元');const audit=E.auditConfig(snapshot,{mode:'full',stage:4,orgCapability:100});if(!audit.ok)throw Error('业务校准错误 '+JSON.stringify(audit.errors));const state=L.initial(config,snapshot);return {config,snapshot,report:{profileId:profile.profileId,parameterHash:state.parameterHash,fields:Object.values(registry),businesses:audit.businessRows,marketPools:audit.poolRows,coreBusinesses:six,changed:seen.size,externallyVerified:0,productionReady:false,notes:['来源声明并不代表独立验证；默认均为教学假设。','共享市场需求只在marketPools配置一次。','车型实际台账、AI独立项目参数及真实运营记录需另行校准；未自动推断。']}};}
-module.exports={build,fields,valueBounds};
+config.years=years;snapshot.game.years=years;snapshot.game.decisionPeriodsPerYear=4;config.calibration={profileId:profile.profileId,changesHash:L.hash(profile.changes),changes:structuredClone(profile.changes),status:'candidate_not_independently_verified'};const review=reviewCrossFields(config,snapshot);const failed=review.checks.find(x=>x.status==='fail');if(failed)throw Error(failed.id==='price_order'||failed.id==='shared_pool'||failed.id==='business_config'?'业务校准错误 '+JSON.stringify(review.audit.errors):failed.message);const audit=review.audit;const state=L.initial(config,snapshot);return {config,snapshot,report:{profileId:profile.profileId,parameterHash:state.parameterHash,fields:Object.values(registry),businesses:audit.businessRows,marketPools:audit.poolRows,coreBusinesses:six,changed:seen.size,externallyVerified:0,productionReady:false,notes:['来源声明并不代表独立验证；默认均为教学假设。','共享市场需求只在marketPools配置一次。','车型实际台账、AI独立项目参数及真实运营记录需另行校准；未自动推断。']}};}
+module.exports={build,fields,valueBounds,reviewCrossFields};
