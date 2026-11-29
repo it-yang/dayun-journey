@@ -1,0 +1,23 @@
+{
+  "pr81": {
+    "commit": "056e22450cd44083bbd63ec9abc87e220597ed8d",
+    "merged": "b888a5ce82bb94a7c4fb19f490631ce25583e0ca",
+    "regression": {
+      "runId": 46252099001,
+      "jobId": 141312406379,
+      "tests": 1096,
+      "pass": 1096,
+      "fail": 0,
+      "audit": 10
+    },
+    "workflowRuns": [
+      46252099001,
+      46252098976,
+      46252099048,
+      46252098974,
+      46252098979,
+      46252099051
+    ],
+    "scope": "actual group preview, archive verification and joint-operation test passed; native new UI not separately verified"
+  }
+}
