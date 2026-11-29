@@ -1,0 +1,47 @@
+TAP version 13
+# PK03-season-summary {"periods":32,"groupReports":32,"activeBusinesses":["provincial_route","intercity_express","county_route","airport_shuttle","fastbus","custom_mobility_brokerage","enterprise_commute","tourism_route","digital_mobility_platform","tourism_charter","study_tourism"],"fastbusRevenueWan":14478.72,"acquisition":{"parentId":"T2","companyId":"T1","periodId":"Y1Q1","operationId":"GRP-1","ownershipPct":66.67,"tableRevision":2,"method":"capitalIncrease","status":"supported","investmentCarrying":2000,"ppa":{"consideration":2000,"ownershipPct":66.67,"bookNetAssets":10809.11,"assetFairValueAdjustments":0,"liabilityFairValueAdjustments":0,"fairValueNetIdentifiableAssets":10809.11,"nciMeasurement":"proportionate","nciValue":3602.68,"goodwill":0,"bargainPurchaseGain":5206.43,"note":"购买价分摊教学模型；未包含递延所得税、或有负债、无形资产识别及完整准则判断。"},"basis":"post-transaction book net assets as fair value proxy; proportional NCI"},"closing":{"parentId":"T2","periodId":"Y8Q4","subsidiaries":[{"parentId":"T2","companyId":"T1","ownershipPct":66.67,"acquisition":{"parentId":"T2","companyId":"T1","periodId":"Y1Q1","operationId":"GRP-1","ownershipPct":66.67,"tableRevision":2,"method":"capitalIncrease","status":"supported","investmentCarrying":2000,"ppa":{"consideration":2000,"ownershipPct":66.67,"bookNetAssets":10809.11,"assetFairValueAdjustments":0,"liabilityFairValueAdjustments":0,"fairValueNetIdentifiableAssets":10809.11,"nciMeasurement":"proportionate","nciValue":3602.68,"goodwill":0,"bargainPurchaseGain":5206.43,"note":"购买价分摊教学模型；未包含递延所得税、或有负债、无形资产识别及完整准则判断。"},"basis":"post-transaction book net assets as fair value proxy; proportional NCI"}}],"status":"teaching_three_statements","balanceSheet":{"cash":97962.18,"accountsReceivable":1815.4,"inventory":0,"prepayments":0,"netPPE":2135.52,"investments":0,"otherAssets":0,"accountsPayable":546.84,"otherLiabilities":0,"debt":2000,"taxPayable":0,"accruedLiabilities":0,"goodwill":0,"totalAssets":101913.1,"totalLiabilities":2546.84,"totalEquity":99366.26},"investmentElimination":2000,"goodwill":0,"internalEliminations":{"reasons":[],"rent":0,"deposit":0,"joint":0,"otherBalance":0,"entries":[],"balances":{}},"minorityInterests":[{"companyId":"T1","ownershipPct":66.67,"nciValue":17226.02}],"totalNci":17226.02,"equityAttributableToParent":82140.24,"basis":"teaching book-value PPA; no fair-value uplifts, deferred tax or goodwill impairment","periodStatementStatus":"stable_scope_full_quarter","incomeStatement":{"revenue":12102.64,"directCost":5468.48,"operatingExpenses":225,"depreciation":170.64,"interestExpense":30,"incomeTax":1552.14,"nonOperatingIncome":0,"nonOperatingExpense":0,"grossProfit":6634.16,"operatingProfit":6238.52,"profitBeforeTax":6208.52,"netProfit":4656.38,"profitAttributableToNci":775.99,"profitAttributableToParent":3880.39},"cashFlow":{"operatingCashFlow":4827.02,"investingCashFlow":0,"financingCashFlow":0,"netCashChange":4827.02,"closingCash":97962.18,"cashFlowReconciliationDifference":0,"openingCash":93135.16,"cashBalanceDifference":0}}}
+# Subtest: PK03 majority capital transaction automatically freezes PPA and reconciles acquisition-date group balance, but does not merge pre-control profit
+ok 1 - PK03 majority capital transaction automatically freezes PPA and reconciles acquisition-date group balance, but does not merge pre-control profit
+  ---
+  duration_ms: 69.438247
+  type: 'test'
+  ...
+# Subtest: PK03 stable full quarter merges actual income and cash without changing standalone books; PPA frozen
+ok 2 - PK03 stable full quarter merges actual income and cash without changing standalone books; PPA frozen
+  ---
+  duration_ms: 66.947612
+  type: 'test'
+  ...
+# Subtest: PK03 prior unsupported control is not backfilled with fabricated PPA
+ok 3 - PK03 prior unsupported control is not backfilled with fabricated PPA
+  ---
+  duration_ms: 64.423761
+  type: 'test'
+  ...
+# Subtest: PK03 internal lease eliminates matched rent and keeps host-only group disclosure
+ok 4 - PK03 internal lease eliminates matched rent and keeps host-only group disclosure
+  ---
+  duration_ms: 76.190793
+  type: 'test'
+  ...
+# Subtest: PK03 single-layer group runs 32 quarters, with NCI and frozen acquisition basis, six core businesses including fastbus
+ok 5 - PK03 single-layer group runs 32 quarters, with NCI and frozen acquisition basis, six core businesses including fastbus
+  ---
+  duration_ms: 1897.396027
+  type: 'test'
+  ...
+# Subtest: PK03 nested control is detected and not double-counted
+ok 6 - PK03 nested control is detected and not double-counted
+  ---
+  duration_ms: 62.44623
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2316.22553

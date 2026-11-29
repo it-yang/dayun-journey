@@ -1,0 +1,152 @@
+TAP version 13
+# intel-use {"spent":5,"baseline":{"revenueWan":1248.93,"profitWan":1.96,"cashWan":6094.57,"fastbusRevenueWan":53.6},"observed":{"revenueWan":1413.13,"profitWan":128.86,"cashWan":6284.12,"fastbusRevenueWan":65.51},"change":126.9}
+# Subtest: 默认关闭、固定产品与精度、季度预算及配额、赛季预算、危机现金约束
+ok 1 - 默认关闭、固定产品与精度、季度预算及配额、赛季预算、危机现金约束
+  ---
+  duration_ms: 214.820625
+  type: 'test'
+  ...
+# Subtest: 同起点真实季度结算：5万元一次费用化，需求、收入、直接成本、快巴独立收入不变
+ok 2 - 同起点真实季度结算：5万元一次费用化，需求、收入、直接成本、快巴独立收入不变
+  ---
+  duration_ms: 66.528399
+  type: 'test'
+  ...
+# Subtest: 正式审批前取消不扣费，岗位/跨组隔离，提案前登记使用、禁止重复和追填
+ok 3 - 正式审批前取消不扣费，岗位/跨组隔离，提案前登记使用、禁止重复和追填
+  ---
+  duration_ms: 189.411632
+  type: 'test'
+  ...
+# intel-season {"years":5,"quarters":20,"spendWan":40,"fastbusServed":5898288}
+# intel-season {"years":8,"quarters":32,"spendWan":40,"fastbusServed":10214300}
+# intel-season {"years":10,"quarters":40,"spendWan":40,"fastbusServed":13480460}
+# Subtest: 真实HTTP八组审批、跨组不可读取/登记、WAL重启无重复计费
+ok 4 - 真实HTTP八组审批、跨组不可读取/登记、WAL重启无重复计费
+  ---
+  duration_ms: 558.046517
+  type: 'test'
+  ...
+# Subtest: 三种赛制92季度，季度及赛季预算上限、财务和需求守恒、快巴收入独立
+ok 5 - 三种赛制92季度，季度及赛季预算上限、财务和需求守恒、快巴收入独立
+  ---
+  duration_ms: 6694.596954
+  type: 'test'
+  ...
+# Subtest: 默认拒绝未经授权身份及跨角色请求
+ok 6 - 默认拒绝未经授权身份及跨角色请求
+  ---
+  duration_ms: 11.151203
+  type: 'test'
+  ...
+# Subtest: 未授权外传或关闭开关，不触发调用及费用
+ok 7 - 未授权外传或关闭开关，不触发调用及费用
+  ---
+  duration_ms: 3.39998
+  type: 'test'
+  ...
+# Subtest: 独立授权缺失，默认降级
+ok 8 - 独立授权缺失，默认降级
+  ---
+  duration_ms: 2.956486
+  type: 'test'
+  ...
+# Subtest: 四顾问仅本组数字白名单，11类业务及便民快巴独立，主持仅汇总
+ok 9 - 四顾问仅本组数字白名单，11类业务及便民快巴独立，主持仅汇总
+  ---
+  duration_ms: 19.470468
+  type: 'test'
+  ...
+# Subtest: 费用准确，团队/房间账本隔离，不保留正文或密钥
+ok 10 - 费用准确，团队/房间账本隔离，不保留正文或密钥
+  ---
+  duration_ms: 11.350938
+  type: 'test'
+  ...
+# Subtest: 重复请求不重发，重启恢复额度
+ok 11 - 重复请求不重发，重启恢复额度
+  ---
+  duration_ms: 5.753712
+  type: 'test'
+  ...
+# Subtest: 团队季度配额和房间季度配额分别限制，下一季度恢复次数
+ok 12 - 团队季度配额和房间季度配额分别限制，下一季度恢复次数
+  ---
+  duration_ms: 18.244546
+  type: 'test'
+  ...
+# Subtest: 团队/房间预算不足，拒绝发出请求
+ok 13 - 团队/房间预算不足，拒绝发出请求
+  ---
+  duration_ms: 5.116402
+  type: 'test'
+  ...
+# Subtest: 并发先预留，第二调用不能超预算，重复并发不重发
+ok 14 - 并发先预留，第二调用不能超预算，重复并发不重发
+  ---
+  duration_ms: 6.942125
+  type: 'test'
+  ...
+# Subtest: 超时触发 abort 且保留预留费用
+ok 15 - 超时触发 abort 且保留预留费用
+  ---
+  duration_ms: 16.380341
+  type: 'test'
+  ...
+# Subtest: 缺失用量和异常响应不返回外部建议，保守预留
+ok 16 - 缺失用量和异常响应不返回外部建议，保守预留
+  ---
+  duration_ms: 5.067676
+  type: 'test'
+  ...
+# Subtest: 超出约定token上限记录实际用量并停止该房间外部服务
+ok 17 - 超出约定token上限记录实际用量并停止该房间外部服务
+  ---
+  duration_ms: 5.006112
+  type: 'test'
+  ...
+# Subtest: 全局并发限制，忙时本地降级
+ok 18 - 全局并发限制，忙时本地降级
+  ---
+  duration_ms: 7.69771
+  type: 'test'
+  ...
+# Subtest: 账本互斥锁，拒绝第二进程式实例
+ok 19 - 账本互斥锁，拒绝第二进程式实例
+  ---
+  duration_ms: 2.469195
+  type: 'test'
+  ...
+# Subtest: HTTP协议适配：真实本机HTTP往返、Bearer、模型和usage
+ok 20 - HTTP协议适配：真实本机HTTP往返、Bearer、模型和usage
+  ---
+  duration_ms: 74.709212
+  type: 'test'
+  ...
+# Subtest: 默认关闭外部模型，拒绝字符串布尔配置
+ok 21 - 默认关闭外部模型，拒绝字符串布尔配置
+  ---
+  duration_ms: 2.771015
+  type: 'test'
+  ...
+# Subtest: 预留未完成的账本跨重启保守计费，禁止重复调用
+ok 22 - 预留未完成的账本跨重启保守计费，禁止重复调用
+  ---
+  duration_ms: 4.404568
+  type: 'test'
+  ...
+# Subtest: 同一账本拒绝未经迁移的费率变更
+ok 23 - 同一账本拒绝未经迁移的费率变更
+  ---
+  duration_ms: 2.528844
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7871.982686

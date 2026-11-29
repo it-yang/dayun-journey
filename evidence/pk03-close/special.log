@@ -1,0 +1,55 @@
+TAP version 13
+# payoff {"kind":"purchase","amount":47.66,"scheduledPrincipal":4.34,"cff":-52}
+# payoff {"kind":"lease","amount":47.66,"scheduledPrincipal":4.34,"cff":-52}
+# goodwill {"opening":928.03,"loss":428.03,"closing":500}
+# Subtest: PK03 full approved early payoff purchase after scheduled installment with cumulative book reconciliation
+ok 1 - PK03 full approved early payoff purchase after scheduled installment with cumulative book reconciliation
+  ---
+  duration_ms: 152.232668
+  type: 'test'
+  ...
+# Subtest: PK03 full approved early payoff lease after scheduled installment with cumulative book reconciliation
+ok 2 - PK03 full approved early payoff lease after scheduled installment with cumulative book reconciliation
+  ---
+  duration_ms: 110.977306
+  type: 'test'
+  ...
+# Subtest: PK03 average segment capital reconciles opening source and refuses missing historical allocation
+ok 3 - PK03 average segment capital reconciles opening source and refuses missing historical allocation
+  ---
+  duration_ms: 62.253937
+  type: 'test'
+  ...
+# Subtest: PK03 earlier transactions invalidate opening segment allocation even if aggregate balances are unchanged
+ok 4 - PK03 earlier transactions invalidate opening segment allocation even if aggregate balances are unchanged
+  ---
+  duration_ms: 15.219409
+  type: 'test'
+  ...
+# Subtest: PK03 early payoff approval and amount errors reject whole quarter, no silent debt forgiveness
+ok 5 - PK03 early payoff approval and amount errors reject whole quarter, no silent debt forgiveness
+  ---
+  duration_ms: 167.432428
+  type: 'test'
+  ...
+# Subtest: PK03 external shareholder acquisition of control, positive goodwill, noncash impairment and no reversal
+ok 6 - PK03 external shareholder acquisition of control, positive goodwill, noncash impairment and no reversal
+  ---
+  duration_ms: 126.149323
+  type: 'test'
+  ...
+# Subtest: PK03 goodwill ceiling validation rejects duplicates and invalid negative values
+ok 7 - PK03 goodwill ceiling validation rejects duplicates and invalid negative values
+  ---
+  duration_ms: 0.646894
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 743.37726

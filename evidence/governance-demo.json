@@ -1,0 +1,253 @@
+{
+  "summary": {
+    "version": "RC4.2.0-12-teaching-v1",
+    "parameterHash": "61572b3c0546190ba81cb47d26a7edb4ca86fe17d9da198c0e9d84716cd147d5",
+    "periods": 32,
+    "teams": [
+      {
+        "teamId": "T1",
+        "status": "active",
+        "cash": 47802.58,
+        "equity": 48680.48,
+        "debt": 1000,
+        "fleet": 65,
+        "revenueWan": 120998.3,
+        "profitWan": 39882.48
+      },
+      {
+        "teamId": "T2",
+        "status": "active",
+        "cash": 47802.4,
+        "equity": 48680.3,
+        "debt": 1000,
+        "fleet": 65,
+        "revenueWan": 120997.78,
+        "profitWan": 39882.3
+      },
+      {
+        "teamId": "T3",
+        "status": "active",
+        "cash": 47802.2,
+        "equity": 48680.1,
+        "debt": 1000,
+        "fleet": 65,
+        "revenueWan": 120997.24,
+        "profitWan": 39882.1
+      },
+      {
+        "teamId": "T4",
+        "status": "active",
+        "cash": 47801.94,
+        "equity": 48679.84,
+        "debt": 1000,
+        "fleet": 65,
+        "revenueWan": 120996.6,
+        "profitWan": 39881.84
+      },
+      {
+        "teamId": "T5",
+        "status": "active",
+        "cash": 47801.83,
+        "equity": 48679.72,
+        "debt": 1000,
+        "fleet": 65,
+        "revenueWan": 120996.28,
+        "profitWan": 39881.72
+      },
+      {
+        "teamId": "T6",
+        "status": "active",
+        "cash": 47801.79,
+        "equity": 48679.68,
+        "debt": 1000,
+        "fleet": 65,
+        "revenueWan": 120996.22,
+        "profitWan": 39881.68
+      },
+      {
+        "teamId": "T7",
+        "status": "active",
+        "cash": 47801.65,
+        "equity": 48679.54,
+        "debt": 1000,
+        "fleet": 65,
+        "revenueWan": 120996.04,
+        "profitWan": 39881.54
+      },
+      {
+        "teamId": "T8",
+        "status": "active",
+        "cash": 47801.47,
+        "equity": 48679.36,
+        "debt": 1000,
+        "fleet": 65,
+        "revenueWan": 120995.68,
+        "profitWan": 39881.36
+      }
+    ],
+    "annual": [
+      {
+        "year": 1,
+        "revenueWan": 44040,
+        "profitWan": 2434.4,
+        "fastbusRevenueWan": 0,
+        "dieselLitres": 13504512,
+        "gasolineLitres": 998784,
+        "electricKwh": 0
+      },
+      {
+        "year": 2,
+        "revenueWan": 45589.2,
+        "profitWan": 3596.16,
+        "fastbusRevenueWan": 0,
+        "dieselLitres": 13504512,
+        "gasolineLitres": 998784,
+        "electricKwh": 0
+      },
+      {
+        "year": 3,
+        "revenueWan": 100544.7,
+        "profitWan": 31757.86,
+        "fastbusRevenueWan": 2101.28,
+        "dieselLitres": 12116608,
+        "gasolineLitres": 876672,
+        "electricKwh": 2635680
+      },
+      {
+        "year": 4,
+        "revenueWan": 102329.68,
+        "profitWan": 33095.8,
+        "fastbusRevenueWan": 2206.24,
+        "dieselLitres": 12116608,
+        "gasolineLitres": 876672,
+        "electricKwh": 2635680
+      },
+      {
+        "year": 5,
+        "revenueWan": 160868.4,
+        "profitWan": 58126.88,
+        "fastbusRevenueWan": 2333.76,
+        "dieselLitres": 9392768,
+        "gasolineLitres": 833760,
+        "electricKwh": 2362080
+      },
+      {
+        "year": 6,
+        "revenueWan": 166045.94,
+        "profitWan": 60683.92,
+        "fastbusRevenueWan": 2455.84,
+        "dieselLitres": 9392768,
+        "gasolineLitres": 833760,
+        "electricKwh": 2362080
+      },
+      {
+        "year": 7,
+        "revenueWan": 171492.28,
+        "profitWan": 63349.8,
+        "fastbusRevenueWan": 2584.16,
+        "dieselLitres": 9392768,
+        "gasolineLitres": 833760,
+        "electricKwh": 2362080
+      },
+      {
+        "year": 8,
+        "revenueWan": 177063.94,
+        "profitWan": 66010.2,
+        "fastbusRevenueWan": 2718.7,
+        "dieselLitres": 9392768,
+        "gasolineLitres": 833760,
+        "electricKwh": 2362080
+      }
+    ]
+  },
+  "periods": 32,
+  "approvedDecisions": 256,
+  "auditCount": 1833,
+  "roleHistory": [
+    {
+      "id": "T1-M1",
+      "history": [
+        {
+          "year": 1,
+          "role": "CEO"
+        }
+      ]
+    },
+    {
+      "id": "T1-M2",
+      "history": [
+        {
+          "year": 1,
+          "role": "CFO"
+        },
+        {
+          "year": 2,
+          "role": "CMO"
+        }
+      ]
+    },
+    {
+      "id": "T1-M3",
+      "history": [
+        {
+          "year": 1,
+          "role": "CMO"
+        },
+        {
+          "year": 2,
+          "role": "CFO"
+        }
+      ]
+    },
+    {
+      "id": "T1-M4",
+      "history": [
+        {
+          "year": 1,
+          "role": "COO"
+        }
+      ]
+    },
+    {
+      "id": "T1-M5",
+      "history": [
+        {
+          "year": 1,
+          "role": "HR"
+        }
+      ]
+    },
+    {
+      "id": "T1-M6",
+      "history": [
+        {
+          "year": 1,
+          "role": "STRATEGY"
+        }
+      ]
+    },
+    {
+      "id": "T1-M7",
+      "history": [
+        {
+          "year": 1,
+          "role": "DIGITAL"
+        }
+      ]
+    },
+    {
+      "id": "T1-M8",
+      "history": [
+        {
+          "year": 1,
+          "role": "SERVICE"
+        }
+      ]
+    }
+  ],
+  "fastbusPropulsions": [
+    "diesel",
+    "gasoline",
+    "electric"
+  ]
+}

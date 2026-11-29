@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "errors": [],
+  "counts": {
+    "requirements": {
+      "partial": 42,
+      "develop": 4,
+      "confirm": 1
+    },
+    "tasks": {
+      "external": 7,
+      "partial": 18,
+      "verify": 1,
+      "closed_software": 2,
+      "develop": 5,
+      "confirm": 3
+    },
+    "fastbus": {
+      "representative_pass": 12,
+      "partial": 18
+    },
+    "transactions": {
+      "representative_pass": 16
+    }
+  }
+}

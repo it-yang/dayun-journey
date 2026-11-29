@@ -1,0 +1,13 @@
+[
+ {"id":"custom_mobility_brokerage","name":"定制客运","method":"客户价值与细分","prompt":"对比需求匹配、渠道费与履约成本，提出一个可验证的获客假设。"},
+ {"id":"enterprise_commute","name":"企业通勤","method":"客户终身价值","prompt":"分析合同续约、车辆利用率和集中度风险。"},
+ {"id":"tourism_charter","name":"旅游包车","method":"贡献边际","prompt":"比较旺淡季报价、空驶及直接贡献，提出运力配置方案。"},
+ {"id":"study_tourism","name":"研学文旅","method":"价值链","prompt":"分析渠道、产品组合、履约成本和安全约束。"},
+ {"id":"airport_shuttle","name":"机场接驳","method":"服务差异化","prompt":"分析航班波动、准点率与等待成本之间的权衡。"},
+ {"id":"fastbus","name":"便民快巴","method":"双边竞争与单位经济","prompt":"独立核对快巴票务收入、成交、直接成本与折旧；区分其他业务收入，提出线路、价格及运力假设。"},
+ {"id":"provincial_route","name":"省际线路","method":"资产回报","prompt":"比较线路贡献、车辆资本占用和替代交通竞争。"},
+ {"id":"intercity_express","name":"城际快线","method":"博弈论","prompt":"比较价格竞争与服务差异化的可持续性。"},
+ {"id":"county_route","name":"县域线路","method":"盈亏平衡","prompt":"比较低密度需求、班次及成本，提出可验证假设。"},
+ {"id":"tourism_route","name":"旅游专线","method":"情景分析","prompt":"对比季节需求变化下的价格及班次。"},
+ {"id":"digital_mobility_platform","name":"数字出行平台","method":"平台经济","prompt":"区分平台服务收入与客运票务，评估转化和获客成本。"}
+]

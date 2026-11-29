@@ -1,0 +1,100 @@
+{
+  "status": "published",
+  "period": 32,
+  "policy": {
+    "version": "champion-teaching-v1",
+    "businessWeight": 60,
+    "teamWeight": 40,
+    "metrics": [
+      {
+        "id": "profit",
+        "label": "累计净利润",
+        "weight": 35
+      },
+      {
+        "id": "equity",
+        "label": "期末净资产",
+        "weight": 25
+      },
+      {
+        "id": "cashFlow",
+        "label": "累计经营现金流",
+        "weight": 20
+      },
+      {
+        "id": "margin",
+        "label": "累计净利率",
+        "weight": 10
+      },
+      {
+        "id": "solvency",
+        "label": "期末权益资产比",
+        "weight": 10
+      }
+    ],
+    "insolventCap": 40
+  },
+  "missingCount": 0,
+  "rows": [
+    {
+      "teamId": "T4",
+      "businessScore": 98.57,
+      "teamScore": 60,
+      "totalScore": 83.14,
+      "rank": 1
+    },
+    {
+      "teamId": "T8",
+      "businessScore": 87.14,
+      "teamScore": 60,
+      "totalScore": 76.28,
+      "rank": 2
+    },
+    {
+      "teamId": "T1",
+      "businessScore": 67.14,
+      "teamScore": 60,
+      "totalScore": 64.28,
+      "rank": 3
+    },
+    {
+      "teamId": "T5",
+      "businessScore": 55.71,
+      "teamScore": 60,
+      "totalScore": 57.43,
+      "rank": 4
+    },
+    {
+      "teamId": "T3",
+      "businessScore": 44.29,
+      "teamScore": 60,
+      "totalScore": 50.57,
+      "rank": 5
+    },
+    {
+      "teamId": "T7",
+      "businessScore": 32.86,
+      "teamScore": 60,
+      "totalScore": 43.72,
+      "rank": 6
+    },
+    {
+      "teamId": "T2",
+      "businessScore": 12.86,
+      "teamScore": 60,
+      "totalScore": 31.72,
+      "rank": 7
+    },
+    {
+      "teamId": "T6",
+      "businessScore": 1.43,
+      "teamScore": 60,
+      "totalScore": 24.86,
+      "rank": 8
+    }
+  ],
+  "winners": [
+    "T4"
+  ],
+  "publishedAt": "2026-11-28T12:04:07.415Z"
+}

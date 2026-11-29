@@ -1,0 +1,73 @@
+{
+  "release": "RC4.2.0-17J",
+  "sourceArchiveSha256": "49ff0944d99932dc30fd974226b6c5f6727be5ba486f16fdb215fcbe244a6b94",
+  "generatedAt": "2026-11-28T06:11:34.934304+00:00",
+  "files": {
+    "src/assets.js": {
+      "path": "src/assets.js",
+      "sha256": "79a4c6952f58e2a5df736519e825bc1cabe83e3c7ab813cc0e77a6580ce665c3",
+      "sizeBytes": 25963
+    },
+    "src/quarterly-transactions.js": {
+      "path": "src/quarterly-transactions.js",
+      "sha256": "ff22f00cbe6c130e105e7c2e680696cdd4e9b6766f016e8cfcb5f203ffdb2e46",
+      "sizeBytes": 51860
+    },
+    "server.js": {
+      "path": "server.js",
+      "sha256": "85715ca0578aef8a493992702e6eb6d5fc8ebbeb3f33ed0dd538ea552e364c00",
+      "sizeBytes": 5709
+    },
+    "src/ledger.js": {
+      "path": "src/ledger.js",
+      "sha256": "46cfd7a40a9307c6e8b5521ff533f3e6671f9cdd1dcbcb14e65572c7d98e3715",
+      "sizeBytes": 2906
+    },
+    "src/finance.js": {
+      "path": "src/finance.js",
+      "sha256": "a5b3958cf85a1ef642af52eed22f5a9b77f640f388da03361e141aa23bad3e49",
+      "sizeBytes": 29791
+    },
+    "src/contracts.js": {
+      "path": "src/contracts.js",
+      "sha256": "946e1b9f844177ec7f5c9526f62fc85b59a512be4c274d3bfb61c8993b6b8954",
+      "sizeBytes": 22148
+    },
+    "src/capital.js": {
+      "path": "src/capital.js",
+      "sha256": "bfebf4cb67bbb2d65e98179e30235802fdb562aee5af54e7befa9952146247ad",
+      "sizeBytes": 41090
+    },
+    "src/crisis-engine.js": {
+      "path": "src/crisis-engine.js",
+      "sha256": "c510eb7967355d881a9f97a4bfba92a261b85e8df0903385ca3c93b7f19d4836",
+      "sizeBytes": 11137
+    },
+    "src/league.js": {
+      "path": "src/league.js",
+      "sha256": "5bb7b2de46133145c54ed22776df76839946dd177f943e7ad5b237ccfbfaeb6f",
+      "sizeBytes": 17512
+    },
+    "src/advisors.js": {
+      "path": "src/advisors.js",
+      "sha256": "02f87cb340ed2bd91dd8887894cb0070791c6feaea2fc50e96bd10b5a06dc5cc",
+      "sizeBytes": 11838
+    },
+    "src/model-provider.js": {
+      "path": "src/model-provider.js",
+      "sha256": "b2811e24181898a328026bd968fc85d1a6250d73016a68a623a568e90825a37e",
+      "sizeBytes": 2433
+    },
+    "src/governance.js": {
+      "path": "src/governance.js",
+      "sha256": "a8ef1be818d713c52f69a3af88879f06cf62972883d6031fc88d73c16abedc65",
+      "sizeBytes": 15075
+    },
+    "src/durable-store.js": {
+      "path": "src/durable-store.js",
+      "sha256": "2f2f388b6afa0ba3c6ac60fa339ed86972a1223a7941df4be0558db30adaca90",
+      "sizeBytes": 1865
+    }
+  },
+  "missing": []
+}

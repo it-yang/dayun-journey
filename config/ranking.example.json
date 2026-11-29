@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "status": "teaching-candidate-not-approved",
+  "weights": {"operating": 70, "team": 30, "teamwork": 60, "reflection": 40},
+  "tieRule": "competition-rank-2dp",
+  "exitRule": "exclude-exited-from-awards-and-champion",
+  "awards": ["profit", "cashFlow", "fastbus", "corePortfolio"]
+}

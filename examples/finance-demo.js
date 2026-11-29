@@ -1,0 +1,14 @@
+'use strict';
+const F=require('../src/finance');
+const opening={cash:100,accountsReceivable:50,inventory:40,prepayments:10,fixedAssetsGross:300,accumulatedDepreciation:100,investments:20,otherAssets:0,accountsPayable:40,accruedLiabilities:10,taxPayable:5,debt:100,otherLiabilities:0,shareCapital:200,retainedEarnings:65,otherEquity:0};
+const income={revenue:200,directCost:100,operatingExpenses:30,depreciation:10,interestExpense:5,incomeTax:10};
+const movements={capex:20,debtRepayments:20,dividends:5};
+const closing={accountsReceivable:60,inventory:45,prepayments:12,fixedAssetsGross:320,accumulatedDepreciation:110,investments:20,otherAssets:0,accountsPayable:50,accruedLiabilities:12,taxPayable:6,debt:80,otherLiabilities:0,shareCapital:200,retainedEarnings:105,otherEquity:0};
+const three=F.buildThreeStatements({periodId:'Y1Q1',opening,income,movements,closing});
+const wc=F.workingCapitalMetrics({revenue:900,directCost:600,accountsReceivable:90,inventory:100,accountsPayable:60,prepayments:10,accruedLiabilities:10,periodDays:90,invoices:[{amount:30,daysPastDue:0},{amount:20,daysPastDue:10},{amount:15,daysPastDue:45},{amount:10,daysPastDue:80},{amount:15,daysPastDue:120}]});
+const ppa=F.purchasePriceAllocation({consideration:500,ownershipPct:80,bookNetAssets:400,assetFairValueAdjustments:50,liabilityFairValueAdjustments:20,nciMeasurement:'fair_value',nciFairValue:100});
+const parent={id:'P',balanceSheet:{cash:100,accountsReceivable:20,inventory:10,netPPE:50,investments:100,otherAssets:0,accountsPayable:20,debt:50,totalAssets:280,totalLiabilities:70},incomeStatement:{revenue:200,directCost:100,operatingExpenses:20,depreciation:5,interestExpense:5,incomeTax:5,nonOperatingIncome:5,nonOperatingExpense:0,netProfit:70},cashFlow:{operatingCashFlow:20,investingCashFlow:-10,financingCashFlow:5,netCashChange:15}};
+const sub={id:'S',controlled:true,ownershipPct:80,balanceSheet:{cash:50,accountsReceivable:10,inventory:20,netPPE:80,investments:0,otherAssets:0,accountsPayable:10,debt:20,totalAssets:160,totalLiabilities:30},incomeStatement:{revenue:100,directCost:60,operatingExpenses:10,depreciation:4,interestExpense:2,incomeTax:2,nonOperatingIncome:5,nonOperatingExpense:0,netProfit:27},cashFlow:{operatingCashFlow:15,investingCashFlow:-5,financingCashFlow:0,netCashChange:10}};
+const group=F.consolidateStatements({parentId:'P',entities:[parent,sub],investmentElimination:100,goodwill:20,eliminations:{sales:40,costOfSales:40,receivable:10,payable:10,unrealizedInventoryProfit:3,internalAssetProfit:5,excessDepreciation:1,dividendIncome:2}});
+const result={scenario:'RC4.2.0-08教学财务模型示例',threeStatements:three,workingCapital:wc,purchasePriceAllocation:ppa,groupConsolidation:group,goodwillImpairment:F.goodwillImpairment({goodwillCarryingAmount:200,recoverableAmount:140})};
+process.stdout.write(JSON.stringify(result,null,2)+'\n');

@@ -1,0 +1,146 @@
+{
+  "basis": "actual-ai-project-rule-plus-teaching-sensitivity",
+  "nextPeriod": 1,
+  "remainingBenefitQuarters": 8,
+  "launchWan": 20,
+  "quarterlyBaselineSavingWan": 8,
+  "quarterlyMaintenanceWan": 1,
+  "discountRate": 0.02,
+  "active": false,
+  "otherDraftCommitmentsWan": 0,
+  "cashAfterLaunchWan": 5980,
+  "blocked": [],
+  "scenarios": [
+    {
+      "factor": 0,
+      "netSavingWan": -28,
+      "npvWan": -27.33,
+      "timeline": [
+        {
+          "offset": 0,
+          "netSavingWan": -20
+        },
+        {
+          "offset": 1,
+          "netSavingWan": -1
+        },
+        {
+          "offset": 2,
+          "netSavingWan": -1
+        },
+        {
+          "offset": 3,
+          "netSavingWan": -1
+        },
+        {
+          "offset": 4,
+          "netSavingWan": -1
+        },
+        {
+          "offset": 5,
+          "netSavingWan": -1
+        },
+        {
+          "offset": 6,
+          "netSavingWan": -1
+        },
+        {
+          "offset": 7,
+          "netSavingWan": -1
+        },
+        {
+          "offset": 8,
+          "netSavingWan": -1
+        }
+      ]
+    },
+    {
+      "factor": 0.5,
+      "netSavingWan": 4,
+      "npvWan": 1.98,
+      "timeline": [
+        {
+          "offset": 0,
+          "netSavingWan": -20
+        },
+        {
+          "offset": 1,
+          "netSavingWan": 3
+        },
+        {
+          "offset": 2,
+          "netSavingWan": 3
+        },
+        {
+          "offset": 3,
+          "netSavingWan": 3
+        },
+        {
+          "offset": 4,
+          "netSavingWan": 3
+        },
+        {
+          "offset": 5,
+          "netSavingWan": 3
+        },
+        {
+          "offset": 6,
+          "netSavingWan": 3
+        },
+        {
+          "offset": 7,
+          "netSavingWan": 3
+        },
+        {
+          "offset": 8,
+          "netSavingWan": 3
+        }
+      ]
+    },
+    {
+      "factor": 1,
+      "netSavingWan": 36,
+      "npvWan": 31.28,
+      "timeline": [
+        {
+          "offset": 0,
+          "netSavingWan": -20
+        },
+        {
+          "offset": 1,
+          "netSavingWan": 7
+        },
+        {
+          "offset": 2,
+          "netSavingWan": 7
+        },
+        {
+          "offset": 3,
+          "netSavingWan": 7
+        },
+        {
+          "offset": 4,
+          "netSavingWan": 7
+        },
+        {
+          "offset": 5,
+          "netSavingWan": 7
+        },
+        {
+          "offset": 6,
+          "netSavingWan": 7
+        },
+        {
+          "offset": 7,
+          "netSavingWan": 7
+        },
+        {
+          "offset": 8,
+          "netSavingWan": 7
+        }
+      ]
+    }
+  ],
+  "advice": "基准及半收益情景均为正，可提交团队讨论",
+  "warning": "税前费用节约测算；基准按现有引擎规则，0和50%为教学敏感性假设，不改变引擎。现金按购车全款估计，未计处置、租赁融资或后续运营现金；并非正式预算审批。"
+}

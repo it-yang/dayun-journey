@@ -1,0 +1,33 @@
+{
+  "source": "teaching scenario, engine result, not actual operations",
+  "period": "Y1Q1",
+  "initialVehiclesPerTeam": {
+    "diesel": 54,
+    "gasoline": 6,
+    "electric": 6
+  },
+  "fastbusUnlockedForTest": true,
+  "policy": {
+    "driversPerTeam": 24,
+    "maxShiftMinutes": 480,
+    "averageSpeedKmh": 50,
+    "turnaroundMinutes": 15,
+    "chargeConnectors": 2,
+    "chargePowerKw": 100,
+    "chargeWindowMinutes": 360,
+    "batteryCapacityKwh": 200,
+    "reserveFraction": 0.2
+  },
+  "baseline": {
+    "assignedVehicles": 528,
+    "fastbusCapacity": 599486,
+    "fastbusServed": 238238,
+    "totalNetProfitWan": -784.41
+  },
+  "constrained": {
+    "assignedVehicles": 192,
+    "fastbusCapacity": 378360,
+    "fastbusServed": 244864,
+    "totalNetProfitWan": -546.6
+  }
+}

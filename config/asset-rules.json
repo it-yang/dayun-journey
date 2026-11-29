@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "moneyUnit": "万元",
+  "energyUnit": "kWh",
+  "distanceUnit": "km",
+  "periodFormat": "Y{year}Q{quarter}",
+  "quarterOperatingDaysMax": 92,
+  "defaultsAreTeachingAssumptions": true,
+  "vehicleDefaults": {
+    "diesel": {
+      "acquisitionCost": 65,
+      "usefulLifeQuarters": 32,
+      "residualRate": 0.1,
+      "litresPer100Km": 28,
+      "maxDailyKm": 800
+    },
+    "electric": {
+      "acquisitionCost": 85,
+      "usefulLifeQuarters": 32,
+      "residualRate": 0.1,
+      "kwhPer100Km": 95,
+      "batteryCapacityKwh": 300,
+      "maxDailyKm": 300,
+      "batteryReplacementThreshold": 70,
+      "batteryDegradationPer10000Km": 2
+    },
+    "gasoline": {
+      "litresPer100Km": 18,
+      "seats": 19,
+      "maxDailyKm": 500,
+      "source": "teaching_assumption; explicitly set consumption when creating asset"
+    }
+  },
+  "chargingStationDefaults": {
+    "acquisitionCost": 30,
+    "usefulLifeQuarters": 40,
+    "connectors": 2,
+    "powerKw": 120,
+    "tariffPerKwh": 1
+  },
+  "costDefaults": {
+    "fuelPricePerLitre": 7.5,
+    "maintenanceCostPerKm": 0.0002,
+    "fixedMaintenancePerQuarter": 0.5,
+    "fuelPricesPerLitre": {
+      "diesel": 7.5,
+      "gasoline": 8
+    }
+  },
+  "constraints": {
+    "oneBusinessAllocationPerVehiclePerQuarter": true,
+    "chargeSessionMustFitPowerAndTime": true,
+    "sameVehicleCannotHaveOverlappingChargeSessionsOnSameDay": true,
+    "sameDayChargeEnergyCannotExceedBatteryCapacity": true,
+    "chargeStationConnectorConcurrencyEnforced": true,
+    "batteryReplacementRequiresOwnerApproval": true,
+    "vehicleRetirementCannotOccurAfterQuarterScheduling": true
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "unit": "元",
+  "businesses": [
+    {
+      "businessId": "provincial_route",
+      "name": "省际干线",
+      "marketPoolId": "provincial_network",
+      "unit": "人次",
+      "revenuePolicy": "ticket_gross",
+      "recognized": "票务/运输服务收入按已履约票款总额确认",
+      "gmv": "票款总额",
+      "supplierSettlement": "自营线路无平台供应商结算；外包需按合同另行核算"
+    },
+    {
+      "businessId": "intercity_express",
+      "name": "城际快线",
+      "marketPoolId": "short_trip_shared",
+      "unit": "人次",
+      "revenuePolicy": "ticket_gross",
+      "recognized": "票务/运输服务收入按已履约票款总额确认",
+      "gmv": "票款总额",
+      "supplierSettlement": "自营线路无平台供应商结算；外包需按合同另行核算"
+    },
+    {
+      "businessId": "county_route",
+      "name": "县域班线",
+      "marketPoolId": "short_trip_shared",
+      "unit": "人次",
+      "revenuePolicy": "ticket_gross",
+      "recognized": "票务/运输服务收入按已履约票款总额确认",
+      "gmv": "票款总额",
+      "supplierSettlement": "自营线路无平台供应商结算；外包需按合同另行核算"
+    },
+    {
+      "businessId": "airport_shuttle",
+      "name": "机场接驳",
+      "marketPoolId": "airport_custom_shared",
+      "unit": "人次",
+      "revenuePolicy": "ticket_gross",
+      "recognized": "票务/运输服务收入按已履约票款总额确认",
+      "gmv": "票款总额",
+      "supplierSettlement": "自营线路无平台供应商结算；外包需按合同另行核算"
+    },
+    {
+      "businessId": "tourism_route",
+      "name": "文旅专线",
+      "marketPoolId": "tourism_route",
+      "unit": "人次",
+      "revenuePolicy": "ticket_gross",
+      "recognized": "票务/运输服务收入按已履约票款总额确认",
+      "gmv": "票款总额",
+      "supplierSettlement": "自营线路无平台供应商结算；外包需按合同另行核算"
+    },
+    {
+      "businessId": "fastbus",
+      "name": "便民快巴",
+      "marketPoolId": "short_trip_shared",
+      "unit": "人次",
+      "revenuePolicy": "ticket_gross",
+      "recognized": "票务/运输服务收入按已履约票款总额确认",
+      "gmv": "票款总额",
+      "supplierSettlement": "自营线路无平台供应商结算；外包需按合同另行核算"
+    },
+    {
+      "businessId": "custom_mobility_brokerage",
+      "name": "定制出行撮合",
+      "marketPoolId": "airport_custom_shared",
+      "unit": "订单",
+      "revenuePolicy": "net_commission",
+      "recognized": "平台/撮合服务佣金净额",
+      "gmv": "订单交易总额单独披露，不直接计入营业收入",
+      "supplierSettlement": "GMV减佣金，按供应商结算比例支付"
+    },
+    {
+      "businessId": "enterprise_commute",
+      "name": "企业通勤",
+      "marketPoolId": "enterprise_commute",
+      "unit": "车辆月/服务单",
+      "revenuePolicy": "contract_service_gross",
+      "recognized": "已履约合同服务费总额",
+      "gmv": "合同服务额",
+      "supplierSettlement": "如存在分包按成本/合同归集"
+    },
+    {
+      "businessId": "digital_mobility_platform",
+      "name": "数字出行平台",
+      "marketPoolId": "digital_platform",
+      "unit": "订单",
+      "revenuePolicy": "net_commission",
+      "recognized": "平台/撮合服务佣金净额",
+      "gmv": "订单交易总额单独披露，不直接计入营业收入",
+      "supplierSettlement": "GMV减佣金，按供应商结算比例支付"
+    },
+    {
+      "businessId": "tourism_charter",
+      "name": "旅游包车",
+      "marketPoolId": "charter_service",
+      "unit": "订单/车日",
+      "revenuePolicy": "charter_principal_gross",
+      "recognized": "自营包车按总额；代理/外包模式按佣金净额",
+      "gmv": "包车订单总额",
+      "supplierSettlement": "外包订单扣除佣金后的供应商结算"
+    },
+    {
+      "businessId": "study_tourism",
+      "name": "研学文旅",
+      "marketPoolId": "study_product",
+      "unit": "人次",
+      "revenuePolicy": "study_principal_gross",
+      "recognized": "研学产品按主责履约总额",
+      "gmv": "研学产品交易总额",
+      "supplierSettlement": "课程/住宿/交通供应商结算作为履约成本"
+    }
+  ],
+  "note": "收入确认政策为教学模型，正式主工程接入时须由财务口径和合同责任校准。"
+}

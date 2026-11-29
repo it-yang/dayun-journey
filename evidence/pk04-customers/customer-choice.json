@@ -1,0 +1,42 @@
+[
+  {
+    "region": "R",
+    "parentCustomer": "C",
+    "customer": "student",
+    "available": 500,
+    "served": 500,
+    "unmet": 0,
+    "byBusiness": [
+      {
+        "teamId": "T1",
+        "businessId": "bus",
+        "servedUnits": 471
+      },
+      {
+        "teamId": "T2",
+        "businessId": "bus",
+        "servedUnits": 29
+      }
+    ]
+  },
+  {
+    "region": "R",
+    "parentCustomer": "C",
+    "customer": "business",
+    "available": 500,
+    "served": 500,
+    "unmet": 0,
+    "byBusiness": [
+      {
+        "teamId": "T1",
+        "businessId": "bus",
+        "servedUnits": 29
+      },
+      {
+        "teamId": "T2",
+        "businessId": "bus",
+        "servedUnits": 471
+      }
+    ]
+  }
+]

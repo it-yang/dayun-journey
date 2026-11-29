@@ -1,0 +1,11 @@
+{
+  "driversPerTeam": 24,
+  "maxShiftMinutes": 480,
+  "averageSpeedKmh": 50,
+  "turnaroundMinutes": 15,
+  "chargeConnectors": 2,
+  "chargePowerKw": 100,
+  "chargeWindowMinutes": 360,
+  "batteryCapacityKwh": 200,
+  "reserveFraction": 0.2
+}

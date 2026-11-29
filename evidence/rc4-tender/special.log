@@ -1,0 +1,43 @@
+TAP version 13
+# named-tender-season {"years":5,"quarters":20,"awards":15,"delivered":1292,"fastbusServed":4703496}
+# named-tender-season {"years":8,"quarters":32,"awards":24,"delivered":2108,"fastbusServed":8102117}
+# named-tender-season {"years":10,"quarters":40,"awards":30,"delivered":2652,"fastbusServed":10338197}
+# Subtest: 策略冻结、业务准入、报价期限及预算校验，默认关闭
+ok 1 - 策略冻结、业务准入、报价期限及预算校验，默认关闭
+  ---
+  duration_ms: 25.895879
+  type: 'test'
+  ...
+# Subtest: 报价竞争、次期生效、唯一中标、多期锁价、赛末截断
+ok 2 - 报价竞争、次期生效、唯一中标、多期锁价、赛末截断
+  ---
+  duration_ms: 506.750836
+  type: 'test'
+  ...
+# Subtest: 具名成交是现有需求和成本的一部分，锁价收入不重复，需求冲击计一次违约费
+ok 3 - 具名成交是现有需求和成本的一部分，锁价收入不重复，需求冲击计一次违约费
+  ---
+  duration_ms: 46.512508
+  type: 'test'
+  ...
+# Subtest: 岗位权限、真实审批、跨组隔离、外部合同重复保护与财务勾稽
+ok 4 - 岗位权限、真实审批、跨组隔离、外部合同重复保护与财务勾稽
+  ---
+  duration_ms: 118.997387
+  type: 'test'
+  ...
+# Subtest: 5/8/10年八组区域客群、九线、网络投资与具名竞标完整联算，快巴独立核算
+ok 5 - 5/8/10年八组区域客群、九线、网络投资与具名竞标完整联算，快巴独立核算
+  ---
+  duration_ms: 7456.83769
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8300.074179

@@ -1,0 +1,35 @@
+TAP version 13
+# loan-season {"samples":[{"p":2,"principal":100,"interest":0,"groupDebt":2000,"borrowerInterest":15},{"p":3,"principal":60,"interest":2,"groupDebt":2000,"borrowerInterest":17},{"p":4,"principal":0,"interest":1.2,"groupDebt":2000,"borrowerInterest":16.2}],"periods":32,"businesses":["provincial_route","intercity_express","county_route","airport_shuttle","fastbus","custom_mobility_brokerage","enterprise_commute","tourism_route","digital_mobility_platform","tourism_charter","study_tourism"],"fastbusRevenueWan":14478.72}
+# Subtest: intercompany loan issue interest partial and full repayment, eight-year closed books
+ok 1 - intercompany loan issue interest partial and full repayment, eight-year closed books
+  ---
+  duration_ms: 2444.15102
+  type: 'test'
+  ...
+# Subtest: reject missing lender approval and self lending
+ok 2 - reject missing lender approval and self lending
+  ---
+  duration_ms: 250.263935
+  type: 'test'
+  ...
+# Subtest: reject loan haircut and missing historical interest basis
+ok 3 - reject loan haircut and missing historical interest basis
+  ---
+  duration_ms: 195.70095
+  type: 'test'
+  ...
+# Subtest: host-only staging and group finance confidentiality; exit with outstanding intercompany loan blocked
+ok 4 - host-only staging and group finance confidentiality; exit with outstanding intercompany loan blocked
+  ---
+  duration_ms: 183.688032
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3197.567381

@@ -1,0 +1,1608 @@
+{
+  "schemaVersion": "rc420-config-1.0.0",
+  "configId": "RC4209-FASTBUS-EV-TEACHING",
+  "name": "便民快巴新能源充换电教学情景",
+  "revision": 1,
+  "status": "draft",
+  "coverageMode": "pilot",
+  "game": {
+    "years": 8,
+    "teamCount": 8,
+    "minTeamSize": 6,
+    "maxTeamSize": 8,
+    "phaseCount": 4,
+    "decisionPeriodsPerYear": 2
+  },
+  "marketPools": {
+    "provincial_network": {
+      "annualDemand": null,
+      "annualGrowthRate": null,
+      "externalChoiceShare": null,
+      "priceElasticity": null,
+      "h1DemandMultiplier": null,
+      "h2DemandMultiplier": null
+    },
+    "short_trip_shared": {
+      "annualDemand": 1000000,
+      "annualGrowthRate": 0.05,
+      "externalChoiceShare": 0.1,
+      "priceElasticity": 1.2,
+      "h1DemandMultiplier": 0.9,
+      "h2DemandMultiplier": 1.1
+    },
+    "airport_custom_shared": {
+      "annualDemand": null,
+      "annualGrowthRate": null,
+      "externalChoiceShare": null,
+      "priceElasticity": null,
+      "h1DemandMultiplier": null,
+      "h2DemandMultiplier": null
+    },
+    "tourism_route": {
+      "annualDemand": null,
+      "annualGrowthRate": null,
+      "externalChoiceShare": null,
+      "priceElasticity": null,
+      "h1DemandMultiplier": null,
+      "h2DemandMultiplier": null
+    },
+    "enterprise_commute": {
+      "annualDemand": null,
+      "annualGrowthRate": null,
+      "externalChoiceShare": null,
+      "priceElasticity": null,
+      "h1DemandMultiplier": null,
+      "h2DemandMultiplier": null
+    },
+    "digital_platform": {
+      "annualDemand": null,
+      "annualGrowthRate": null,
+      "externalChoiceShare": null,
+      "priceElasticity": null,
+      "h1DemandMultiplier": null,
+      "h2DemandMultiplier": null
+    },
+    "charter_service": {
+      "annualDemand": null,
+      "annualGrowthRate": null,
+      "externalChoiceShare": null,
+      "priceElasticity": null,
+      "h1DemandMultiplier": null,
+      "h2DemandMultiplier": null
+    },
+    "study_product": {
+      "annualDemand": null,
+      "annualGrowthRate": null,
+      "externalChoiceShare": null,
+      "priceElasticity": null,
+      "h1DemandMultiplier": null,
+      "h2DemandMultiplier": null
+    }
+  },
+  "businesses": {
+    "provincial_route": {
+      "enabled": false,
+      "marketShare": null,
+      "unlock": {
+        "stage": 1,
+        "minOrganization": null,
+        "minDigital": null
+      },
+      "price": {
+        "basePrice": null,
+        "minPrice": null,
+        "maxPrice": null
+      },
+      "capacity": {
+        "annualMaxUnits": null
+      },
+      "fleet": {
+        "mode": "owned",
+        "initialVehicles": null,
+        "seats": null,
+        "tripsPerVehiclePerDay": null,
+        "operatingDays": null,
+        "averageDistanceKm": null,
+        "powertrain": "diesel",
+        "ownedVehicles": null,
+        "leasedVehicles": null,
+        "energyKwhPerKm": null,
+        "energySupply": null
+      },
+      "cost": {
+        "fuelPerVehicleKm": null,
+        "laborPerVehicleYear": null,
+        "maintenancePerVehicleYear": null,
+        "insurancePerVehicleYear": null,
+        "tollPerVehicleKm": null,
+        "stationFeePerVehicleYear": null,
+        "variableCostPerUnit": null,
+        "fixedAnnualCost": null,
+        "supplierPayoutRate": null,
+        "deliveryCostPerUnit": null,
+        "leaseCostPerVehicleYear": null,
+        "depreciationPerVehicleYear": null,
+        "batteryLeasePerVehicleYear": null,
+        "batteryReplacementPerVehicleYear": null,
+        "chargingFacilityCostPerYear": null,
+        "electricityPricePerKwh": null
+      },
+      "pricing": {
+        "commissionRate": null
+      },
+      "contract": {
+        "minTermYears": 1,
+        "maxTermYears": 1,
+        "penaltyRate": null
+      },
+      "investment": {
+        "annualCapabilityInvestment": null
+      },
+      "revenuePolicy": "ticket_gross",
+      "parameterStatus": "needs_calibration",
+      "marketPoolId": "provincial_network"
+    },
+    "intercity_express": {
+      "enabled": true,
+      "marketShare": 0.35,
+      "unlock": {
+        "stage": 1,
+        "minOrganization": null,
+        "minDigital": null
+      },
+      "price": {
+        "basePrice": 40,
+        "minPrice": 20,
+        "maxPrice": 60
+      },
+      "capacity": {
+        "annualMaxUnits": 500000
+      },
+      "fleet": {
+        "mode": "owned",
+        "initialVehicles": 15,
+        "seats": 49,
+        "tripsPerVehiclePerDay": 4,
+        "operatingDays": 320,
+        "averageDistanceKm": 45,
+        "powertrain": "diesel",
+        "ownedVehicles": null,
+        "leasedVehicles": null,
+        "energyKwhPerKm": null,
+        "energySupply": null
+      },
+      "cost": {
+        "fuelPerVehicleKm": 0.9,
+        "laborPerVehicleYear": 120000,
+        "maintenancePerVehicleYear": 45000,
+        "insurancePerVehicleYear": 12000,
+        "tollPerVehicleKm": 0.7,
+        "stationFeePerVehicleYear": 8000,
+        "variableCostPerUnit": 0,
+        "fixedAnnualCost": 0,
+        "supplierPayoutRate": null,
+        "deliveryCostPerUnit": null,
+        "leaseCostPerVehicleYear": 0,
+        "depreciationPerVehicleYear": 65000,
+        "batteryLeasePerVehicleYear": 0,
+        "batteryReplacementPerVehicleYear": 0,
+        "chargingFacilityCostPerYear": 0,
+        "electricityPricePerKwh": null
+      },
+      "pricing": {
+        "commissionRate": null
+      },
+      "contract": {
+        "minTermYears": 1,
+        "maxTermYears": 1,
+        "penaltyRate": null
+      },
+      "investment": {
+        "annualCapabilityInvestment": null
+      },
+      "revenuePolicy": "ticket_gross",
+      "parameterStatus": "teaching_assumption_not_industry_calibrated",
+      "marketPoolId": "short_trip_shared"
+    },
+    "county_route": {
+      "enabled": true,
+      "marketShare": 0.25,
+      "unlock": {
+        "stage": 1,
+        "minOrganization": null,
+        "minDigital": null
+      },
+      "price": {
+        "basePrice": 20,
+        "minPrice": 10,
+        "maxPrice": 30
+      },
+      "capacity": {
+        "annualMaxUnits": 400000
+      },
+      "fleet": {
+        "mode": "owned",
+        "initialVehicles": 20,
+        "seats": 39,
+        "tripsPerVehiclePerDay": 5,
+        "operatingDays": 300,
+        "averageDistanceKm": 20,
+        "powertrain": "diesel",
+        "ownedVehicles": null,
+        "leasedVehicles": null,
+        "energyKwhPerKm": null,
+        "energySupply": null
+      },
+      "cost": {
+        "fuelPerVehicleKm": 0.8,
+        "laborPerVehicleYear": 100000,
+        "maintenancePerVehicleYear": 40000,
+        "insurancePerVehicleYear": 10000,
+        "tollPerVehicleKm": 0.1,
+        "stationFeePerVehicleYear": 5000,
+        "variableCostPerUnit": 0,
+        "fixedAnnualCost": 0,
+        "supplierPayoutRate": null,
+        "deliveryCostPerUnit": null,
+        "leaseCostPerVehicleYear": 0,
+        "depreciationPerVehicleYear": 40000,
+        "batteryLeasePerVehicleYear": 0,
+        "batteryReplacementPerVehicleYear": 0,
+        "chargingFacilityCostPerYear": 0,
+        "electricityPricePerKwh": null
+      },
+      "pricing": {
+        "commissionRate": null
+      },
+      "contract": {
+        "minTermYears": 1,
+        "maxTermYears": 1,
+        "penaltyRate": null
+      },
+      "investment": {
+        "annualCapabilityInvestment": null
+      },
+      "revenuePolicy": "ticket_gross",
+      "parameterStatus": "teaching_assumption_not_industry_calibrated",
+      "marketPoolId": "short_trip_shared"
+    },
+    "airport_shuttle": {
+      "enabled": false,
+      "marketShare": null,
+      "unlock": {
+        "stage": 1,
+        "minOrganization": null,
+        "minDigital": null
+      },
+      "price": {
+        "basePrice": null,
+        "minPrice": null,
+        "maxPrice": null
+      },
+      "capacity": {
+        "annualMaxUnits": null
+      },
+      "fleet": {
+        "mode": "owned",
+        "initialVehicles": null,
+        "seats": null,
+        "tripsPerVehiclePerDay": null,
+        "operatingDays": null,
+        "averageDistanceKm": null,
+        "powertrain": "diesel",
+        "ownedVehicles": null,
+        "leasedVehicles": null,
+        "energyKwhPerKm": null,
+        "energySupply": null
+      },
+      "cost": {
+        "fuelPerVehicleKm": null,
+        "laborPerVehicleYear": null,
+        "maintenancePerVehicleYear": null,
+        "insurancePerVehicleYear": null,
+        "tollPerVehicleKm": null,
+        "stationFeePerVehicleYear": null,
+        "variableCostPerUnit": null,
+        "fixedAnnualCost": null,
+        "supplierPayoutRate": null,
+        "deliveryCostPerUnit": null,
+        "leaseCostPerVehicleYear": null,
+        "depreciationPerVehicleYear": null,
+        "batteryLeasePerVehicleYear": null,
+        "batteryReplacementPerVehicleYear": null,
+        "chargingFacilityCostPerYear": null,
+        "electricityPricePerKwh": null
+      },
+      "pricing": {
+        "commissionRate": null
+      },
+      "contract": {
+        "minTermYears": 1,
+        "maxTermYears": 1,
+        "penaltyRate": null
+      },
+      "investment": {
+        "annualCapabilityInvestment": null
+      },
+      "revenuePolicy": "ticket_gross",
+      "parameterStatus": "needs_calibration",
+      "marketPoolId": "airport_custom_shared"
+    },
+    "tourism_route": {
+      "enabled": false,
+      "marketShare": null,
+      "unlock": {
+        "stage": 1,
+        "minOrganization": null,
+        "minDigital": null
+      },
+      "price": {
+        "basePrice": null,
+        "minPrice": null,
+        "maxPrice": null
+      },
+      "capacity": {
+        "annualMaxUnits": null
+      },
+      "fleet": {
+        "mode": "owned",
+        "initialVehicles": null,
+        "seats": null,
+        "tripsPerVehiclePerDay": null,
+        "operatingDays": null,
+        "averageDistanceKm": null,
+        "powertrain": "diesel",
+        "ownedVehicles": null,
+        "leasedVehicles": null,
+        "energyKwhPerKm": null,
+        "energySupply": null
+      },
+      "cost": {
+        "fuelPerVehicleKm": null,
+        "laborPerVehicleYear": null,
+        "maintenancePerVehicleYear": null,
+        "insurancePerVehicleYear": null,
+        "tollPerVehicleKm": null,
+        "stationFeePerVehicleYear": null,
+        "variableCostPerUnit": null,
+        "fixedAnnualCost": null,
+        "supplierPayoutRate": null,
+        "deliveryCostPerUnit": null,
+        "leaseCostPerVehicleYear": null,
+        "depreciationPerVehicleYear": null,
+        "batteryLeasePerVehicleYear": null,
+        "batteryReplacementPerVehicleYear": null,
+        "chargingFacilityCostPerYear": null,
+        "electricityPricePerKwh": null
+      },
+      "pricing": {
+        "commissionRate": null
+      },
+      "contract": {
+        "minTermYears": 1,
+        "maxTermYears": 1,
+        "penaltyRate": null
+      },
+      "investment": {
+        "annualCapabilityInvestment": null
+      },
+      "revenuePolicy": "ticket_gross",
+      "parameterStatus": "needs_calibration",
+      "marketPoolId": "tourism_route"
+    },
+    "fastbus": {
+      "enabled": true,
+      "marketShare": 0.25,
+      "unlock": {
+        "stage": 2,
+        "minOrganization": 45,
+        "minDigital": null
+      },
+      "price": {
+        "basePrice": 18,
+        "minPrice": 8,
+        "maxPrice": 28
+      },
+      "capacity": {
+        "annualMaxUnits": 300000
+      },
+      "fleet": {
+        "mode": "owned",
+        "initialVehicles": 10,
+        "seats": 39,
+        "tripsPerVehiclePerDay": 6,
+        "operatingDays": 320,
+        "averageDistanceKm": 35,
+        "powertrain": "electric",
+        "ownedVehicles": null,
+        "leasedVehicles": null,
+        "energyKwhPerKm": 0.9,
+        "energySupply": {
+          "chargerCount": 2,
+          "powerKw": 120,
+          "hoursPerDay": 12,
+          "availabilityRate": 0.85,
+          "swapStationCount": 1,
+          "swapsPerStationPerDay": 2,
+          "batteryKwhPerSwap": 300
+        }
+      },
+      "cost": {
+        "fuelPerVehicleKm": 0,
+        "laborPerVehicleYear": 150000,
+        "maintenancePerVehicleYear": 50000,
+        "insurancePerVehicleYear": 15000,
+        "tollPerVehicleKm": 0.6,
+        "stationFeePerVehicleYear": 10000,
+        "variableCostPerUnit": 0,
+        "fixedAnnualCost": 0,
+        "supplierPayoutRate": null,
+        "deliveryCostPerUnit": null,
+        "leaseCostPerVehicleYear": 0,
+        "depreciationPerVehicleYear": 50000,
+        "batteryLeasePerVehicleYear": 60000,
+        "batteryReplacementPerVehicleYear": 0,
+        "chargingFacilityCostPerYear": 100000,
+        "electricityPricePerKwh": 0.8
+      },
+      "pricing": {
+        "commissionRate": null
+      },
+      "contract": {
+        "minTermYears": 1,
+        "maxTermYears": 1,
+        "penaltyRate": null
+      },
+      "investment": {
+        "annualCapabilityInvestment": null
+      },
+      "revenuePolicy": "ticket_gross",
+      "parameterStatus": "teaching_assumption_not_industry_calibrated",
+      "marketPoolId": "short_trip_shared"
+    },
+    "custom_mobility_brokerage": {
+      "enabled": false,
+      "marketShare": null,
+      "unlock": {
+        "stage": 1,
+        "minOrganization": null,
+        "minDigital": null
+      },
+      "price": {
+        "basePrice": null,
+        "minPrice": null,
+        "maxPrice": null
+      },
+      "capacity": {
+        "annualMaxUnits": null
+      },
+      "fleet": {
+        "mode": "outsourced",
+        "initialVehicles": null,
+        "seats": null,
+        "tripsPerVehiclePerDay": null,
+        "operatingDays": null,
+        "averageDistanceKm": null,
+        "powertrain": "diesel",
+        "ownedVehicles": null,
+        "leasedVehicles": null,
+        "energyKwhPerKm": null,
+        "energySupply": null
+      },
+      "cost": {
+        "fuelPerVehicleKm": null,
+        "laborPerVehicleYear": null,
+        "maintenancePerVehicleYear": null,
+        "insurancePerVehicleYear": null,
+        "tollPerVehicleKm": null,
+        "stationFeePerVehicleYear": null,
+        "variableCostPerUnit": null,
+        "fixedAnnualCost": null,
+        "supplierPayoutRate": null,
+        "deliveryCostPerUnit": null,
+        "leaseCostPerVehicleYear": null,
+        "depreciationPerVehicleYear": null,
+        "batteryLeasePerVehicleYear": null,
+        "batteryReplacementPerVehicleYear": null,
+        "chargingFacilityCostPerYear": null,
+        "electricityPricePerKwh": null
+      },
+      "pricing": {
+        "commissionRate": null
+      },
+      "contract": {
+        "minTermYears": 1,
+        "maxTermYears": 1,
+        "penaltyRate": null
+      },
+      "investment": {
+        "annualCapabilityInvestment": null
+      },
+      "revenuePolicy": "net_commission",
+      "parameterStatus": "needs_calibration",
+      "marketPoolId": "airport_custom_shared"
+    },
+    "enterprise_commute": {
+      "enabled": false,
+      "marketShare": null,
+      "unlock": {
+        "stage": 1,
+        "minOrganization": null,
+        "minDigital": null
+      },
+      "price": {
+        "basePrice": null,
+        "minPrice": null,
+        "maxPrice": null
+      },
+      "capacity": {
+        "annualMaxUnits": null
+      },
+      "fleet": {
+        "mode": "owned",
+        "initialVehicles": null,
+        "seats": null,
+        "tripsPerVehiclePerDay": null,
+        "operatingDays": null,
+        "averageDistanceKm": null,
+        "powertrain": "diesel",
+        "ownedVehicles": null,
+        "leasedVehicles": null,
+        "energyKwhPerKm": null,
+        "energySupply": null
+      },
+      "cost": {
+        "fuelPerVehicleKm": null,
+        "laborPerVehicleYear": null,
+        "maintenancePerVehicleYear": null,
+        "insurancePerVehicleYear": null,
+        "tollPerVehicleKm": null,
+        "stationFeePerVehicleYear": null,
+        "variableCostPerUnit": null,
+        "fixedAnnualCost": null,
+        "supplierPayoutRate": null,
+        "deliveryCostPerUnit": null,
+        "leaseCostPerVehicleYear": null,
+        "depreciationPerVehicleYear": null,
+        "batteryLeasePerVehicleYear": null,
+        "batteryReplacementPerVehicleYear": null,
+        "chargingFacilityCostPerYear": null,
+        "electricityPricePerKwh": null
+      },
+      "pricing": {
+        "commissionRate": null
+      },
+      "contract": {
+        "minTermYears": 1,
+        "maxTermYears": 1,
+        "penaltyRate": null
+      },
+      "investment": {
+        "annualCapabilityInvestment": null
+      },
+      "revenuePolicy": "contract_service_gross",
+      "parameterStatus": "needs_calibration",
+      "marketPoolId": "enterprise_commute"
+    },
+    "digital_mobility_platform": {
+      "enabled": false,
+      "marketShare": null,
+      "unlock": {
+        "stage": 1,
+        "minOrganization": null,
+        "minDigital": null
+      },
+      "price": {
+        "basePrice": null,
+        "minPrice": null,
+        "maxPrice": null
+      },
+      "capacity": {
+        "annualMaxUnits": null
+      },
+      "fleet": {
+        "mode": "outsourced",
+        "initialVehicles": null,
+        "seats": null,
+        "tripsPerVehiclePerDay": null,
+        "operatingDays": null,
+        "averageDistanceKm": null,
+        "powertrain": "diesel",
+        "ownedVehicles": null,
+        "leasedVehicles": null,
+        "energyKwhPerKm": null,
+        "energySupply": null
+      },
+      "cost": {
+        "fuelPerVehicleKm": null,
+        "laborPerVehicleYear": null,
+        "maintenancePerVehicleYear": null,
+        "insurancePerVehicleYear": null,
+        "tollPerVehicleKm": null,
+        "stationFeePerVehicleYear": null,
+        "variableCostPerUnit": null,
+        "fixedAnnualCost": null,
+        "supplierPayoutRate": null,
+        "deliveryCostPerUnit": null,
+        "leaseCostPerVehicleYear": null,
+        "depreciationPerVehicleYear": null,
+        "batteryLeasePerVehicleYear": null,
+        "batteryReplacementPerVehicleYear": null,
+        "chargingFacilityCostPerYear": null,
+        "electricityPricePerKwh": null
+      },
+      "pricing": {
+        "commissionRate": null
+      },
+      "contract": {
+        "minTermYears": 1,
+        "maxTermYears": 1,
+        "penaltyRate": null
+      },
+      "investment": {
+        "annualCapabilityInvestment": null
+      },
+      "revenuePolicy": "net_commission",
+      "parameterStatus": "needs_calibration",
+      "marketPoolId": "digital_platform"
+    },
+    "tourism_charter": {
+      "enabled": false,
+      "marketShare": null,
+      "unlock": {
+        "stage": 1,
+        "minOrganization": null,
+        "minDigital": null
+      },
+      "price": {
+        "basePrice": null,
+        "minPrice": null,
+        "maxPrice": null
+      },
+      "capacity": {
+        "annualMaxUnits": null
+      },
+      "fleet": {
+        "mode": "owned",
+        "initialVehicles": null,
+        "seats": null,
+        "tripsPerVehiclePerDay": null,
+        "operatingDays": null,
+        "averageDistanceKm": null,
+        "powertrain": "diesel",
+        "ownedVehicles": null,
+        "leasedVehicles": null,
+        "energyKwhPerKm": null,
+        "energySupply": null
+      },
+      "cost": {
+        "fuelPerVehicleKm": null,
+        "laborPerVehicleYear": null,
+        "maintenancePerVehicleYear": null,
+        "insurancePerVehicleYear": null,
+        "tollPerVehicleKm": null,
+        "stationFeePerVehicleYear": null,
+        "variableCostPerUnit": null,
+        "fixedAnnualCost": null,
+        "supplierPayoutRate": null,
+        "deliveryCostPerUnit": null,
+        "leaseCostPerVehicleYear": null,
+        "depreciationPerVehicleYear": null,
+        "batteryLeasePerVehicleYear": null,
+        "batteryReplacementPerVehicleYear": null,
+        "chargingFacilityCostPerYear": null,
+        "electricityPricePerKwh": null
+      },
+      "pricing": {
+        "commissionRate": null
+      },
+      "contract": {
+        "minTermYears": 1,
+        "maxTermYears": 1,
+        "penaltyRate": null
+      },
+      "investment": {
+        "annualCapabilityInvestment": null
+      },
+      "revenuePolicy": "charter_principal_gross",
+      "parameterStatus": "needs_calibration",
+      "marketPoolId": "charter_service"
+    },
+    "study_tourism": {
+      "enabled": false,
+      "marketShare": null,
+      "unlock": {
+        "stage": 1,
+        "minOrganization": null,
+        "minDigital": null
+      },
+      "price": {
+        "basePrice": null,
+        "minPrice": null,
+        "maxPrice": null
+      },
+      "capacity": {
+        "annualMaxUnits": null
+      },
+      "fleet": {
+        "mode": "outsourced",
+        "initialVehicles": null,
+        "seats": null,
+        "tripsPerVehiclePerDay": null,
+        "operatingDays": null,
+        "averageDistanceKm": null,
+        "powertrain": "diesel",
+        "ownedVehicles": null,
+        "leasedVehicles": null,
+        "energyKwhPerKm": null,
+        "energySupply": null
+      },
+      "cost": {
+        "fuelPerVehicleKm": null,
+        "laborPerVehicleYear": null,
+        "maintenancePerVehicleYear": null,
+        "insurancePerVehicleYear": null,
+        "tollPerVehicleKm": null,
+        "stationFeePerVehicleYear": null,
+        "variableCostPerUnit": null,
+        "fixedAnnualCost": null,
+        "supplierPayoutRate": null,
+        "deliveryCostPerUnit": null,
+        "leaseCostPerVehicleYear": null,
+        "depreciationPerVehicleYear": null,
+        "batteryLeasePerVehicleYear": null,
+        "batteryReplacementPerVehicleYear": null,
+        "chargingFacilityCostPerYear": null,
+        "electricityPricePerKwh": null
+      },
+      "pricing": {
+        "commissionRate": null
+      },
+      "contract": {
+        "minTermYears": 1,
+        "maxTermYears": 1,
+        "penaltyRate": null
+      },
+      "investment": {
+        "annualCapabilityInvestment": null
+      },
+      "revenuePolicy": "study_principal_gross",
+      "parameterStatus": "needs_calibration",
+      "marketPoolId": "study_product"
+    }
+  },
+  "notes": [
+    "本模板为配置骨架，不含未经校准的真实行业数据。",
+    "发布前必须补齐全部启用业务所需参数；full模式要求11类业务全部启用并完成配置。",
+    "快巴已知历史教学边界：票价8–28元、班次1–8班/车/日、组织能力45解锁条件；其他数值须按赛制模板与行业数据核验。",
+    "快巴39座、320运营天、35公里单班平均里程、6班/车/日均属于历史候选教学参考值，不代表行业实测或法定排班标准。"
+  ],
+  "sourceRegistry": {
+    "marketPools.short_trip_shared.annualDemand": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "marketPools.short_trip_shared.annualGrowthRate": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "marketPools.short_trip_shared.externalChoiceShare": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "marketPools.short_trip_shared.priceElasticity": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "marketPools.short_trip_shared.h1DemandMultiplier": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "marketPools.short_trip_shared.h2DemandMultiplier": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.provincial_route.unlock.stage": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.provincial_route.contract.minTermYears": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.provincial_route.contract.maxTermYears": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.intercity_express.marketShare": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.intercity_express.unlock.stage": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.intercity_express.price.basePrice": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.intercity_express.price.minPrice": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.intercity_express.price.maxPrice": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.intercity_express.capacity.annualMaxUnits": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.intercity_express.fleet.initialVehicles": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.intercity_express.fleet.seats": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.intercity_express.fleet.tripsPerVehiclePerDay": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.intercity_express.fleet.operatingDays": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.intercity_express.fleet.averageDistanceKm": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.intercity_express.cost.fuelPerVehicleKm": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.intercity_express.cost.laborPerVehicleYear": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.intercity_express.cost.maintenancePerVehicleYear": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.intercity_express.cost.insurancePerVehicleYear": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.intercity_express.cost.tollPerVehicleKm": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.intercity_express.cost.stationFeePerVehicleYear": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.intercity_express.cost.variableCostPerUnit": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.intercity_express.cost.fixedAnnualCost": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.intercity_express.cost.leaseCostPerVehicleYear": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.intercity_express.cost.depreciationPerVehicleYear": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.intercity_express.cost.batteryLeasePerVehicleYear": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.intercity_express.cost.batteryReplacementPerVehicleYear": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.intercity_express.cost.chargingFacilityCostPerYear": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.intercity_express.contract.minTermYears": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.intercity_express.contract.maxTermYears": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.county_route.marketShare": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.county_route.unlock.stage": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.county_route.price.basePrice": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.county_route.price.minPrice": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.county_route.price.maxPrice": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.county_route.capacity.annualMaxUnits": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.county_route.fleet.initialVehicles": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.county_route.fleet.seats": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.county_route.fleet.tripsPerVehiclePerDay": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.county_route.fleet.operatingDays": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.county_route.fleet.averageDistanceKm": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.county_route.cost.fuelPerVehicleKm": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.county_route.cost.laborPerVehicleYear": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.county_route.cost.maintenancePerVehicleYear": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.county_route.cost.insurancePerVehicleYear": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.county_route.cost.tollPerVehicleKm": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.county_route.cost.stationFeePerVehicleYear": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.county_route.cost.variableCostPerUnit": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.county_route.cost.fixedAnnualCost": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.county_route.cost.leaseCostPerVehicleYear": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.county_route.cost.depreciationPerVehicleYear": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.county_route.cost.batteryLeasePerVehicleYear": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.county_route.cost.batteryReplacementPerVehicleYear": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.county_route.cost.chargingFacilityCostPerYear": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.county_route.contract.minTermYears": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.county_route.contract.maxTermYears": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.airport_shuttle.unlock.stage": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.airport_shuttle.contract.minTermYears": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.airport_shuttle.contract.maxTermYears": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.tourism_route.unlock.stage": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.tourism_route.contract.minTermYears": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.tourism_route.contract.maxTermYears": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.fastbus.marketShare": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.fastbus.unlock.stage": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.fastbus.unlock.minOrganization": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.fastbus.price.basePrice": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.fastbus.price.minPrice": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.fastbus.price.maxPrice": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.fastbus.capacity.annualMaxUnits": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.fastbus.fleet.initialVehicles": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.fastbus.fleet.seats": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.fastbus.fleet.tripsPerVehiclePerDay": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.fastbus.fleet.operatingDays": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.fastbus.fleet.averageDistanceKm": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.fastbus.cost.fuelPerVehicleKm": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 EV demo assumptions",
+      "approvedBy": "training-scenario",
+      "reason": "新能源成本与补能容量为教学假设，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-EV-TEACHING"
+    },
+    "businesses.fastbus.cost.laborPerVehicleYear": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.fastbus.cost.maintenancePerVehicleYear": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.fastbus.cost.insurancePerVehicleYear": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.fastbus.cost.tollPerVehicleKm": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.fastbus.cost.stationFeePerVehicleYear": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.fastbus.cost.variableCostPerUnit": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.fastbus.cost.fixedAnnualCost": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.fastbus.cost.leaseCostPerVehicleYear": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.fastbus.cost.depreciationPerVehicleYear": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.fastbus.cost.batteryLeasePerVehicleYear": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 EV demo assumptions",
+      "approvedBy": "training-scenario",
+      "reason": "新能源成本与补能容量为教学假设，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-EV-TEACHING"
+    },
+    "businesses.fastbus.cost.batteryReplacementPerVehicleYear": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.fastbus.cost.chargingFacilityCostPerYear": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 EV demo assumptions",
+      "approvedBy": "training-scenario",
+      "reason": "新能源成本与补能容量为教学假设，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-EV-TEACHING"
+    },
+    "businesses.fastbus.contract.minTermYears": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.fastbus.contract.maxTermYears": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.custom_mobility_brokerage.unlock.stage": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.custom_mobility_brokerage.contract.minTermYears": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.custom_mobility_brokerage.contract.maxTermYears": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.enterprise_commute.unlock.stage": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.enterprise_commute.contract.minTermYears": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.enterprise_commute.contract.maxTermYears": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.digital_mobility_platform.unlock.stage": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.digital_mobility_platform.contract.minTermYears": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.digital_mobility_platform.contract.maxTermYears": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.tourism_charter.unlock.stage": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.tourism_charter.contract.minTermYears": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.tourism_charter.contract.maxTermYears": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.study_tourism.unlock.stage": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.study_tourism.contract.minTermYears": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.study_tourism.contract.maxTermYears": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 sample scenario; not industry observed",
+      "approvedBy": "training-scenario",
+      "reason": "用于功能演示与参数敏感性测试，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-PILOT-TEACHING"
+    },
+    "businesses.fastbus.fleet.energyKwhPerKm": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 EV demo assumptions",
+      "approvedBy": "training-scenario",
+      "reason": "新能源成本与补能容量为教学假设，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-EV-TEACHING"
+    },
+    "businesses.fastbus.fleet.energySupply.chargerCount": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 EV demo assumptions",
+      "approvedBy": "training-scenario",
+      "reason": "新能源成本与补能容量为教学假设，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-EV-TEACHING"
+    },
+    "businesses.fastbus.fleet.energySupply.powerKw": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 EV demo assumptions",
+      "approvedBy": "training-scenario",
+      "reason": "新能源成本与补能容量为教学假设，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-EV-TEACHING"
+    },
+    "businesses.fastbus.fleet.energySupply.hoursPerDay": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 EV demo assumptions",
+      "approvedBy": "training-scenario",
+      "reason": "新能源成本与补能容量为教学假设，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-EV-TEACHING"
+    },
+    "businesses.fastbus.fleet.energySupply.availabilityRate": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 EV demo assumptions",
+      "approvedBy": "training-scenario",
+      "reason": "新能源成本与补能容量为教学假设，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-EV-TEACHING"
+    },
+    "businesses.fastbus.fleet.energySupply.swapStationCount": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 EV demo assumptions",
+      "approvedBy": "training-scenario",
+      "reason": "新能源成本与补能容量为教学假设，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-EV-TEACHING"
+    },
+    "businesses.fastbus.fleet.energySupply.swapsPerStationPerDay": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 EV demo assumptions",
+      "approvedBy": "training-scenario",
+      "reason": "新能源成本与补能容量为教学假设，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-EV-TEACHING"
+    },
+    "businesses.fastbus.fleet.energySupply.batteryKwhPerSwap": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 EV demo assumptions",
+      "approvedBy": "training-scenario",
+      "reason": "新能源成本与补能容量为教学假设，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-EV-TEACHING"
+    },
+    "businesses.fastbus.cost.electricityPricePerKwh": {
+      "sourceType": "teaching_assumption",
+      "sourceRef": "RC4.2.0-09 EV demo assumptions",
+      "approvedBy": "training-scenario",
+      "reason": "新能源成本与补能容量为教学假设，不代表行业实测",
+      "effectiveVersion": "RC4209-FASTBUS-EV-TEACHING"
+    }
+  }
+}

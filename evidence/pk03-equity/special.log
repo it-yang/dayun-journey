@@ -1,0 +1,23 @@
+TAP version 13
+# PK03-equity-summary {"status":"reconciled","periodId":"Y8Q4","total":{"opening":94709.88,"netProfit":4656.38,"directEquityMovements":0,"closing":99366.26,"difference":0},"nci":{"opening":16450.03,"netProfit":775.99,"directEquityMovements":0,"closing":17226.02,"difference":0},"parent":{"opening":78259.85,"netProfit":3880.39,"directEquityMovements":0,"closing":82140.24,"difference":0},"entities":[{"teamId":"T1","openingEquity":49355.03,"movements":[{"item":"股东投入及股本调整","amount":0},{"item":"本期净利润","amount":2328.19},{"item":"股利分配","amount":0},{"item":"留存收益其他调整","amount":0},{"item":"其他权益变动","amount":0}],"closingEquity":51683.22,"componentDifferences":{"shareCapital":0,"retainedEarnings":0,"otherEquity":0,"totalEquity":0},"ok":true,"basis":"source movements supplied by caller","note":"教学权益变动表；股权转让属于股东之间交易时不改变被投资企业总权益，需在投资方/股东层面另行记录。","sourceMovements":[],"netDirectMovement":0},{"teamId":"T2","openingEquity":47354.85,"movements":[{"item":"股东投入及股本调整","amount":0},{"item":"本期净利润","amount":2328.19},{"item":"股利分配","amount":0},{"item":"留存收益其他调整","amount":0},{"item":"其他权益变动","amount":0}],"closingEquity":49683.04,"componentDifferences":{"shareCapital":0,"retainedEarnings":0,"otherEquity":0,"totalEquity":0},"ok":true,"basis":"source movements supplied by caller","note":"教学权益变动表；股权转让属于股东之间交易时不改变被投资企业总权益，需在投资方/股东层面另行记录。","sourceMovements":[],"netDirectMovement":0}],"roundingTolerance":0.02,"basis":"period source journals; stable control scope only; direct equity movements are not inferred from balance residual"}
+# Subtest: PK03 stable group equity movement uses source journals and reconciles total and ownership attribution across eight years
+ok 1 - PK03 stable group equity movement uses source journals and reconciles total and ownership attribution across eight years
+  ---
+  duration_ms: 2009.825176
+  type: 'test'
+  ...
+# Subtest: PK03 group equity uses actual external capital journal, not an unexplained balance plug
+ok 2 - PK03 group equity uses actual external capital journal, not an unexplained balance plug
+  ---
+  duration_ms: 59.501863
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2153.909825

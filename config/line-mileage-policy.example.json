@@ -1,0 +1,43 @@
+{
+  "pools": {
+    "short_trip_shared": [
+      {
+        "id": "GY-AS",
+        "origin": "贵阳",
+        "destination": "安顺",
+        "distanceKm": 90,
+        "region": "贵阳都市圈",
+        "customer": "城市及商务出行",
+        "share": 0.6
+      },
+      {
+        "id": "GY-QN",
+        "origin": "贵阳",
+        "destination": "都匀",
+        "distanceKm": 110,
+        "region": "贵阳都市圈",
+        "customer": "城市及商务出行",
+        "share": 0.4
+      },
+      {
+        "id": "ZY-TR",
+        "origin": "遵义",
+        "destination": "铜仁",
+        "distanceKm": 240,
+        "region": "其他市州及县域",
+        "customer": "区域及城乡出行",
+        "share": 0.45
+      },
+      {
+        "id": "AS-LPS",
+        "origin": "安顺",
+        "destination": "六盘水",
+        "distanceKm": 150,
+        "region": "其他市州及县域",
+        "customer": "区域及城乡出行",
+        "share": 0.55
+      }
+    ]
+  },
+  "vehicleRouting": "dedicated-quarter"
+}

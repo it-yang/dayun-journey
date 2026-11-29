@@ -1,0 +1,4 @@
+PASS: 10-year contract default and validity
+PASS: vehicle_lease Chromium create/offer/accept/approve/activate/stage and real HTTP settlement
+PASS: vehicle_sale Chromium create/offer/accept/approve/activate/stage and real HTTP settlement
+TRANSPORT: Chromium + real HTTP bridge

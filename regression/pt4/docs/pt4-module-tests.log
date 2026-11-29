@@ -1,0 +1,149 @@
+TAP version 13
+# Subtest: mixed fleet accepts diesel gasoline and electric; gasoline profile is explicit
+ok 1 - mixed fleet accepts diesel gasoline and electric; gasoline profile is explicit
+  ---
+  duration_ms: 1.343979
+  type: 'test'
+  ...
+# Subtest: diesel and gasoline have separate price fields and separate cost totals
+ok 2 - diesel and gasoline have separate price fields and separate cost totals
+  ---
+  duration_ms: 1.442838
+  type: 'test'
+  ...
+# Subtest: legacy fuelPricePerLitre remains a diesel-only compatibility alias
+ok 3 - legacy fuelPricePerLitre remains a diesel-only compatibility alias
+  ---
+  duration_ms: 1.295777
+  type: 'test'
+  ...
+# Subtest: electricity remains separate from fuel litres and fuel costs
+ok 4 - electricity remains separate from fuel litres and fuel costs
+  ---
+  duration_ms: 0.289284
+  type: 'test'
+  ...
+# Subtest: commercial registry retains full vehicle operating and powertrain profile
+ok 5 - commercial registry retains full vehicle operating and powertrain profile
+  ---
+  duration_ms: 0.280892
+  type: 'test'
+  ...
+# Subtest: default mixed-fuel profile models 90% diesel and 10% gasoline among combustion fleet
+ok 6 - default mixed-fuel profile models 90% diesel and 10% gasoline among combustion fleet
+  ---
+  duration_ms: 0.974494
+  type: 'test'
+  ...
+# Subtest: mixed-fuel calculation splits bus counts, litres and costs by fuel type
+ok 7 - mixed-fuel calculation splits bus counts, litres and costs by fuel type
+  ---
+  duration_ms: 0.532149
+  type: 'test'
+  ...
+# Subtest: gasoline price shock changes gasoline cost only; diesel price shock changes diesel cost only
+ok 8 - gasoline price shock changes gasoline cost only; diesel price shock changes diesel cost only
+  ---
+  duration_ms: 0.528164
+  type: 'test'
+  ...
+# Subtest: fleet share boundaries 0% and 100% do not leak fuel costs across categories
+ok 9 - fleet share boundaries 0% and 100% do not leak fuel costs across categories
+  ---
+  duration_ms: 0.362485
+  type: 'test'
+  ...
+# Subtest: electric vehicles are kept outside diesel/gasoline litre totals
+ok 10 - electric vehicles are kept outside diesel/gasoline litre totals
+  ---
+  duration_ms: 0.157987
+  type: 'test'
+  ...
+# Subtest: gasoline TCO and weighted fleet acquisition costs are exposed
+ok 11 - gasoline TCO and weighted fleet acquisition costs are exposed
+  ---
+  duration_ms: 1.563449
+  type: 'test'
+  ...
+# Subtest: zero gasoline share preserves the previous diesel-only cost baseline exactly
+ok 12 - zero gasoline share preserves the previous diesel-only cost baseline exactly
+  ---
+  duration_ms: 17.709296
+  type: 'test'
+  ...
+# Subtest: 8 groups expose reconciled mixed-fuel results across eight annual scenario runs
+ok 13 - 8 groups expose reconciled mixed-fuel results across eight annual scenario runs
+  ---
+  duration_ms: 10.725934
+  type: 'test'
+  ...
+# Subtest: 便民快巴 fuel breakdown remains separate and reconciles into team total
+ok 14 - 便民快巴 fuel breakdown remains separate and reconciles into team total
+  ---
+  duration_ms: 6.490612
+  type: 'test'
+  ...
+# Subtest: mixed-fuel configuration rejects impossible shares and invalid energy prices
+ok 15 - mixed-fuel configuration rejects impossible shares and invalid energy prices
+  ---
+  duration_ms: 0.469054
+  type: 'test'
+  ...
+# Subtest: Coaster gasoline seating capacity is lower than diesel coach and feeds route capacity
+ok 16 - Coaster gasoline seating capacity is lower than diesel coach and feeds route capacity
+  ---
+  duration_ms: 0.371228
+  type: 'test'
+  ...
+# Subtest: assets patch adds gasoline and independent diesel/gasoline price paths
+ok 17 - assets patch adds gasoline and independent diesel/gasoline price paths
+  ---
+  duration_ms: 0.92567
+  type: 'test'
+  ...
+# Subtest: transactions preserve vehicle propulsion and operating profile on sale and acquisition
+ok 18 - transactions preserve vehicle propulsion and operating profile on sale and acquisition
+  ---
+  duration_ms: 0.203326
+  type: 'test'
+  ...
+# Subtest: patches are idempotent
+ok 19 - patches are idempotent
+  ---
+  duration_ms: 0.258198
+  type: 'test'
+  ...
+# Subtest: patches fail closed on unexpected source versions
+ok 20 - patches fail closed on unexpected source versions
+  ---
+  duration_ms: 0.44604
+  type: 'test'
+  ...
+# Subtest: vehicle transfer preserves complete diesel/gasoline/electric record and changes ownership
+ok 21 - vehicle transfer preserves complete diesel/gasoline/electric record and changes ownership
+  ---
+  duration_ms: 0.806802
+  type: 'test'
+  ...
+# Subtest: asset vehicle profile retains energy and battery fields without sharing mutable references
+ok 22 - asset vehicle profile retains energy and battery fields without sharing mutable references
+  ---
+  duration_ms: 0.237026
+  type: 'test'
+  ...
+# Subtest: sale, asset acquisition and capital sync all use the same profile-preserving helper
+ok 23 - sale, asset acquisition and capital sync all use the same profile-preserving helper
+  ---
+  duration_ms: 0.188633
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 100.76002
+PATCHER_REPRODUCIBILITY: PASS

@@ -1,0 +1,640 @@
+{
+  "schemaVersion": "rc420-config-1.0.0",
+  "configId": "dayun-full-business-template",
+  "name": "大运征途·11类业务全量经营模板",
+  "revision": 1,
+  "status": "draft",
+  "coverageMode": "full",
+  "game": {
+    "years": 8,
+    "teamCount": 8,
+    "minTeamSize": 6,
+    "maxTeamSize": 8,
+    "phaseCount": 4,
+    "decisionPeriodsPerYear": 2
+  },
+  "marketPools": {
+    "provincial_network": {
+      "annualDemand": null,
+      "annualGrowthRate": null,
+      "externalChoiceShare": null,
+      "priceElasticity": null,
+      "h1DemandMultiplier": null,
+      "h2DemandMultiplier": null
+    },
+    "short_trip_shared": {
+      "annualDemand": null,
+      "annualGrowthRate": null,
+      "externalChoiceShare": null,
+      "priceElasticity": null,
+      "h1DemandMultiplier": null,
+      "h2DemandMultiplier": null
+    },
+    "airport_custom_shared": {
+      "annualDemand": null,
+      "annualGrowthRate": null,
+      "externalChoiceShare": null,
+      "priceElasticity": null,
+      "h1DemandMultiplier": null,
+      "h2DemandMultiplier": null
+    },
+    "tourism_route": {
+      "annualDemand": null,
+      "annualGrowthRate": null,
+      "externalChoiceShare": null,
+      "priceElasticity": null,
+      "h1DemandMultiplier": null,
+      "h2DemandMultiplier": null
+    },
+    "enterprise_commute": {
+      "annualDemand": null,
+      "annualGrowthRate": null,
+      "externalChoiceShare": null,
+      "priceElasticity": null,
+      "h1DemandMultiplier": null,
+      "h2DemandMultiplier": null
+    },
+    "digital_platform": {
+      "annualDemand": null,
+      "annualGrowthRate": null,
+      "externalChoiceShare": null,
+      "priceElasticity": null,
+      "h1DemandMultiplier": null,
+      "h2DemandMultiplier": null
+    },
+    "charter_service": {
+      "annualDemand": null,
+      "annualGrowthRate": null,
+      "externalChoiceShare": null,
+      "priceElasticity": null,
+      "h1DemandMultiplier": null,
+      "h2DemandMultiplier": null
+    },
+    "study_product": {
+      "annualDemand": null,
+      "annualGrowthRate": null,
+      "externalChoiceShare": null,
+      "priceElasticity": null,
+      "h1DemandMultiplier": null,
+      "h2DemandMultiplier": null
+    }
+  },
+  "businesses": {
+    "provincial_route": {
+      "enabled": false,
+      "marketShare": null,
+      "unlock": {
+        "stage": 1,
+        "minOrganization": null,
+        "minDigital": null
+      },
+      "price": {
+        "basePrice": null,
+        "minPrice": null,
+        "maxPrice": null
+      },
+      "capacity": {
+        "annualMaxUnits": null
+      },
+      "fleet": {
+        "mode": "owned",
+        "initialVehicles": null,
+        "seats": null,
+        "tripsPerVehiclePerDay": null,
+        "operatingDays": null,
+        "averageDistanceKm": null
+      },
+      "cost": {
+        "fuelPerVehicleKm": null,
+        "laborPerVehicleYear": null,
+        "maintenancePerVehicleYear": null,
+        "insurancePerVehicleYear": null,
+        "tollPerVehicleKm": null,
+        "stationFeePerVehicleYear": null,
+        "variableCostPerUnit": null,
+        "fixedAnnualCost": null,
+        "supplierPayoutRate": null,
+        "deliveryCostPerUnit": null
+      },
+      "pricing": {
+        "commissionRate": null
+      },
+      "contract": {
+        "minTermYears": 1,
+        "maxTermYears": 1,
+        "penaltyRate": null
+      },
+      "investment": {
+        "annualCapabilityInvestment": null
+      },
+      "revenuePolicy": "ticket_gross",
+      "parameterStatus": "needs_calibration"
+    },
+    "intercity_express": {
+      "enabled": false,
+      "marketShare": null,
+      "unlock": {
+        "stage": 1,
+        "minOrganization": null,
+        "minDigital": null
+      },
+      "price": {
+        "basePrice": null,
+        "minPrice": null,
+        "maxPrice": null
+      },
+      "capacity": {
+        "annualMaxUnits": null
+      },
+      "fleet": {
+        "mode": "owned",
+        "initialVehicles": null,
+        "seats": null,
+        "tripsPerVehiclePerDay": null,
+        "operatingDays": null,
+        "averageDistanceKm": null
+      },
+      "cost": {
+        "fuelPerVehicleKm": null,
+        "laborPerVehicleYear": null,
+        "maintenancePerVehicleYear": null,
+        "insurancePerVehicleYear": null,
+        "tollPerVehicleKm": null,
+        "stationFeePerVehicleYear": null,
+        "variableCostPerUnit": null,
+        "fixedAnnualCost": null,
+        "supplierPayoutRate": null,
+        "deliveryCostPerUnit": null
+      },
+      "pricing": {
+        "commissionRate": null
+      },
+      "contract": {
+        "minTermYears": 1,
+        "maxTermYears": 1,
+        "penaltyRate": null
+      },
+      "investment": {
+        "annualCapabilityInvestment": null
+      },
+      "revenuePolicy": "ticket_gross",
+      "parameterStatus": "needs_calibration"
+    },
+    "county_route": {
+      "enabled": false,
+      "marketShare": null,
+      "unlock": {
+        "stage": 1,
+        "minOrganization": null,
+        "minDigital": null
+      },
+      "price": {
+        "basePrice": null,
+        "minPrice": null,
+        "maxPrice": null
+      },
+      "capacity": {
+        "annualMaxUnits": null
+      },
+      "fleet": {
+        "mode": "owned",
+        "initialVehicles": null,
+        "seats": null,
+        "tripsPerVehiclePerDay": null,
+        "operatingDays": null,
+        "averageDistanceKm": null
+      },
+      "cost": {
+        "fuelPerVehicleKm": null,
+        "laborPerVehicleYear": null,
+        "maintenancePerVehicleYear": null,
+        "insurancePerVehicleYear": null,
+        "tollPerVehicleKm": null,
+        "stationFeePerVehicleYear": null,
+        "variableCostPerUnit": null,
+        "fixedAnnualCost": null,
+        "supplierPayoutRate": null,
+        "deliveryCostPerUnit": null
+      },
+      "pricing": {
+        "commissionRate": null
+      },
+      "contract": {
+        "minTermYears": 1,
+        "maxTermYears": 1,
+        "penaltyRate": null
+      },
+      "investment": {
+        "annualCapabilityInvestment": null
+      },
+      "revenuePolicy": "ticket_gross",
+      "parameterStatus": "needs_calibration"
+    },
+    "airport_shuttle": {
+      "enabled": false,
+      "marketShare": null,
+      "unlock": {
+        "stage": 1,
+        "minOrganization": null,
+        "minDigital": null
+      },
+      "price": {
+        "basePrice": null,
+        "minPrice": null,
+        "maxPrice": null
+      },
+      "capacity": {
+        "annualMaxUnits": null
+      },
+      "fleet": {
+        "mode": "owned",
+        "initialVehicles": null,
+        "seats": null,
+        "tripsPerVehiclePerDay": null,
+        "operatingDays": null,
+        "averageDistanceKm": null
+      },
+      "cost": {
+        "fuelPerVehicleKm": null,
+        "laborPerVehicleYear": null,
+        "maintenancePerVehicleYear": null,
+        "insurancePerVehicleYear": null,
+        "tollPerVehicleKm": null,
+        "stationFeePerVehicleYear": null,
+        "variableCostPerUnit": null,
+        "fixedAnnualCost": null,
+        "supplierPayoutRate": null,
+        "deliveryCostPerUnit": null
+      },
+      "pricing": {
+        "commissionRate": null
+      },
+      "contract": {
+        "minTermYears": 1,
+        "maxTermYears": 1,
+        "penaltyRate": null
+      },
+      "investment": {
+        "annualCapabilityInvestment": null
+      },
+      "revenuePolicy": "ticket_gross",
+      "parameterStatus": "needs_calibration"
+    },
+    "tourism_route": {
+      "enabled": false,
+      "marketShare": null,
+      "unlock": {
+        "stage": 1,
+        "minOrganization": null,
+        "minDigital": null
+      },
+      "price": {
+        "basePrice": null,
+        "minPrice": null,
+        "maxPrice": null
+      },
+      "capacity": {
+        "annualMaxUnits": null
+      },
+      "fleet": {
+        "mode": "owned",
+        "initialVehicles": null,
+        "seats": null,
+        "tripsPerVehiclePerDay": null,
+        "operatingDays": null,
+        "averageDistanceKm": null
+      },
+      "cost": {
+        "fuelPerVehicleKm": null,
+        "laborPerVehicleYear": null,
+        "maintenancePerVehicleYear": null,
+        "insurancePerVehicleYear": null,
+        "tollPerVehicleKm": null,
+        "stationFeePerVehicleYear": null,
+        "variableCostPerUnit": null,
+        "fixedAnnualCost": null,
+        "supplierPayoutRate": null,
+        "deliveryCostPerUnit": null
+      },
+      "pricing": {
+        "commissionRate": null
+      },
+      "contract": {
+        "minTermYears": 1,
+        "maxTermYears": 1,
+        "penaltyRate": null
+      },
+      "investment": {
+        "annualCapabilityInvestment": null
+      },
+      "revenuePolicy": "ticket_gross",
+      "parameterStatus": "needs_calibration"
+    },
+    "fastbus": {
+      "enabled": false,
+      "marketShare": null,
+      "unlock": {
+        "stage": 2,
+        "minOrganization": 45,
+        "minDigital": null
+      },
+      "price": {
+        "basePrice": null,
+        "minPrice": 8,
+        "maxPrice": 28
+      },
+      "capacity": {
+        "annualMaxUnits": null
+      },
+      "fleet": {
+        "mode": "owned",
+        "initialVehicles": null,
+        "seats": 39,
+        "tripsPerVehiclePerDay": 6,
+        "operatingDays": 320,
+        "averageDistanceKm": 35
+      },
+      "cost": {
+        "fuelPerVehicleKm": null,
+        "laborPerVehicleYear": null,
+        "maintenancePerVehicleYear": null,
+        "insurancePerVehicleYear": null,
+        "tollPerVehicleKm": null,
+        "stationFeePerVehicleYear": null,
+        "variableCostPerUnit": null,
+        "fixedAnnualCost": null,
+        "supplierPayoutRate": null,
+        "deliveryCostPerUnit": null
+      },
+      "pricing": {
+        "commissionRate": null
+      },
+      "contract": {
+        "minTermYears": 1,
+        "maxTermYears": 1,
+        "penaltyRate": null
+      },
+      "investment": {
+        "annualCapabilityInvestment": null
+      },
+      "revenuePolicy": "ticket_gross",
+      "parameterStatus": "partial_teaching_defaults"
+    },
+    "custom_mobility_brokerage": {
+      "enabled": false,
+      "marketShare": null,
+      "unlock": {
+        "stage": 1,
+        "minOrganization": null,
+        "minDigital": null
+      },
+      "price": {
+        "basePrice": null,
+        "minPrice": null,
+        "maxPrice": null
+      },
+      "capacity": {
+        "annualMaxUnits": null
+      },
+      "fleet": {
+        "mode": "outsourced",
+        "initialVehicles": null,
+        "seats": null,
+        "tripsPerVehiclePerDay": null,
+        "operatingDays": null,
+        "averageDistanceKm": null
+      },
+      "cost": {
+        "fuelPerVehicleKm": null,
+        "laborPerVehicleYear": null,
+        "maintenancePerVehicleYear": null,
+        "insurancePerVehicleYear": null,
+        "tollPerVehicleKm": null,
+        "stationFeePerVehicleYear": null,
+        "variableCostPerUnit": null,
+        "fixedAnnualCost": null,
+        "supplierPayoutRate": null,
+        "deliveryCostPerUnit": null
+      },
+      "pricing": {
+        "commissionRate": null
+      },
+      "contract": {
+        "minTermYears": 1,
+        "maxTermYears": 1,
+        "penaltyRate": null
+      },
+      "investment": {
+        "annualCapabilityInvestment": null
+      },
+      "revenuePolicy": "net_commission",
+      "parameterStatus": "needs_calibration"
+    },
+    "enterprise_commute": {
+      "enabled": false,
+      "marketShare": null,
+      "unlock": {
+        "stage": 1,
+        "minOrganization": null,
+        "minDigital": null
+      },
+      "price": {
+        "basePrice": null,
+        "minPrice": null,
+        "maxPrice": null
+      },
+      "capacity": {
+        "annualMaxUnits": null
+      },
+      "fleet": {
+        "mode": "owned",
+        "initialVehicles": null,
+        "seats": null,
+        "tripsPerVehiclePerDay": null,
+        "operatingDays": null,
+        "averageDistanceKm": null
+      },
+      "cost": {
+        "fuelPerVehicleKm": null,
+        "laborPerVehicleYear": null,
+        "maintenancePerVehicleYear": null,
+        "insurancePerVehicleYear": null,
+        "tollPerVehicleKm": null,
+        "stationFeePerVehicleYear": null,
+        "variableCostPerUnit": null,
+        "fixedAnnualCost": null,
+        "supplierPayoutRate": null,
+        "deliveryCostPerUnit": null
+      },
+      "pricing": {
+        "commissionRate": null
+      },
+      "contract": {
+        "minTermYears": 1,
+        "maxTermYears": 1,
+        "penaltyRate": null
+      },
+      "investment": {
+        "annualCapabilityInvestment": null
+      },
+      "revenuePolicy": "contract_service_gross",
+      "parameterStatus": "needs_calibration"
+    },
+    "digital_mobility_platform": {
+      "enabled": false,
+      "marketShare": null,
+      "unlock": {
+        "stage": 1,
+        "minOrganization": null,
+        "minDigital": null
+      },
+      "price": {
+        "basePrice": null,
+        "minPrice": null,
+        "maxPrice": null
+      },
+      "capacity": {
+        "annualMaxUnits": null
+      },
+      "fleet": {
+        "mode": "outsourced",
+        "initialVehicles": null,
+        "seats": null,
+        "tripsPerVehiclePerDay": null,
+        "operatingDays": null,
+        "averageDistanceKm": null
+      },
+      "cost": {
+        "fuelPerVehicleKm": null,
+        "laborPerVehicleYear": null,
+        "maintenancePerVehicleYear": null,
+        "insurancePerVehicleYear": null,
+        "tollPerVehicleKm": null,
+        "stationFeePerVehicleYear": null,
+        "variableCostPerUnit": null,
+        "fixedAnnualCost": null,
+        "supplierPayoutRate": null,
+        "deliveryCostPerUnit": null
+      },
+      "pricing": {
+        "commissionRate": null
+      },
+      "contract": {
+        "minTermYears": 1,
+        "maxTermYears": 1,
+        "penaltyRate": null
+      },
+      "investment": {
+        "annualCapabilityInvestment": null
+      },
+      "revenuePolicy": "net_commission",
+      "parameterStatus": "needs_calibration"
+    },
+    "tourism_charter": {
+      "enabled": false,
+      "marketShare": null,
+      "unlock": {
+        "stage": 1,
+        "minOrganization": null,
+        "minDigital": null
+      },
+      "price": {
+        "basePrice": null,
+        "minPrice": null,
+        "maxPrice": null
+      },
+      "capacity": {
+        "annualMaxUnits": null
+      },
+      "fleet": {
+        "mode": "owned",
+        "initialVehicles": null,
+        "seats": null,
+        "tripsPerVehiclePerDay": null,
+        "operatingDays": null,
+        "averageDistanceKm": null
+      },
+      "cost": {
+        "fuelPerVehicleKm": null,
+        "laborPerVehicleYear": null,
+        "maintenancePerVehicleYear": null,
+        "insurancePerVehicleYear": null,
+        "tollPerVehicleKm": null,
+        "stationFeePerVehicleYear": null,
+        "variableCostPerUnit": null,
+        "fixedAnnualCost": null,
+        "supplierPayoutRate": null,
+        "deliveryCostPerUnit": null
+      },
+      "pricing": {
+        "commissionRate": null
+      },
+      "contract": {
+        "minTermYears": 1,
+        "maxTermYears": 1,
+        "penaltyRate": null
+      },
+      "investment": {
+        "annualCapabilityInvestment": null
+      },
+      "revenuePolicy": "charter_principal_gross",
+      "parameterStatus": "needs_calibration"
+    },
+    "study_tourism": {
+      "enabled": false,
+      "marketShare": null,
+      "unlock": {
+        "stage": 1,
+        "minOrganization": null,
+        "minDigital": null
+      },
+      "price": {
+        "basePrice": null,
+        "minPrice": null,
+        "maxPrice": null
+      },
+      "capacity": {
+        "annualMaxUnits": null
+      },
+      "fleet": {
+        "mode": "outsourced",
+        "initialVehicles": null,
+        "seats": null,
+        "tripsPerVehiclePerDay": null,
+        "operatingDays": null,
+        "averageDistanceKm": null
+      },
+      "cost": {
+        "fuelPerVehicleKm": null,
+        "laborPerVehicleYear": null,
+        "maintenancePerVehicleYear": null,
+        "insurancePerVehicleYear": null,
+        "tollPerVehicleKm": null,
+        "stationFeePerVehicleYear": null,
+        "variableCostPerUnit": null,
+        "fixedAnnualCost": null,
+        "supplierPayoutRate": null,
+        "deliveryCostPerUnit": null
+      },
+      "pricing": {
+        "commissionRate": null
+      },
+      "contract": {
+        "minTermYears": 1,
+        "maxTermYears": 1,
+        "penaltyRate": null
+      },
+      "investment": {
+        "annualCapabilityInvestment": null
+      },
+      "revenuePolicy": "study_principal_gross",
+      "parameterStatus": "needs_calibration"
+    }
+  },
+  "notes": [
+    "本模板为配置骨架，不含未经校准的真实行业数据。",
+    "发布前必须补齐全部启用业务所需参数；full模式要求11类业务全部启用并完成配置。",
+    "快巴已知历史教学边界：票价8–28元、班次1–8班/车/日、组织能力45解锁条件；其他数值须按赛制模板与行业数据核验。",
+    "快巴39座、320运营天、35公里单班平均里程、6班/车/日均属于历史候选教学参考值，不代表行业实测或法定排班标准。"
+  ]
+}

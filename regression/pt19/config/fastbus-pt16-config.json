@@ -1,0 +1,152 @@
+{
+  "schemaVersion": "fastbus-pt16-config-v1",
+  "units": {
+    "money": "万元",
+    "fare": "元/人次",
+    "fuel": "元/升",
+    "electricity": "元/kWh",
+    "load": "%"
+  },
+  "market": {
+    "events": [
+      0,
+      4
+    ],
+    "timeBands": [
+      {
+        "id": "peak",
+        "label": "高峰时段",
+        "demandMultiplier": 1.2
+      },
+      {
+        "id": "normal",
+        "label": "平峰时段",
+        "demandMultiplier": 1.0
+      },
+      {
+        "id": "offpeak",
+        "label": "低峰时段",
+        "demandMultiplier": 0.75
+      }
+    ],
+    "seasonProfiles": [
+      {
+        "id": "balanced",
+        "label": "全年均衡",
+        "enabled": false,
+        "season5": 0.98
+      },
+      {
+        "id": "seasonal",
+        "label": "旺淡季波动",
+        "enabled": true,
+        "season5": 1.25
+      }
+    ],
+    "corridors": [
+      {
+        "id": 0,
+        "label": "双走廊网络",
+        "corridors": [
+          {
+            "name": "云州—东泽便民快巴",
+            "km": 25,
+            "share": 0.6
+          },
+          {
+            "name": "云州—西桥便民快巴",
+            "km": 50,
+            "share": 0.4
+          }
+        ]
+      },
+      {
+        "id": 1,
+        "label": "云州—东泽便民快巴",
+        "km": 25,
+        "share": 1.0
+      },
+      {
+        "id": 2,
+        "label": "云州—西桥便民快巴",
+        "km": 50,
+        "share": 1.0
+      }
+    ]
+  },
+  "fleetProfiles": {
+    "diesel_bus": {
+      "label": "柴油大巴",
+      "share": {
+        "diesel": 1,
+        "gasoline": 0,
+        "electric": 0
+      },
+      "models": {
+        "diesel": {
+          "seats": 39,
+          "litresPer100Km": 28
+        }
+      }
+    },
+    "diesel90_gasoline10": {
+      "label": "柴油90% + 汽油考斯特10%",
+      "share": {
+        "diesel": 0.9,
+        "gasoline": 0.1,
+        "electric": 0
+      },
+      "models": {
+        "diesel": {
+          "seats": 39,
+          "litresPer100Km": 28
+        },
+        "gasoline": {
+          "seats": 23,
+          "litresPer100Km": 32
+        }
+      }
+    },
+    "gasoline_coaster": {
+      "label": "汽油考斯特对照组",
+      "share": {
+        "diesel": 0,
+        "gasoline": 1,
+        "electric": 0
+      },
+      "models": {
+        "gasoline": {
+          "seats": 23,
+          "litresPer100Km": 32
+        }
+      }
+    },
+    "electric_bus": {
+      "label": "纯电大巴对照组",
+      "share": {
+        "diesel": 0,
+        "gasoline": 0,
+        "electric": 1
+      },
+      "models": {
+        "electric": {
+          "seats": 39,
+          "kwhPer100Km": 95
+        }
+      }
+    }
+  },
+  "energyPrices": {
+    "dieselYuanPerLitre": 7.5,
+    "gasolineYuanPerLitre": 8.2,
+    "electricityYuanPerKwh": 1.1
+  },
+  "assumptionNotice": "上述油耗、车型座位数和能源价格均为教学示例参数，需用企业实际车辆档案、油耗台账和能源结算价格校准；不代表实时市场价格。",
+  "fleetPolicy": {
+    "dieselShareTarget": 0.9,
+    "dieselShareScope": "entire_enterprise_fleet",
+    "compositionSource": "vehicle_registry",
+    "gasolineCoasterSupported": true,
+    "note": "企业总体动力结构以车辆档案为准；本模块中的柴油90%+汽油考斯特10%是便于比较的示例组合，不应直接推断每条快巴线路都采用该比例。"
+  }
+}

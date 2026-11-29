@@ -1,0 +1,601 @@
+{
+  "periods": 32,
+  "team": {
+    "teamId": "T1",
+    "trainingEffectiveness": {
+      "enabled": false,
+      "settledPeriods": 32,
+      "coveredPeriods": 0,
+      "status": "disabled",
+      "totals": null,
+      "savingsToTrainingRatio": null,
+      "quarters": [
+        {
+          "period": 1,
+          "metrics": null
+        },
+        {
+          "period": 2,
+          "metrics": null
+        },
+        {
+          "period": 3,
+          "metrics": null
+        },
+        {
+          "period": 4,
+          "metrics": null
+        },
+        {
+          "period": 5,
+          "metrics": null
+        },
+        {
+          "period": 6,
+          "metrics": null
+        },
+        {
+          "period": 7,
+          "metrics": null
+        },
+        {
+          "period": 8,
+          "metrics": null
+        },
+        {
+          "period": 9,
+          "metrics": null
+        },
+        {
+          "period": 10,
+          "metrics": null
+        },
+        {
+          "period": 11,
+          "metrics": null
+        },
+        {
+          "period": 12,
+          "metrics": null
+        },
+        {
+          "period": 13,
+          "metrics": null
+        },
+        {
+          "period": 14,
+          "metrics": null
+        },
+        {
+          "period": 15,
+          "metrics": null
+        },
+        {
+          "period": 16,
+          "metrics": null
+        },
+        {
+          "period": 17,
+          "metrics": null
+        },
+        {
+          "period": 18,
+          "metrics": null
+        },
+        {
+          "period": 19,
+          "metrics": null
+        },
+        {
+          "period": 20,
+          "metrics": null
+        },
+        {
+          "period": 21,
+          "metrics": null
+        },
+        {
+          "period": 22,
+          "metrics": null
+        },
+        {
+          "period": 23,
+          "metrics": null
+        },
+        {
+          "period": 24,
+          "metrics": null
+        },
+        {
+          "period": 25,
+          "metrics": null
+        },
+        {
+          "period": 26,
+          "metrics": null
+        },
+        {
+          "period": 27,
+          "metrics": null
+        },
+        {
+          "period": 28,
+          "metrics": null
+        },
+        {
+          "period": 29,
+          "metrics": null
+        },
+        {
+          "period": 30,
+          "metrics": null
+        },
+        {
+          "period": 31,
+          "metrics": null
+        },
+        {
+          "period": 32,
+          "metrics": null
+        }
+      ],
+      "interpretation": "已结算教学培训投入和管理费用节约；不是个人测评、因果ROI或人力资产账面价值"
+    },
+    "quarters": [
+      {
+        "period": 1,
+        "proposalHash": "dc2d213f87c3b14dc5a5c099990472e8d293c5ace54b84aefed1a7b1f357fe40",
+        "memberCount": 8,
+        "participatingMembers": 5,
+        "approvalCount": 5,
+        "voteCount": 5,
+        "revenueWan": 1289.63,
+        "netProfitWan": 11.11,
+        "cashWan": 6009.94,
+        "fastbusRevenueWan": 0
+      },
+      {
+        "period": 2,
+        "proposalHash": "3d0f79c4b91eab678b7b56a8db154f7113f2d1b238e46a028d02aabb95b69804",
+        "memberCount": 8,
+        "participatingMembers": 5,
+        "approvalCount": 5,
+        "voteCount": 5,
+        "revenueWan": 1289.63,
+        "netProfitWan": 11.11,
+        "cashWan": 6106.37,
+        "fastbusRevenueWan": 0
+      },
+      {
+        "period": 3,
+        "proposalHash": "79201d560cc13296106b566d46445c6d84a8097e42f856f5a45f3c8fa473d0db",
+        "memberCount": 8,
+        "participatingMembers": 5,
+        "approvalCount": 5,
+        "voteCount": 5,
+        "revenueWan": 1462.87,
+        "netProfitWan": 141.04,
+        "cashWan": 6306.74,
+        "fastbusRevenueWan": 0
+      },
+      {
+        "period": 4,
+        "proposalHash": "8d3681f7071d650292957be05b2edddc374a3274fd666372f151ed4196fb25c6",
+        "memberCount": 8,
+        "participatingMembers": 5,
+        "approvalCount": 5,
+        "voteCount": 5,
+        "revenueWan": 1462.87,
+        "netProfitWan": 141.04,
+        "cashWan": 6533.1,
+        "fastbusRevenueWan": 0
+      },
+      {
+        "period": 5,
+        "proposalHash": "b65a1ce6e1f7de1619f6ad2f407bb3b6bed7b2bedc839ffcaa6b2354a4dc6b98",
+        "memberCount": 8,
+        "participatingMembers": 5,
+        "approvalCount": 5,
+        "voteCount": 5,
+        "revenueWan": 1334.73,
+        "netProfitWan": 44.93,
+        "cashWan": 6682.57,
+        "fastbusRevenueWan": 0
+      },
+      {
+        "period": 6,
+        "proposalHash": "75f3db1ecf34ca859c63b86ac1773e34b98f36c148877713428d6ca29ca75f50",
+        "memberCount": 8,
+        "participatingMembers": 5,
+        "approvalCount": 5,
+        "voteCount": 5,
+        "revenueWan": 1334.73,
+        "netProfitWan": 44.93,
+        "cashWan": 6812.82,
+        "fastbusRevenueWan": 0
+      },
+      {
+        "period": 7,
+        "proposalHash": "6ab2a55c9d29be992a762ccfb9907685b242207f5e3b9249f78673433bc11946",
+        "memberCount": 8,
+        "participatingMembers": 5,
+        "approvalCount": 5,
+        "voteCount": 5,
+        "revenueWan": 1514.61,
+        "netProfitWan": 179.84,
+        "cashWan": 7051,
+        "fastbusRevenueWan": 0
+      },
+      {
+        "period": 8,
+        "proposalHash": "e825dc46f82e28b6ebdec4d58dbc4cfe80e64d2436e40f3b8062d5c8fd02e729",
+        "memberCount": 8,
+        "participatingMembers": 5,
+        "approvalCount": 5,
+        "voteCount": 5,
+        "revenueWan": 1514.61,
+        "netProfitWan": 179.84,
+        "cashWan": 7316.16,
+        "fastbusRevenueWan": 0
+      },
+      {
+        "period": 9,
+        "proposalHash": "b331d836ca8eb41f4cc5e672963fc809f4acadeb97d710eb13de340865d34d52",
+        "memberCount": 8,
+        "participatingMembers": 5,
+        "approvalCount": 5,
+        "voteCount": 5,
+        "revenueWan": 3030.46,
+        "netProfitWan": 959.22,
+        "cashWan": 8180.99,
+        "fastbusRevenueWan": 59.1
+      },
+      {
+        "period": 10,
+        "proposalHash": "bfe6bc4156aaa424280b456ff8923254166d3512a1aa3cb7f30878925e00542f",
+        "memberCount": 8,
+        "participatingMembers": 5,
+        "approvalCount": 5,
+        "voteCount": 5,
+        "revenueWan": 3030.46,
+        "netProfitWan": 959.22,
+        "cashWan": 9225.53,
+        "fastbusRevenueWan": 59.1
+      },
+      {
+        "period": 11,
+        "proposalHash": "c9ffd3ae5f12b6592f3e1d7c34af0772abe511cad281e6ea7df51d264e7dc9fa",
+        "memberCount": 8,
+        "participatingMembers": 5,
+        "approvalCount": 5,
+        "voteCount": 5,
+        "revenueWan": 3253.6,
+        "netProfitWan": 1126.35,
+        "cashWan": 10403.76,
+        "fastbusRevenueWan": 72.23
+      },
+      {
+        "period": 12,
+        "proposalHash": "1eb11dc59cf29d9635fafd51deee6d023c816f2db851db7d1de8fe19877ea79e",
+        "memberCount": 8,
+        "participatingMembers": 5,
+        "approvalCount": 5,
+        "voteCount": 5,
+        "revenueWan": 3253.6,
+        "netProfitWan": 1126.35,
+        "cashWan": 11615.43,
+        "fastbusRevenueWan": 72.23
+      },
+      {
+        "period": 13,
+        "proposalHash": "f8f99397491e36d7f984e163e99e607b6b4215f414bf723e11086dab1b1019d2",
+        "memberCount": 8,
+        "participatingMembers": 5,
+        "approvalCount": 5,
+        "voteCount": 5,
+        "revenueWan": 3081.98,
+        "netProfitWan": 997.83,
+        "cashWan": 12724.29,
+        "fastbusRevenueWan": 62.05
+      },
+      {
+        "period": 14,
+        "proposalHash": "edae6adf3573bb5a77b27aa6856034bfcf9025415dfa738727e487c28db05607",
+        "memberCount": 8,
+        "participatingMembers": 5,
+        "approvalCount": 5,
+        "voteCount": 5,
+        "revenueWan": 3081.98,
+        "netProfitWan": 997.83,
+        "cashWan": 13807.44,
+        "fastbusRevenueWan": 62.05
+      },
+      {
+        "period": 15,
+        "proposalHash": "22b06e131d483ab2b704a6c53375734031011a33a9027be13bec7e496e5a2f6d",
+        "memberCount": 8,
+        "participatingMembers": 5,
+        "approvalCount": 5,
+        "voteCount": 5,
+        "revenueWan": 3313.64,
+        "netProfitWan": 1171.35,
+        "cashWan": 15029.39,
+        "fastbusRevenueWan": 75.84
+      },
+      {
+        "period": 16,
+        "proposalHash": "5fe4766db82823508a50b334670c334cfb3e3bfbf3da1f8a810a2145803bc07d",
+        "memberCount": 8,
+        "participatingMembers": 5,
+        "approvalCount": 5,
+        "voteCount": 5,
+        "revenueWan": 3313.64,
+        "netProfitWan": 1171.35,
+        "cashWan": 16286.06,
+        "fastbusRevenueWan": 75.84
+      },
+      {
+        "period": 17,
+        "proposalHash": "bf1e5b6b8e3b472b7601fff96f73ba6273475dd4b8faac427939c67130470d3f",
+        "memberCount": 8,
+        "participatingMembers": 5,
+        "approvalCount": 5,
+        "voteCount": 5,
+        "revenueWan": 4537.23,
+        "netProfitWan": 1651.48,
+        "cashWan": 17896.92,
+        "fastbusRevenueWan": 65.81
+      },
+      {
+        "period": 18,
+        "proposalHash": "0e3c1418692e3af9064bb43282d7e30110ff69c01374fdf98326c9c191f1a0c6",
+        "memberCount": 8,
+        "participatingMembers": 5,
+        "approvalCount": 5,
+        "voteCount": 5,
+        "revenueWan": 4537.23,
+        "netProfitWan": 1651.48,
+        "cashWan": 19633.72,
+        "fastbusRevenueWan": 65.81
+      },
+      {
+        "period": 19,
+        "proposalHash": "4739af4cf7687a0bdffcb556153a441697feb9d9608c69ec62c77cbd5f48df97",
+        "memberCount": 8,
+        "participatingMembers": 5,
+        "approvalCount": 5,
+        "voteCount": 5,
+        "revenueWan": 5467.78,
+        "netProfitWan": 2056.68,
+        "cashWan": 21675.16,
+        "fastbusRevenueWan": 81.19
+      },
+      {
+        "period": 20,
+        "proposalHash": "59e122cf2e2416bb2f0cd7cc3de7f307272061e9b1d70cabd802d2345ab5b7bf",
+        "memberCount": 8,
+        "participatingMembers": 5,
+        "approvalCount": 5,
+        "voteCount": 5,
+        "revenueWan": 5467.78,
+        "netProfitWan": 2056.68,
+        "cashWan": 23817.16,
+        "fastbusRevenueWan": 81.19
+      },
+      {
+        "period": 21,
+        "proposalHash": "83fcbff38de6600e4001ef30cec18f6a71c58b69404ed089cb15a3ca2a76abd3",
+        "memberCount": 8,
+        "participatingMembers": 5,
+        "approvalCount": 5,
+        "voteCount": 5,
+        "revenueWan": 4677.19,
+        "netProfitWan": 1725.25,
+        "cashWan": 25711.45,
+        "fastbusRevenueWan": 69.27
+      },
+      {
+        "period": 22,
+        "proposalHash": "51d17e6a0490409e0a8e7073da2c0bf302872b05c3cde42b9849471c3e654a79",
+        "memberCount": 8,
+        "participatingMembers": 5,
+        "approvalCount": 5,
+        "voteCount": 5,
+        "revenueWan": 4677.19,
+        "netProfitWan": 1725.25,
+        "cashWan": 27522.02,
+        "fastbusRevenueWan": 69.27
+      },
+      {
+        "period": 23,
+        "proposalHash": "393ee2e7af70ff4a83d5db241c981244b302c0598e9ec70817cc42a004420109",
+        "memberCount": 8,
+        "participatingMembers": 5,
+        "approvalCount": 5,
+        "voteCount": 5,
+        "revenueWan": 5651.29,
+        "netProfitWan": 2142.63,
+        "cashWan": 29645.62,
+        "fastbusRevenueWan": 85.42
+      },
+      {
+        "period": 24,
+        "proposalHash": "15dee9a78afed74b2d971c5d981bfecb28af9a61830c0eb636c2b88cd807d611",
+        "memberCount": 8,
+        "participatingMembers": 5,
+        "approvalCount": 5,
+        "voteCount": 5,
+        "revenueWan": 5651.29,
+        "netProfitWan": 2142.63,
+        "cashWan": 31873.57,
+        "fastbusRevenueWan": 85.42
+      },
+      {
+        "period": 25,
+        "proposalHash": "b1d27347a419385acb47c9e45281a6e63c8f9aab5259ecff359ec9b39fe25ae1",
+        "memberCount": 8,
+        "participatingMembers": 5,
+        "approvalCount": 5,
+        "voteCount": 5,
+        "revenueWan": 4823.15,
+        "netProfitWan": 1801.33,
+        "cashWan": 33847.14,
+        "fastbusRevenueWan": 72.9
+      },
+      {
+        "period": 26,
+        "proposalHash": "393570ad1541286338933943ea24685435567249f964149b2016c1240762a746",
+        "memberCount": 8,
+        "participatingMembers": 5,
+        "approvalCount": 5,
+        "voteCount": 5,
+        "revenueWan": 4823.15,
+        "netProfitWan": 1801.33,
+        "cashWan": 35733.79,
+        "fastbusRevenueWan": 72.9
+      },
+      {
+        "period": 27,
+        "proposalHash": "b8465e7d3e549c810af8f0006eaea76b44d6a264d97718df81f25d9eac29d29b",
+        "memberCount": 8,
+        "participatingMembers": 5,
+        "approvalCount": 5,
+        "voteCount": 5,
+        "revenueWan": 5845.58,
+        "netProfitWan": 2233.06,
+        "cashWan": 37943.48,
+        "fastbusRevenueWan": 89.86
+      },
+      {
+        "period": 28,
+        "proposalHash": "0d278303100ca7e4cedb83acea6cff79a8cfd467e01020f32328cdbee47cbc73",
+        "memberCount": 8,
+        "participatingMembers": 5,
+        "approvalCount": 5,
+        "voteCount": 5,
+        "revenueWan": 5845.58,
+        "netProfitWan": 2233.06,
+        "cashWan": 40261.86,
+        "fastbusRevenueWan": 89.86
+      },
+      {
+        "period": 29,
+        "proposalHash": "b204720c34752fdb4105065fa77251fea54103c0f9fe4e5147accc13e4ae07cb",
+        "memberCount": 8,
+        "participatingMembers": 5,
+        "approvalCount": 5,
+        "voteCount": 5,
+        "revenueWan": 4965.38,
+        "netProfitWan": 1872.32,
+        "cashWan": 42311.6,
+        "fastbusRevenueWan": 76.72
+      },
+      {
+        "period": 30,
+        "proposalHash": "c3befeb88f630fb9486da073006382add2737e47d92162b4d25a11e847fda929",
+        "memberCount": 8,
+        "participatingMembers": 5,
+        "approvalCount": 5,
+        "voteCount": 5,
+        "revenueWan": 4965.38,
+        "netProfitWan": 1872.32,
+        "cashWan": 44269.24,
+        "fastbusRevenueWan": 76.72
+      },
+      {
+        "period": 31,
+        "proposalHash": "18db1139191723a3a04d5af3217fb276f8ad5036c26696be1c0cc2233199bacf",
+        "memberCount": 8,
+        "participatingMembers": 5,
+        "approvalCount": 5,
+        "voteCount": 5,
+        "revenueWan": 6051.32,
+        "netProfitWan": 2328.19,
+        "cashWan": 46567.67,
+        "fastbusRevenueWan": 94.53
+      },
+      {
+        "period": 32,
+        "proposalHash": "ec54be720eba035cad29d629455e0b04699eb9dd05144e7480ce63a36983de82",
+        "memberCount": 8,
+        "participatingMembers": 5,
+        "approvalCount": 5,
+        "voteCount": 5,
+        "revenueWan": 6051.32,
+        "netProfitWan": 2328.19,
+        "cashWan": 48981.18,
+        "fastbusRevenueWan": 94.53
+      }
+    ],
+    "reviews": [
+      {
+        "period": 4,
+        "metrics": {
+          "period": 4,
+          "proposalHash": "8d3681f7071d650292957be05b2edddc374a3274fd666372f151ed4196fb25c6",
+          "memberCount": 8,
+          "participatingMembers": 5,
+          "approvalCount": 5,
+          "voteCount": 5,
+          "revenueWan": 1462.87,
+          "netProfitWan": 141.04,
+          "cashWan": 6533.1,
+          "fastbusRevenueWan": 0
+        },
+        "evidenceHash": "24c9d09de9f41ff89c813f95e4908501dc42397002603d511ca784c066ed827c",
+        "assumption": "需求",
+        "finding": "核查利润",
+        "nextAction": "改进配置",
+        "reviewHash": "c27f7ab9dba878fb924d71ab56cfb8960a06801a06684a3bb29029ae87af9aef",
+        "confirmation": {
+          "required": 5,
+          "agree": 0,
+          "disagree": 0,
+          "submitted": 0,
+          "status": "pending",
+          "mine": null
+        }
+      },
+      {
+        "period": 32,
+        "metrics": {
+          "period": 32,
+          "proposalHash": "ec54be720eba035cad29d629455e0b04699eb9dd05144e7480ce63a36983de82",
+          "memberCount": 8,
+          "participatingMembers": 5,
+          "approvalCount": 5,
+          "voteCount": 5,
+          "revenueWan": 6051.32,
+          "netProfitWan": 2328.19,
+          "cashWan": 48981.18,
+          "fastbusRevenueWan": 94.53
+        },
+        "evidenceHash": "6acacd77a008d93485e05f13cd9180bca58a4bbdee63104bd214c399e36c19b6",
+        "assumption": "需求",
+        "finding": "核查利润",
+        "nextAction": "改进配置",
+        "reviewHash": "54772fb985afb97ace1a4e84f5f830889fb88df90e2685fd5a9b4ddadf9103b6",
+        "confirmation": {
+          "required": 5,
+          "agree": 0,
+          "disagree": 0,
+          "submitted": 0,
+          "status": "pending",
+          "mine": null
+        }
+      }
+    ]
+  },
+  "peerResult": {
+    "year": 1,
+    "average": {
+      "strategy": 3,
+      "finance": 3,
+      "market": 3,
+      "operations": 3,
+      "collaboration": 3,
+      "reflection": 3
+    }
+  },
+  "financialReconciliation": true
+}

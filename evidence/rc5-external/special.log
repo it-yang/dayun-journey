@@ -1,0 +1,43 @@
+TAP version 13
+# external-season {"years":5,"quarters":20,"fastbusServed":4353247,"external":3170998,"rail":1779763}
+# external-season {"years":8,"quarters":32,"fastbusServed":7742840,"external":5388629,"rail":2931691}
+# external-season {"years":10,"quarters":40,"fastbusServed":10042068,"external":6919335,"rail":3699205}
+# Subtest: line-specific relative price, travel time and service alter external choice; road price response bounded
+ok 1 - line-specific relative price, travel time and service alter external choice; road price response bounded
+  ---
+  duration_ms: 2.056961
+  type: 'test'
+  ...
+# Subtest: capacity caps, zero demand and closed road remain conservative
+ok 2 - capacity caps, zero demand and closed road remain conservative
+  ---
+  duration_ms: 0.333193
+  type: 'test'
+  ...
+# Subtest: reject partial line configuration, invalid shares and invalid capacity
+ok 3 - reject partial line configuration, invalid shares and invalid capacity
+  ---
+  duration_ms: 5.794073
+  type: 'test'
+  ...
+# Subtest: real quarterly transactions across 5/8/10 years conserve pool and line demand, fastbus and finance
+ok 4 - real quarterly transactions across 5/8/10 years conserve pool and line demand, fastbus and finance
+  ---
+  duration_ms: 8921.672301
+  type: 'test'
+  ...
+# Subtest: governance public aggregate contains no opponent offer or draft and only settled data
+ok 5 - governance public aggregate contains no opponent offer or draft and only settled data
+  ---
+  duration_ms: 69.370239
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9150.552579

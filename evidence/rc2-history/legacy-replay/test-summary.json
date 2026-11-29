@@ -1,0 +1,110 @@
+[
+  {
+    "args": [
+      "test_416_health.js"
+    ],
+    "exitCode": 0,
+    "seconds": 0.12
+  },
+  {
+    "args": [
+      "test_seasonal.js"
+    ],
+    "exitCode": 0,
+    "seconds": 0.22
+  },
+  {
+    "args": [
+      "test_416_02_network.js"
+    ],
+    "exitCode": 0,
+    "seconds": 0.27
+  },
+  {
+    "args": [
+      "test_crisis_protection.js"
+    ],
+    "exitCode": 0,
+    "seconds": 0.32
+  },
+  {
+    "args": [
+      "test_market_intelligence.js"
+    ],
+    "exitCode": 0,
+    "seconds": 0.22
+  },
+  {
+    "args": [
+      "test_fastbus_joint_api.js"
+    ],
+    "exitCode": 0,
+    "seconds": 0.52
+  },
+  {
+    "args": [
+      "test_closeC_config_api.js"
+    ],
+    "exitCode": 0,
+    "seconds": 0.37
+  },
+  {
+    "args": [
+      "test_market_intelligence_api.js"
+    ],
+    "exitCode": 0,
+    "seconds": 0.37
+  },
+  {
+    "args": [
+      "test_security.js"
+    ],
+    "exitCode": 0,
+    "seconds": 0.47
+  },
+  {
+    "args": [
+      "test_416_02_compat.js"
+    ],
+    "exitCode": 0,
+    "seconds": 0.62
+  },
+  {
+    "args": [
+      "test_model_version_custom_api.js"
+    ],
+    "exitCode": 0,
+    "seconds": 0.77
+  },
+  {
+    "args": [
+      "test_model_version_migration.js"
+    ],
+    "exitCode": 0,
+    "seconds": 1.07
+  },
+  {
+    "args": [
+      "test_model_version_api.js"
+    ],
+    "exitCode": 0,
+    "seconds": 2.59
+  },
+  {
+    "args": [
+      "test_416_02_api.js"
+    ],
+    "exitCode": 0,
+    "seconds": 3.76
+  },
+  {
+    "args": [
+      "test_416_02_sim.js",
+      "2",
+      "20261127",
+      "rc2-replay"
+    ],
+    "exitCode": 0,
+    "seconds": 1.89
+  }
+]

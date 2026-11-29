@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: 六维案例题分卷、服务端判分、不泄漏答案、锁定提交及权限
+ok 1 - 六维案例题分卷、服务端判分、不泄漏答案、锁定提交及权限
+  ---
+  duration_ms: 18.139325
+  type: 'test'
+  ...
+# Subtest: 32季度经营案例前后测、真实快巴财务复盘证据、与经营分数隔离
+ok 2 - 32季度经营案例前后测、真实快巴财务复盘证据、与经营分数隔离
+  ---
+  duration_ms: 3717.055976
+  type: 'test'
+  ...
+# Subtest: 案例测评HTTP提交、重启恢复及跨身份隔离
+ok 3 - 案例测评HTTP提交、重启恢复及跨身份隔离
+  ---
+  duration_ms: 111.891668
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3978.067921

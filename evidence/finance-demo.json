@@ -1,0 +1,208 @@
+{
+  "scenario": "RC4.2.0-08教学财务模型示例",
+  "threeStatements": {
+    "periodId": "Y1Q1",
+    "incomeStatement": {
+      "revenue": 200,
+      "directCost": 100,
+      "operatingExpenses": 30,
+      "depreciation": 10,
+      "interestExpense": 5,
+      "incomeTax": 10,
+      "nonOperatingIncome": 0,
+      "nonOperatingExpense": 0,
+      "impairmentLoss": 0,
+      "grossProfit": 100,
+      "operatingProfit": 60,
+      "profitBeforeTax": 55,
+      "netProfit": 45
+    },
+    "balanceSheet": {
+      "cash": 106,
+      "accountsReceivable": 60,
+      "inventory": 45,
+      "prepayments": 12,
+      "fixedAssetsGross": 320,
+      "accumulatedDepreciation": 110,
+      "investments": 20,
+      "otherAssets": 0,
+      "accountsPayable": 50,
+      "accruedLiabilities": 12,
+      "taxPayable": 6,
+      "debt": 80,
+      "otherLiabilities": 0,
+      "shareCapital": 200,
+      "retainedEarnings": 105,
+      "otherEquity": 0,
+      "netPPE": 210,
+      "totalCurrentAssets": 223,
+      "totalAssets": 453,
+      "totalLiabilities": 148,
+      "totalEquity": 305,
+      "balanceDifference": 0
+    },
+    "cashFlow": {
+      "netProfit": 45,
+      "operatingCashFlow": 51,
+      "investingCashFlow": -20,
+      "financingCashFlow": -25,
+      "fxEffect": 0,
+      "netCashChange": 6,
+      "openingCash": 100,
+      "closingCash": 106
+    },
+    "reconciliation": {
+      "cashDifference": 0,
+      "retainedEarningsDifference": 0,
+      "otherEquityDifference": 0,
+      "shareCapitalDifference": 0,
+      "debtDifference": 0,
+      "investmentDifference": 0,
+      "fixedAssetsGrossDifference": 0,
+      "accumulatedDepreciationDifference": 0,
+      "balanceSheetDifference": 0,
+      "ok": true
+    },
+    "assumptions": {
+      "moneyUnit": "万元",
+      "moneyPrecision": 0.01,
+      "method": "indirect-cash-flow",
+      "note": "教学财务模型；实际总账科目映射、税务口径及现金流分类需按原主工程配置。"
+    }
+  },
+  "workingCapital": {
+    "periodDays": 90,
+    "dso": 9,
+    "dio": 15,
+    "dpo": 9,
+    "cashConversionCycle": 15,
+    "netWorkingCapital": 130,
+    "agingBuckets": [
+      {
+        "bucket": "未逾期",
+        "amount": 30,
+        "sharePct": 33.33
+      },
+      {
+        "bucket": "逾期1-30天",
+        "amount": 20,
+        "sharePct": 22.22
+      },
+      {
+        "bucket": "逾期31-60天",
+        "amount": 15,
+        "sharePct": 16.67
+      },
+      {
+        "bucket": "逾期61-90天",
+        "amount": 10,
+        "sharePct": 11.11
+      },
+      {
+        "bucket": "逾期90天以上",
+        "amount": 15,
+        "sharePct": 16.67
+      }
+    ],
+    "agingTotal": 90,
+    "overdueReceivables": 60,
+    "note": "DSO/DIO/DPO为期末余额近似法；正式管理报表建议采用期初期末平均余额并按业务季节性校准。"
+  },
+  "purchasePriceAllocation": {
+    "consideration": 500,
+    "ownershipPct": 80,
+    "bookNetAssets": 400,
+    "assetFairValueAdjustments": 50,
+    "liabilityFairValueAdjustments": 20,
+    "fairValueNetIdentifiableAssets": 430,
+    "nciMeasurement": "fair_value",
+    "nciValue": 100,
+    "goodwill": 170,
+    "bargainPurchaseGain": 0,
+    "note": "购买价分摊教学模型；未包含递延所得税、或有负债、无形资产识别及完整准则判断。"
+  },
+  "groupConsolidation": {
+    "parentId": "P",
+    "subsidiaryCount": 1,
+    "excludedEntities": [],
+    "balanceSheet": {
+      "cash": 150,
+      "accountsReceivable": 20,
+      "inventory": 27,
+      "prepayments": 0,
+      "netPPE": 126,
+      "otherAssets": 0,
+      "investments": 20,
+      "accountsPayable": 20,
+      "otherLiabilities": 0,
+      "debt": 70,
+      "taxPayable": 0,
+      "accruedLiabilities": 0,
+      "totalAssets": 343,
+      "totalLiabilities": 90,
+      "totalEquity": 253
+    },
+    "incomeStatement": {
+      "revenue": 260,
+      "directCost": 123,
+      "operatingExpenses": 30,
+      "depreciation": 8,
+      "interestExpense": 7,
+      "incomeTax": 7,
+      "nonOperatingIncome": 8,
+      "nonOperatingExpense": 5,
+      "grossProfit": 137,
+      "operatingProfit": 99,
+      "profitBeforeTax": 95,
+      "netProfit": 88,
+      "profitAttributableToNci": 5.4,
+      "profitAttributableToParent": 82.6
+    },
+    "cashFlow": {
+      "operatingCashFlow": 35,
+      "investingCashFlow": -15,
+      "financingCashFlow": 5,
+      "netCashChange": 25,
+      "closingCash": 150,
+      "cashFlowReconciliationDifference": 0
+    },
+    "minorityInterests": [
+      {
+        "companyId": "S",
+        "ownershipPct": 80,
+        "nciValue": 26,
+        "profitAttributableToNci": 5.4
+      }
+    ],
+    "totalNci": 26,
+    "equityAttributableToParent": 227,
+    "eliminations": {
+      "revenueReduction": 40,
+      "directCostReduction": 40,
+      "receivableReduction": 10,
+      "payableReduction": 10,
+      "inventoryReduction": 3,
+      "internalAssetProfitReduction": 5,
+      "excessDepreciationReversal": 1,
+      "dividendIncomeReduction": 2,
+      "cashFlowEliminations": {
+        "operating": 0,
+        "investing": 0,
+        "financing": 0
+      },
+      "profitAdjustment": -9,
+      "note": "内部销售及成本必须按同一交易链匹配；未实现利润和内部资产交易利润在集团层面抵销。"
+    },
+    "investmentElimination": 100,
+    "goodwill": 20,
+    "scope": "full consolidation for controlled subsidiaries",
+    "disclaimer": "教学合并模型；需要完整购买价分摊、内部交易底稿、税务和少数股东数据。当前不自动识别控制权，调用方必须传入已审核的controlled标记及投资抵销金额；内部抵销对少数股东损益的精确归属仍需交易级数据。"
+  },
+  "goodwillImpairment": {
+    "goodwillCarryingAmount": 200,
+    "recoverableAmount": 140,
+    "impairmentLoss": 60,
+    "closingGoodwill": 140,
+    "impaired": true
+  }
+}

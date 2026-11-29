@@ -1,0 +1,6 @@
+{
+  "name": "dayun-journey-rc420-17h-patch",
+  "version": "4.2.0-17h.0",
+  "private": true,
+  "scripts": {"test":"node --test tests/*.test.js"}
+}

@@ -1,0 +1,7 @@
+{
+  "version":"network-quarter-v1", "source":"teaching-assumption", "maxPoints":300,
+  "customerPointCost":2,"supplierPointCost":2.5,"capabilityPointCost":2.5,
+  "customerAnnualRetention":0.85,"supplierAnnualRetention":0.9,"capabilityAnnualRetention":0.95,
+  "repeatRate":0.1,"annualMaintenancePerPoint":0.35,"maxBusinessWan":125,"maxQuarterWan":500,
+  "maxCapacityBoost":0.5,"maxAttractionBoost":0.5
+}

@@ -1,0 +1,314 @@
+
+> dayun-journey-rc420-17h-patch@4.2.0-17h.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: 17H-CRI-01 initial company starts in normal phase
+ok 1 - 17H-CRI-01 initial company starts in normal phase
+  ---
+  duration_ms: 2.122398
+  type: 'test'
+  ...
+# Subtest: 17H-CRI-02 normal to watch requires documented risk signals and actor
+ok 2 - 17H-CRI-02 normal to watch requires documented risk signals and actor
+  ---
+  duration_ms: 0.736316
+  type: 'test'
+  ...
+# Subtest: 17H-CRI-03 watch to protection requires host approval
+ok 3 - 17H-CRI-03 watch to protection requires host approval
+  ---
+  duration_ms: 0.583136
+  type: 'test'
+  ...
+# Subtest: 17H-CRI-04 normal cannot jump directly to restructuring
+ok 4 - 17H-CRI-04 normal cannot jump directly to restructuring
+  ---
+  duration_ms: 0.203165
+  type: 'test'
+  ...
+# Subtest: 17H-CRI-05 restructuring requires host, creditor, shareholder and contract review evidence
+ok 5 - 17H-CRI-05 restructuring requires host, creditor, shareholder and contract review evidence
+  ---
+  duration_ms: 0.361573
+  type: 'test'
+  ...
+# Subtest: 17H-CRI-06 rescue is explicit and cannot be triggered automatically
+ok 6 - 17H-CRI-06 rescue is explicit and cannot be triggered automatically
+  ---
+  duration_ms: 0.369656
+  type: 'test'
+  ...
+# Subtest: 17H-CRI-07 action settlement requires balance-sheet, ledger and journal evidence
+ok 7 - 17H-CRI-07 action settlement requires balance-sheet, ledger and journal evidence
+  ---
+  duration_ms: 0.401964
+  type: 'test'
+  ...
+# Subtest: 17H-CRI-08 recovery is blocked while any restructuring action is unsettled
+ok 8 - 17H-CRI-08 recovery is blocked while any restructuring action is unsettled
+  ---
+  duration_ms: 0.5391
+  type: 'test'
+  ...
+# Subtest: 17H-CRI-09 recovery requires all configurable financial thresholds
+ok 9 - 17H-CRI-09 recovery requires all configurable financial thresholds
+  ---
+  duration_ms: 0.470116
+  type: 'test'
+  ...
+# Subtest: 17H-CRI-10 recovery probation must pass consecutive quarters before returning to normal
+ok 10 - 17H-CRI-10 recovery probation must pass consecutive quarters before returning to normal
+  ---
+  duration_ms: 0.71221
+  type: 'test'
+  ...
+# Subtest: 17H-CRI-11 failed recovery quarter resets probation instead of auto-rescuing
+ok 11 - 17H-CRI-11 failed recovery quarter resets probation instead of auto-rescuing
+  ---
+  duration_ms: 0.264338
+  type: 'test'
+  ...
+# Subtest: 17H-CRI-12 liquidation requires insolvency/plan failure, host approval, contract and claims review
+ok 12 - 17H-CRI-12 liquidation requires insolvency/plan failure, host approval, contract and claims review
+  ---
+  duration_ms: 0.876908
+  type: 'test'
+  ...
+# Subtest: 17H-CRI-13 exit requires zero assets/equity, settled claims, closed contracts and released route rights
+ok 13 - 17H-CRI-13 exit requires zero assets/equity, settled claims, closed contracts and released route rights
+  ---
+  duration_ms: 0.307261
+  type: 'test'
+  ...
+# Subtest: 17H-CRI-14 exited is terminal
+ok 14 - 17H-CRI-14 exited is terminal
+  ---
+  duration_ms: 0.181052
+  type: 'test'
+  ...
+# Subtest: 17H-CRI-15 duplicate crisis action IDs and negative amounts are rejected
+ok 15 - 17H-CRI-15 duplicate crisis action IDs and negative amounts are rejected
+  ---
+  duration_ms: 0.230166
+  type: 'test'
+  ...
+# Subtest: 17H-CRI-16 failed transition leaves original state unchanged
+ok 16 - 17H-CRI-16 failed transition leaves original state unchanged
+  ---
+  duration_ms: 0.471608
+  type: 'test'
+  ...
+# Subtest: 17H-CRI-17 cash-affecting repay/rescue actions require cash-flow reconciliation evidence
+ok 17 - 17H-CRI-17 cash-affecting repay/rescue actions require cash-flow reconciliation evidence
+  ---
+  duration_ms: 0.222224
+  type: 'test'
+  ...
+# Subtest: 17H-CRI-18 recovery probation must use consecutive quarters
+ok 18 - 17H-CRI-18 recovery probation must use consecutive quarters
+  ---
+  duration_ms: 0.21936
+  type: 'test'
+  ...
+# Subtest: 17H-CRI-19 recovery thresholds cannot be relaxed mid-probation
+ok 19 - 17H-CRI-19 recovery thresholds cannot be relaxed mid-probation
+  ---
+  duration_ms: 0.177477
+  type: 'test'
+  ...
+# Subtest: 17H-CRI-20 watch phase may return to normal only after supplied consecutive healthy quarters
+ok 20 - 17H-CRI-20 watch phase may return to normal only after supplied consecutive healthy quarters
+  ---
+  duration_ms: 0.159439
+  type: 'test'
+  ...
+# Subtest: 17H-CRI-21 recovery cannot be approved using a relaxed threshold at final transition
+ok 21 - 17H-CRI-21 recovery cannot be approved using a relaxed threshold at final transition
+  ---
+  duration_ms: 0.21942
+  type: 'test'
+  ...
+# Subtest: 17H-SOCE-01 net profit rolls into retained earnings
+ok 22 - 17H-SOCE-01 net profit rolls into retained earnings
+  ---
+  duration_ms: 3.266727
+  type: 'test'
+  ...
+# Subtest: 17H-SOCE-02 owner contribution splits share capital and capital reserve
+ok 23 - 17H-SOCE-02 owner contribution splits share capital and capital reserve
+  ---
+  duration_ms: 0.313822
+  type: 'test'
+  ...
+# Subtest: 17H-SOCE-03 owner distribution reduces retained earnings
+ok 24 - 17H-SOCE-03 owner distribution reduces retained earnings
+  ---
+  duration_ms: 0.257757
+  type: 'test'
+  ...
+# Subtest: 17H-SOCE-04 OCI can be positive or negative
+ok 25 - 17H-SOCE-04 OCI can be positive or negative
+  ---
+  duration_ms: 0.307331
+  type: 'test'
+  ...
+# Subtest: 17H-SOCE-05 reserve transfer changes composition but not total equity
+ok 26 - 17H-SOCE-05 reserve transfer changes composition but not total equity
+  ---
+  duration_ms: 0.259741
+  type: 'test'
+  ...
+# Subtest: 17H-SOCE-06 debt-to-equity reclassifies liabilities into equity
+ok 27 - 17H-SOCE-06 debt-to-equity reclassifies liabilities into equity
+  ---
+  duration_ms: 0.242755
+  type: 'test'
+  ...
+# Subtest: 17H-SOCE-07 haircut treatment is explicit and separately traceable
+ok 28 - 17H-SOCE-07 haircut treatment is explicit and separately traceable
+  ---
+  duration_ms: 0.320822
+  type: 'test'
+  ...
+# Subtest: 17H-SOCE-08 equity transfer and principal repayment do not change company equity
+ok 29 - 17H-SOCE-08 equity transfer and principal repayment do not change company equity
+  ---
+  duration_ms: 1.260423
+  type: 'test'
+  ...
+# Subtest: 17H-SOCE-09 liquidation close clears remaining equity
+ok 30 - 17H-SOCE-09 liquidation close clears remaining equity
+  ---
+  duration_ms: 0.556676
+  type: 'test'
+  ...
+# Subtest: 17H-SOCE-10 duplicate event ids are rejected
+ok 31 - 17H-SOCE-10 duplicate event ids are rejected
+  ---
+  duration_ms: 0.927664
+  type: 'test'
+  ...
+# Subtest: 17H-SOCE-11 closing equity must reconcile to event roll-forward
+ok 32 - 17H-SOCE-11 closing equity must reconcile to event roll-forward
+  ---
+  duration_ms: 0.290116
+  type: 'test'
+  ...
+# Subtest: 17H-SOCE-12 inconsistent closing equity is flagged, never silently overwritten
+ok 33 - 17H-SOCE-12 inconsistent closing equity is flagged, never silently overwritten
+  ---
+  duration_ms: 0.242895
+  type: 'test'
+  ...
+# Subtest: 17H-SOCE-13 balance sheet total equity mismatch is flagged
+ok 34 - 17H-SOCE-13 balance sheet total equity mismatch is flagged
+  ---
+  duration_ms: 0.188653
+  type: 'test'
+  ...
+# Subtest: 17H-SOCE-14 reserve transfer cannot exceed source balance
+ok 35 - 17H-SOCE-14 reserve transfer cannot exceed source balance
+  ---
+  duration_ms: 1.376418
+  type: 'test'
+  ...
+# Subtest: 17H-SOCE-15 capital split must equal contribution amount
+ok 36 - 17H-SOCE-15 capital split must equal contribution amount
+  ---
+  duration_ms: 0.286009
+  type: 'test'
+  ...
+# Subtest: 17H-SOCE-16 negative contribution is rejected
+ok 37 - 17H-SOCE-16 negative contribution is rejected
+  ---
+  duration_ms: 0.17277
+  type: 'test'
+  ...
+# Subtest: 17H-SOCE-17 current balance sheet bridge preserves legacy aggregated otherEquity
+ok 38 - 17H-SOCE-17 current balance sheet bridge preserves legacy aggregated otherEquity
+  ---
+  duration_ms: 0.230527
+  type: 'test'
+  ...
+# Subtest: 17H-SOCE-18 transaction mapping covers all 16 transaction classes
+ok 39 - 17H-SOCE-18 transaction mapping covers all 16 transaction classes
+  ---
+  duration_ms: 1.841226
+  type: 'test'
+  ...
+# Subtest: 17H-SOCE-19 transaction mapping does not create events when P&L result is not supplied
+ok 40 - 17H-SOCE-19 transaction mapping does not create events when P&L result is not supplied
+  ---
+  duration_ms: 0.161953
+  type: 'test'
+  ...
+# Subtest: 17H-SOCE-20 haircut mapping rejects an unknown accounting treatment
+ok 41 - 17H-SOCE-20 haircut mapping rejects an unknown accounting treatment
+  ---
+  duration_ms: 0.163145
+  type: 'test'
+  ...
+# Subtest: 17H-SOCE-21 debt restructure records debt-to-equity and haircut as two separate movements
+ok 42 - 17H-SOCE-21 debt restructure records debt-to-equity and haircut as two separate movements
+  ---
+  duration_ms: 0.201753
+  type: 'test'
+  ...
+# Subtest: 17H-SOCE-22 transaction mapping keeps equity transfer separate from target-company equity
+ok 43 - 17H-SOCE-22 transaction mapping keeps equity transfer separate from target-company equity
+  ---
+  duration_ms: 0.215965
+  type: 'test'
+  ...
+# Subtest: 17H-SOCE-23 debt repayment changes equity only through separately supplied interest profit/loss
+ok 44 - 17H-SOCE-23 debt repayment changes equity only through separately supplied interest profit/loss
+  ---
+  duration_ms: 0.193851
+  type: 'test'
+  ...
+# Subtest: 17H-SOCE-24 asset purchase does not create equity movement; disposal result is supplied via P&L
+ok 45 - 17H-SOCE-24 asset purchase does not create equity movement; disposal result is supplied via P&L
+  ---
+  duration_ms: 0.179009
+  type: 'test'
+  ...
+# Subtest: 17H-SOCE-25 negative operating result reduces retained earnings without changing capital
+ok 46 - 17H-SOCE-25 negative operating result reduces retained earnings without changing capital
+  ---
+  duration_ms: 0.159339
+  type: 'test'
+  ...
+# Subtest: 17H-TX-01 all 16 transaction classes have an explicit financial mapping
+ok 47 - 17H-TX-01 all 16 transaction classes have an explicit financial mapping
+  ---
+  duration_ms: 1.050228
+  type: 'test'
+  ...
+# Subtest: 17H-TX-02 no transaction class is falsely marked browser-e2e passed
+ok 48 - 17H-TX-02 no transaction class is falsely marked browser-e2e passed
+  ---
+  duration_ms: 0.266811
+  type: 'test'
+  ...
+# Subtest: 17H-TX-03 each journey has actor, approval, period, settlement and audit steps
+ok 49 - 17H-TX-03 each journey has actor, approval, period, settlement and audit steps
+  ---
+  duration_ms: 0.281143
+  type: 'test'
+  ...
+# Subtest: 17H-TX-04 5/8/10-year transaction period boundary matrix is explicit
+ok 50 - 17H-TX-04 5/8/10-year transaction period boundary matrix is explicit
+  ---
+  duration_ms: 1.851501
+  type: 'test'
+  ...
+1..50
+# tests 50
+# suites 0
+# pass 50
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 78.369373

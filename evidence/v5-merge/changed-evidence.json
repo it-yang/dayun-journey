@@ -1,0 +1,27 @@
+[
+  {
+    "path": "public/workspace.js",
+    "previous": "f15800746037e1192a27ad61e5196154eb60399f88fa7c5b558ee2c95c1043d1",
+    "current": "dbbc3126f30cd638e59385000ca6f92a7704b07f1bff88c8e6efd8619916d91c"
+  },
+  {
+    "path": "src/championship.js",
+    "previous": "151cbeb68fcfc91339f1c7b64f9a3069be55f0bd23b3505da63c26c192173c5d",
+    "current": "f87097cb65c00d5e3eaf32f2b4ea8eb46249a1f32ddb0f7fde73a06e6e288e29"
+  },
+  {
+    "path": "src/teaching.js",
+    "previous": "5eedd5691832339accc8473d8f16549e8ba64f231b9342f0e6c78c36a140eddb",
+    "current": "bbb31c0acbc5865aa038df5d072a1ef3858a4e60a6e690aa34f26c571bd63f4a"
+  },
+  {
+    "path": "governance-server.js",
+    "previous": "c342290abbf54575041f61c7e7822bc69c2e5ead1feff76eb84e6bed5f5f4b9d",
+    "current": "0450179dc8c3c7a99107d561880c193dc20a0fa8ca1a734a885a86d336d10618"
+  },
+  {
+    "path": "README.md",
+    "previous": "ea8c98ece789b29712bfdb7f1899dfa55c6bddc27455077b6317ac5615605b17",
+    "current": "40ab73ce85971311b5afc97d66a2d4e371fff412e18cd43e261cc5b41a56b00a"
+  }
+]

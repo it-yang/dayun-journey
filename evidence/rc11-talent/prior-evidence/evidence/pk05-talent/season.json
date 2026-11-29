@@ -1,0 +1,418 @@
+{
+  "periods": 32,
+  "teams": 8,
+  "minimumApprovals": 6,
+  "profile": {
+    "teamId": "T1",
+    "memberId": "T1-M2",
+    "pre": {
+      "period": 0,
+      "ratings": {
+        "strategy": 2,
+        "finance": 2,
+        "market": 2,
+        "operations": 2,
+        "collaboration": 2,
+        "reflection": 2
+      },
+      "kind": "self_report"
+    },
+    "post": {
+      "period": 32,
+      "ratings": {
+        "strategy": 4,
+        "finance": 4,
+        "market": 4,
+        "operations": 4,
+        "collaboration": 4,
+        "reflection": 4
+      },
+      "kind": "self_report"
+    },
+    "observations": [
+      {
+        "period": 5,
+        "dimension": "market",
+        "observation": "教学观察：检查快巴与其他业务客流和票务收入，不以表决次数评价能力",
+        "evidenceHash": "7d91c2ee83d66ef718392776bab9ecc599c6473f4a191315240cee4b156995b7",
+        "evidence": {
+          "period": 5,
+          "role": "CMO",
+          "approvedProposalHash": "c7477c1d2b951b3499109ba1bf7abf0f188eba8852b4cbf8ecbce9cf61717d3b",
+          "actions": [
+            "vote"
+          ],
+          "finalVote": true,
+          "reflectionSubmitted": false,
+          "teamFastbusRevenueWan": 0
+        },
+        "role": "CMO"
+      }
+    ],
+    "shareWithHost": true
+  },
+  "evidence": [
+    {
+      "period": 1,
+      "role": "CFO",
+      "approvedProposalHash": "bfe6fa5edf263b456d2756d2376b1d2baaf6fd7101d9c49228d26806c4eb5345",
+      "actions": [
+        "vote"
+      ],
+      "finalVote": true,
+      "reflectionSubmitted": false,
+      "teamFastbusRevenueWan": 0
+    },
+    {
+      "period": 2,
+      "role": "CFO",
+      "approvedProposalHash": "762a3ae308aa74306b43169afb8a05991e8aa4ae94dbb00da9781091221b9434",
+      "actions": [
+        "vote"
+      ],
+      "finalVote": true,
+      "reflectionSubmitted": false,
+      "teamFastbusRevenueWan": 0
+    },
+    {
+      "period": 3,
+      "role": "CFO",
+      "approvedProposalHash": "8a7a6b7472b27c196f1475970dde41802cace3198df6ea5fbcb24ede149450bb",
+      "actions": [
+        "vote"
+      ],
+      "finalVote": true,
+      "reflectionSubmitted": false,
+      "teamFastbusRevenueWan": 0
+    },
+    {
+      "period": 4,
+      "role": "CFO",
+      "approvedProposalHash": "4596f20a1eb6be20b53349740a71586a201add672b099000ca2939e0328a5024",
+      "actions": [
+        "vote"
+      ],
+      "finalVote": true,
+      "reflectionSubmitted": false,
+      "teamFastbusRevenueWan": 0
+    },
+    {
+      "period": 5,
+      "role": "CMO",
+      "approvedProposalHash": "c7477c1d2b951b3499109ba1bf7abf0f188eba8852b4cbf8ecbce9cf61717d3b",
+      "actions": [
+        "vote"
+      ],
+      "finalVote": true,
+      "reflectionSubmitted": false,
+      "teamFastbusRevenueWan": 0
+    },
+    {
+      "period": 6,
+      "role": "CMO",
+      "approvedProposalHash": "84b123db89051f8965449d84fa2bcd4676809f6eba679e553e07ed9fda929ecd",
+      "actions": [
+        "vote"
+      ],
+      "finalVote": true,
+      "reflectionSubmitted": false,
+      "teamFastbusRevenueWan": 0
+    },
+    {
+      "period": 7,
+      "role": "CMO",
+      "approvedProposalHash": "c0a7720751ad2bc07a579ac101b317023ebc983eb5f40a15b1606ec1947791d2",
+      "actions": [
+        "vote"
+      ],
+      "finalVote": true,
+      "reflectionSubmitted": false,
+      "teamFastbusRevenueWan": 0
+    },
+    {
+      "period": 8,
+      "role": "CMO",
+      "approvedProposalHash": "7d1e831b4660ab7b09256ac1f6d702182979c468a5bc6a977903380d868c94ad",
+      "actions": [
+        "vote"
+      ],
+      "finalVote": true,
+      "reflectionSubmitted": false,
+      "teamFastbusRevenueWan": 0
+    },
+    {
+      "period": 9,
+      "role": "CMO",
+      "approvedProposalHash": "107eb58571b8d521422aed5770a6051beaf7b0e662fcf4023bc5fbd278f814c1",
+      "actions": [
+        "vote"
+      ],
+      "finalVote": true,
+      "reflectionSubmitted": false,
+      "teamFastbusRevenueWan": 59.1
+    },
+    {
+      "period": 10,
+      "role": "CMO",
+      "approvedProposalHash": "b3f20600bcdc2c2137e1af3b97ece2f6f8309b8428585c3bb72463332b441c79",
+      "actions": [
+        "vote"
+      ],
+      "finalVote": true,
+      "reflectionSubmitted": false,
+      "teamFastbusRevenueWan": 59.1
+    },
+    {
+      "period": 11,
+      "role": "CMO",
+      "approvedProposalHash": "6f6776fe214b2f565a9e539664a0bbacbe83502d54d85ce598336e8123447149",
+      "actions": [
+        "vote"
+      ],
+      "finalVote": true,
+      "reflectionSubmitted": false,
+      "teamFastbusRevenueWan": 72.23
+    },
+    {
+      "period": 12,
+      "role": "CMO",
+      "approvedProposalHash": "6418512013ae74c7d54a8dba249409d947490d50a1dc57efd95d515a333a0330",
+      "actions": [
+        "vote"
+      ],
+      "finalVote": true,
+      "reflectionSubmitted": false,
+      "teamFastbusRevenueWan": 72.23
+    },
+    {
+      "period": 13,
+      "role": "CMO",
+      "approvedProposalHash": "0de375603ecf0366e72cbe0652737196589e3497cd1c484d4591419ab20f4c9a",
+      "actions": [
+        "vote"
+      ],
+      "finalVote": true,
+      "reflectionSubmitted": false,
+      "teamFastbusRevenueWan": 62.05
+    },
+    {
+      "period": 14,
+      "role": "CMO",
+      "approvedProposalHash": "2fb7ba616779c73b155f6d7b32eec76b7b09b36bf96dd20ff75bbd5f322979eb",
+      "actions": [
+        "vote"
+      ],
+      "finalVote": true,
+      "reflectionSubmitted": false,
+      "teamFastbusRevenueWan": 62.05
+    },
+    {
+      "period": 15,
+      "role": "CMO",
+      "approvedProposalHash": "b09f5e00666f258829b0adbab6b0895d5e8890849497c28474015650d88105ca",
+      "actions": [
+        "vote"
+      ],
+      "finalVote": true,
+      "reflectionSubmitted": false,
+      "teamFastbusRevenueWan": 75.84
+    },
+    {
+      "period": 16,
+      "role": "CMO",
+      "approvedProposalHash": "84e873bed9aa61e581c5a45901523716c2f3c9a7833fcf9cbe40b10df998707e",
+      "actions": [
+        "vote"
+      ],
+      "finalVote": true,
+      "reflectionSubmitted": false,
+      "teamFastbusRevenueWan": 75.84
+    },
+    {
+      "period": 17,
+      "role": "CMO",
+      "approvedProposalHash": "2645dec7ca376ba97793faf9d956417fbb15b16885df75fd09acaccf6c7636f4",
+      "actions": [
+        "vote"
+      ],
+      "finalVote": true,
+      "reflectionSubmitted": false,
+      "teamFastbusRevenueWan": 65.81
+    },
+    {
+      "period": 18,
+      "role": "CMO",
+      "approvedProposalHash": "07c7a5e372c07b7a203db713074a9cfe970d203317d5a34c7eb9772aa913d362",
+      "actions": [
+        "vote"
+      ],
+      "finalVote": true,
+      "reflectionSubmitted": false,
+      "teamFastbusRevenueWan": 65.81
+    },
+    {
+      "period": 19,
+      "role": "CMO",
+      "approvedProposalHash": "bc1556d12afbc698b74ea0cc67440ce287e5cb890360c48e1172035b6643a1a7",
+      "actions": [
+        "vote"
+      ],
+      "finalVote": true,
+      "reflectionSubmitted": false,
+      "teamFastbusRevenueWan": 81.19
+    },
+    {
+      "period": 20,
+      "role": "CMO",
+      "approvedProposalHash": "c2e81a9cc5c079a55729636a64b372c2013cc1051b7122e2aa0f9614352719f3",
+      "actions": [
+        "vote"
+      ],
+      "finalVote": true,
+      "reflectionSubmitted": false,
+      "teamFastbusRevenueWan": 81.19
+    },
+    {
+      "period": 21,
+      "role": "CMO",
+      "approvedProposalHash": "a8f0804d7ac3e3aeab39856bcff27fe6392f2156a8c1b594a97de93a4c94492d",
+      "actions": [
+        "vote"
+      ],
+      "finalVote": true,
+      "reflectionSubmitted": false,
+      "teamFastbusRevenueWan": 69.27
+    },
+    {
+      "period": 22,
+      "role": "CMO",
+      "approvedProposalHash": "c8634807b4d888e7a3955c0689b31077e99525022291a6611b15914c58244b2d",
+      "actions": [
+        "vote"
+      ],
+      "finalVote": true,
+      "reflectionSubmitted": false,
+      "teamFastbusRevenueWan": 69.27
+    },
+    {
+      "period": 23,
+      "role": "CMO",
+      "approvedProposalHash": "780e50e160710908488500942b3f0fe2be40e7b2de4934ae51f8d521f9252ff5",
+      "actions": [
+        "vote"
+      ],
+      "finalVote": true,
+      "reflectionSubmitted": false,
+      "teamFastbusRevenueWan": 85.42
+    },
+    {
+      "period": 24,
+      "role": "CMO",
+      "approvedProposalHash": "15e1b948e946c20a276d2478e5543cbef2073f385eb15ce8a7dbbf5d6ef48427",
+      "actions": [
+        "vote"
+      ],
+      "finalVote": true,
+      "reflectionSubmitted": false,
+      "teamFastbusRevenueWan": 85.42
+    },
+    {
+      "period": 25,
+      "role": "CMO",
+      "approvedProposalHash": "6e400dad16747dd2160946d68817569b0a3ae9031fef4c86d2b1bab11662347a",
+      "actions": [
+        "vote"
+      ],
+      "finalVote": true,
+      "reflectionSubmitted": false,
+      "teamFastbusRevenueWan": 72.9
+    },
+    {
+      "period": 26,
+      "role": "CMO",
+      "approvedProposalHash": "1fd90e2f5501c2d267284f82097fbb990d49a21c79c98a0eb365650233013797",
+      "actions": [
+        "vote"
+      ],
+      "finalVote": true,
+      "reflectionSubmitted": false,
+      "teamFastbusRevenueWan": 72.9
+    },
+    {
+      "period": 27,
+      "role": "CMO",
+      "approvedProposalHash": "90fbf19ac760ed74c540dd9389e8f333cd24bc4d628a64b50115749a9362ce07",
+      "actions": [
+        "vote"
+      ],
+      "finalVote": true,
+      "reflectionSubmitted": false,
+      "teamFastbusRevenueWan": 89.86
+    },
+    {
+      "period": 28,
+      "role": "CMO",
+      "approvedProposalHash": "de7aa81eb1a1c819a433756e702b770501202d93b8f64b9838f2256a2ad652b4",
+      "actions": [
+        "vote"
+      ],
+      "finalVote": true,
+      "reflectionSubmitted": false,
+      "teamFastbusRevenueWan": 89.86
+    },
+    {
+      "period": 29,
+      "role": "CMO",
+      "approvedProposalHash": "4fd14b8eb2c915de7e0df19506fbe3831314a1bbae6eb90d71de3b8a221ecfbb",
+      "actions": [
+        "vote"
+      ],
+      "finalVote": true,
+      "reflectionSubmitted": false,
+      "teamFastbusRevenueWan": 76.72
+    },
+    {
+      "period": 30,
+      "role": "CMO",
+      "approvedProposalHash": "e94c1bec172f7dc99f47465131b1835bf35334d8a21ad87c39080ab881ed353f",
+      "actions": [
+        "vote"
+      ],
+      "finalVote": true,
+      "reflectionSubmitted": false,
+      "teamFastbusRevenueWan": 76.72
+    },
+    {
+      "period": 31,
+      "role": "CMO",
+      "approvedProposalHash": "473d59bd6ecd2d160fe3a36f713c7adf6c7c48c1120790d5a3426d41ed5f9029",
+      "actions": [
+        "vote"
+      ],
+      "finalVote": true,
+      "reflectionSubmitted": false,
+      "teamFastbusRevenueWan": 94.53
+    },
+    {
+      "period": 32,
+      "role": "CMO",
+      "approvedProposalHash": "0558f77f1abc0a65f5d7768cbeba61805f8797a38f11a4f5c77ae9a205ed4f1d",
+      "actions": [
+        "vote"
+      ],
+      "finalVote": true,
+      "reflectionSubmitted": false,
+      "teamFastbusRevenueWan": 94.53
+    }
+  ],
+  "delta": {
+    "strategy": 2,
+    "finance": 2,
+    "market": 2,
+    "operations": 2,
+    "collaboration": 2,
+    "reflection": 2
+  },
+  "financialReconciliation": true,
+  "source": "脚本教学模拟，非真实学员"
+}

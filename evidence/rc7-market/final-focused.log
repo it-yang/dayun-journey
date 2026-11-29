@@ -1,0 +1,397 @@
+TAP version 13
+# Subtest: V5 audit preserves all 129 trace records, historical sources and evidence hashes
+ok 1 - V5 audit preserves all 129 trace records, historical sources and evidence hashes
+  ---
+  duration_ms: 105.94825
+  type: 'test'
+  ...
+# Subtest: audit rejects dropped or duplicated IDs and orphan requirements
+ok 2 - audit rejects dropped or duplicated IDs and orphan requirements
+  ---
+  duration_ms: 4.936187
+  type: 'test'
+  ...
+# Subtest: audit rejects unsupported closure and stale counts
+ok 3 - audit rejects unsupported closure and stale counts
+  ---
+  duration_ms: 12.579618
+  type: 'test'
+  ...
+# Subtest: audit prevents duplicate assignment, formal release and hidden external gates
+ok 4 - audit prevents duplicate assignment, formal release and hidden external gates
+  ---
+  duration_ms: 34.122416
+  type: 'test'
+  ...
+# Subtest: audit catches evidence tampering
+ok 5 - audit catches evidence tampering
+  ---
+  duration_ms: 127.241545
+  type: 'test'
+  ...
+# commercial-comparison {"before":102162,"after":138539,"expenseBefore":125,"expenseAfter":145,"commercial":{"marketingExtraWan":20,"serviceCostWan":20,"totalWan":40,"marketingFactor":1.4918246976412703},"fastbusBefore":16779,"fastbusAfter":23066}
+# commercial-strategy-season {"periods":32,"modes":["balanced","cost-leadership","service-differentiation","scale-expansion","innovation","focused","asset-light","adaptive-ai"],"marketingWan":3242.5,"teams":[{"teamId":"T1","status":"active","cash":37332.66,"equity":38028.39,"debt":1000,"fleet":66,"revenueWan":101505.6,"profitWan":28720.39},{"teamId":"T2","status":"active","cash":30538.77,"equity":31142.83,"debt":1000,"fleet":66,"revenueWan":88806.54,"profitWan":21834.83},{"teamId":"T3","status":"active","cash":49995.73,"equity":50905.21,"debt":1000,"fleet":66,"revenueWan":128852.28,"profitWan":41597.21},{"teamId":"T4","status":"active","cash":37492.23,"equity":38477.25,"debt":1000,"fleet":72,"revenueWan":105059.52,"profitWan":29169.25},{"teamId":"T5","status":"active","cash":39277.77,"equity":40380.46,"debt":1000,"fleet":72,"revenueWan":109631.03,"profitWan":31072.46},{"teamId":"T6","status":"active","cash":42572.59,"equity":43307.06,"debt":1000,"fleet":66,"revenueWan":109499.22,"profitWan":33999.06},{"teamId":"T7","status":"active","cash":34808.39,"equity":35428.63,"debt":1000,"fleet":66,"revenueWan":92639.95,"profitWan":26120.63},{"teamId":"T8","status":"active","cash":43719.19,"equity":44472.08,"debt":1000,"fleet":66,"revenueWan":111454.6,"profitWan":35164.08}],"fastbusServed":7058776}
+# Subtest: incremental marketing affects real competition, paid service and marketing enter expense and ledger once
+ok 6 - incremental marketing affects real competition, paid service and marketing enter expense and ledger once
+  ---
+  duration_ms: 758.20013
+  type: 'test'
+  ...
+# Subtest: marketing authority, budget bounds, disabled compatibility and real approval settlement
+ok 7 - marketing authority, budget bounds, disabled compatibility and real approval settlement
+  ---
+  duration_ms: 398.405487
+  type: 'test'
+  ...
+# Subtest: eight existing AI strategies through actual governance with customer cost, nine routes and six core businesses
+ok 8 - eight existing AI strategies through actual governance with customer cost, nine routes and six core businesses
+  ---
+  duration_ms: 30541.017671
+  type: 'test'
+  ...
+# customer-choice [{"region":"R","parentCustomer":"C","customer":"student","available":500,"served":500,"unmet":0,"byBusiness":[{"teamId":"T1","businessId":"bus","servedUnits":471},{"teamId":"T2","businessId":"bus","servedUnits":29}]},{"region":"R","parentCustomer":"C","customer":"business","available":500,"served":500,"unmet":0,"byBusiness":[{"teamId":"T1","businessId":"bus","servedUnits":29},{"teamId":"T2","businessId":"bus","servedUnits":471}]}]
+# customer-season {"quarters":32,"fastbusServed":8185975,"customerTypes":["商务","探亲","学生","城乡居民","机场旅客","商务定制","旅游","企业通勤","灵活通勤","旅游团体","商务团体","研学","学生团体"],"final":{"pool":{"gross":1547810,"external":107458,"served":894178,"unmet":546174},"customerAssets":[{"teamId":"T1","fastbus":{"id":"fastbus","openingIndex":0.5,"serviceTarget":0.5,"closingIndex":0.5,"servedUnits":27644}},{"teamId":"T2","fastbus":{"id":"fastbus","openingIndex":0.519981,"serviceTarget":0.52,"closingIndex":0.519985,"servedUnits":50827}},{"teamId":"T3","fastbus":{"id":"fastbus","openingIndex":0.46004,"serviceTarget":0.45999999999999996,"closingIndex":0.460032,"servedUnits":25251}},{"teamId":"T4","fastbus":{"id":"fastbus","openingIndex":0.54995,"serviceTarget":0.55,"closingIndex":0.54996,"servedUnits":18527}},{"teamId":"T5","fastbus":{"id":"fastbus","openingIndex":0.5,"serviceTarget":0.5,"closingIndex":0.5,"servedUnits":27644}},{"teamId":"T6","fastbus":{"id":"fastbus","openingIndex":0.519981,"serviceTarget":0.52,"closingIndex":0.519985,"servedUnits":50825}},{"teamId":"T7","fastbus":{"id":"fastbus","openingIndex":0.46004,"serviceTarget":0.45999999999999996,"closingIndex":0.460032,"servedUnits":25251}},{"teamId":"T8","fastbus":{"id":"fastbus","openingIndex":0.54995,"serviceTarget":0.55,"closingIndex":0.54996,"servedUnits":18527}}]}}
+# Subtest: customer choice independently responds to price and service; simultaneous allocation shares capacity and respects order units
+ok 9 - customer choice independently responds to price and service; simultaneous allocation shares capacity and respects order units
+  ---
+  duration_ms: 18.896635
+  type: 'test'
+  ...
+# Subtest: customer business preference and historical reputation affect actual allocation, zero preference is respected
+ok 10 - customer business preference and historical reputation affect actual allocation, zero preference is respected
+  ---
+  duration_ms: 2.952177
+  type: 'test'
+  ...
+# Subtest: invalid customer parameters reject before season start
+ok 11 - invalid customer parameters reject before season start
+  ---
+  duration_ms: 33.051131
+  type: 'test'
+  ...
+# Subtest: all eight pools and nine lines: customer allocation, brand carry-forward and 32-quarter financial reconciliation
+ok 12 - all eight pools and nine lines: customer allocation, brand carry-forward and 32-quarter financial reconciliation
+  ---
+  duration_ms: 11316.586339
+  type: 'test'
+  ...
+# Subtest: 覆盖11业务、结算只读、无私有草稿泄漏
+ok 13 - 覆盖11业务、结算只读、无私有草稿泄漏
+  ---
+  duration_ms: 94.419157
+  type: 'test'
+  ...
+# Subtest: 快巴1200人次转化为100模拟当量，不重计收入
+ok 14 - 快巴1200人次转化为100模拟当量，不重计收入
+  ---
+  duration_ms: 1.83792
+  type: 'test'
+  ...
+# Subtest: 首期留存、新客、流失及CAC留空
+ok 15 - 首期留存、新客、流失及CAC留空
+  ---
+  duration_ms: 5.288468
+  type: 'test'
+  ...
+# Subtest: 第二季度存量守恒、留存与声誉不同
+ok 16 - 第二季度存量守恒、留存与声誉不同
+  ---
+  duration_ms: 1.123217
+  type: 'test'
+  ...
+# Subtest: 需求骤降限制留存，实际模拟留存不超过成交容量
+ok 17 - 需求骤降限制留存，实际模拟留存不超过成交容量
+  ---
+  duration_ms: 10.160187
+  type: 'test'
+  ...
+# Subtest: 零成交、已开放和未开放区分，CLV不除零
+ok 18 - 零成交、已开放和未开放区分，CLV不除零
+  ---
+  duration_ms: 9.869346
+  type: 'test'
+  ...
+# Subtest: 营销分摊精确对账，不能重复扣费
+ok 19 - 营销分摊精确对账，不能重复扣费
+  ---
+  duration_ms: 18.252861
+  type: 'test'
+  ...
+# Subtest: 零收入时营销费用不消失、不虚构分配
+ok 20 - 零收入时营销费用不消失、不虚构分配
+  ---
+  duration_ms: 2.406424
+  type: 'test'
+  ...
+# Subtest: 缺营销记录留空，不能冒充零费用
+ok 21 - 缺营销记录留空，不能冒充零费用
+  ---
+  duration_ms: 1.676455
+  type: 'test'
+  ...
+# Subtest: CAC仅追加营销分摊除模拟新增当量
+ok 22 - CAC仅追加营销分摊除模拟新增当量
+  ---
+  duration_ms: 1.464395
+  type: 'test'
+  ...
+# Subtest: 有限期限折现CLV及净CAC，保留负贡献
+ok 23 - 有限期限折现CLV及净CAC，保留负贡献
+  ---
+  duration_ms: 31.557506
+  type: 'test'
+  ...
+# Subtest: 营销前后观察不冒充增量ROI
+ok 24 - 营销前后观察不冒充增量ROI
+  ---
+  duration_ms: 1.137971
+  type: 'test'
+  ...
+# Subtest: 本组、主持人指定、跨组拒绝
+ok 25 - 本组、主持人指定、跨组拒绝
+  ---
+  duration_ms: 2.136979
+  type: 'test'
+  ...
+# Subtest: 非法期间、缺失季度或重复结算拒绝
+ok 26 - 非法期间、缺失季度或重复结算拒绝
+  ---
+  duration_ms: 0.61933
+  type: 'test'
+  ...
+# Subtest: 重复业务、非整数成交、负营销费用及参数错误拒绝
+ok 27 - 重复业务、非整数成交、负营销费用及参数错误拒绝
+  ---
+  duration_ms: 0.788215
+  type: 'test'
+  ...
+# Subtest: 历史指纹可重现、配置变化可追踪
+ok 28 - 历史指纹可重现、配置变化可追踪
+  ---
+  duration_ms: 7.48927
+  type: 'test'
+  ...
+# Subtest: 5年八组连续模拟队列，终局预测不超赛季
+ok 29 - 5年八组连续模拟队列，终局预测不超赛季
+  ---
+  duration_ms: 213.114325
+  type: 'test'
+  ...
+# Subtest: 8年八组连续模拟队列，终局预测不超赛季
+ok 30 - 8年八组连续模拟队列，终局预测不超赛季
+  ---
+  duration_ms: 172.062214
+  type: 'test'
+  ...
+# Subtest: 10年八组连续模拟队列，终局预测不超赛季
+ok 31 - 10年八组连续模拟队列，终局预测不超赛季
+  ---
+  duration_ms: 140.290646
+  type: 'test'
+  ...
+# Subtest: 5年完整轮换矩阵，每策略每座次每场景种子一次
+ok 32 - 5年完整轮换矩阵，每策略每座次每场景种子一次
+  ---
+  duration_ms: 32.833792
+  type: 'test'
+  ...
+# Subtest: 8年完整轮换矩阵，每策略每座次每场景种子一次
+ok 33 - 8年完整轮换矩阵，每策略每座次每场景种子一次
+  ---
+  duration_ms: 33.188281
+  type: 'test'
+  ...
+# Subtest: 10年完整轮换矩阵，每策略每座次每场景种子一次
+ok 34 - 10年完整轮换矩阵，每策略每座次每场景种子一次
+  ---
+  duration_ms: 8.454663
+  type: 'test'
+  ...
+# Subtest: 固定赢家暴露优势策略与无获胜路径
+ok 35 - 固定赢家暴露优势策略与无获胜路径
+  ---
+  duration_ms: 1.95465
+  type: 'test'
+  ...
+# Subtest: 同分共享冠军积分，不按组号决胜
+ok 36 - 同分共享冠军积分，不按组号决胜
+  ---
+  duration_ms: 1.096379
+  type: 'test'
+  ...
+# Subtest: 座位效应独立检测
+ok 37 - 座位效应独立检测
+  ---
+  duration_ms: 1.199406
+  type: 'test'
+  ...
+# Subtest: 部分区块不计入均衡统计
+ok 38 - 部分区块不计入均衡统计
+  ---
+  duration_ms: 1.902369
+  type: 'test'
+  ...
+# Subtest: 重复记录拒绝
+ok 39 - 重复记录拒绝
+  ---
+  duration_ms: 5.372308
+  type: 'test'
+  ...
+# Subtest: 未知记录拒绝
+ok 40 - 未知记录拒绝
+  ---
+  duration_ms: 0.801299
+  type: 'test'
+  ...
+# Subtest: 版本指纹不一致拒绝
+ok 41 - 版本指纹不一致拒绝
+  ---
+  duration_ms: 0.798779
+  type: 'test'
+  ...
+# Subtest: 赛季中断拒绝
+ok 42 - 赛季中断拒绝
+  ---
+  duration_ms: 4.686332
+  type: 'test'
+  ...
+# Subtest: 座次和策略篡改拒绝
+ok 43 - 座次和策略篡改拒绝
+  ---
+  duration_ms: 0.566006
+  type: 'test'
+  ...
+# Subtest: 快巴不得漏项
+ok 44 - 快巴不得漏项
+  ---
+  duration_ms: 0.462528
+  type: 'test'
+  ...
+# Subtest: 快巴不得重复归入新业务收入
+ok 45 - 快巴不得重复归入新业务收入
+  ---
+  duration_ms: 0.685275
+  type: 'test'
+  ...
+# Subtest: 收入勾稽失败拒绝
+ok 46 - 收入勾稽失败拒绝
+  ---
+  duration_ms: 0.411006
+  type: 'test'
+  ...
+# Subtest: 退出企业不获奖
+ok 47 - 退出企业不获奖
+  ---
+  duration_ms: 6.176328
+  type: 'test'
+  ...
+# Subtest: 全部退出不强发冠军
+ok 48 - 全部退出不强发冠军
+  ---
+  duration_ms: 7.567219
+  type: 'test'
+  ...
+# Subtest: 赛前计划防修改
+ok 49 - 赛前计划防修改
+  ---
+  duration_ms: 0.602679
+  type: 'test'
+  ...
+# Subtest: 非法事件或种子拒绝
+ok 50 - 非法事件或种子拒绝
+  ---
+  duration_ms: 0.28532
+  type: 'test'
+  ...
+# Subtest: 适配器失败保留，不补造结果
+ok 51 - 适配器失败保留，不补造结果
+  ---
+  duration_ms: 2.190905
+  type: 'test'
+  ...
+# Subtest: 缺少真实适配器不能执行
+ok 52 - 缺少真实适配器不能执行
+  ---
+  duration_ms: 0.869067
+  type: 'test'
+  ...
+# Subtest: 全部空结果不能通过
+ok 53 - 全部空结果不能通过
+  ---
+  duration_ms: 0.394831
+  type: 'test'
+  ...
+# Subtest: actual quarterly rounding evidence reconciles exactly and rejects disguised revenue
+ok 54 - actual quarterly rounding evidence reconciles exactly and rejects disguised revenue
+  ---
+  duration_ms: 0.819208
+  type: 'test'
+  ...
+# retention-season {"years":5,"quarters":20,"fastbusServed":4361249}
+# retention-season {"years":8,"quarters":32,"fastbusServed":7817909}
+# retention-season {"years":10,"quarters":40,"fastbusServed":10151769}
+# marketing-controlled [{"source":"controlled-engine-replay","openingHash":"6e3b99092e6eacbb6322fe1c69dd1283fe0ad83815d1fc6759ab844edb5fae98","teamId":"T1","baseline":{"period":"Y1Q1","revenueWan":487.37,"netProfitWan":-589.28,"operatingExpensesWan":105,"marketingWan":0,"fastbus":{"servedUnits":11216,"revenueWan":20.19,"contributionWan":-119.72}},"treatment":{"period":"Y1Q1","revenueWan":609.3,"netProfitWan":-477.35,"operatingExpensesWan":115,"marketingWan":10,"fastbus":{"servedUnits":14095,"revenueWan":25.37,"contributionWan":-114.54}},"netProfitDeltaWan":111.93,"netProfitDeltaPerExtraMarketing":11.193000000000001,"notice":"模拟当季净利润差已包含营销费用与税费；不是现实归因或长期投资回报，不写入赛局"},{"source":"controlled-engine-replay","openingHash":"6e3b99092e6eacbb6322fe1c69dd1283fe0ad83815d1fc6759ab844edb5fae98","teamId":"T1","baseline":{"period":"Y1Q1","revenueWan":487.37,"netProfitWan":-589.28,"operatingExpensesWan":105,"marketingWan":0,"fastbus":{"servedUnits":11216,"revenueWan":20.19,"contributionWan":-119.72}},"treatment":{"period":"Y1Q1","revenueWan":677.34,"netProfitWan":-419.31,"operatingExpensesWan":125,"marketingWan":20,"fastbus":{"servedUnits":15752,"revenueWan":28.35,"contributionWan":-111.56}},"netProfitDeltaWan":169.97,"netProfitDeltaPerExtraMarketing":8.4985,"notice":"模拟当季净利润差已包含营销费用与税费；不是现实归因或长期投资回报，不写入赛局"},{"source":"controlled-engine-replay","openingHash":"6e3b99092e6eacbb6322fe1c69dd1283fe0ad83815d1fc6759ab844edb5fae98","teamId":"T1","baseline":{"period":"Y1Q1","revenueWan":487.37,"netProfitWan":-589.28,"operatingExpensesWan":105,"marketingWan":0,"fastbus":{"servedUnits":11216,"revenueWan":20.19,"contributionWan":-119.72}},"treatment":{"period":"Y1Q1","revenueWan":774.3,"netProfitWan":-352.35,"operatingExpensesWan":155,"marketingWan":50,"fastbus":{"servedUnits":18104,"revenueWan":32.59,"contributionWan":-107.32}},"netProfitDeltaWan":236.93,"netProfitDeltaPerExtraMarketing":4.7386,"notice":"模拟当季净利润差已包含营销费用与税费；不是现实归因或长期投资回报，不写入赛局"}]
+# retention-controlled {"withFeedback":10823,"withoutFeedback":8270}
+# Subtest: retention proxy bounded by served volume, first period neutral, legacy unchanged
+ok 55 - retention proxy bounded by served volume, first period neutral, legacy unchanged
+  ---
+  duration_ms: 4.090015
+  type: 'test'
+  ...
+# Subtest: reject incomplete rates, invalid strength and missing customer mixes
+ok 56 - reject incomplete rates, invalid strength and missing customer mixes
+  ---
+  duration_ms: 6.741565
+  type: 'test'
+  ...
+# Subtest: actual settlement carries retention forward without adding demand or receipts; 5/8/10 years
+ok 57 - actual settlement carries retention forward without adding demand or receipts; 5/8/10 years
+  ---
+  duration_ms: 34797.856339
+  type: 'test'
+  ...
+# Subtest: controlled marketing replay isolates budget, preserves state and reconciles statements
+ok 58 - controlled marketing replay isolates budget, preserves state and reconciles statements
+  ---
+  duration_ms: 625.24001
+  type: 'test'
+  ...
+# Subtest: actual shared market reacts to prior retained-share only
+ok 59 - actual shared market reacts to prior retained-share only
+  ---
+  duration_ms: 303.714989
+  type: 'test'
+  ...
+# Subtest: eight strategies through actual governance and shared market for six core businesses
+ok 60 - eight strategies through actual governance and shared market for six core businesses
+  ---
+  duration_ms: 25200.66352
+  type: 'test'
+  ...
+# Subtest: own settled team review is evidence not a score; rival data private
+ok 61 - own settled team review is evidence not a score; rival data private
+  ---
+  duration_ms: 171.819726
+  type: 'test'
+  ...
+# Subtest: unchanged focal team responds to seven rivals competing under constrained demand
+ok 62 - unchanged focal team responds to seven rivals competing under constrained demand
+  ---
+  duration_ms: 391.387678
+  type: 'test'
+  ...
+# Subtest: AI advisor remains available for read-only review after final quarter
+ok 63 - AI advisor remains available for read-only review after final quarter
+  ---
+  duration_ms: 16.467286
+  type: 'test'
+  ...
+1..63
+# tests 63
+# suites 0
+# pass 63
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 38551.332547

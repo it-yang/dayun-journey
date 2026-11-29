@@ -1,0 +1,497 @@
+{
+  "pools": {
+    "short_trip_shared": [
+      {
+        "id": "GY-AS",
+        "origin": "贵阳",
+        "destination": "安顺",
+        "distanceKm": 90,
+        "region": "贵阳都市圈",
+        "customer": "城市及商务出行",
+        "share": 0.125,
+        "externalCompetition": {
+          "roadMinutes": 103,
+          "priceSensitivity": 1.8,
+          "timeSensitivity": 1.1,
+          "serviceSensitivity": 1.2,
+          "modes": {
+            "rail": {
+              "share": 0.1,
+              "priceIndex": 1.25,
+              "minutes": 81,
+              "service": 1.12,
+              "priceResponse": 0.15,
+              "quarterCapacity": 8000
+            },
+            "ridehail": {
+              "share": 0.055,
+              "priceIndex": 2.4,
+              "minutes": 88,
+              "service": 1.2,
+              "priceResponse": 0.25,
+              "quarterCapacity": 5000
+            },
+            "privateCar": {
+              "share": 0.09,
+              "priceIndex": 1.4,
+              "minutes": 91,
+              "service": 1.1,
+              "priceResponse": 0,
+              "quarterCapacity": 10000
+            },
+            "air": {
+              "share": 0,
+              "priceIndex": 3,
+              "minutes": 120,
+              "service": 1.2,
+              "priceResponse": 0,
+              "quarterCapacity": 0
+            }
+          }
+        }
+      },
+      {
+        "id": "GY-QN",
+        "origin": "贵阳",
+        "destination": "都匀",
+        "distanceKm": 110,
+        "region": "贵阳都市圈",
+        "customer": "城市及商务出行",
+        "share": 0.2,
+        "externalCompetition": {
+          "roadMinutes": 122,
+          "priceSensitivity": 1.8,
+          "timeSensitivity": 1.1,
+          "serviceSensitivity": 1.2,
+          "modes": {
+            "rail": {
+              "share": 0.1,
+              "priceIndex": 1.25,
+              "minutes": 89,
+              "service": 1.12,
+              "priceResponse": 0.15,
+              "quarterCapacity": 8000
+            },
+            "ridehail": {
+              "share": 0.055,
+              "priceIndex": 2.4,
+              "minutes": 104,
+              "service": 1.2,
+              "priceResponse": 0.25,
+              "quarterCapacity": 5000
+            },
+            "privateCar": {
+              "share": 0.09,
+              "priceIndex": 1.4,
+              "minutes": 107,
+              "service": 1.1,
+              "priceResponse": 0,
+              "quarterCapacity": 10000
+            },
+            "air": {
+              "share": 0,
+              "priceIndex": 3,
+              "minutes": 120,
+              "service": 1.2,
+              "priceResponse": 0,
+              "quarterCapacity": 0
+            }
+          }
+        }
+      },
+      {
+        "id": "ZY-TR",
+        "origin": "遵义",
+        "destination": "铜仁",
+        "distanceKm": 240,
+        "region": "其他市州及县域",
+        "customer": "区域及城乡出行",
+        "share": 0.25,
+        "externalCompetition": {
+          "roadMinutes": 242,
+          "priceSensitivity": 1.8,
+          "timeSensitivity": 1.1,
+          "serviceSensitivity": 1.2,
+          "modes": {
+            "rail": {
+              "share": 0.1,
+              "priceIndex": 1.25,
+              "minutes": 141,
+              "service": 1.12,
+              "priceResponse": 0.15,
+              "quarterCapacity": 12000
+            },
+            "ridehail": {
+              "share": 0.055,
+              "priceIndex": 2.4,
+              "minutes": 206,
+              "service": 1.2,
+              "priceResponse": 0.25,
+              "quarterCapacity": 5000
+            },
+            "privateCar": {
+              "share": 0.09,
+              "priceIndex": 1.4,
+              "minutes": 213,
+              "service": 1.1,
+              "priceResponse": 0,
+              "quarterCapacity": 10000
+            },
+            "air": {
+              "share": 0,
+              "priceIndex": 3,
+              "minutes": 120,
+              "service": 1.2,
+              "priceResponse": 0,
+              "quarterCapacity": 0
+            }
+          }
+        }
+      },
+      {
+        "id": "AS-LPS",
+        "origin": "安顺",
+        "destination": "六盘水",
+        "distanceKm": 150,
+        "region": "其他市州及县域",
+        "customer": "区域及城乡出行",
+        "share": 0.25,
+        "externalCompetition": {
+          "roadMinutes": 158,
+          "priceSensitivity": 1.8,
+          "timeSensitivity": 1.1,
+          "serviceSensitivity": 1.2,
+          "modes": {
+            "rail": {
+              "share": 0.1,
+              "priceIndex": 1.25,
+              "minutes": 105,
+              "service": 1.12,
+              "priceResponse": 0.15,
+              "quarterCapacity": 12000
+            },
+            "ridehail": {
+              "share": 0.055,
+              "priceIndex": 2.4,
+              "minutes": 134,
+              "service": 1.2,
+              "priceResponse": 0.25,
+              "quarterCapacity": 5000
+            },
+            "privateCar": {
+              "share": 0.09,
+              "priceIndex": 1.4,
+              "minutes": 139,
+              "service": 1.1,
+              "priceResponse": 0,
+              "quarterCapacity": 10000
+            },
+            "air": {
+              "share": 0,
+              "priceIndex": 3,
+              "minutes": 120,
+              "service": 1.2,
+              "priceResponse": 0,
+              "quarterCapacity": 0
+            }
+          }
+        }
+      },
+      {
+        "id": "GY-ZY",
+        "origin": "贵阳",
+        "destination": "遵义",
+        "distanceKm": 150,
+        "region": "贵阳都市圈",
+        "customer": "城市及商务出行",
+        "share": 0.2,
+        "externalCompetition": {
+          "roadMinutes": 158,
+          "priceSensitivity": 1.8,
+          "timeSensitivity": 1.1,
+          "serviceSensitivity": 1.2,
+          "modes": {
+            "rail": {
+              "share": 0.1,
+              "priceIndex": 1.25,
+              "minutes": 105,
+              "service": 1.12,
+              "priceResponse": 0.15,
+              "quarterCapacity": 12000
+            },
+            "ridehail": {
+              "share": 0.055,
+              "priceIndex": 2.4,
+              "minutes": 134,
+              "service": 1.2,
+              "priceResponse": 0.25,
+              "quarterCapacity": 5000
+            },
+            "privateCar": {
+              "share": 0.09,
+              "priceIndex": 1.4,
+              "minutes": 139,
+              "service": 1.1,
+              "priceResponse": 0,
+              "quarterCapacity": 10000
+            },
+            "air": {
+              "share": 0,
+              "priceIndex": 3,
+              "minutes": 120,
+              "service": 1.2,
+              "priceResponse": 0,
+              "quarterCapacity": 0
+            }
+          }
+        }
+      },
+      {
+        "id": "GY-BJ",
+        "origin": "贵阳",
+        "destination": "毕节",
+        "distanceKm": 180,
+        "region": "贵阳都市圈",
+        "customer": "城市及商务出行",
+        "share": 0.2,
+        "externalCompetition": {
+          "roadMinutes": 186,
+          "priceSensitivity": 1.8,
+          "timeSensitivity": 1.1,
+          "serviceSensitivity": 1.2,
+          "modes": {
+            "rail": {
+              "share": 0.1,
+              "priceIndex": 1.25,
+              "minutes": 117,
+              "service": 1.12,
+              "priceResponse": 0.15,
+              "quarterCapacity": 12000
+            },
+            "ridehail": {
+              "share": 0.055,
+              "priceIndex": 2.4,
+              "minutes": 158,
+              "service": 1.2,
+              "priceResponse": 0.25,
+              "quarterCapacity": 5000
+            },
+            "privateCar": {
+              "share": 0.09,
+              "priceIndex": 1.4,
+              "minutes": 164,
+              "service": 1.1,
+              "priceResponse": 0,
+              "quarterCapacity": 10000
+            },
+            "air": {
+              "share": 0,
+              "priceIndex": 3,
+              "minutes": 120,
+              "service": 1.2,
+              "priceResponse": 0,
+              "quarterCapacity": 0
+            }
+          }
+        }
+      },
+      {
+        "id": "GY-QXN",
+        "origin": "贵阳",
+        "destination": "兴义",
+        "distanceKm": 300,
+        "region": "贵阳都市圈",
+        "customer": "城市及商务出行",
+        "share": 0.15,
+        "externalCompetition": {
+          "roadMinutes": 297,
+          "priceSensitivity": 1.8,
+          "timeSensitivity": 1.1,
+          "serviceSensitivity": 1.2,
+          "modes": {
+            "rail": {
+              "share": 0.1,
+              "priceIndex": 1.25,
+              "minutes": 165,
+              "service": 1.12,
+              "priceResponse": 0.15,
+              "quarterCapacity": 12000
+            },
+            "ridehail": {
+              "share": 0.055,
+              "priceIndex": 2.4,
+              "minutes": 252,
+              "service": 1.2,
+              "priceResponse": 0.25,
+              "quarterCapacity": 5000
+            },
+            "privateCar": {
+              "share": 0.09,
+              "priceIndex": 1.4,
+              "minutes": 261,
+              "service": 1.1,
+              "priceResponse": 0,
+              "quarterCapacity": 10000
+            },
+            "air": {
+              "share": 0,
+              "priceIndex": 3,
+              "minutes": 120,
+              "service": 1.2,
+              "priceResponse": 0,
+              "quarterCapacity": 0
+            }
+          }
+        }
+      },
+      {
+        "id": "QN-QDN",
+        "origin": "都匀",
+        "destination": "凯里",
+        "distanceKm": 120,
+        "region": "其他市州及县域",
+        "customer": "区域及城乡出行",
+        "share": 0.25,
+        "externalCompetition": {
+          "roadMinutes": 131,
+          "priceSensitivity": 1.8,
+          "timeSensitivity": 1.1,
+          "serviceSensitivity": 1.2,
+          "modes": {
+            "rail": {
+              "share": 0.1,
+              "priceIndex": 1.25,
+              "minutes": 93,
+              "service": 1.12,
+              "priceResponse": 0.15,
+              "quarterCapacity": 8000
+            },
+            "ridehail": {
+              "share": 0.055,
+              "priceIndex": 2.4,
+              "minutes": 111,
+              "service": 1.2,
+              "priceResponse": 0.25,
+              "quarterCapacity": 5000
+            },
+            "privateCar": {
+              "share": 0.09,
+              "priceIndex": 1.4,
+              "minutes": 115,
+              "service": 1.1,
+              "priceResponse": 0,
+              "quarterCapacity": 10000
+            },
+            "air": {
+              "share": 0,
+              "priceIndex": 3,
+              "minutes": 120,
+              "service": 1.2,
+              "priceResponse": 0,
+              "quarterCapacity": 0
+            }
+          }
+        }
+      },
+      {
+        "id": "QDN-TR",
+        "origin": "凯里",
+        "destination": "铜仁",
+        "distanceKm": 180,
+        "region": "其他市州及县域",
+        "customer": "区域及城乡出行",
+        "share": 0.25,
+        "externalCompetition": {
+          "roadMinutes": 186,
+          "priceSensitivity": 1.8,
+          "timeSensitivity": 1.1,
+          "serviceSensitivity": 1.2,
+          "modes": {
+            "rail": {
+              "share": 0.1,
+              "priceIndex": 1.25,
+              "minutes": 117,
+              "service": 1.12,
+              "priceResponse": 0.15,
+              "quarterCapacity": 12000
+            },
+            "ridehail": {
+              "share": 0.055,
+              "priceIndex": 2.4,
+              "minutes": 158,
+              "service": 1.2,
+              "priceResponse": 0.25,
+              "quarterCapacity": 5000
+            },
+            "privateCar": {
+              "share": 0.09,
+              "priceIndex": 1.4,
+              "minutes": 164,
+              "service": 1.1,
+              "priceResponse": 0,
+              "quarterCapacity": 10000
+            },
+            "air": {
+              "share": 0,
+              "priceIndex": 3,
+              "minutes": 120,
+              "service": 1.2,
+              "priceResponse": 0,
+              "quarterCapacity": 0
+            }
+          }
+        }
+      },
+      {
+        "id": "TEACH-LOCAL-35",
+        "origin": "教学社区A",
+        "destination": "教学枢纽B",
+        "distanceKm": 35,
+        "region": "贵阳都市圈",
+        "customer": "城市及商务出行",
+        "share": 0.125,
+        "externalCompetition": {
+          "roadMinutes": 57,
+          "priceSensitivity": 1.8,
+          "timeSensitivity": 1.1,
+          "serviceSensitivity": 1.2,
+          "modes": {
+            "rail": {
+              "share": 0,
+              "priceIndex": 1.25,
+              "minutes": 81,
+              "service": 1.12,
+              "priceResponse": 0.15,
+              "quarterCapacity": 0
+            },
+            "ridehail": {
+              "share": 0.055,
+              "priceIndex": 2.4,
+              "minutes": 53,
+              "service": 1.2,
+              "priceResponse": 0.25,
+              "quarterCapacity": 5000
+            },
+            "privateCar": {
+              "share": 0.09,
+              "priceIndex": 1.4,
+              "minutes": 55,
+              "service": 1.1,
+              "priceResponse": 0,
+              "quarterCapacity": 10000
+            },
+            "air": {
+              "share": 0,
+              "priceIndex": 3,
+              "minutes": 120,
+              "service": 1.2,
+              "priceResponse": 0,
+              "quarterCapacity": 0
+            }
+          }
+        }
+      }
+    ]
+  },
+  "vehicleRouting": "dedicated-quarter"
+}

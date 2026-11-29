@@ -1,0 +1,48 @@
+TAP version 13
+# line-season {"quarters":32,"fastbusServed":8051452,"lines":[{"id":"GY-AS","origin":"贵阳","destination":"安顺","distanceKm":90,"region":"贵阳都市圈","customer":"城市及商务出行","share":0.6,"available":452038,"external":58739,"gross":510777,"served":452038,"unmet":0,"fastbus":136334},{"id":"GY-QN","origin":"贵阳","destination":"都匀","distanceKm":110,"region":"贵阳都市圈","customer":"城市及商务出行","share":0.4,"available":301359,"external":39160,"gross":340519,"served":301359,"unmet":0,"fastbus":90888},{"id":"ZY-TR","origin":"遵义","destination":"铜仁","distanceKm":240,"region":"其他市州及县域","customer":"区域及城乡出行","share":0.45,"available":288357,"external":25074,"gross":313431,"served":288357,"unmet":0,"fastbus":86965},{"id":"AS-LPS","origin":"安顺","destination":"六盘水","distanceKm":150,"region":"其他市州及县域","customer":"区域及城乡出行","share":0.55,"available":352436,"external":30647,"gross":383083,"served":352436,"unmet":0,"fastbus":106297}]}
+# approved-line-choice [{"id":"GY-AS","served":13690},{"id":"GY-QN","served":0},{"id":"ZY-TR","served":0},{"id":"AS-LPS","served":0}]
+# Subtest: line capacity is partitioned once, not duplicated across lines
+ok 1 - line capacity is partitioned once, not duplicated across lines
+  ---
+  duration_ms: 1.365944
+  type: 'test'
+  ...
+# Subtest: invalid line policy rejected at initialization
+ok 2 - invalid line policy rejected at initialization
+  ---
+  duration_ms: 0.939563
+  type: 'test'
+  ...
+# Subtest: 32 quarters line demand, capacity, fastbus and financial conservation
+ok 3 - 32 quarters line demand, capacity, fastbus and financial conservation
+  ---
+  duration_ms: 387.14854
+  type: 'test'
+  ...
+# Subtest: explicit line weights close routes and concentrate finite capacity
+ok 4 - explicit line weights close routes and concentrate finite capacity
+  ---
+  duration_ms: 5.672921
+  type: 'test'
+  ...
+# Subtest: real quarter fastbus route closure and invalid route rejection
+ok 5 - real quarter fastbus route closure and invalid route rejection
+  ---
+  duration_ms: 341.030382
+  type: 'test'
+  ...
+# Subtest: governance route choices are role-limited and approved settlement controls capacity
+ok 6 - governance route choices are role-limited and approved settlement controls capacity
+  ---
+  duration_ms: 82.296107
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 888.029073

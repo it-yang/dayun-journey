@@ -1,0 +1,164 @@
+{
+  "pools": {
+    "provincial_network": [
+      {
+        "region": "贵阳都市圈",
+        "customer": "城市及商务出行",
+        "share": 0.55,
+        "external": {
+          "rail": 0.0975,
+          "ridehail": 0.075
+        }
+      },
+      {
+        "region": "其他市州及县域",
+        "customer": "区域及城乡出行",
+        "share": 0.45,
+        "external": {
+          "privateCar": 0.0825,
+          "ridehail": 0.0375
+        }
+      }
+    ],
+    "short_trip_shared": [
+      {
+        "region": "贵阳都市圈",
+        "customer": "城市及商务出行",
+        "share": 0.55,
+        "external": {
+          "rail": 0.065,
+          "ridehail": 0.05
+        }
+      },
+      {
+        "region": "其他市州及县域",
+        "customer": "区域及城乡出行",
+        "share": 0.45,
+        "external": {
+          "privateCar": 0.055,
+          "ridehail": 0.025
+        }
+      }
+    ],
+    "airport_custom_shared": [
+      {
+        "region": "贵阳都市圈",
+        "customer": "城市及商务出行",
+        "share": 0.55,
+        "external": {
+          "rail": 0.078,
+          "ridehail": 0.06
+        }
+      },
+      {
+        "region": "其他市州及县域",
+        "customer": "区域及城乡出行",
+        "share": 0.45,
+        "external": {
+          "privateCar": 0.066,
+          "ridehail": 0.03
+        }
+      }
+    ],
+    "tourism_route": [
+      {
+        "region": "贵阳都市圈",
+        "customer": "城市及商务出行",
+        "share": 0.55,
+        "external": {
+          "rail": 0.117,
+          "ridehail": 0.09
+        }
+      },
+      {
+        "region": "其他市州及县域",
+        "customer": "区域及城乡出行",
+        "share": 0.45,
+        "external": {
+          "privateCar": 0.099,
+          "ridehail": 0.045
+        }
+      }
+    ],
+    "enterprise_commute": [
+      {
+        "region": "贵阳都市圈",
+        "customer": "城市及商务出行",
+        "share": 0.55,
+        "external": {
+          "rail": 0.065,
+          "ridehail": 0.05
+        }
+      },
+      {
+        "region": "其他市州及县域",
+        "customer": "区域及城乡出行",
+        "share": 0.45,
+        "external": {
+          "privateCar": 0.055,
+          "ridehail": 0.025
+        }
+      }
+    ],
+    "digital_platform": [
+      {
+        "region": "贵阳都市圈",
+        "customer": "城市及商务出行",
+        "share": 0.55,
+        "external": {
+          "rail": 0.1625,
+          "ridehail": 0.125
+        }
+      },
+      {
+        "region": "其他市州及县域",
+        "customer": "区域及城乡出行",
+        "share": 0.45,
+        "external": {
+          "privateCar": 0.1375,
+          "ridehail": 0.0625
+        }
+      }
+    ],
+    "charter_service": [
+      {
+        "region": "贵阳都市圈",
+        "customer": "城市及商务出行",
+        "share": 0.55,
+        "external": {
+          "rail": 0.13,
+          "ridehail": 0.1
+        }
+      },
+      {
+        "region": "其他市州及县域",
+        "customer": "区域及城乡出行",
+        "share": 0.45,
+        "external": {
+          "privateCar": 0.11,
+          "ridehail": 0.05
+        }
+      }
+    ],
+    "study_product": [
+      {
+        "region": "贵阳都市圈",
+        "customer": "城市及商务出行",
+        "share": 0.55,
+        "external": {
+          "rail": 0.0975,
+          "ridehail": 0.075
+        }
+      },
+      {
+        "region": "其他市州及县域",
+        "customer": "区域及城乡出行",
+        "share": 0.45,
+        "external": {
+          "privateCar": 0.0825,
+          "ridehail": 0.0375
+        }
+      }
+    ]
+  }
+}

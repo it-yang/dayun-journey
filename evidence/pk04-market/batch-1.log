@@ -1,0 +1,1453 @@
+TAP version 13
+# Subtest: 八类角色均可读取授权证据，主办角色隔离，全部只读
+ok 1 - 八类角色均可读取授权证据，主办角色隔离，全部只读
+  ---
+  duration_ms: 66.161512
+  type: 'test'
+  ...
+# Subtest: 拒绝未登记角色和无效策略
+ok 2 - 拒绝未登记角色和无效策略
+  ---
+  duration_ms: 9.391014
+  type: 'test'
+  ...
+# Subtest: 跨企业草稿、个人自评、互评和讨论内容不进入顾问上下文
+ok 3 - 跨企业草稿、个人自评、互评和讨论内容不进入顾问上下文
+  ---
+  duration_ms: 9.079075
+  type: 'test'
+  ...
+# Subtest: 快巴锁定、零投放和新解锁状态正确表达
+ok 4 - 快巴锁定、零投放和新解锁状态正确表达
+  ---
+  duration_ms: 120.094301
+  type: 'test'
+  ...
+# Subtest: 柴油汽油电价事件分别作用于各车型能源成本
+ok 5 - 柴油汽油电价事件分别作用于各车型能源成本
+  ---
+  duration_ms: 12.760823
+  type: 'test'
+  ...
+# Subtest: 现金优先策略不买车，输出不突破业务准入和票价边界
+ok 6 - 现金优先策略不买车，输出不突破业务准入和票价边界
+  ---
+  duration_ms: 12.651248
+  type: 'test'
+  ...
+# Subtest: 八组规则对手独立实验连续32季度、配置混合车队验证快巴三种动力和财务
+ok 7 - 八组规则对手独立实验连续32季度、配置混合车队验证快巴三种动力和财务
+  ---
+  duration_ms: 472.858096
+  type: 'test'
+  ...
+# Subtest: 极端需求冲击如实保留失败季度，不自动救助
+ok 8 - 极端需求冲击如实保留失败季度，不自动救助
+  ---
+  duration_ms: 68.983942
+  type: 'test'
+  ...
+# Subtest: 外部模型缺省不发送，明确同意后才调用，额度限制
+ok 9 - 外部模型缺省不发送，明确同意后才调用，额度限制
+  ---
+  duration_ms: 8.195206
+  type: 'test'
+  ...
+# Subtest: 外部模型失败降级、禁止教练和虚拟企业外发
+ok 10 - 外部模型失败降级、禁止教练和虚拟企业外发
+  ---
+  duration_ms: 6.374497
+  type: 'test'
+  ...
+# Subtest: HTTPS模型协议与最小发送字段、拒绝重定向
+ok 11 - HTTPS模型协议与最小发送字段、拒绝重定向
+  ---
+  duration_ms: 22.537146
+  type: 'test'
+  ...
+# Subtest: 真实HTTP顾问接口身份隔离、不修改治理存档、无法注入操作字段
+ok 12 - 真实HTTP顾问接口身份隔离、不修改治理存档、无法注入操作字段
+  ---
+  duration_ms: 51.671905
+  type: 'test'
+  ...
+# Subtest: public market sanitizer keeps only public catalog fields
+ok 13 - public market sanitizer keeps only public catalog fields
+  ---
+  duration_ms: 1.121727
+  type: 'test'
+  ...
+# Subtest: public market sanitizer rejects competitor hidden information
+ok 14 - public market sanitizer rejects competitor hidden information
+  ---
+  duration_ms: 0.702426
+  type: 'test'
+  ...
+# Subtest: own history sanitizer accepts only the invoking team and only required fields
+ok 15 - own history sanitizer accepts only the invoking team and only required fields
+  ---
+  duration_ms: 0.447804
+  type: 'test'
+  ...
+# Subtest: AI proposal uses a one-team state and returns proposal-only output without committing
+ok 16 - AI proposal uses a one-team state and returns proposal-only output without committing
+  ---
+  duration_ms: 7.449574
+  type: 'test'
+  ...
+# Subtest: AI proposal uses only the supplied own previous-year row
+ok 17 - AI proposal uses only the supplied own previous-year row
+  ---
+  duration_ms: 21.777724
+  type: 'test'
+  ...
+# Subtest: AI proposal rejects a previous-year row belonging to another team
+ok 18 - AI proposal rejects a previous-year row belonging to another team
+  ---
+  duration_ms: 0.513632
+  type: 'test'
+  ...
+# Subtest: proposal preflight requires matching team, period, fresh revision and trade permission
+ok 19 - proposal preflight requires matching team, period, fresh revision and trade permission
+  ---
+  duration_ms: 1.571904
+  type: 'test'
+  ...
+# Subtest: proposal cannot be treated as a completed transaction
+ok 20 - proposal cannot be treated as a completed transaction
+  ---
+  duration_ms: 1.910603
+  type: 'test'
+  ...
+# battery 32Q evidence {"quarters":32,"replacements":42,"capex":840,"proceeds":107.1,"fastbus":8086082,"businesses":["provincial_route","intercity_express","county_route","fastbus","airport_shuttle","custom_mobility_brokerage","enterprise_commute","tourism_route","digital_mobility_platform","tourism_charter","study_tourism"]}
+# Subtest: battery asset component replaces at health threshold, disposal and salvage post once
+ok 21 - battery asset component replaces at health threshold, disposal and salvage post once
+  ---
+  duration_ms: 128.241625
+  type: 'test'
+  ...
+# Subtest: battery policy rejects service double charging and component transfers rebase
+ok 22 - battery policy rejects service double charging and component transfers rebase
+  ---
+  duration_ms: 0.987024
+  type: 'test'
+  ...
+# Subtest: 32 quarters with owned battery components and title-transfer leasing, all core businesses reconcile
+ok 23 - 32 quarters with owned battery components and title-transfer leasing, all core businesses reconcile
+  ---
+  duration_ms: 3192.095432
+  type: 'test'
+  ...
+# Subtest: fully depreciated battery salvage gain is investing cash and audited
+ok 24 - fully depreciated battery salvage gain is investing cash and audited
+  ---
+  duration_ms: 34.682298
+  type: 'test'
+  ...
+# Subtest: calibration candidate covers all business pools and core businesses with explicit pending evidence
+ok 25 - calibration candidate covers all business pools and core businesses with explicit pending evidence
+  ---
+  duration_ms: 38.565062
+  type: 'test'
+  ...
+# Subtest: explicit teaching overrides affect main engine and preserve original defaults
+ok 26 - explicit teaching overrides affect main engine and preserve original defaults
+  ---
+  duration_ms: 93.211269
+  type: 'test'
+  ...
+# Subtest: forbid duplicate, unknown, structurally unsafe or unsourced overrides
+ok 27 - forbid duplicate, unknown, structurally unsafe or unsourced overrides
+  ---
+  duration_ms: 12.212768
+  type: 'test'
+  ...
+# Subtest: declared enterprise provenance is not automatic verification
+ok 28 - declared enterprise provenance is not automatic verification
+  ---
+  duration_ms: 3.260133
+  type: 'test'
+  ...
+# Subtest: legacy and overridden cost parameters cannot silently alter the quarter model
+ok 29 - legacy and overridden cost parameters cannot silently alter the quarter model
+  ---
+  duration_ms: 8.965785
+  type: 'test'
+  ...
+# Subtest: deployment preflight is read-only and rejects unsafe launch conditions
+ok 30 - deployment preflight is read-only and rejects unsafe launch conditions
+  ---
+  duration_ms: 352.09522
+  type: 'test'
+  ...
+# Subtest: 01 creates a valid capital state and passes audit
+ok 31 - 01 creates a valid capital state and passes audit
+  ---
+  duration_ms: 3.631542
+  type: 'test'
+  ...
+# Subtest: 02 rejects cap table not totaling 100%
+ok 32 - 02 rejects cap table not totaling 100%
+  ---
+  duration_ms: 0.653082
+  type: 'test'
+  ...
+# Subtest: 03 rejects duplicate shareholders
+ok 33 - 03 rejects duplicate shareholders
+  ---
+  duration_ms: 0.13324
+  type: 'test'
+  ...
+# Subtest: 04 proposes a shareholder resolution
+ok 34 - 04 proposes a shareholder resolution
+  ---
+  duration_ms: 0.445881
+  type: 'test'
+  ...
+# Subtest: 05 rejects non-shareholder voting
+ok 35 - 05 rejects non-shareholder voting
+  ---
+  duration_ms: 0.513712
+  type: 'test'
+  ...
+# Subtest: 06 rejects duplicate votes
+ok 36 - 06 rejects duplicate votes
+  ---
+  duration_ms: 0.291629
+  type: 'test'
+  ...
+# Subtest: 07 rejects invalid vote options
+ok 37 - 07 rejects invalid vote options
+  ---
+  duration_ms: 0.353872
+  type: 'test'
+  ...
+# Subtest: 08 closes a passed resolution by weighted share votes
+ok 38 - 08 closes a passed resolution by weighted share votes
+  ---
+  duration_ms: 0.509476
+  type: 'test'
+  ...
+# Subtest: 09 rejects resolution without quorum
+ok 39 - 09 rejects resolution without quorum
+  ---
+  duration_ms: 0.433562
+  type: 'test'
+  ...
+# Subtest: 10 rejects unsupported resolution type
+ok 40 - 10 rejects unsupported resolution type
+  ---
+  duration_ms: 0.486812
+  type: 'test'
+  ...
+# Subtest: 11 capital increase dilutes existing shareholders and records capital
+ok 41 - 11 capital increase dilutes existing shareholders and records capital
+  ---
+  duration_ms: 8.486734
+  type: 'test'
+  ...
+# Subtest: 12 capital increase rejects missing resolution
+ok 42 - 12 capital increase rejects missing resolution
+  ---
+  duration_ms: 0.256856
+  type: 'test'
+  ...
+# Subtest: 13 capital increase rejects insufficient investor cash
+ok 43 - 13 capital increase rejects insufficient investor cash
+  ---
+  duration_ms: 1.095498
+  type: 'test'
+  ...
+# Subtest: 14 capital increase rejects self investment
+ok 44 - 14 capital increase rejects self investment
+  ---
+  duration_ms: 0.530518
+  type: 'test'
+  ...
+# Subtest: 15 duplicate capital operation is rejected atomically
+ok 45 - 15 duplicate capital operation is rejected atomically
+  ---
+  duration_ms: 0.647734
+  type: 'test'
+  ...
+# Subtest: 16 share transfer updates cap table and cash
+ok 46 - 16 share transfer updates cap table and cash
+  ---
+  duration_ms: 0.796959
+  type: 'test'
+  ...
+# Subtest: 17 share transfer rejects seller share shortage
+ok 47 - 17 share transfer rejects seller share shortage
+  ---
+  duration_ms: 0.347132
+  type: 'test'
+  ...
+# Subtest: 18 share transfer rejects buyer cash shortage
+ok 48 - 18 share transfer rejects buyer cash shortage
+  ---
+  duration_ms: 0.356846
+  type: 'test'
+  ...
+# Subtest: 19 share transfer rejects carrying value above seller investment
+ok 49 - 19 share transfer rejects carrying value above seller investment
+  ---
+  duration_ms: 0.515956
+  type: 'test'
+  ...
+# Subtest: 20 acquisition of controlling shareholding flags control and leaves target debt intact
+ok 50 - 20 acquisition of controlling shareholding flags control and leaves target debt intact
+  ---
+  duration_ms: 0.579422
+  type: 'test'
+  ...
+# Subtest: 21 share acquisition without control does not mark control acquired
+ok 51 - 21 share acquisition without control does not mark control acquired
+  ---
+  duration_ms: 0.354673
+  type: 'test'
+  ...
+# Subtest: 22 asset acquisition transfers ownership and assumes liabilities
+ok 52 - 22 asset acquisition transfers ownership and assumes liabilities
+  ---
+  duration_ms: 0.722857
+  type: 'test'
+  ...
+# Subtest: 23 asset acquisition rejects encumbered asset
+ok 53 - 23 asset acquisition rejects encumbered asset
+  ---
+  duration_ms: 0.474824
+  type: 'test'
+  ...
+# Subtest: 24 asset acquisition requires both parties and host approval
+ok 54 - 24 asset acquisition requires both parties and host approval
+  ---
+  duration_ms: 0.434324
+  type: 'test'
+  ...
+# Subtest: 25 asset acquisition cannot assume more debt than seller carries
+ok 55 - 25 asset acquisition cannot assume more debt than seller carries
+  ---
+  duration_ms: 0.328203
+  type: 'test'
+  ...
+# Subtest: 26 weighted company valuation returns transparent components
+ok 56 - 26 weighted company valuation returns transparent components
+  ---
+  duration_ms: 0.286061
+  type: 'test'
+  ...
+# Subtest: 27 valuation rejects weights not totaling 100%
+ok 57 - 27 valuation rejects weights not totaling 100%
+  ---
+  duration_ms: 0.118799
+  type: 'test'
+  ...
+# Subtest: 28 valuation handles negative EBITDA and profit without negative multiples
+ok 58 - 28 valuation handles negative EBITDA and profit without negative multiples
+  ---
+  duration_ms: 0.102695
+  type: 'test'
+  ...
+# Subtest: 29 debt register requires balanced debtor liability and creditor receivable
+ok 59 - 29 debt register requires balanced debtor liability and creditor receivable
+  ---
+  duration_ms: 0.227922
+  type: 'test'
+  ...
+# Subtest: 30 debt restructuring supports repayment, haircut and debt-to-equity conversion
+ok 60 - 30 debt restructuring supports repayment, haircut and debt-to-equity conversion
+  ---
+  duration_ms: 0.77788
+  type: 'test'
+  ...
+# Subtest: 31 debt restructuring rejects absent creditor consent
+ok 61 - 31 debt restructuring rejects absent creditor consent
+  ---
+  duration_ms: 0.260862
+  type: 'test'
+  ...
+# Subtest: 32 debt restructuring rejects amount exceeding principal
+ok 62 - 32 debt restructuring rejects amount exceeding principal
+  ---
+  duration_ms: 0.383857
+  type: 'test'
+  ...
+# Subtest: 33 debt restructuring rejects missing cap table for conversion
+ok 63 - 33 debt restructuring rejects missing cap table for conversion
+  ---
+  duration_ms: 0.308364
+  type: 'test'
+  ...
+# Subtest: 34 debt schedule calculates equal principal amortization
+ok 64 - 34 debt schedule calculates equal principal amortization
+  ---
+  duration_ms: 0.291508
+  type: 'test'
+  ...
+# Subtest: 35 debt schedule calculates annuity payments
+ok 65 - 35 debt schedule calculates annuity payments
+  ---
+  duration_ms: 0.214452
+  type: 'test'
+  ...
+# Subtest: 36 debt schedule rejects invalid repayment method
+ok 66 - 36 debt schedule rejects invalid repayment method
+  ---
+  duration_ms: 0.108142
+  type: 'test'
+  ...
+# Subtest: 37 liquidation applies priority waterfall and pro-rata within class
+ok 67 - 37 liquidation applies priority waterfall and pro-rata within class
+  ---
+  duration_ms: 1.120174
+  type: 'test'
+  ...
+# Subtest: 38 liquidation rejects unconfirmed contract claims
+ok 68 - 38 liquidation rejects unconfirmed contract claims
+  ---
+  duration_ms: 0.284548
+  type: 'test'
+  ...
+# Subtest: 39 liquidation rejects claims that do not reconcile to liabilities
+ok 69 - 39 liquidation rejects claims that do not reconcile to liabilities
+  ---
+  duration_ms: 0.801376
+  type: 'test'
+  ...
+# Subtest: 40 liquidation rejects an invalid priority order
+ok 70 - 40 liquidation rejects an invalid priority order
+  ---
+  duration_ms: 0.265129
+  type: 'test'
+  ...
+# Subtest: 41 liquidation distributes residual to shareholders only after all claims
+ok 71 - 41 liquidation distributes residual to shareholders only after all claims
+  ---
+  duration_ms: 0.361373
+  type: 'test'
+  ...
+# Subtest: 42 liquidation rejects asset book value mismatch
+ok 72 - 42 liquidation rejects asset book value mismatch
+  ---
+  duration_ms: 0.263786
+  type: 'test'
+  ...
+# Subtest: 43 liquidation updates internal creditor cash and receivable ledger
+ok 73 - 43 liquidation updates internal creditor cash and receivable ledger
+  ---
+  duration_ms: 0.45927
+  type: 'test'
+  ...
+# Subtest: 44 liquidation rejects duplicate claims
+ok 74 - 44 liquidation rejects duplicate claims
+  ---
+  duration_ms: 0.293772
+  type: 'test'
+  ...
+# Subtest: 45 liquidation is idempotent by operation id
+ok 75 - 45 liquidation is idempotent by operation id
+  ---
+  duration_ms: 0.871251
+  type: 'test'
+  ...
+# Subtest: 46 audit detects no broken cap table, debt or journals after operations
+ok 76 - 46 audit detects no broken cap table, debt or journals after operations
+  ---
+  duration_ms: 0.38527
+  type: 'test'
+  ...
+# Subtest: 47 journal entries generated by capital transactions are balanced
+ok 77 - 47 journal entries generated by capital transactions are balanced
+  ---
+  duration_ms: 0.347483
+  type: 'test'
+  ...
+# Subtest: 48 group view identifies controlled subsidiary and eliminates investment
+ok 78 - 48 group view identifies controlled subsidiary and eliminates investment
+  ---
+  duration_ms: 0.36614
+  type: 'test'
+  ...
+# Subtest: 49 group view calculates goodwill from share acquisition
+ok 79 - 49 group view calculates goodwill from share acquisition
+  ---
+  duration_ms: 0.439461
+  type: 'test'
+  ...
+# Subtest: 50 group view clearly labels incomplete consolidation scope
+ok 80 - 50 group view clearly labels incomplete consolidation scope
+  ---
+  duration_ms: 0.356156
+  type: 'test'
+  ...
+# Subtest: 51 debt schedule closes the balance exactly on final period
+ok 81 - 51 debt schedule closes the balance exactly on final period
+  ---
+  duration_ms: 0.179319
+  type: 'test'
+  ...
+# Subtest: 52 failed capital operation does not mutate original state
+ok 82 - 52 failed capital operation does not mutate original state
+  ---
+  duration_ms: 0.897791
+  type: 'test'
+  ...
+# Subtest: 53 rejects investment transfer if target-specific carrying value is insufficient
+ok 83 - 53 rejects investment transfer if target-specific carrying value is insufficient
+  ---
+  duration_ms: 0.464018
+  type: 'test'
+  ...
+# Subtest: 54 asset purchase below carrying value books a disposal loss and stays balanced
+ok 84 - 54 asset purchase below carrying value books a disposal loss and stays balanced
+  ---
+  duration_ms: 0.443567
+  type: 'test'
+  ...
+# Subtest: 55 liquidation distributes residual cash to internal shareholder company
+ok 85 - 55 liquidation distributes residual cash to internal shareholder company
+  ---
+  duration_ms: 0.435555
+  type: 'test'
+  ...
+# Subtest: 56 debt schedule only accepts quarterly frequency
+ok 86 - 56 debt schedule only accepts quarterly frequency
+  ---
+  duration_ms: 0.113952
+  type: 'test'
+  ...
+# Subtest: 57 share acquisition requires seller, buyer and host approvals
+ok 87 - 57 share acquisition requires seller, buyer and host approvals
+  ---
+  duration_ms: 0.390717
+  type: 'test'
+  ...
+# Subtest: 58 liquidation blocks unresolved investments and receivables before disposal
+ok 88 - 58 liquidation blocks unresolved investments and receivables before disposal
+  ---
+  duration_ms: 0.322205
+  type: 'test'
+  ...
+# Subtest: R3 liquidation writes off internal shareholder investment even with zero residual distribution
+ok 89 - R3 liquidation writes off internal shareholder investment even with zero residual distribution
+  ---
+  duration_ms: 0.369726
+  type: 'test'
+  ...
+# Subtest: canonical book posts opening once and closes profit each quarter with fastbus and all powertrains
+ok 90 - canonical book posts opening once and closes profit each quarter with fastbus and all powertrains
+  ---
+  duration_ms: 205.335413
+  type: 'test'
+  ...
+# Subtest: opening continuity rejects balanced but unauthorized changes without mutating inputs
+ok 91 - opening continuity rejects balanced but unauthorized changes without mutating inputs
+  ---
+  duration_ms: 70.048242
+  type: 'test'
+  ...
+# Subtest: legacy save gets explicit opening-only scope, never certifies missing historical coverage
+ok 92 - legacy save gets explicit opening-only scope, never certifies missing historical coverage
+  ---
+  duration_ms: 51.74244
+  type: 'test'
+  ...
+# Subtest: prior source journal tampering rejects next settlement atomically
+ok 93 - prior source journal tampering rejects next settlement atomically
+  ---
+  duration_ms: 50.696237
+  type: 'test'
+  ...
+# Subtest: AUD36: ROIC/ROA/ROE use average balances and transparent definitions
+ok 94 - AUD36: ROIC/ROA/ROE use average balances and transparent definitions
+  ---
+  duration_ms: 1.037841
+  type: 'test'
+  ...
+# Subtest: AUD36: segment capital returns are separated and do not fabricate missing denominators
+ok 95 - AUD36: segment capital returns are separated and do not fabricate missing denominators
+  ---
+  duration_ms: 0.310326
+  type: 'test'
+  ...
+# Subtest: AUD10: equity movement statement reconciles contributions, profit, dividends and adjustments
+ok 96 - AUD10: equity movement statement reconciles contributions, profit, dividends and adjustments
+  ---
+  duration_ms: 0.966013
+  type: 'test'
+  ...
+# Subtest: AUD10: equity movement statement rejects unexplained equity differences
+ok 97 - AUD10: equity movement statement rejects unexplained equity differences
+  ---
+  duration_ms: 1.802581
+  type: 'test'
+  ...
+# Subtest: AUD11: financial KPI pack combines working capital, equity and capital efficiency
+ok 98 - AUD11: financial KPI pack combines working capital, equity and capital efficiency
+  ---
+  duration_ms: 0.517007
+  type: 'test'
+  ...
+# Subtest: AUD36: negative or zero denominators return null instead of misleading ratios
+ok 99 - AUD36: negative or zero denominators return null instead of misleading ratios
+  ---
+  duration_ms: 0.195444
+  type: 'test'
+  ...
+# Subtest: AUD36/AUD11: quarter engine persists management KPIs and working-capital indicators in each settlement row
+ok 100 - AUD36/AUD11: quarter engine persists management KPIs and working-capital indicators in each settlement row
+  ---
+  duration_ms: 47.32027
+  type: 'test'
+  ...
+# Subtest: 01 full teaching scenario passes all-business configuration audit
+ok 101 - 01 full teaching scenario passes all-business configuration audit
+  ---
+  duration_ms: 2.123614
+  type: 'test'
+  ...
+# Subtest: 02 all 11 business types are enabled
+ok 102 - 02 all 11 business types are enabled
+  ---
+  duration_ms: 0.153431
+  type: 'test'
+  ...
+# Subtest: 03 all 8 market pools are configured
+ok 103 - 03 all 8 market pools are configured
+  ---
+  duration_ms: 0.117857
+  type: 'test'
+  ...
+# Subtest: 04 all numeric parameters carry source tags
+ok 104 - 04 all numeric parameters carry source tags
+  ---
+  duration_ms: 0.623878
+  type: 'test'
+  ...
+# Subtest: 05 H1 portfolio calculates all 11 businesses
+ok 105 - 05 H1 portfolio calculates all 11 businesses
+  ---
+  duration_ms: 0.108333
+  type: 'test'
+  ...
+# Subtest: 06 H2 portfolio calculates all 11 businesses
+ok 106 - 06 H2 portfolio calculates all 11 businesses
+  ---
+  duration_ms: 0.070335
+  type: 'test'
+  ...
+# Subtest: 07 H1 calculates all 8 market pools once
+ok 107 - 07 H1 calculates all 8 market pools once
+  ---
+  duration_ms: 0.151478
+  type: 'test'
+  ...
+# Subtest: 08 H2 calculates all 8 market pools once
+ok 108 - 08 H2 calculates all 8 market pools once
+  ---
+  duration_ms: 0.068633
+  type: 'test'
+  ...
+# Subtest: 09 short-trip pool includes intercity, county and fastbus together
+ok 109 - 09 short-trip pool includes intercity, county and fastbus together
+  ---
+  duration_ms: 4.518486
+  type: 'test'
+  ...
+# Subtest: 10 airport custom pool includes airport shuttle and brokerage together
+ok 110 - 10 airport custom pool includes airport shuttle and brokerage together
+  ---
+  duration_ms: 0.371479
+  type: 'test'
+  ...
+# Subtest: 11 all business market mappings match source catalog
+ok 111 - 11 all business market mappings match source catalog
+  ---
+  duration_ms: 0.24646
+  type: 'test'
+  ...
+# Subtest: 12 H1 market demand allocation never exceeds pool demand
+ok 112 - 12 H1 market demand allocation never exceeds pool demand
+  ---
+  duration_ms: 0.13967
+  type: 'test'
+  ...
+# Subtest: 13 H2 market demand allocation never exceeds pool demand
+ok 113 - 13 H2 market demand allocation never exceeds pool demand
+  ---
+  duration_ms: 0.061482
+  type: 'test'
+  ...
+# Subtest: 14 each H1 pool allocation sums to its allocated demand
+ok 114 - 14 each H1 pool allocation sums to its allocated demand
+  ---
+  duration_ms: 0.081673
+  type: 'test'
+  ...
+# Subtest: 15 each H2 pool allocation sums to its allocated demand
+ok 115 - 15 each H2 pool allocation sums to its allocated demand
+  ---
+  duration_ms: 0.072829
+  type: 'test'
+  ...
+# Subtest: 16 H1 GMV, revenue and supplier settlement reconcile
+ok 116 - 16 H1 GMV, revenue and supplier settlement reconcile
+  ---
+  duration_ms: 0.047111
+  type: 'test'
+  ...
+# Subtest: 17 H2 GMV, revenue and supplier settlement reconcile
+ok 117 - 17 H2 GMV, revenue and supplier settlement reconcile
+  ---
+  duration_ms: 0.094152
+  type: 'test'
+  ...
+# Subtest: 18 H1 recognized revenue equals GMV less supplier settlement
+ok 118 - 18 H1 recognized revenue equals GMV less supplier settlement
+  ---
+  duration_ms: 0.045599
+  type: 'test'
+  ...
+# Subtest: 19 H2 recognized revenue equals GMV less supplier settlement
+ok 119 - 19 H2 recognized revenue equals GMV less supplier settlement
+  ---
+  duration_ms: 0.143566
+  type: 'test'
+  ...
+# Subtest: 20 fastbus remains an independent business in full portfolio
+ok 120 - 20 fastbus remains an independent business in full portfolio
+  ---
+  duration_ms: 0.069414
+  type: 'test'
+  ...
+# Subtest: 21 fastbus shares short-trip demand with intercity and county
+ok 121 - 21 fastbus shares short-trip demand with intercity and county
+  ---
+  duration_ms: 0.056094
+  type: 'test'
+  ...
+# Subtest: 22 H1 and H2 fastbus operating results are separately computed
+ok 122 - 22 H1 and H2 fastbus operating results are separately computed
+  ---
+  duration_ms: 0.087953
+  type: 'test'
+  ...
+# Subtest: 23 H2 tourism route demand reflects stronger season multiplier
+ok 123 - 23 H2 tourism route demand reflects stronger season multiplier
+  ---
+  duration_ms: 0.069575
+  type: 'test'
+  ...
+# Subtest: 24 all businesses respect their half-year capacity ceiling
+ok 124 - 24 all businesses respect their half-year capacity ceiling
+  ---
+  duration_ms: 0.084918
+  type: 'test'
+  ...
+# Subtest: 25 full portfolio has a positive market pool demand total
+ok 125 - 25 full portfolio has a positive market pool demand total
+  ---
+  duration_ms: 0.054382
+  type: 'test'
+  ...
+# Subtest: 26 full mode rejects the fastbus before stage 2
+ok 126 - 26 full mode rejects the fastbus before stage 2
+  ---
+  duration_ms: 0.53153
+  type: 'test'
+  ...
+# Subtest: 27 full mode rejects insufficient organization capability for fastbus
+ok 127 - 27 full mode rejects insufficient organization capability for fastbus
+  ---
+  duration_ms: 0.430828
+  type: 'test'
+  ...
+# Subtest: 28 full mode rejects shared market share above 100%
+ok 128 - 28 full mode rejects shared market share above 100%
+  ---
+  duration_ms: 1.064731
+  type: 'test'
+  ...
+# Subtest: 29 every business follows catalog revenue recognition policy
+ok 129 - 29 every business follows catalog revenue recognition policy
+  ---
+  duration_ms: 0.12592
+  type: 'test'
+  ...
+# Subtest: 30 custom mobility brokerage recognizes commission net
+ok 130 - 30 custom mobility brokerage recognizes commission net
+  ---
+  duration_ms: 0.130095
+  type: 'test'
+  ...
+# Subtest: 31 digital platform recognizes commission net
+ok 131 - 31 digital platform recognizes commission net
+  ---
+  duration_ms: 0.082864
+  type: 'test'
+  ...
+# Subtest: 32 enterprise commute recognizes gross contract service revenue
+ok 132 - 32 enterprise commute recognizes gross contract service revenue
+  ---
+  duration_ms: 0.067702
+  type: 'test'
+  ...
+# Subtest: 33 study-tour records delivery costs separately from gross revenue
+ok 133 - 33 study-tour records delivery costs separately from gross revenue
+  ---
+  duration_ms: 0.109835
+  type: 'test'
+  ...
+# Subtest: 34 self-operated charter recognizes gross booking revenue
+ok 134 - 34 self-operated charter recognizes gross booking revenue
+  ---
+  duration_ms: 0.074181
+  type: 'test'
+  ...
+# Subtest: 35 charter can switch to outsourced commission accounting
+ok 135 - 35 charter can switch to outsourced commission accounting
+  ---
+  duration_ms: 1.428238
+  type: 'test'
+  ...
+# Subtest: 36 capability investment is separate from direct operating costs
+ok 136 - 36 capability investment is separate from direct operating costs
+  ---
+  duration_ms: 0.085198
+  type: 'test'
+  ...
+# Subtest: 37 full portfolio totals equal sum of business results
+ok 137 - 37 full portfolio totals equal sum of business results
+  ---
+  duration_ms: 0.072659
+  type: 'test'
+  ...
+# Subtest: 38 all eight pool demand values are non-zero in the teaching scenario
+ok 138 - 38 all eight pool demand values are non-zero in the teaching scenario
+  ---
+  duration_ms: 0.062994
+  type: 'test'
+  ...
+# Subtest: 39 full scenario remains explicitly tagged as teaching assumptions
+ok 139 - 39 full scenario remains explicitly tagged as teaching assumptions
+  ---
+  duration_ms: 0.044106
+  type: 'test'
+  ...
+# Subtest: 40 full scenario has no missing parameter source annotations
+ok 140 - 40 full scenario has no missing parameter source annotations
+  ---
+  duration_ms: 0.154002
+  type: 'test'
+  ...
+# Subtest: 41 H2 total recognized revenue exceeds H1 in seasonal teaching sample
+ok 141 - 41 H2 total recognized revenue exceeds H1 in seasonal teaching sample
+  ---
+  duration_ms: 0.048002
+  type: 'test'
+  ...
+# Subtest: 42 H1/H2 full portfolio GMV is greater than or equal to recognized revenue
+ok 142 - 42 H1/H2 full portfolio GMV is greater than or equal to recognized revenue
+  ---
+  duration_ms: 0.0465
+  type: 'test'
+  ...
+# Subtest: 43 market pool count remains 8 even when 11 businesses are active
+ok 143 - 43 market pool count remains 8 even when 11 businesses are active
+  ---
+  duration_ms: 0.060151
+  type: 'test'
+  ...
+# Subtest: 44 no pool is emitted twice in full portfolio result
+ok 144 - 44 no pool is emitted twice in full portfolio result
+  ---
+  duration_ms: 0.075343
+  type: 'test'
+  ...
+# Subtest: 45 H1/H2 total vehicle kilometers are explicit
+ok 145 - 45 H1/H2 total vehicle kilometers are explicit
+  ---
+  duration_ms: 0.052539
+  type: 'test'
+  ...
+# Subtest: 46 all business rows expose operating profit and EBITDA
+ok 146 - 46 all business rows expose operating profit and EBITDA
+  ---
+  duration_ms: 0.064237
+  type: 'test'
+  ...
+# Subtest: 47 fastbus price and trip constraints remain unchanged in full config
+ok 147 - 47 fastbus price and trip constraints remain unchanged in full config
+  ---
+  duration_ms: 0.076615
+  type: 'test'
+  ...
+# Subtest: 48 all pool shares are below or equal to 100%
+ok 148 - 48 all pool shares are below or equal to 100%
+  ---
+  duration_ms: 0.319601
+  type: 'test'
+  ...
+# Subtest: 49 stress test on full portfolio preserves all enabled business outputs
+ok 149 - 49 stress test on full portfolio preserves all enabled business outputs
+  ---
+  duration_ms: 4.296072
+  type: 'test'
+  ...
+# Subtest: 50 full business scenario audit reports no errors
+ok 150 - 50 full business scenario audit reports no errors
+  ---
+  duration_ms: 0.429807
+  type: 'test'
+  ...
+# Subtest: WAL upgrades legacy snapshot, syncs operations, replays without duplicate audit, and protects old mode
+ok 151 - WAL upgrades legacy snapshot, syncs operations, replays without duplicate audit, and protects old mode
+  ---
+  duration_ms: 272.138861
+  type: 'test'
+  ...
+# Subtest: WAL refuses corruption, reordered records and incomplete tail
+ok 152 - WAL refuses corruption, reordered records and incomplete tail
+  ---
+  duration_ms: 118.747217
+  type: 'test'
+  ...
+# Subtest: WAL quarter checkpoint keeps historical journal and recovers exact settled state
+ok 153 - WAL quarter checkpoint keeps historical journal and recovers exact settled state
+  ---
+  duration_ms: 439.184911
+  type: 'test'
+  ...
+# Subtest: WAL durable head detects deleted journal, missing head and complete-record truncation; legacy restore refuses WAL
+ok 154 - WAL durable head detects deleted journal, missing head and complete-record truncation; legacy restore refuses WAL
+  ---
+  duration_ms: 172.408198
+  type: 'test'
+  ...
+# Subtest: read-only governance actions preserve immutable transaction history
+ok 155 - read-only governance actions preserve immutable transaction history
+  ---
+  duration_ms: 17.87074
+  type: 'test'
+  ...
+# Subtest: offline recovery to separate directory includes latest committed WAL; source untouched
+ok 156 - offline recovery to separate directory includes latest committed WAL; source untouched
+  ---
+  duration_ms: 233.749261
+  type: 'test'
+  ...
+# Subtest: HTTP acknowledged vote survives restart before quarter checkpoint
+ok 157 - HTTP acknowledged vote survives restart before quarter checkpoint
+  ---
+  duration_ms: 152.040273
+  type: 'test'
+  ...
+# Subtest: missing source snapshot with WAL fails closed rather than creating new season
+ok 158 - missing source snapshot with WAL fails closed rather than creating new season
+  ---
+  duration_ms: 36.390164
+  type: 'test'
+  ...
+# Subtest: confirmed HTTP operation replays after abrupt worker SIGKILL (no power-loss simulation)
+ok 159 - confirmed HTTP operation replays after abrupt worker SIGKILL (no power-loss simulation)
+  ---
+  duration_ms: 194.929424
+  type: 'test'
+  ...
+# Subtest: fastbus joint allocation conserves integer money units for fractional, tiny, zero and zero-share inputs
+ok 160 - fastbus joint allocation conserves integer money units for fractional, tiny, zero and zero-share inputs
+  ---
+  duration_ms: 7.11404
+  type: 'test'
+  ...
+# Subtest: main-source gate fails closed when 17J source manifest is unavailable
+ok 161 - main-source gate fails closed when 17J source manifest is unavailable
+  ---
+  duration_ms: 0.993495
+  type: 'test'
+  ...
+# Subtest: main-source gate matches all actual 17J runtime paths and SHA-256 values
+ok 162 - main-source gate matches all actual 17J runtime paths and SHA-256 values
+  ---
+  duration_ms: 0.530538
+  type: 'test'
+  ...
+# payoff {"kind":"purchase","amount":47.66,"scheduledPrincipal":4.34,"cff":-52}
+# payoff {"kind":"lease","amount":47.66,"scheduledPrincipal":4.34,"cff":-52}
+# goodwill {"opening":928.03,"loss":428.03,"closing":500}
+# partial-payoff {"kind":"purchase","remaining":37.66,"next":{"quarter":2,"openingWan":37.66,"principalWan":3.43,"interestWan":0.56,"paymentWan":3.99,"closingWan":34.23},"term":12}
+# partial-payoff {"kind":"lease","remaining":37.66,"next":{"quarter":2,"openingWan":37.66,"principalWan":3.43,"interestWan":0.56,"paymentWan":3.99,"closingWan":34.23},"term":12}
+# Subtest: PK03 full approved early payoff purchase after scheduled installment with cumulative book reconciliation
+ok 163 - PK03 full approved early payoff purchase after scheduled installment with cumulative book reconciliation
+  ---
+  duration_ms: 207.572134
+  type: 'test'
+  ...
+# Subtest: PK03 full approved early payoff lease after scheduled installment with cumulative book reconciliation
+ok 164 - PK03 full approved early payoff lease after scheduled installment with cumulative book reconciliation
+  ---
+  duration_ms: 125.699964
+  type: 'test'
+  ...
+# Subtest: PK03 average segment capital reconciles opening source and refuses missing historical allocation
+ok 165 - PK03 average segment capital reconciles opening source and refuses missing historical allocation
+  ---
+  duration_ms: 64.238541
+  type: 'test'
+  ...
+# Subtest: PK03 earlier transactions invalidate opening segment allocation even if aggregate balances are unchanged
+ok 166 - PK03 earlier transactions invalidate opening segment allocation even if aggregate balances are unchanged
+  ---
+  duration_ms: 19.343214
+  type: 'test'
+  ...
+# Subtest: PK03 early payoff approval and amount errors reject whole quarter, no silent debt forgiveness
+ok 167 - PK03 early payoff approval and amount errors reject whole quarter, no silent debt forgiveness
+  ---
+  duration_ms: 171.89346
+  type: 'test'
+  ...
+# Subtest: PK03 external shareholder acquisition of control, positive goodwill, noncash impairment and no reversal
+ok 168 - PK03 external shareholder acquisition of control, positive goodwill, noncash impairment and no reversal
+  ---
+  duration_ms: 123.570622
+  type: 'test'
+  ...
+# Subtest: PK03 goodwill ceiling validation rejects duplicates and invalid negative values
+ok 169 - PK03 goodwill ceiling validation rejects duplicates and invalid negative values
+  ---
+  duration_ms: 0.444138
+  type: 'test'
+  ...
+# Subtest: partial approved vehicle payoff keeps maturity and recomputes remaining schedule purchase
+ok 170 - partial approved vehicle payoff keeps maturity and recomputes remaining schedule purchase
+  ---
+  duration_ms: 528.021088
+  type: 'test'
+  ...
+# Subtest: partial approved vehicle payoff keeps maturity and recomputes remaining schedule lease
+ok 171 - partial approved vehicle payoff keeps maturity and recomputes remaining schedule lease
+  ---
+  duration_ms: 569.127352
+  type: 'test'
+  ...
+# Subtest: real quarter reconstructs opening, closes mapped profit and reconciles all balance fields
+ok 172 - real quarter reconstructs opening, closes mapped profit and reconciles all balance fields
+  ---
+  duration_ms: 80.208965
+  type: 'test'
+  ...
+# Subtest: unmapped transaction account is explicitly flagged even when net zero
+ok 173 - unmapped transaction account is explicitly flagged even when net zero
+  ---
+  duration_ms: 31.563728
+  type: 'test'
+  ...
+# Subtest: tampered final cash cannot pass reconciliation
+ok 174 - tampered final cash cannot pass reconciliation
+  ---
+  duration_ms: 29.698093
+  type: 'test'
+  ...
+# Subtest: cash flow category tampering is detected even when net cash remains unchanged
+ok 175 - cash flow category tampering is detected even when net cash remains unchanged
+  ---
+  duration_ms: 28.925941
+  type: 'test'
+  ...
+# Subtest: 17C-01 customer service contract is posted to quarter statements, ledger and settlement history
+ok 176 - 17C-01 customer service contract is posted to quarter statements, ledger and settlement history
+  ---
+  duration_ms: 76.328038
+  type: 'test'
+  ...
+# Subtest: 17C-02 vehicle lease updates both parties and prevents duplicate lease of same vehicle
+ok 177 - 17C-02 vehicle lease updates both parties and prevents duplicate lease of same vehicle
+  ---
+  duration_ms: 52.818522
+  type: 'test'
+  ...
+# Subtest: 17C-03 vehicle sale uses depreciated quarter-end book value and transfers exact powertrain asset
+ok 178 - 17C-03 vehicle sale uses depreciated quarter-end book value and transfers exact powertrain asset
+  ---
+  duration_ms: 30.189151
+  type: 'test'
+  ...
+# Subtest: 17C-04 route-right transfer updates registered owner and both balance sheets
+ok 179 - 17C-04 route-right transfer updates registered owner and both balance sheets
+  ---
+  duration_ms: 43.552077
+  type: 'test'
+  ...
+# Subtest: 17C-05 joint operation must reference exact current market settlement and reallocates intercompany balances without duplicating AR
+ok 180 - 17C-05 joint operation must reference exact current market settlement and reallocates intercompany balances without duplicating AR
+  ---
+  duration_ms: 47.616609
+  type: 'test'
+  ...
+# Subtest: 17C-06 joint operation rejects forged or inflated source amount atomically
+ok 181 - 17C-06 joint operation rejects forged or inflated source amount atomically
+  ---
+  duration_ms: 35.346646
+  type: 'test'
+  ...
+# Subtest: 17C-07 equity transfer synchronizes contract and capital cap tables
+ok 182 - 17C-07 equity transfer synchronizes contract and capital cap tables
+  ---
+  duration_ms: 31.039269
+  type: 'test'
+  ...
+# Subtest: 17C-08 capital increase updates statements, journals and both cap-table projections
+ok 183 - 17C-08 capital increase updates statements, journals and both cap-table projections
+  ---
+  duration_ms: 38.279918
+  type: 'test'
+  ...
+# Subtest: 17C-09 transferShares and acquireShares use target-specific carrying value, not seller total investment
+ok 184 - 17C-09 transferShares and acquireShares use target-specific carrying value, not seller total investment
+  ---
+  duration_ms: 75.51169
+  type: 'test'
+  ...
+# Subtest: 17C-10 vehicle asset acquisition moves powertrain asset and reconciles both teams
+ok 185 - 17C-10 vehicle asset acquisition moves powertrain asset and reconciles both teams
+  ---
+  duration_ms: 55.630301
+  type: 'test'
+  ...
+# Subtest: 17C-11 debt restructure reduces debt, preserves balance sheet and posts capital journals
+ok 186 - 17C-11 debt restructure reduces debt, preserves balance sheet and posts capital journals
+  ---
+  duration_ms: 42.751032
+  type: 'test'
+  ...
+# Subtest: 17C-12 liquidation derives quarter-end asset book value and completes exit after claims review
+ok 187 - 17C-12 liquidation derives quarter-end asset book value and completes exit after claims review
+  ---
+  duration_ms: 41.104917
+  type: 'test'
+  ...
+# Subtest: 17C-13 year-end repay action posts capital journals and updates crisis ledger from the same transaction
+ok 188 - 17C-13 year-end repay action posts capital journals and updates crisis ledger from the same transaction
+  ---
+  duration_ms: 159.772102
+  type: 'test'
+  ...
+# Subtest: 17C-14 rescue, debt-to-equity and haircut actions are posted atomically with crisis records
+ok 189 - 17C-14 rescue, debt-to-equity and haircut actions are posted atomically with crisis records
+  ---
+  duration_ms: 360.510587
+  type: 'test'
+  ...
+# Subtest: 17C-15 internal creditor and shareholder are updated in the same liquidation transaction
+ok 190 - 17C-15 internal creditor and shareholder are updated in the same liquidation transaction
+  ---
+  duration_ms: 38.509373
+  type: 'test'
+  ...
+# Subtest: 17C-16 cap-table change invalidates a previously approved capital resolution in the same quarter
+ok 191 - 17C-16 cap-table change invalidates a previously approved capital resolution in the same quarter
+  ---
+  duration_ms: 25.024033
+  type: 'test'
+  ...
+# Subtest: 17C-17 contract and capital operations share one atomic quarter and a failure rolls back both
+ok 192 - 17C-17 contract and capital operations share one atomic quarter and a failure rolls back both
+  ---
+  duration_ms: 57.866474
+  type: 'test'
+  ...
+# Subtest: 17C-18 global operation identifiers cannot collide across capital and crisis staging
+ok 193 - 17C-18 global operation identifiers cannot collide across capital and crisis staging
+  ---
+  duration_ms: 6.043669
+  type: 'test'
+  ...
+# Subtest: 17C-19 official host settlement entry executes contract and capital transactions with eight approved teams
+ok 194 - 17C-19 official host settlement entry executes contract and capital transactions with eight approved teams
+  ---
+  duration_ms: 57.221274
+  type: 'test'
+  ...
+# Subtest: 17C-20 route-right registration is host-controlled, unique and backed by unallocated other assets
+ok 195 - 17C-20 route-right registration is host-controlled, unique and backed by unallocated other assets
+  ---
+  duration_ms: 42.522769
+  type: 'test'
+  ...
+# Subtest: 17C-21 official host route-right registration and transfer are committed in the same quarterly settlement
+ok 196 - 17C-21 official host route-right registration and transfer are committed in the same quarterly settlement
+  ---
+  duration_ms: 79.35531
+  type: 'test'
+  ...
+# Subtest: 17C-22 official year-end crisis action passes through host settlement and remains auditable
+ok 197 - 17C-22 official year-end crisis action passes through host settlement and remains auditable
+  ---
+  duration_ms: 215.52619
+  type: 'test'
+  ...
+# Subtest: 17C-24 route-right asset acquisition synchronizes capital asset ownership and route register
+ok 198 - 17C-24 route-right asset acquisition synchronizes capital asset ownership and route register
+  ---
+  duration_ms: 40.995241
+  type: 'test'
+  ...
+# Subtest: 17C-25 vehicle asset acquisition rejects buyer fleet ID collision atomically
+ok 199 - 17C-25 vehicle asset acquisition rejects buyer fleet ID collision atomically
+  ---
+  duration_ms: 16.244579
+  type: 'test'
+  ...
+# Subtest: 17C-26 liquidation releases registered route rights and removes stale owner records
+ok 200 - 17C-26 liquidation releases registered route rights and removes stale owner records
+  ---
+  duration_ms: 57.053782
+  type: 'test'
+  ...
+# Subtest: 17C-27 external customer acceptance is host-verified and customer service contract settles through official entry
+ok 201 - 17C-27 external customer acceptance is host-verified and customer service contract settles through official entry
+  ---
+  duration_ms: 81.723286
+  type: 'test'
+  ...
+# Subtest: 17C-28 route-right registration is frozen after any team has proposed in the current quarter
+ok 202 - 17C-28 route-right registration is frozen after any team has proposed in the current quarter
+  ---
+  duration_ms: 11.178051
+  type: 'test'
+  ...
+# Subtest: 17E audit contains all 47 original requirement IDs with conservative status counts
+ok 203 - 17E audit contains all 47 original requirement IDs with conservative status counts
+  ---
+  duration_ms: 2.122892
+  type: 'test'
+  ...
+# Subtest: 17E backlog has 36 traceable tasks with dependencies and acceptance criteria
+ok 204 - 17E backlog has 36 traceable tasks with dependencies and acceptance criteria
+  ---
+  duration_ms: 0.429005
+  type: 'test'
+  ...
+# Subtest: 17E transaction coverage distinguishes engine coverage from browser end-to-end coverage
+ok 205 - 17E transaction coverage distinguishes engine coverage from browser end-to-end coverage
+  ---
+  duration_ms: 0.129775
+  type: 'test'
+  ...
+# Subtest: 17E fastbus matrix keeps the five integration/calibration gates visible
+ok 206 - 17E fastbus matrix keeps the five integration/calibration gates visible
+  ---
+  duration_ms: 0.211118
+  type: 'test'
+  ...
+# Subtest: RC4.3 eight enterprises 5 years: shocks, six businesses, cumulative book
+ok 207 - RC4.3 eight enterprises 5 years: shocks, six businesses, cumulative book
+  ---
+  duration_ms: 1137.032219
+  type: 'test'
+  ...
+# Subtest: RC4.3 eight enterprises 8 years: shocks, six businesses, cumulative book
+ok 208 - RC4.3 eight enterprises 8 years: shocks, six businesses, cumulative book
+  ---
+  duration_ms: 2166.405377
+  type: 'test'
+  ...
+# Subtest: RC4.3 eight enterprises 10 years: shocks, six businesses, cumulative book
+ok 209 - RC4.3 eight enterprises 10 years: shocks, six businesses, cumulative book
+  ---
+  duration_ms: 3328.504528
+  type: 'test'
+  ...
+# Subtest: RC4.3 liquidation followed by next quarter and annual fastbus summary
+ok 210 - RC4.3 liquidation followed by next quarter and annual fastbus summary
+  ---
+  duration_ms: 125.828084
+  type: 'test'
+  ...
+# Subtest: RC4.3 legacy crisis state inherits season and rejects mismatch
+ok 211 - RC4.3 legacy crisis state inherits season and rejects mismatch
+  ---
+  duration_ms: 11.586657
+  type: 'test'
+  ...
+# Subtest: eight strategies through actual governance and shared market for six core businesses
+ok 212 - eight strategies through actual governance and shared market for six core businesses
+  ---
+  duration_ms: 6642.538424
+  type: 'test'
+  ...
+# Subtest: own settled team review is evidence not a score; rival data private
+ok 213 - own settled team review is evidence not a score; rival data private
+  ---
+  duration_ms: 47.788116
+  type: 'test'
+  ...
+# Subtest: unchanged focal team responds to seven rivals competing under constrained demand
+ok 214 - unchanged focal team responds to seven rivals competing under constrained demand
+  ---
+  duration_ms: 109.56284
+  type: 'test'
+  ...
+# Subtest: AI advisor remains available for read-only review after final quarter
+ok 215 - AI advisor remains available for read-only review after final quarter
+  ---
+  duration_ms: 6.20369
+  type: 'test'
+  ...
+# Subtest: 17H browser-HTTP bridge: vehicle lease completes create/offer/accept/approve/activate/stage and is visible in host workspace
+ok 216 - 17H browser-HTTP bridge: vehicle lease completes create/offer/accept/approve/activate/stage and is visible in host workspace
+  ---
+  duration_ms: 80.57812
+  type: 'test'
+  ...
+# Subtest: 17H browser-HTTP bridge: vehicle sale is staged only after both parties and host approvals
+ok 217 - 17H browser-HTTP bridge: vehicle sale is staged only after both parties and host approvals
+  ---
+  duration_ms: 40.328028
+  type: 'test'
+  ...
+# Subtest: 17H browser-HTTP bridge: route-right transfer requires registered route ownership before contract staging
+ok 218 - 17H browser-HTTP bridge: route-right transfer requires registered route ownership before contract staging
+  ---
+  duration_ms: 57.597343
+  type: 'test'
+  ...
+# Subtest: 17H browser-HTTP bridge: joint-operation agreement is accepted and staged without accepting client-posted revenue as settlement
+ok 219 - 17H browser-HTTP bridge: joint-operation agreement is accepted and staged without accepting client-posted revenue as settlement
+  ---
+  duration_ms: 41.309444
+  type: 'test'
+  ...
+# Subtest: 17H transaction bridge rejects member attempts to approve or stage a host-only transaction
+ok 220 - 17H transaction bridge rejects member attempts to approve or stage a host-only transaction
+  ---
+  duration_ms: 20.204645
+  type: 'test'
+  ...
+# Subtest: 17H browser-HTTP bridge: approved vehicle lease flows through eight-team proposal, unified quarter settlement, statements and double-entry journals
+ok 221 - 17H browser-HTTP bridge: approved vehicle lease flows through eight-team proposal, unified quarter settlement, statements and double-entry journals
+  ---
+  duration_ms: 177.814851
+  type: 'test'
+  ...
+# Subtest: 17H browser-HTTP bridge: vehicle sale settles and transfers vehicle ownership with balanced statements
+ok 222 - 17H browser-HTTP bridge: vehicle sale settles and transfers vehicle ownership with balanced statements
+  ---
+  duration_ms: 136.524551
+  type: 'test'
+  ...
+# Subtest: 17H HTTP atomic rollback: invalid vehicle transfer fails settlement without advancing quarter or posting partial journals
+ok 223 - 17H HTTP atomic rollback: invalid vehicle transfer fails settlement without advancing quarter or posting partial journals
+  ---
+  duration_ms: 127.353594
+  type: 'test'
+  ...
+# Subtest: 17D workspace exposes host-only capital ledgers and team-scoped capital data
+ok 224 - 17D workspace exposes host-only capital ledgers and team-scoped capital data
+  ---
+  duration_ms: 19.32666
+  type: 'test'
+  ...
+# Subtest: 17D CEO can create and submit a shareholder resolution, host closes it, member sees own result
+ok 225 - 17D CEO can create and submit a shareholder resolution, host closes it, member sees own result
+  ---
+  duration_ms: 22.198654
+  type: 'test'
+  ...
+# Subtest: 17D capital and crisis staging remain host-only and respect year-end restriction
+ok 226 - 17D capital and crisis staging remain host-only and respect year-end restriction
+  ---
+  duration_ms: 10.610727
+  type: 'test'
+  ...
+# Subtest: 17D transaction workbench has contract, route-right, capital, crisis and resolution controls
+ok 227 - 17D transaction workbench has contract, route-right, capital, crisis and resolution controls
+  ---
+  duration_ms: 0.801376
+  type: 'test'
+  ...
+# Subtest: 17D external customer and internal contract examples preserve counterparty distinctions
+ok 228 - 17D external customer and internal contract examples preserve counterparty distinctions
+  ---
+  duration_ms: 0.427292
+  type: 'test'
+  ...
+# Subtest: 17E contract builder exposes structured fields for all six contract types and nested joint-operation shares
+ok 229 - 17E contract builder exposes structured fields for all six contract types and nested joint-operation shares
+  ---
+  duration_ms: 0.641509
+  type: 'test'
+  ...
+# Subtest: three purchase methods in same team and quarter: cash and noncash accounting separated
+ok 230 - three purchase methods in same team and quarter: cash and noncash accounting separated
+  ---
+  duration_ms: 77.534352
+  type: 'test'
+  ...
+# Subtest: mixed procurement permissions, invalid totals and approval fingerprint
+ok 231 - mixed procurement permissions, invalid totals and approval fingerprint
+  ---
+  duration_ms: 15.04807
+  type: 'test'
+  ...
+# forced accident evidence {"claims":66,"lossWan":198,"recoveryWan":132}
+# insurance 32Q evidence {"quarters":32,"claims":197,"renewals":4320,"lossWan":591,"recoveryWan":394,"fastbusServedUnits":10432016,"businesses":["provincial_route","intercity_express","county_route","fastbus","airport_shuttle","custom_mobility_brokerage","enterprise_commute","tourism_route","digital_mobility_platform","tourism_charter","study_tourism"]}
+# Subtest: insurance deductible, coverage limit, uninsured loss, annual renewal and exposure boundary
+ok 232 - insurance deductible, coverage limit, uninsured loss, annual renewal and exposure boundary
+  ---
+  duration_ms: 2.311196
+  type: 'test'
+  ...
+# Subtest: real quarterly engine posts gross accident loss and insurance recovery once, stops vehicles and reconciles cumulative books
+ok 233 - real quarterly engine posts gross accident loss and insurance recovery once, stops vehicles and reconciles cumulative books
+  ---
+  duration_ms: 101.571631
+  type: 'test'
+  ...
+# Subtest: opt-in 32 quarters with deterministic insurance, six core businesses and fastbus single revenue recognition
+ok 234 - opt-in 32 quarters with deterministic insurance, six core businesses and fastbus single revenue recognition
+  ---
+  duration_ms: 3053.759591
+  type: 'test'
+  ...
+# lifecycle 32Q evidence {"quarters":32,"core":["provincial_route","intercity_express","county_route","fastbus","airport_shuttle","custom_mobility_brokerage","enterprise_commute","tourism_route","digital_mobility_platform","tourism_charter","study_tourism"],"fastbusServedUnits":8268028,"serviceAndExchangeJobs":4206,"batteryExchangeJobs":36}
+# Subtest: modeled mileage triggers next-quarter downtime, service and battery exchange expense once, with quarter financial settlement
+ok 235 - modeled mileage triggers next-quarter downtime, service and battery exchange expense once, with quarter financial settlement
+  ---
+  duration_ms: 70.706087
+  type: 'test'
+  ...
+# Subtest: battery health reduces modeled range and lifecycle is optional, invalid policy rejected
+ok 236 - battery health reduces modeled range and lifecycle is optional, invalid policy rejected
+  ---
+  duration_ms: 16.805146
+  type: 'test'
+  ...
+# Subtest: vehicle sale preserves odometer and battery health in real contract settlement and asset profile
+ok 237 - vehicle sale preserves odometer and battery health in real contract settlement and asset profile
+  ---
+  duration_ms: 44.216424
+  type: 'test'
+  ...
+# Subtest: eight-year opt-in dispatch and lifecycle policy: six core businesses, market conservation and cumulative book
+ok 238 - eight-year opt-in dispatch and lifecycle policy: six core businesses, market conservation and cumulative book
+  ---
+  duration_ms: 2266.62288
+  type: 'test'
+  ...
+# Subtest: 64-identity 32-quarter workshop rehearsal with calibrated teaching profile and published championship
+ok 239 - 64-identity 32-quarter workshop rehearsal with calibrated teaching profile and published championship
+  ---
+  duration_ms: 7190.753817
+  type: 'test'
+  ...
+1..239
+# tests 239
+# suites 0
+# pass 239
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17612.515523

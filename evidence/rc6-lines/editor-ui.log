@@ -1,0 +1,2 @@
+线路配置通过正式引擎校验
+PASS: offline HTML bridge, nine nodes/lines, add/edit/delete/reset/export and formal Node config validation; not native navigation

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/mnt/data/rc440-final-ui/tools/browser-extra-contract-430.py", line 56, in <module>
+    form=page.locator('[data-tx-form="contractCreate"]');form.locator('[name="contractId"]').fill(ident);form.locator('[name="contractType"]').select_option(kind);form.locator('[name="counterparty"]').select_option('T2');assert form.locator('[name="endPeriod"]').input_value()==f'Y{years}Q4';assert form.locator('[name="endPeriod"]').evaluate('(e)=>e.checkValidity()');form.locator('[name="endPeriod"]').fill(f'Y{years+1}Q4');assert not form.locator('[name="endPeriod"]').evaluate('(e)=>e.checkValidity()');form.locator('[name="endPeriod"]').fill('Y2Q4')
+                                                                                                                                                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

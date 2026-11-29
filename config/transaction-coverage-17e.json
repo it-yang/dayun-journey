@@ -1,0 +1,149 @@
+{
+  "version": "RC4.2.0-17H-audit-1",
+  "baseline": "RC4.2.0-17G",
+  "summary": {
+    "transactionTypes": 16,
+    "engineIntegrationCovered": 16,
+    "browserHttpE2ECovered": 4,
+    "browserHttpE2EPending": 12,
+    "physicalDeviceAcceptance": "pending",
+    "browserHttpStageOnly": 2
+  },
+  "items": [
+    {
+      "id": "CON-01",
+      "name": "客户服务合同",
+      "action": "customer_service",
+      "engineTests": "17C-01、17C-27",
+      "uiStatus": "browser_http_bridge_passed",
+      "evidence": "创建/发出/外部接受核验/审批/激活/履约/统一结算已走通"
+    },
+    {
+      "id": "CON-02",
+      "name": "车辆租赁合同",
+      "action": "vehicle_lease",
+      "engineTests": "17C-02",
+      "uiStatus": "browser_http_bridge_passed",
+      "evidence": "双方租金押金、车辆占用和重复租赁拦截已测；17H新增真实HTTP创建、双方接受、主持人审批、激活、暂存及八组统一季度结算，核对双边分录和三表勾稽。"
+    },
+    {
+      "id": "CON-03",
+      "name": "车辆出售合同",
+      "action": "vehicle_sale",
+      "engineTests": "17C-03",
+      "uiStatus": "browser_http_bridge_passed",
+      "evidence": "折旧后净值处置及动力类型车辆转移已测；17H新增真实HTTP创建、双方接受、主持人审批、激活、暂存及八组统一季度结算，核对车辆权属转移、分录和三表勾稽。"
+    },
+    {
+      "id": "CON-04",
+      "name": "线路经营权转让",
+      "action": "route_right_transfer",
+      "engineTests": "17C-04、17C-20、17C-21",
+      "uiStatus": "browser_http_stage_passed",
+      "evidence": "权属登记、账面价值、双方财务和提案锁定已测；17H真实HTTP完成权属登记、合同创建、双方接受、主持人审批、激活及结算暂存；尚未完成该类型正式季度入账全链路。"
+    },
+    {
+      "id": "CON-05",
+      "name": "联营合作合同",
+      "action": "joint_operation",
+      "engineTests": "17C-05、17C-06",
+      "uiStatus": "browser_http_stage_passed",
+      "evidence": "引用真实市场结算、防止收入重复及伪造金额拒绝已测；17H真实HTTP完成合同创建、双方接受、主持人审批、激活及结算暂存；收入来源核验与季度正式结算仍以引擎级测试为主。"
+    },
+    {
+      "id": "CON-06",
+      "name": "股权转让合同",
+      "action": "equity_transfer",
+      "engineTests": "17C-07",
+      "uiStatus": "engine_integration_tested",
+      "evidence": "合同股权表与资本股权表同步已测"
+    },
+    {
+      "id": "CAP-01",
+      "name": "增资扩股",
+      "action": "capitalIncrease",
+      "engineTests": "17C-08、17C-19",
+      "uiStatus": "browser_http_bridge_passed",
+      "evidence": "股东决议、主持人暂存、季度入账代表性UI流程已测"
+    },
+    {
+      "id": "CAP-02",
+      "name": "股权转让",
+      "action": "transferShares",
+      "engineTests": "17C-09",
+      "uiStatus": "engine_integration_tested",
+      "evidence": "目标企业账面投资价值和股权比例更新已测"
+    },
+    {
+      "id": "CAP-03",
+      "name": "股权收购",
+      "action": "acquireShares",
+      "engineTests": "17C-09",
+      "uiStatus": "engine_integration_tested",
+      "evidence": "双方同意、目标企业股权变更和账面价值已测"
+    },
+    {
+      "id": "CAP-04",
+      "name": "资产收购（车辆/线路权）",
+      "action": "acquireAssets",
+      "engineTests": "17C-10、17C-24、17C-25",
+      "uiStatus": "engine_integration_tested",
+      "evidence": "车辆动力资产、线路权属及编号冲突保护已测"
+    },
+    {
+      "id": "CAP-05",
+      "name": "债务重整",
+      "action": "debtRestructure",
+      "engineTests": "17C-11",
+      "uiStatus": "engine_integration_tested",
+      "evidence": "债务减少、资产负债表及资本凭证已测"
+    },
+    {
+      "id": "CAP-06",
+      "name": "企业清算",
+      "action": "liquidation",
+      "engineTests": "17C-12、17C-15、17C-26",
+      "uiStatus": "engine_integration_tested",
+      "evidence": "期末资产净值、债权分配、内部债权人和线路权释放已测"
+    },
+    {
+      "id": "CRI-01",
+      "name": "偿还债务",
+      "action": "repay",
+      "engineTests": "17C-13、17C-22",
+      "uiStatus": "engine_integration_tested",
+      "evidence": "年度末门禁、资本凭证和危机台账已测"
+    },
+    {
+      "id": "CRI-02",
+      "name": "救助增资",
+      "action": "rescue",
+      "engineTests": "17C-14",
+      "uiStatus": "engine_integration_tested",
+      "evidence": "救助资金、股权/资本与危机记录原子更新已测"
+    },
+    {
+      "id": "CRI-03",
+      "name": "债转股",
+      "action": "debtToEquity",
+      "engineTests": "17C-14",
+      "uiStatus": "engine_integration_tested",
+      "evidence": "非现金转换、债务与权益同步且不计经营利润已测"
+    },
+    {
+      "id": "CRI-04",
+      "name": "债务减免",
+      "action": "haircut",
+      "engineTests": "17C-14",
+      "uiStatus": "engine_integration_tested",
+      "evidence": "审批、金额上限、债权人同意及财务更新已测"
+    }
+  ],
+  "notes": [
+    "17C专项集成测试对16类交易均有引擎级测试覆盖；部分交易由同一测试覆盖多个动作类别。",
+    "17D Chromium内存页面桥接真实HTTP的端到端流程覆盖客户服务合同与增资扩股代表性路径，不等于其余14类交易完成浏览器端到端验收。",
+    "UI端到端剩余14类需逐项验证权限、表单、审批/同意、暂存、统一季度结算、三表、总账、资产/股权/债务台账和失败回滚。",
+    "真实64台设备、现场网络、正式部署仍为独立发布门禁。",
+    "17H新增真实HTTP桥接：车辆租赁与车辆出售已完成统一季度结算、总账分录及三表勾稽；线路权转让与联营已完成浏览器工作台对应HTTP创建/审批/暂存，但正式结算端到端仍待完成。"
+  ]
+}

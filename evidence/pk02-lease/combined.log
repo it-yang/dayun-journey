@@ -1,0 +1,61 @@
+TAP version 13
+# battery 32Q evidence {"quarters":32,"replacements":42,"capex":840,"proceeds":107.1,"fastbus":8086082,"businesses":["provincial_route","intercity_express","county_route","fastbus","airport_shuttle","custom_mobility_brokerage","enterprise_commute","tourism_route","digital_mobility_platform","tourism_charter","study_tourism"]}
+# Subtest: battery asset component replaces at health threshold, disposal and salvage post once
+ok 1 - battery asset component replaces at health threshold, disposal and salvage post once
+  ---
+  duration_ms: 76.636414
+  type: 'test'
+  ...
+# Subtest: battery policy rejects service double charging and component transfers rebase
+ok 2 - battery policy rejects service double charging and component transfers rebase
+  ---
+  duration_ms: 0.515916
+  type: 'test'
+  ...
+# Subtest: 32 quarters with owned battery components and title-transfer leasing, all core businesses reconcile
+ok 3 - 32 quarters with owned battery components and title-transfer leasing, all core businesses reconcile
+  ---
+  duration_ms: 2905.815271
+  type: 'test'
+  ...
+# Subtest: fully depreciated battery salvage gain is investing cash and audited
+ok 4 - fully depreciated battery salvage gain is investing cash and audited
+  ---
+  duration_ms: 36.108592
+  type: 'test'
+  ...
+# mixed 32Q evidence {"type":"purchase","quarters":32,"draw":2880,"repay":2480.32,"interest":261.6,"closing":399.68,"fb":8086082,"businesses":["provincial_route","intercity_express","county_route","fastbus","airport_shuttle","custom_mobility_brokerage","enterprise_commute","tourism_route","digital_mobility_platform","tourism_charter","study_tourism"]}
+# mixed 32Q evidence {"type":"lease","quarters":32,"draw":2880,"repay":2480.32,"interest":261.6,"closing":399.68,"fb":8086082,"businesses":["provincial_route","intercity_express","county_route","fastbus","airport_shuttle","custom_mobility_brokerage","enterprise_commute","tourism_route","digital_mobility_platform","tourism_charter","study_tourism"]}
+# Subtest: title-transfer teaching lease: noncash commencement, cash repayment, rights and liability reconcile
+ok 5 - title-transfer teaching lease: noncash commencement, cash repayment, rights and liability reconcile
+  ---
+  duration_ms: 668.585439
+  type: 'test'
+  ...
+# Subtest: invalid noncash movement and lease type rejected
+ok 6 - invalid noncash movement and lease type rejected
+  ---
+  duration_ms: 0.936959
+  type: 'test'
+  ...
+# Subtest: 32 quarters mixed cash/purchase across all propulsion types, fastbus and cumulative ledger
+ok 7 - 32 quarters mixed cash/purchase across all propulsion types, fastbus and cumulative ledger
+  ---
+  duration_ms: 2774.871348
+  type: 'test'
+  ...
+# Subtest: 32 quarters mixed cash/lease across all propulsion types, fastbus and cumulative ledger
+ok 8 - 32 quarters mixed cash/lease across all propulsion types, fastbus and cumulative ledger
+  ---
+  duration_ms: 2378.203666
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5907.60245

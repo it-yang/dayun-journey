@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: V5 audit preserves all 129 trace records, historical sources and evidence hashes
+ok 1 - V5 audit preserves all 129 trace records, historical sources and evidence hashes
+  ---
+  duration_ms: 39.933031
+  type: 'test'
+  ...
+# Subtest: audit rejects dropped or duplicated IDs and orphan requirements
+ok 2 - audit rejects dropped or duplicated IDs and orphan requirements
+  ---
+  duration_ms: 4.536336
+  type: 'test'
+  ...
+# Subtest: audit rejects unsupported closure and stale counts
+ok 3 - audit rejects unsupported closure and stale counts
+  ---
+  duration_ms: 4.069875
+  type: 'test'
+  ...
+# Subtest: audit prevents duplicate assignment, formal release and hidden external gates
+ok 4 - audit prevents duplicate assignment, formal release and hidden external gates
+  ---
+  duration_ms: 3.246823
+  type: 'test'
+  ...
+# Subtest: audit catches evidence tampering
+ok 5 - audit catches evidence tampering
+  ---
+  duration_ms: 29.250829
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 143.541906

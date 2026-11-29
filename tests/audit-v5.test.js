@@ -1,0 +1,7 @@
+'use strict';
+const test=require('node:test'),a=require('node:assert/strict'),{validate,load}=require('../src/audit-v5');
+test('V5 audit preserves all 129 trace records, historical sources and evidence hashes',()=>{const r=validate(load());a.equal(r.ok,true,r.errors.join('\n'));a.deepEqual(r.counts.tasks,{external:5,partial:21,verify:1,closed_software:5,develop:1,confirm:3});});
+test('audit rejects dropped or duplicated IDs and orphan requirements',()=>{const d=load();d.requirements.pop();d.tasks.push(d.tasks[0]);d.requirements[0].relatedTasks=['AUD-99'];const r=validate(d,{checkFiles:false});a.equal(r.ok,false);a.ok(r.errors.some(e=>e.includes('orphan')));});
+test('audit rejects unsupported closure and stale counts',()=>{const d=load();d.tasks.find(t=>t.status==='partial').status='closed_software';const r=validate(d,{checkFiles:false});a.equal(r.ok,false);a.ok(r.errors.some(e=>e.includes('closure lacks')));a.ok(r.errors.some(e=>e.includes('stale counts')));});
+test('audit prevents duplicate assignment, formal release and hidden external gates',()=>{const d=load();d.packets[0].taskIds.push(d.tasks[0].id);d.releaseStatus='released';d.releaseGates.pop();const r=validate(d,{checkFiles:false});a.equal(r.ok,false);a.ok(r.errors.some(e=>e.includes('primary packet')));a.ok(r.errors.some(e=>e.includes('formal release')));a.ok(r.errors.some(e=>e.includes('external gates')));});
+test('audit catches evidence tampering',()=>{const d=load();d.historicalSources['config/requirements-audit-17e.json']='0'.repeat(64);a.equal(validate(d).ok,false);});

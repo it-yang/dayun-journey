@@ -1,0 +1,40 @@
+name: Dayun source verification
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dayun-verify-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify preserved source snapshot
+        if: ${{ github.event_name == 'pull_request' && github.head_ref == 'import/rc15-baseline' }}
+        run: sha256sum -c SHA256SUMS.txt && echo '99824a43030f164953e02551035bd04f64b668025fde44727fb71c107a33b226  history/RC4.1.6-02-original.zip' | sha256sum -c -
+      - name: Static checks
+        run: npm run check
+      - name: Project audit
+        run: npm run audit:v5
+      - name: Full regression (actual result)
+        shell: bash
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee "$RUNNER_TEMP/dayun-full-regression.log"
+      - name: Retain actual test log
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: dayun-full-regression
+          path: ${{ runner.temp }}/dayun-full-regression.log
+          if-no-files-found: warn

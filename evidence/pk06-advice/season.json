@@ -1,0 +1,246 @@
+{
+  "periods": 32,
+  "diagnostics": 256,
+  "risks": 5536,
+  "servedBusinessIds": [
+    "provincial_route",
+    "intercity_express",
+    "county_route",
+    "fastbus",
+    "airport_shuttle",
+    "custom_mobility_brokerage",
+    "enterprise_commute",
+    "tourism_route",
+    "digital_mobility_platform",
+    "tourism_charter",
+    "study_tourism"
+  ],
+  "fastbusServed": 7591350,
+  "cumulativeThrough": 32,
+  "rows": [
+    {
+      "period": 1,
+      "periodId": "Y1Q1",
+      "diagnostics": 8,
+      "lineEntries": 200,
+      "fastbusServed": 247724
+    },
+    {
+      "period": 2,
+      "periodId": "Y1Q2",
+      "diagnostics": 8,
+      "lineEntries": 200,
+      "fastbusServed": 247724
+    },
+    {
+      "period": 3,
+      "periodId": "Y1Q3",
+      "diagnostics": 8,
+      "lineEntries": 200,
+      "fastbusServed": 300659
+    },
+    {
+      "period": 4,
+      "periodId": "Y1Q4",
+      "diagnostics": 8,
+      "lineEntries": 200,
+      "fastbusServed": 300659
+    },
+    {
+      "period": 5,
+      "periodId": "Y2Q1",
+      "diagnostics": 8,
+      "lineEntries": 200,
+      "fastbusServed": 260598
+    },
+    {
+      "period": 6,
+      "periodId": "Y2Q2",
+      "diagnostics": 8,
+      "lineEntries": 200,
+      "fastbusServed": 260598
+    },
+    {
+      "period": 7,
+      "periodId": "Y2Q3",
+      "diagnostics": 8,
+      "lineEntries": 200,
+      "fastbusServed": 313663
+    },
+    {
+      "period": 8,
+      "periodId": "Y2Q4",
+      "diagnostics": 8,
+      "lineEntries": 200,
+      "fastbusServed": 313663
+    },
+    {
+      "period": 9,
+      "periodId": "Y3Q1",
+      "diagnostics": 8,
+      "lineEntries": 192,
+      "fastbusServed": 239630
+    },
+    {
+      "period": 10,
+      "periodId": "Y3Q2",
+      "diagnostics": 8,
+      "lineEntries": 192,
+      "fastbusServed": 239630
+    },
+    {
+      "period": 11,
+      "periodId": "Y3Q3",
+      "diagnostics": 8,
+      "lineEntries": 192,
+      "fastbusServed": 282179
+    },
+    {
+      "period": 12,
+      "periodId": "Y3Q4",
+      "diagnostics": 8,
+      "lineEntries": 192,
+      "fastbusServed": 282179
+    },
+    {
+      "period": 13,
+      "periodId": "Y4Q1",
+      "diagnostics": 8,
+      "lineEntries": 192,
+      "fastbusServed": 250652
+    },
+    {
+      "period": 14,
+      "periodId": "Y4Q2",
+      "diagnostics": 8,
+      "lineEntries": 192,
+      "fastbusServed": 250652
+    },
+    {
+      "period": 15,
+      "periodId": "Y4Q3",
+      "diagnostics": 8,
+      "lineEntries": 192,
+      "fastbusServed": 293367
+    },
+    {
+      "period": 16,
+      "periodId": "Y4Q4",
+      "diagnostics": 8,
+      "lineEntries": 192,
+      "fastbusServed": 293367
+    },
+    {
+      "period": 17,
+      "periodId": "Y5Q1",
+      "diagnostics": 8,
+      "lineEntries": 152,
+      "fastbusServed": 179122
+    },
+    {
+      "period": 18,
+      "periodId": "Y5Q2",
+      "diagnostics": 8,
+      "lineEntries": 152,
+      "fastbusServed": 179122
+    },
+    {
+      "period": 19,
+      "periodId": "Y5Q3",
+      "diagnostics": 8,
+      "lineEntries": 152,
+      "fastbusServed": 203920
+    },
+    {
+      "period": 20,
+      "periodId": "Y5Q4",
+      "diagnostics": 8,
+      "lineEntries": 152,
+      "fastbusServed": 203920
+    },
+    {
+      "period": 21,
+      "periodId": "Y6Q1",
+      "diagnostics": 8,
+      "lineEntries": 152,
+      "fastbusServed": 184642
+    },
+    {
+      "period": 22,
+      "periodId": "Y6Q2",
+      "diagnostics": 8,
+      "lineEntries": 152,
+      "fastbusServed": 184642
+    },
+    {
+      "period": 23,
+      "periodId": "Y6Q3",
+      "diagnostics": 8,
+      "lineEntries": 152,
+      "fastbusServed": 210839
+    },
+    {
+      "period": 24,
+      "periodId": "Y6Q4",
+      "diagnostics": 8,
+      "lineEntries": 152,
+      "fastbusServed": 210839
+    },
+    {
+      "period": 25,
+      "periodId": "Y7Q1",
+      "diagnostics": 8,
+      "lineEntries": 152,
+      "fastbusServed": 190403
+    },
+    {
+      "period": 26,
+      "periodId": "Y7Q2",
+      "diagnostics": 8,
+      "lineEntries": 152,
+      "fastbusServed": 190403
+    },
+    {
+      "period": 27,
+      "periodId": "Y7Q3",
+      "diagnostics": 8,
+      "lineEntries": 152,
+      "fastbusServed": 218091
+    },
+    {
+      "period": 28,
+      "periodId": "Y7Q4",
+      "diagnostics": 8,
+      "lineEntries": 152,
+      "fastbusServed": 218091
+    },
+    {
+      "period": 29,
+      "periodId": "Y8Q1",
+      "diagnostics": 8,
+      "lineEntries": 152,
+      "fastbusServed": 196609
+    },
+    {
+      "period": 30,
+      "periodId": "Y8Q2",
+      "diagnostics": 8,
+      "lineEntries": 152,
+      "fastbusServed": 196609
+    },
+    {
+      "period": 31,
+      "periodId": "Y8Q3",
+      "diagnostics": 8,
+      "lineEntries": 152,
+      "fastbusServed": 223577
+    },
+    {
+      "period": 32,
+      "periodId": "Y8Q4",
+      "diagnostics": 8,
+      "lineEntries": 152,
+      "fastbusServed": 223577
+    }
+  ]
+}

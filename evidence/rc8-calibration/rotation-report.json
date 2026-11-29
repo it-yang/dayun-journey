@@ -1,0 +1,180 @@
+{
+  "planHash": "419689b6458a98a72729ec0b5458a8b451c2ab046d9f3f1d7f046d975161bc46",
+  "plannedRuns": 8,
+  "receivedRuns": 8,
+  "balancedRuns": 8,
+  "incomplete": [],
+  "metrics": [
+    {
+      "strategy": "balanced",
+      "samples": 8,
+      "winCredits": 0,
+      "winShare": 0,
+      "avgScore": 40,
+      "avgProfitWan": 19272.56,
+      "exits": 0,
+      "fastbusContributionWan": -1120.66
+    },
+    {
+      "strategy": "cost-leadership",
+      "samples": 8,
+      "winCredits": 0,
+      "winShare": 0,
+      "avgScore": 21.43,
+      "avgProfitWan": 18808.47,
+      "exits": 0,
+      "fastbusContributionWan": -704.42
+    },
+    {
+      "strategy": "service-differentiation",
+      "samples": 8,
+      "winCredits": 8,
+      "winShare": 100,
+      "avgScore": 97.14,
+      "avgProfitWan": 25207.61,
+      "exits": 0,
+      "fastbusContributionWan": -860.02
+    },
+    {
+      "strategy": "scale-expansion",
+      "samples": 8,
+      "winCredits": 0,
+      "winShare": 0,
+      "avgScore": 23.57,
+      "avgProfitWan": 19205.82,
+      "exits": 0,
+      "fastbusContributionWan": -1062.92
+    },
+    {
+      "strategy": "innovation",
+      "samples": 8,
+      "winCredits": 0,
+      "winShare": 0,
+      "avgScore": 52.86,
+      "avgProfitWan": 20327.7,
+      "exits": 0,
+      "fastbusContributionWan": -1349.05
+    },
+    {
+      "strategy": "focused",
+      "samples": 8,
+      "winCredits": 0,
+      "winShare": 0,
+      "avgScore": 72.86,
+      "avgProfitWan": 22420.21,
+      "exits": 0,
+      "fastbusContributionWan": -661.27
+    },
+    {
+      "strategy": "asset-light",
+      "samples": 8,
+      "winCredits": 0,
+      "winShare": 0,
+      "avgScore": 5,
+      "avgProfitWan": 18159.29,
+      "exits": 0,
+      "fastbusContributionWan": -1011.52
+    },
+    {
+      "strategy": "adaptive-ai",
+      "samples": 8,
+      "winCredits": 0,
+      "winShare": 0,
+      "avgScore": 87.14,
+      "avgProfitWan": 23080.96,
+      "exits": 0,
+      "fastbusContributionWan": -571.82
+    }
+  ],
+  "seatMeans": [
+    {
+      "seat": "T1",
+      "avgScore": 50
+    },
+    {
+      "seat": "T2",
+      "avgScore": 50
+    },
+    {
+      "seat": "T3",
+      "avgScore": 50
+    },
+    {
+      "seat": "T4",
+      "avgScore": 50
+    },
+    {
+      "seat": "T5",
+      "avgScore": 50
+    },
+    {
+      "seat": "T6",
+      "avgScore": 50
+    },
+    {
+      "seat": "T7",
+      "avgScore": 50
+    },
+    {
+      "seat": "T8",
+      "avgScore": 50
+    }
+  ],
+  "seatGaps": [
+    {
+      "strategy": "balanced",
+      "gap": 0
+    },
+    {
+      "strategy": "cost-leadership",
+      "gap": 0
+    },
+    {
+      "strategy": "service-differentiation",
+      "gap": 0
+    },
+    {
+      "strategy": "scale-expansion",
+      "gap": 0
+    },
+    {
+      "strategy": "innovation",
+      "gap": 0
+    },
+    {
+      "strategy": "focused",
+      "gap": 0
+    },
+    {
+      "strategy": "asset-light",
+      "gap": 0
+    },
+    {
+      "strategy": "adaptive-ai",
+      "gap": 0
+    }
+  ],
+  "byScenario": [
+    {
+      "scenario": "margin-aware",
+      "completedRuns": 8,
+      "wins": {
+        "balanced": 0,
+        "cost-leadership": 0,
+        "service-differentiation": 8,
+        "scale-expansion": 0,
+        "innovation": 0,
+        "focused": 0,
+        "asset-light": 0,
+        "adaptive-ai": 0
+      }
+    }
+  ],
+  "noWinner": 0,
+  "issues": [
+    "WIN_CONCENTRATION",
+    "NO_OBSERVED_WIN_PATH"
+  ],
+  "status": "REVIEW_REQUIRED",
+  "warning": "Screen only; no claim of Nash equilibrium, causal strategy superiority, calibrated demand or production acceptance. Seed only changes outcomes if engine adapter actually consumes it. Evidence provenance requires independent review."
+}

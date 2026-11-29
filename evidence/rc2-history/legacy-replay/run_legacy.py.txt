@@ -1,0 +1,12 @@
+import pathlib,subprocess,concurrent.futures,time,json,os
+base=pathlib.Path(__file__).parent; legacy=base/'legacy'; out=base/'legacy-logs'; out.mkdir(exist_ok=True)
+cmds=[[l.split()[0]] for l in (legacy/'416-02-regression.log').read_text().splitlines() if l.startswith('test_')]+[['test_416_02_api.js'],['test_416_02_sim.js','2','20261127','rc2-replay']]
+def run(args):
+ t=time.monotonic(); p=out/(args[0]+'.log')
+ try:
+  with p.open('w') as f:r=subprocess.run(['node',*args],cwd=legacy,stdout=f,stderr=subprocess.STDOUT,timeout=180,env={**os.environ,'PORT':'0'})
+  code=r.returncode
+ except subprocess.TimeoutExpired:code=124
+ result={'args':args,'exitCode':code,'seconds':round(time.monotonic()-t,2)};print(result,flush=True);return result
+with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex: results=list(ex.map(run,cmds))
+(out/'summary.json').write_text(json.dumps(results,ensure_ascii=False,indent=2));print('PASS',sum(r['exitCode']==0 for r in results),'/',len(results))

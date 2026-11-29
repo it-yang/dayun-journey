@@ -1,0 +1,152 @@
+[
+  {
+    "archive": "大运征途-V5.0-PK04客户经营与价值分析统一增量候选包.zip",
+    "sha256": "9cbb254983b4d6ccb7e6bd8a954aa3b330a762a60092c9fc3b9916276dc28b97",
+    "entries": 70,
+    "crc": "pass",
+    "matchedOverlayPaths": [
+      "config/customer-value.example.json",
+      "config/provider.example.json",
+      "config/ranking.example.json",
+      "config/scenarios.json",
+      "config/tasks.json",
+      "src/ai-provider-v5.js",
+      "src/customer-value-v5.js",
+      "src/fairness-v5.js",
+      "src/methodology-v5.js",
+      "src/rankings-v5.js",
+      "src/season-compat-v5.js",
+      "src/season-teaching-v5.js",
+      "src/takeover-plan-v5.js",
+      "src/teaching-event-v5.js",
+      "src/teaching-schedule-v5.js"
+    ]
+  },
+  {
+    "archive": "大运征途-V5.0-PK06教学任务调度增量候选包.zip",
+    "sha256": "d12ed4ffd29239f47bdf2cbf85c4a2a6ced8025cc73a156e8dc6e5b204c657c5",
+    "entries": 9,
+    "crc": "pass",
+    "matchedOverlayPaths": [
+      "config/tasks.json"
+    ]
+  },
+  {
+    "archive": "大运征途-V5.0-PK06模型网关与预算管理增量候选包.zip",
+    "sha256": "fba6f0b98c1c1a16ef86b1c4718c44eeeb16a42c21000431131f760c59a5b919",
+    "entries": 16,
+    "crc": "pass",
+    "matchedOverlayPaths": [
+      "config/provider.example.json",
+      "config/tasks.json",
+      "src/ai-provider-v5.js",
+      "src/teaching-event-v5.js",
+      "src/teaching-schedule-v5.js"
+    ]
+  },
+  {
+    "archive": "大运征途-V5.0-PK06经营事件教学联动增量候选包.zip",
+    "sha256": "05030630ad571a75a60d026bcd11cf17f5ab789e64acdb5b9f60a96dafc6f847",
+    "entries": 11,
+    "crc": "pass",
+    "matchedOverlayPaths": [
+      "config/tasks.json",
+      "src/teaching-event-v5.js",
+      "src/teaching-schedule-v5.js"
+    ]
+  },
+  {
+    "archive": "大运征途-V5.0-PK07三档难度与企业接管统一增量候选包.zip",
+    "sha256": "09e391af6eff62427ffe835b4a123fb89768d0d298f962da34bbc2c3b1ca0bbf",
+    "entries": 48,
+    "crc": "pass",
+    "matchedOverlayPaths": [
+      "config/provider.example.json",
+      "config/ranking.example.json",
+      "config/scenarios.json",
+      "config/tasks.json",
+      "src/ai-provider-v5.js",
+      "src/fairness-v5.js",
+      "src/rankings-v5.js",
+      "src/season-teaching-v5.js",
+      "src/takeover-plan-v5.js",
+      "src/teaching-event-v5.js",
+      "src/teaching-schedule-v5.js"
+    ]
+  },
+  {
+    "archive": "大运征途-V5.0-PK07三榜冠军与专项奖项增量候选包.zip",
+    "sha256": "05d867062e8d37329a121c0dbdd6a7a8d49f4949976a06292c6843c2c7351eb6",
+    "entries": 9,
+    "crc": "pass",
+    "matchedOverlayPaths": [
+      "config/ranking.example.json",
+      "src/rankings-v5.js"
+    ]
+  },
+  {
+    "archive": "大运征途-V5.0-PK07公平性回放与统一增量候选包.zip",
+    "sha256": "77ea17c626c1a643c6ed1d936f40f92816bb0d47beec7140992ca6527d273902",
+    "entries": 36,
+    "crc": "pass",
+    "matchedOverlayPaths": [
+      "config/provider.example.json",
+      "config/ranking.example.json",
+      "config/scenarios.json",
+      "config/tasks.json",
+      "src/ai-provider-v5.js",
+      "src/fairness-v5.js",
+      "src/rankings-v5.js",
+      "src/teaching-event-v5.js",
+      "src/teaching-schedule-v5.js"
+    ]
+  },
+  {
+    "archive": "大运征途-V5.0-PK07商业方法论与经营复盘统一增量候选包.zip",
+    "sha256": "7c3566f24a967b8e9b28424a932d019dcf2c7dc90cdfafd1d16cf0d53450dcf1",
+    "entries": 77,
+    "crc": "pass",
+    "matchedOverlayPaths": [
+      "config/provider.example.json",
+      "config/ranking.example.json",
+      "config/scenarios.json",
+      "config/tasks.json",
+      "src/ai-provider-v5.js",
+      "src/fairness-v5.js",
+      "src/methodology-v5.js",
+      "src/rankings-v5.js",
+      "src/season-teaching-v5.js",
+      "src/takeover-plan-v5.js",
+      "src/teaching-event-v5.js",
+      "src/teaching-schedule-v5.js"
+    ]
+  },
+  {
+    "archive": "大运征途-V5.0-PK07阶段收官与赛制兼容统一增量候选包.zip",
+    "sha256": "46e6f582e7ebdeb7769d3dfe190a8e079443cf4abd486cddd35b3417a13ad26e",
+    "entries": 84,
+    "crc": "pass",
+    "matchedOverlayPaths": [
+      "config/provider.example.json",
+      "config/ranking.example.json",
+      "config/scenarios.json",
+      "config/tasks.json",
+      "src/ai-provider-v5.js",
+      "src/fairness-v5.js",
+      "src/methodology-v5.js",
+      "src/rankings-v5.js",
+      "src/season-compat-v5.js",
+      "src/season-teaching-v5.js",
+      "src/takeover-plan-v5.js",
+      "src/teaching-event-v5.js",
+      "src/teaching-schedule-v5.js"
+    ]
+  },
+  {
+    "archive": "大运征途-V5.0-专项06AI投资与复盘导师候选包(1).zip",
+    "sha256": "44fc0d2019beb94b9018af8d0d8ac4792dd52669415b2aa7e8dfd616ff68f512",
+    "entries": 869,
+    "crc": "pass",
+    "matchedOverlayPaths": []
+  }
+]

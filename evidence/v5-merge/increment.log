@@ -1,0 +1,970 @@
+TAP version 13
+# Subtest: 覆盖11业务、结算只读、无私有草稿泄漏
+ok 1 - 覆盖11业务、结算只读、无私有草稿泄漏
+  ---
+  duration_ms: 23.188092
+  type: 'test'
+  ...
+# Subtest: 快巴1200人次转化为100模拟当量，不重计收入
+ok 2 - 快巴1200人次转化为100模拟当量，不重计收入
+  ---
+  duration_ms: 2.136383
+  type: 'test'
+  ...
+# Subtest: 首期留存、新客、流失及CAC留空
+ok 3 - 首期留存、新客、流失及CAC留空
+  ---
+  duration_ms: 4.43319
+  type: 'test'
+  ...
+# Subtest: 第二季度存量守恒、留存与声誉不同
+ok 4 - 第二季度存量守恒、留存与声誉不同
+  ---
+  duration_ms: 1.146866
+  type: 'test'
+  ...
+# Subtest: 需求骤降限制留存，实际模拟留存不超过成交容量
+ok 5 - 需求骤降限制留存，实际模拟留存不超过成交容量
+  ---
+  duration_ms: 1.782285
+  type: 'test'
+  ...
+# Subtest: 零成交、已开放和未开放区分，CLV不除零
+ok 6 - 零成交、已开放和未开放区分，CLV不除零
+  ---
+  duration_ms: 3.212492
+  type: 'test'
+  ...
+# Subtest: 营销分摊精确对账，不能重复扣费
+ok 7 - 营销分摊精确对账，不能重复扣费
+  ---
+  duration_ms: 4.248324
+  type: 'test'
+  ...
+# Subtest: 零收入时营销费用不消失、不虚构分配
+ok 8 - 零收入时营销费用不消失、不虚构分配
+  ---
+  duration_ms: 1.095718
+  type: 'test'
+  ...
+# Subtest: 缺营销记录留空，不能冒充零费用
+ok 9 - 缺营销记录留空，不能冒充零费用
+  ---
+  duration_ms: 1.495867
+  type: 'test'
+  ...
+# Subtest: CAC仅追加营销分摊除模拟新增当量
+ok 10 - CAC仅追加营销分摊除模拟新增当量
+  ---
+  duration_ms: 1.572672
+  type: 'test'
+  ...
+# Subtest: 有限期限折现CLV及净CAC，保留负贡献
+ok 11 - 有限期限折现CLV及净CAC，保留负贡献
+  ---
+  duration_ms: 4.928821
+  type: 'test'
+  ...
+# Subtest: 营销前后观察不冒充增量ROI
+ok 12 - 营销前后观察不冒充增量ROI
+  ---
+  duration_ms: 1.203168
+  type: 'test'
+  ...
+# Subtest: 本组、主持人指定、跨组拒绝
+ok 13 - 本组、主持人指定、跨组拒绝
+  ---
+  duration_ms: 1.411521
+  type: 'test'
+  ...
+# Subtest: 非法期间、缺失季度或重复结算拒绝
+ok 14 - 非法期间、缺失季度或重复结算拒绝
+  ---
+  duration_ms: 0.679363
+  type: 'test'
+  ...
+# Subtest: 重复业务、非整数成交、负营销费用及参数错误拒绝
+ok 15 - 重复业务、非整数成交、负营销费用及参数错误拒绝
+  ---
+  duration_ms: 0.66681
+  type: 'test'
+  ...
+# Subtest: 历史指纹可重现、配置变化可追踪
+ok 16 - 历史指纹可重现、配置变化可追踪
+  ---
+  duration_ms: 2.977166
+  type: 'test'
+  ...
+# Subtest: 5年八组连续模拟队列，终局预测不超赛季
+ok 17 - 5年八组连续模拟队列，终局预测不超赛季
+  ---
+  duration_ms: 54.551826
+  type: 'test'
+  ...
+# Subtest: 8年八组连续模拟队列，终局预测不超赛季
+ok 18 - 8年八组连续模拟队列，终局预测不超赛季
+  ---
+  duration_ms: 69.907401
+  type: 'test'
+  ...
+# Subtest: 10年八组连续模拟队列，终局预测不超赛季
+ok 19 - 10年八组连续模拟队列，终局预测不超赛季
+  ---
+  duration_ms: 91.683629
+  type: 'test'
+  ...
+# Subtest: demand_shock 调用原事件契约并同步任务，不提前结算
+ok 20 - demand_shock 调用原事件契约并同步任务，不提前结算
+  ---
+  duration_ms: 4.084043
+  type: 'test'
+  ...
+# Subtest: energy_cost 调用原事件契约并同步任务，不提前结算
+ok 21 - energy_cost 调用原事件契约并同步任务，不提前结算
+  ---
+  duration_ms: 0.685588
+  type: 'test'
+  ...
+# Subtest: operating_cost 调用原事件契约并同步任务，不提前结算
+ok 22 - operating_cost 调用原事件契约并同步任务，不提前结算
+  ---
+  duration_ms: 0.543951
+  type: 'test'
+  ...
+# Subtest: 非主持人及任意倍率注入被拒绝
+ok 23 - 非主持人及任意倍率注入被拒绝
+  ---
+  duration_ms: 0.766478
+  type: 'test'
+  ...
+# Subtest: 旧版本、参数变化、跨房间、错误事件及重复确认拒绝
+ok 24 - 旧版本、参数变化、跨房间、错误事件及重复确认拒绝
+  ---
+  duration_ms: 0.967832
+  type: 'test'
+  ...
+# Subtest: 已有事件不覆盖，审批门禁由原治理接口决定，失败不留半成品
+ok 25 - 已有事件不覆盖，审批门禁由原治理接口决定，失败不留半成品
+  ---
+  duration_ms: 0.47627
+  type: 'test'
+  ...
+# Subtest: 异常适配器修改后抛错，不污染输入；返回错误事件被拒绝
+ok 26 - 异常适配器修改后抛错，不污染输入；返回错误事件被拒绝
+  ---
+  duration_ms: 0.780121
+  type: 'test'
+  ...
+# Subtest: 快巴独立证据与真实结算事件核对，组间隔离
+ok 27 - 快巴独立证据与真实结算事件核对，组间隔离
+  ---
+  duration_ms: 3.518977
+  type: 'test'
+  ...
+# Subtest: 手动更改后明确标记，结算事件缺失不误报一致
+ok 28 - 手动更改后明确标记，结算事件缺失不误报一致
+  ---
+  duration_ms: 1.20206
+  type: 'test'
+  ...
+# Subtest: 5年全季轮换，11业务、八组视图、事件清空及回读
+ok 29 - 5年全季轮换，11业务、八组视图、事件清空及回读
+  ---
+  duration_ms: 21.797834
+  type: 'test'
+  ...
+# Subtest: 8年全季轮换，11业务、八组视图、事件清空及回读
+ok 30 - 8年全季轮换，11业务、八组视图、事件清空及回读
+  ---
+  duration_ms: 37.118701
+  type: 'test'
+  ...
+# Subtest: 10年全季轮换，11业务、八组视图、事件清空及回读
+ok 31 - 10年全季轮换，11业务、八组视图、事件清空及回读
+  ---
+  duration_ms: 48.116636
+  type: 'test'
+  ...
+# Subtest: 5年完整轮换矩阵，每策略每座次每场景种子一次
+ok 32 - 5年完整轮换矩阵，每策略每座次每场景种子一次
+  ---
+  duration_ms: 12.99961
+  type: 'test'
+  ...
+# Subtest: 8年完整轮换矩阵，每策略每座次每场景种子一次
+ok 33 - 8年完整轮换矩阵，每策略每座次每场景种子一次
+  ---
+  duration_ms: 5.323314
+  type: 'test'
+  ...
+# Subtest: 10年完整轮换矩阵，每策略每座次每场景种子一次
+ok 34 - 10年完整轮换矩阵，每策略每座次每场景种子一次
+  ---
+  duration_ms: 3.854342
+  type: 'test'
+  ...
+# Subtest: 固定赢家暴露优势策略与无获胜路径
+ok 35 - 固定赢家暴露优势策略与无获胜路径
+  ---
+  duration_ms: 1.381192
+  type: 'test'
+  ...
+# Subtest: 同分共享冠军积分，不按组号决胜
+ok 36 - 同分共享冠军积分，不按组号决胜
+  ---
+  duration_ms: 0.741902
+  type: 'test'
+  ...
+# Subtest: 座位效应独立检测
+ok 37 - 座位效应独立检测
+  ---
+  duration_ms: 0.734483
+  type: 'test'
+  ...
+# Subtest: 部分区块不计入均衡统计
+ok 38 - 部分区块不计入均衡统计
+  ---
+  duration_ms: 1.144058
+  type: 'test'
+  ...
+# Subtest: 重复记录拒绝
+ok 39 - 重复记录拒绝
+  ---
+  duration_ms: 1.113945
+  type: 'test'
+  ...
+# Subtest: 未知记录拒绝
+ok 40 - 未知记录拒绝
+  ---
+  duration_ms: 0.606004
+  type: 'test'
+  ...
+# Subtest: 版本指纹不一致拒绝
+ok 41 - 版本指纹不一致拒绝
+  ---
+  duration_ms: 0.585691
+  type: 'test'
+  ...
+# Subtest: 赛季中断拒绝
+ok 42 - 赛季中断拒绝
+  ---
+  duration_ms: 0.414503
+  type: 'test'
+  ...
+# Subtest: 座次和策略篡改拒绝
+ok 43 - 座次和策略篡改拒绝
+  ---
+  duration_ms: 1.430849
+  type: 'test'
+  ...
+# Subtest: 快巴不得漏项
+ok 44 - 快巴不得漏项
+  ---
+  duration_ms: 0.402808
+  type: 'test'
+  ...
+# Subtest: 快巴不得重复归入新业务收入
+ok 45 - 快巴不得重复归入新业务收入
+  ---
+  duration_ms: 0.371149
+  type: 'test'
+  ...
+# Subtest: 收入勾稽失败拒绝
+ok 46 - 收入勾稽失败拒绝
+  ---
+  duration_ms: 0.299833
+  type: 'test'
+  ...
+# Subtest: 退出企业不获奖
+ok 47 - 退出企业不获奖
+  ---
+  duration_ms: 0.939325
+  type: 'test'
+  ...
+# Subtest: 全部退出不强发冠军
+ok 48 - 全部退出不强发冠军
+  ---
+  duration_ms: 0.800044
+  type: 'test'
+  ...
+# Subtest: 赛前计划防修改
+ok 49 - 赛前计划防修改
+  ---
+  duration_ms: 0.574105
+  type: 'test'
+  ...
+# Subtest: 非法事件或种子拒绝
+ok 50 - 非法事件或种子拒绝
+  ---
+  duration_ms: 0.27049
+  type: 'test'
+  ...
+# Subtest: 适配器失败保留，不补造结果
+ok 51 - 适配器失败保留，不补造结果
+  ---
+  duration_ms: 1.299529
+  type: 'test'
+  ...
+# Subtest: 缺少真实适配器不能执行
+ok 52 - 缺少真实适配器不能执行
+  ---
+  duration_ms: 0.307305
+  type: 'test'
+  ...
+# Subtest: 全部空结果不能通过
+ok 53 - 全部空结果不能通过
+  ---
+  duration_ms: 0.219658
+  type: 'test'
+  ...
+# Subtest: 十方法及11业务、六核心业务，全部只读
+ok 54 - 十方法及11业务、六核心业务，全部只读
+  ---
+  duration_ms: 5.763708
+  type: 'test'
+  ...
+# Subtest: 快巴独立票务、成本、折旧、贡献及单位经济性
+ok 55 - 快巴独立票务、成本、折旧、贡献及单位经济性
+  ---
+  duration_ms: 1.18563
+  type: 'test'
+  ...
+# Subtest: 零成交和未开放区分；不以零作分母
+ok 56 - 零成交和未开放区分；不以零作分母
+  ---
+  duration_ms: 1.887825
+  type: 'test'
+  ...
+# Subtest: 共享池增长不混加单位或自动BCG分象限
+ok 57 - 共享池增长不混加单位或自动BCG分象限
+  ---
+  duration_ms: 1.117684
+  type: 'test'
+  ...
+# Subtest: 杜邦分解按平均资产及权益，季度不年化
+ok 58 - 杜邦分解按平均资产及权益，季度不年化
+  ---
+  duration_ms: 1.56714
+  type: 'test'
+  ...
+# Subtest: 首季缺期初数据不捏造ROE
+ok 59 - 首季缺期初数据不捏造ROE
+  ---
+  duration_ms: 1.536771
+  type: 'test'
+  ...
+# Subtest: 负权益不生成失真ROE
+ok 60 - 负权益不生成失真ROE
+  ---
+  duration_ms: 1.390647
+  type: 'test'
+  ...
+# Subtest: TCO保留油电分列和车型价格，不虚构长期投资回报
+ok 61 - TCO保留油电分列和车型价格，不虚构长期投资回报
+  ---
+  duration_ms: 1.59787
+  type: 'test'
+  ...
+# Subtest: 动态能力比较本业务前后证据而非因果
+ok 62 - 动态能力比较本业务前后证据而非因果
+  ---
+  duration_ms: 1.576232
+  type: 'test'
+  ...
+# Subtest: 本组与主持人授权，跨组及无身份拒绝
+ok 63 - 本组与主持人授权，跨组及无身份拒绝
+  ---
+  duration_ms: 2.841326
+  type: 'test'
+  ...
+# Subtest: 只允许已结算季度
+ok 64 - 只允许已结算季度
+  ---
+  duration_ms: 0.368209
+  type: 'test'
+  ...
+# Subtest: 错误期间/参数或重复、缺少业务被拒绝
+ok 65 - 错误期间/参数或重复、缺少业务被拒绝
+  ---
+  duration_ms: 0.743708
+  type: 'test'
+  ...
+# Subtest: 证据指纹稳定，变化可检测
+ok 66 - 证据指纹稳定，变化可检测
+  ---
+  duration_ms: 3.712014
+  type: 'test'
+  ...
+# Subtest: 5年末八组团队成果档案，隔离个人反思及其他组
+ok 67 - 5年末八组团队成果档案，隔离个人反思及其他组
+  ---
+  duration_ms: 8.281767
+  type: 'test'
+  ...
+# Subtest: 8年末八组团队成果档案，隔离个人反思及其他组
+ok 68 - 8年末八组团队成果档案，隔离个人反思及其他组
+  ---
+  duration_ms: 6.890991
+  type: 'test'
+  ...
+# Subtest: 10年末八组团队成果档案，隔离个人反思及其他组
+ok 69 - 10年末八组团队成果档案，隔离个人反思及其他组
+  ---
+  duration_ms: 6.777184
+  type: 'test'
+  ...
+# Subtest: 成果档案缺评价不补零，缺行动不冒称完成
+ok 70 - 成果档案缺评价不补零，缺行动不冒称完成
+  ---
+  duration_ms: 1.183181
+  type: 'test'
+  ...
+# Subtest: 赛中与跨组成果导出被拒绝，主持人可指定组
+ok 71 - 赛中与跨组成果导出被拒绝，主持人可指定组
+  ---
+  duration_ms: 1.420636
+  type: 'test'
+  ...
+# Subtest: 重复复盘及无任务证据拒绝导出
+ok 72 - 重复复盘及无任务证据拒绝导出
+  ---
+  duration_ms: 0.352466
+  type: 'test'
+  ...
+# Subtest: 真实历史缺失不能以构造证据绕过
+ok 73 - 真实历史缺失不能以构造证据绕过
+  ---
+  duration_ms: 0.231196
+  type: 'test'
+  ...
+# Subtest: 默认拒绝未经授权身份及跨角色请求
+ok 74 - 默认拒绝未经授权身份及跨角色请求
+  ---
+  duration_ms: 9.73364
+  type: 'test'
+  ...
+# Subtest: 未授权外传或关闭开关，不触发调用及费用
+ok 75 - 未授权外传或关闭开关，不触发调用及费用
+  ---
+  duration_ms: 4.370201
+  type: 'test'
+  ...
+# Subtest: 独立授权缺失，默认降级
+ok 76 - 独立授权缺失，默认降级
+  ---
+  duration_ms: 8.262853
+  type: 'test'
+  ...
+# Subtest: 四顾问仅本组数字白名单，11类业务及便民快巴独立，主持仅汇总
+ok 77 - 四顾问仅本组数字白名单，11类业务及便民快巴独立，主持仅汇总
+  ---
+  duration_ms: 23.126692
+  type: 'test'
+  ...
+# Subtest: 费用准确，团队/房间账本隔离，不保留正文或密钥
+ok 78 - 费用准确，团队/房间账本隔离，不保留正文或密钥
+  ---
+  duration_ms: 14.658152
+  type: 'test'
+  ...
+# Subtest: 重复请求不重发，重启恢复额度
+ok 79 - 重复请求不重发，重启恢复额度
+  ---
+  duration_ms: 14.197653
+  type: 'test'
+  ...
+# Subtest: 团队季度配额和房间季度配额分别限制，下一季度恢复次数
+ok 80 - 团队季度配额和房间季度配额分别限制，下一季度恢复次数
+  ---
+  duration_ms: 23.238719
+  type: 'test'
+  ...
+# Subtest: 团队/房间预算不足，拒绝发出请求
+ok 81 - 团队/房间预算不足，拒绝发出请求
+  ---
+  duration_ms: 15.046566
+  type: 'test'
+  ...
+# Subtest: 并发先预留，第二调用不能超预算，重复并发不重发
+ok 82 - 并发先预留，第二调用不能超预算，重复并发不重发
+  ---
+  duration_ms: 13.735489
+  type: 'test'
+  ...
+# Subtest: 超时触发 abort 且保留预留费用
+ok 83 - 超时触发 abort 且保留预留费用
+  ---
+  duration_ms: 20.408227
+  type: 'test'
+  ...
+# Subtest: 缺失用量和异常响应不返回外部建议，保守预留
+ok 84 - 缺失用量和异常响应不返回外部建议，保守预留
+  ---
+  duration_ms: 6.987186
+  type: 'test'
+  ...
+# Subtest: 超出约定token上限记录实际用量并停止该房间外部服务
+ok 85 - 超出约定token上限记录实际用量并停止该房间外部服务
+  ---
+  duration_ms: 9.225601
+  type: 'test'
+  ...
+# Subtest: 全局并发限制，忙时本地降级
+ok 86 - 全局并发限制，忙时本地降级
+  ---
+  duration_ms: 6.289749
+  type: 'test'
+  ...
+# Subtest: 账本互斥锁，拒绝第二进程式实例
+ok 87 - 账本互斥锁，拒绝第二进程式实例
+  ---
+  duration_ms: 2.830555
+  type: 'test'
+  ...
+# Subtest: HTTP协议适配：真实本机HTTP往返、Bearer、模型和usage
+ok 88 - HTTP协议适配：真实本机HTTP往返、Bearer、模型和usage
+  ---
+  duration_ms: 84.995735
+  type: 'test'
+  ...
+# Subtest: 默认关闭外部模型，拒绝字符串布尔配置
+ok 89 - 默认关闭外部模型，拒绝字符串布尔配置
+  ---
+  duration_ms: 2.508457
+  type: 'test'
+  ...
+# Subtest: 预留未完成的账本跨重启保守计费，禁止重复调用
+ok 90 - 预留未完成的账本跨重启保守计费，禁止重复调用
+  ---
+  duration_ms: 4.353148
+  type: 'test'
+  ...
+# Subtest: 同一账本拒绝未经迁移的费率变更
+ok 91 - 同一账本拒绝未经迁移的费率变更
+  ---
+  duration_ms: 2.141768
+  type: 'test'
+  ...
+# Subtest: 5年八组全赛季三榜与11业务独立归集
+ok 92 - 5年八组全赛季三榜与11业务独立归集
+  ---
+  duration_ms: 22.968473
+  type: 'test'
+  ...
+# Subtest: 8年八组全赛季三榜与11业务独立归集
+ok 93 - 8年八组全赛季三榜与11业务独立归集
+  ---
+  duration_ms: 3.244319
+  type: 'test'
+  ...
+# Subtest: 10年八组全赛季三榜与11业务独立归集
+ok 94 - 10年八组全赛季三榜与11业务独立归集
+  ---
+  duration_ms: 4.031975
+  type: 'test'
+  ...
+# Subtest: 锁定权重可配置但必须合计100
+ok 95 - 锁定权重可配置但必须合计100
+  ---
+  duration_ms: 0.90985
+  type: 'test'
+  ...
+# Subtest: 篡改权重或赛季指纹拒绝
+ok 96 - 篡改权重或赛季指纹拒绝
+  ---
+  duration_ms: 0.88648
+  type: 'test'
+  ...
+# Subtest: 重算哈希也不能绕过外部锁定锚
+ok 97 - 重算哈希也不能绕过外部锁定锚
+  ---
+  duration_ms: 1.458483
+  type: 'test'
+  ...
+# Subtest: 未完赛无冠军和奖项
+ok 98 - 未完赛无冠军和奖项
+  ---
+  duration_ms: 1.875672
+  type: 'test'
+  ...
+# Subtest: 缺评不按零分处理，阻止综合定榜
+ok 99 - 缺评不按零分处理，阻止综合定榜
+  ---
+  duration_ms: 2.194368
+  type: 'test'
+  ...
+# Subtest: 重复审核人拒绝
+ok 100 - 重复审核人拒绝
+  ---
+  duration_ms: 2.695025
+  type: 'test'
+  ...
+# Subtest: 重复跨组证据拒绝
+ok 101 - 重复跨组证据拒绝
+  ---
+  duration_ms: 1.962448
+  type: 'test'
+  ...
+# Subtest: 同分并列，排名跳号，不按组号决定冠军
+ok 102 - 同分并列，排名跳号，不按组号决定冠军
+  ---
+  duration_ms: 7.400995
+  type: 'test'
+  ...
+# Subtest: 顺序轮换不改变榜单与冠军
+ok 103 - 顺序轮换不改变榜单与冠军
+  ---
+  duration_ms: 28.774756
+  type: 'test'
+  ...
+# Subtest: 退出企业不争冠且不要求补评
+ok 104 - 退出企业不争冠且不要求补评
+  ---
+  duration_ms: 5.2445
+  type: 'test'
+  ...
+# Subtest: 便民快巴专项仅看独立正贡献，不奖励亏损冲量
+ok 105 - 便民快巴专项仅看独立正贡献，不奖励亏损冲量
+  ---
+  duration_ms: 5.714574
+  type: 'test'
+  ...
+# Subtest: 快巴缺失或重复业务拒绝，不将收入混入新业务
+ok 106 - 快巴缺失或重复业务拒绝，不将收入混入新业务
+  ---
+  duration_ms: 0.767888
+  type: 'test'
+  ...
+# Subtest: 缺季度或重复小组拒绝
+ok 107 - 缺季度或重复小组拒绝
+  ---
+  duration_ms: 1.029239
+  type: 'test'
+  ...
+# Subtest: 评分计算只读且不输出审核人及证据ID
+ok 108 - 评分计算只读且不输出审核人及证据ID
+  ---
+  duration_ms: 16.8341
+  type: 'test'
+  ...
+# Subtest: 负收益专项可空缺
+ok 109 - 负收益专项可空缺
+  ---
+  duration_ms: 2.315649
+  type: 'test'
+  ...
+# Subtest: 非法评分、未开启业务收入拒绝
+ok 110 - 非法评分、未开启业务收入拒绝
+  ---
+  duration_ms: 3.43046
+  type: 'test'
+  ...
+# Subtest: 5年季度边界完整
+ok 111 - 5年季度边界完整
+  ---
+  duration_ms: 1.40212
+  type: 'test'
+  ...
+# Subtest: 5年阶段2及3任务与权威函数一致
+ok 112 - 5年阶段2及3任务与权威函数一致
+  ---
+  duration_ms: 0.320956
+  type: 'test'
+  ...
+# Subtest: 5年边际任务不能首季开放
+ok 113 - 5年边际任务不能首季开放
+  ---
+  duration_ms: 0.117437
+  type: 'test'
+  ...
+# Subtest: 8年季度边界完整
+ok 114 - 8年季度边界完整
+  ---
+  duration_ms: 0.11138
+  type: 'test'
+  ...
+# Subtest: 8年阶段2及3任务与权威函数一致
+ok 115 - 8年阶段2及3任务与权威函数一致
+  ---
+  duration_ms: 0.133875
+  type: 'test'
+  ...
+# Subtest: 8年边际任务不能首季开放
+ok 116 - 8年边际任务不能首季开放
+  ---
+  duration_ms: 0.070215
+  type: 'test'
+  ...
+# Subtest: 10年季度边界完整
+ok 117 - 10年季度边界完整
+  ---
+  duration_ms: 0.301615
+  type: 'test'
+  ...
+# Subtest: 10年阶段2及3任务与权威函数一致
+ok 118 - 10年阶段2及3任务与权威函数一致
+  ---
+  duration_ms: 0.262777
+  type: 'test'
+  ...
+# Subtest: 10年边际任务不能首季开放
+ok 119 - 10年边际任务不能首季开放
+  ---
+  duration_ms: 0.467509
+  type: 'test'
+  ...
+# Subtest: 实际业务准入晚于教学阶段时延迟开放
+ok 120 - 实际业务准入晚于教学阶段时延迟开放
+  ---
+  duration_ms: 0.456404
+  type: 'test'
+  ...
+# Subtest: 无效年限、未知起点、缺失gate和阶段函数拒绝
+ok 121 - 无效年限、未知起点、缺失gate和阶段函数拒绝
+  ---
+  duration_ms: 0.536929
+  type: 'test'
+  ...
+# Subtest: 逐个历史锚点精确替换，不重复注入
+ok 122 - 逐个历史锚点精确替换，不重复注入
+  ---
+  duration_ms: 3.19689
+  type: 'test'
+  ...
+# Subtest: 替换后的真实历史教学函数片段可执行
+ok 123 - 替换后的真实历史教学函数片段可执行
+  ---
+  duration_ms: 2.122744
+  type: 'test'
+  ...
+# Subtest: 补丁只写独立输出，保留原始文件哈希
+ok 124 - 补丁只写独立输出，保留原始文件哈希
+  ---
+  duration_ms: 4.828191
+  type: 'test'
+  ...
+# Subtest: 锚点不匹配时无输出，禁止半成品
+ok 125 - 锚点不匹配时无输出，禁止半成品
+  ---
+  duration_ms: 1.409124
+  type: 'test'
+  ...
+# Subtest: 兼容模块冲突时拒绝
+ok 126 - 兼容模块冲突时拒绝
+  ---
+  duration_ms: 1.08387
+  type: 'test'
+  ...
+# Subtest: 5年 basic 完整教学时间线
+ok 127 - 5年 basic 完整教学时间线
+  ---
+  duration_ms: 3.91143
+  type: 'test'
+  ...
+# Subtest: 5年 advanced 完整教学时间线
+ok 128 - 5年 advanced 完整教学时间线
+  ---
+  duration_ms: 0.758736
+  type: 'test'
+  ...
+# Subtest: 5年 strategic 完整教学时间线
+ok 129 - 5年 strategic 完整教学时间线
+  ---
+  duration_ms: 0.674472
+  type: 'test'
+  ...
+# Subtest: 8年 basic 完整教学时间线
+ok 130 - 8年 basic 完整教学时间线
+  ---
+  duration_ms: 0.649457
+  type: 'test'
+  ...
+# Subtest: 8年 advanced 完整教学时间线
+ok 131 - 8年 advanced 完整教学时间线
+  ---
+  duration_ms: 0.850195
+  type: 'test'
+  ...
+# Subtest: 8年 strategic 完整教学时间线
+ok 132 - 8年 strategic 完整教学时间线
+  ---
+  duration_ms: 0.552906
+  type: 'test'
+  ...
+# Subtest: 10年 basic 完整教学时间线
+ok 133 - 10年 basic 完整教学时间线
+  ---
+  duration_ms: 0.741991
+  type: 'test'
+  ...
+# Subtest: 10年 advanced 完整教学时间线
+ok 134 - 10年 advanced 完整教学时间线
+  ---
+  duration_ms: 0.640178
+  type: 'test'
+  ...
+# Subtest: 10年 strategic 完整教学时间线
+ok 135 - 10年 strategic 完整教学时间线
+  ---
+  duration_ms: 0.989263
+  type: 'test'
+  ...
+# Subtest: 难度改变教学引导和事件，但不改主工程配置
+ok 136 - 难度改变教学引导和事件，但不改主工程配置
+  ---
+  duration_ms: 3.058631
+  type: 'test'
+  ...
+# Subtest: 非主持人、非法模式、错误阶段及赛中锁定拒绝
+ok 137 - 非主持人、非法模式、错误阶段及赛中锁定拒绝
+  ---
+  duration_ms: 0.78575
+  type: 'test'
+  ...
+# Subtest: 参数、赛局、策略篡改拒绝
+ok 138 - 参数、赛局、策略篡改拒绝
+  ---
+  duration_ms: 0.570414
+  type: 'test'
+  ...
+# Subtest: 事件只读预览，不覆盖已发布事件和审批
+ok 139 - 事件只读预览，不覆盖已发布事件和审批
+  ---
+  duration_ms: 1.010462
+  type: 'test'
+  ...
+# Subtest: 结束后没有下一季度或事件发布
+ok 140 - 结束后没有下一季度或事件发布
+  ---
+  duration_ms: 0.827089
+  type: 'test'
+  ...
+# Subtest: 开局八组真实资产体检，无虚构历史或快巴收入
+ok 141 - 开局八组真实资产体检，无虚构历史或快巴收入
+  ---
+  duration_ms: 2.403429
+  type: 'test'
+  ...
+# Subtest: 跨组拒绝，主持人可指定小组
+ok 142 - 跨组拒绝，主持人可指定小组
+  ---
+  duration_ms: 0.877576
+  type: 'test'
+  ...
+# Subtest: 结算数据独立快巴贡献和风险提示
+ok 143 - 结算数据独立快巴贡献和风险提示
+  ---
+  duration_ms: 0.98631
+  type: 'test'
+  ...
+# Subtest: 缺历史/重复业务证据/失衡财务拒绝
+ok 144 - 缺历史/重复业务证据/失衡财务拒绝
+  ---
+  duration_ms: 0.729999
+  type: 'test'
+  ...
+# Subtest: 接管计划双岗位审核并提交，原经营状态未修改
+ok 145 - 接管计划双岗位审核并提交，原经营状态未修改
+  ---
+  duration_ms: 7.559812
+  type: 'test'
+  ...
+# Subtest: 拒绝单人审核、反对票及CEO自评
+ok 146 - 拒绝单人审核、反对票及CEO自评
+  ---
+  duration_ms: 2.424459
+  type: 'test'
+  ...
+# Subtest: 新草案清空旧评审，过期版本和过期证据不能提交
+ok 147 - 新草案清空旧评审，过期版本和过期证据不能提交
+  ---
+  duration_ms: 2.435657
+  type: 'test'
+  ...
+# Subtest: 计划隔离与JSON恢复，不泄漏其他组计划
+ok 148 - 计划隔离与JSON恢复，不泄漏其他组计划
+  ---
+  duration_ms: 1.904691
+  type: 'test'
+  ...
+# Subtest: 非CEO、主持人和赛中不能篡改接管计划
+ok 149 - 非CEO、主持人和赛中不能篡改接管计划
+  ---
+  duration_ms: 2.262416
+  type: 'test'
+  ...
+# Subtest: 5年每季任务覆盖11业务及独立快巴
+ok 150 - 5年每季任务覆盖11业务及独立快巴
+  ---
+  duration_ms: 1.930842
+  type: 'test'
+  ...
+# Subtest: 8年每季任务覆盖11业务及独立快巴
+ok 151 - 8年每季任务覆盖11业务及独立快巴
+  ---
+  duration_ms: 0.494749
+  type: 'test'
+  ...
+# Subtest: 10年每季任务覆盖11业务及独立快巴
+ok 152 - 10年每季任务覆盖11业务及独立快巴
+  ---
+  duration_ms: 0.481023
+  type: 'test'
+  ...
+# Subtest: 禁止非主持人发布和匿名读取
+ok 153 - 禁止非主持人发布和匿名读取
+  ---
+  duration_ms: 0.864558
+  type: 'test'
+  ...
+# Subtest: 过期经营版本、参数指纹、未确认和过期教学版本均拒绝
+ok 154 - 过期经营版本、参数指纹、未确认和过期教学版本均拒绝
+  ---
+  duration_ms: 1.17487
+  type: 'test'
+  ...
+# Subtest: 公开情景是教学标签，指纹绑定，拒绝非白名单事件
+ok 155 - 公开情景是教学标签，指纹绑定，拒绝非白名单事件
+  ---
+  duration_ms: 0.576356
+  type: 'test'
+  ...
+# Subtest: 快巴只显示本企业结算记录，排除对手以及其他业务
+ok 156 - 快巴只显示本企业结算记录，排除对手以及其他业务
+  ---
+  duration_ms: 0.544359
+  type: 'test'
+  ...
+# Subtest: 不读取未结算证据、拒绝未来季度、无任务返回空
+ok 157 - 不读取未结算证据、拒绝未来季度、无任务返回空
+  ---
+  duration_ms: 0.2685
+  type: 'test'
+  ...
+# Subtest: 纯函数不修改赛局或旧教学状态；回读输出不可改变存档
+ok 158 - 纯函数不修改赛局或旧教学状态；回读输出不可改变存档
+  ---
+  duration_ms: 0.390967
+  type: 'test'
+  ...
+# Subtest: 序列化恢复后旧任务保持一致
+ok 159 - 序列化恢复后旧任务保持一致
+  ---
+  duration_ms: 0.806837
+  type: 'test'
+  ...
+# Subtest: 跨房间存档、指纹及任务访问隔离
+ok 160 - 跨房间存档、指纹及任务访问隔离
+  ---
+  duration_ms: 0.261853
+  type: 'test'
+  ...
+1..160
+# tests 160
+# suites 0
+# pass 160
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 589.048555

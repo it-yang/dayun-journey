@@ -1,0 +1,174 @@
+{
+  "quarters": 32,
+  "reviews": 256,
+  "fastbusRevenueWan": 18385.6,
+  "last": {
+    "available": true,
+    "periodId": "Y8Q4",
+    "previousPeriodId": "Y8Q3",
+    "profitWan": 2328.19,
+    "profitChangeWan": 0,
+    "bridge": [
+      {
+        "key": "revenue",
+        "label": "营业收入",
+        "previousWan": 6051.32,
+        "currentWan": 6051.32,
+        "profitEffectWan": 0
+      },
+      {
+        "key": "directCost",
+        "label": "直接成本",
+        "previousWan": 2734.24,
+        "currentWan": 2734.24,
+        "profitEffectWan": 0
+      },
+      {
+        "key": "operatingExpenses",
+        "label": "经营费用",
+        "previousWan": 112.5,
+        "currentWan": 112.5,
+        "profitEffectWan": 0
+      },
+      {
+        "key": "depreciation",
+        "label": "折旧",
+        "previousWan": 85.32,
+        "currentWan": 85.32,
+        "profitEffectWan": 0
+      },
+      {
+        "key": "interestExpense",
+        "label": "利息",
+        "previousWan": 15,
+        "currentWan": 15,
+        "profitEffectWan": 0
+      },
+      {
+        "key": "nonOperatingIncome",
+        "label": "营业外收入",
+        "previousWan": 0,
+        "currentWan": 0,
+        "profitEffectWan": 0
+      },
+      {
+        "key": "nonOperatingExpense",
+        "label": "营业外支出",
+        "previousWan": 0,
+        "currentWan": 0,
+        "profitEffectWan": 0
+      },
+      {
+        "key": "impairmentLoss",
+        "label": "减值",
+        "previousWan": 0,
+        "currentWan": 0,
+        "profitEffectWan": 0
+      },
+      {
+        "key": "incomeTax",
+        "label": "所得税",
+        "previousWan": 776.07,
+        "currentWan": 776.07,
+        "profitEffectWan": 0
+      }
+    ],
+    "residualWan": 0,
+    "businesses": [
+      {
+        "id": "provincial_route",
+        "active": true,
+        "servedUnits": 109767,
+        "revenueWan": 1317.2,
+        "contributionWan": 897.55,
+        "changeWan": 0
+      },
+      {
+        "id": "intercity_express",
+        "active": true,
+        "servedUnits": 69098,
+        "revenueWan": 276.39,
+        "contributionWan": 182.68,
+        "changeWan": 0
+      },
+      {
+        "id": "county_route",
+        "active": true,
+        "servedUnits": 52516,
+        "revenueWan": 105.03,
+        "contributionWan": 5.25,
+        "changeWan": 0
+      },
+      {
+        "id": "airport_shuttle",
+        "active": true,
+        "servedUnits": 23413,
+        "revenueWan": 210.72,
+        "contributionWan": 158.28,
+        "changeWan": 0
+      },
+      {
+        "id": "tourism_route",
+        "active": true,
+        "servedUnits": 32812,
+        "revenueWan": 229.68,
+        "contributionWan": 161.33,
+        "changeWan": 0
+      },
+      {
+        "id": "fastbus",
+        "active": true,
+        "servedUnits": 52515,
+        "revenueWan": 94.53,
+        "contributionWan": 15.8,
+        "changeWan": 0
+      },
+      {
+        "id": "custom_mobility_brokerage",
+        "active": true,
+        "servedUnits": 4551,
+        "revenueWan": 5.46,
+        "contributionWan": -3.41,
+        "changeWan": 0
+      },
+      {
+        "id": "enterprise_commute",
+        "active": true,
+        "servedUnits": 6250,
+        "revenueWan": 1562.5,
+        "contributionWan": 1032.5,
+        "changeWan": 0
+      },
+      {
+        "id": "digital_mobility_platform",
+        "active": true,
+        "servedUnits": 96403,
+        "revenueWan": 38.56,
+        "contributionWan": 16.42,
+        "changeWan": 0
+      },
+      {
+        "id": "tourism_charter",
+        "active": true,
+        "servedUnits": 910,
+        "revenueWan": 163.8,
+        "contributionWan": -75.25,
+        "changeWan": 0
+      },
+      {
+        "id": "study_tourism",
+        "active": true,
+        "servedUnits": 17062,
+        "revenueWan": 2047.44,
+        "contributionWan": 840.6,
+        "changeWan": 0
+      }
+    ],
+    "questions": [
+      "营业收入对利润变动的算术影响为0万元，哪些经营决策或环境变化值得核实？",
+      "便民快巴收入94.53万元，直接贡献15.8万元，如何核实定价、线路与运力？",
+      "比较经营现金流和利润，提出下一季度可验证的经营假设。"
+    ],
+    "warning": "利润桥为报表科目算术分解，不是因果归因；业务直接贡献不等于企业净利润，不评价个人能力。"
+  }
+}

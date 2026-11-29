@@ -1,0 +1,109 @@
+{
+  "quarters": 32,
+  "fastbusServed": 8185975,
+  "customerTypes": [
+    "商务",
+    "探亲",
+    "学生",
+    "城乡居民",
+    "机场旅客",
+    "商务定制",
+    "旅游",
+    "企业通勤",
+    "灵活通勤",
+    "旅游团体",
+    "商务团体",
+    "研学",
+    "学生团体"
+  ],
+  "final": {
+    "pool": {
+      "gross": 1547810,
+      "external": 107458,
+      "served": 894178,
+      "unmet": 546174
+    },
+    "customerAssets": [
+      {
+        "teamId": "T1",
+        "fastbus": {
+          "id": "fastbus",
+          "openingIndex": 0.5,
+          "serviceTarget": 0.5,
+          "closingIndex": 0.5,
+          "servedUnits": 27644
+        }
+      },
+      {
+        "teamId": "T2",
+        "fastbus": {
+          "id": "fastbus",
+          "openingIndex": 0.519981,
+          "serviceTarget": 0.52,
+          "closingIndex": 0.519985,
+          "servedUnits": 50827
+        }
+      },
+      {
+        "teamId": "T3",
+        "fastbus": {
+          "id": "fastbus",
+          "openingIndex": 0.46004,
+          "serviceTarget": 0.45999999999999996,
+          "closingIndex": 0.460032,
+          "servedUnits": 25251
+        }
+      },
+      {
+        "teamId": "T4",
+        "fastbus": {
+          "id": "fastbus",
+          "openingIndex": 0.54995,
+          "serviceTarget": 0.55,
+          "closingIndex": 0.54996,
+          "servedUnits": 18527
+        }
+      },
+      {
+        "teamId": "T5",
+        "fastbus": {
+          "id": "fastbus",
+          "openingIndex": 0.5,
+          "serviceTarget": 0.5,
+          "closingIndex": 0.5,
+          "servedUnits": 27644
+        }
+      },
+      {
+        "teamId": "T6",
+        "fastbus": {
+          "id": "fastbus",
+          "openingIndex": 0.519981,
+          "serviceTarget": 0.52,
+          "closingIndex": 0.519985,
+          "servedUnits": 50825
+        }
+      },
+      {
+        "teamId": "T7",
+        "fastbus": {
+          "id": "fastbus",
+          "openingIndex": 0.46004,
+          "serviceTarget": 0.45999999999999996,
+          "closingIndex": 0.460032,
+          "servedUnits": 25251
+        }
+      },
+      {
+        "teamId": "T8",
+        "fastbus": {
+          "id": "fastbus",
+          "openingIndex": 0.54995,
+          "serviceTarget": 0.55,
+          "closingIndex": 0.54996,
+          "servedUnits": 18527
+        }
+      }
+    ]
+  }
+}

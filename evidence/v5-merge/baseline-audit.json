@@ -1,0 +1,3888 @@
+{
+  "schemaVersion": 1,
+  "baseline": "V5.0-release-candidate / runtime RC4.4.0",
+  "baselineArchiveSha256": "e37acede57a617edbc4db0b5d1799e99c4f9cba7693eea6aec5f61cee7fbeedd",
+  "releaseStatus": "candidate_only",
+  "statusLegend": {
+    "closed_software": "软件范围关闭",
+    "partial": "部分完成",
+    "develop": "待开发",
+    "verify": "待补验",
+    "external": "外部阻塞",
+    "confirm": "待确认",
+    "representative_pass": "代表性通过"
+  },
+  "historicalSources": {
+    "config/requirements-audit-17e.json": "00aa030525d5a8a74b67e999c8640bea297a00134c150e1d044a09930b5c3cbf",
+    "config/release-backlog-17e.json": "3b1bd7c6f6232680178e212990b0392fae8261b990d2256a04495137e6068aa3",
+    "config/fastbus-regression-matrix.json": "87c59d47c2f35a2775b0e1415ee80d5836b0cb825c07b5165597c444bab99454",
+    "config/transaction-coverage-17e.json": "6869409942f539860b1430efe0a128d6407a5feb66e3a8c2dfd3d0c0f49cba98",
+    "config/transaction-coverage-17j.json": "291eea15581a7e176fc78b964224e21bd4637a653ee6571a1478e4b786ed5cac",
+    "docs/17J-融合验收状态.json": "68302fa357799098547163cec0c4f0f7e7211be0019286c5c130e7ad616415c7"
+  },
+  "requirements": [
+    {
+      "id": "Q01",
+      "title": "形式",
+      "decision": "线上线下一体化",
+      "priority": "P0",
+      "historicalStatus": "partial",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-23",
+        "AUD-24",
+        "AUD-29",
+        "AUD-32"
+      ],
+      "packets": [
+        "PK-08",
+        "PK-10"
+      ],
+      "evidenceSummary": "单赛局目录及存档已支持；64身份本地HTTP已测试；64身份32季度自动化彩排已通过；部署、主持人、学员文档已有",
+      "remaining": "跨赛季、现场执行",
+      "evidence": [
+        "docs/RC440-部署交接手册.md",
+        "evidence/audit-v5/late-season-workspace-440.json",
+        "evidence/audit-v5/workshop-rehearsal-440.json",
+        "src/durable-store.js",
+        "workshop/RC440-工作坊运行与验收手册.md"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q02",
+      "title": "参与者",
+      "decision": "高层/中层/基层/后备干部混合参与",
+      "priority": "P0",
+      "historicalStatus": "partial",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-24",
+        "AUD-16",
+        "AUD-17"
+      ],
+      "packets": [
+        "PK-05",
+        "PK-10"
+      ],
+      "evidenceSummary": "64身份本地HTTP已测试；固定角色及字段权限已有；教学评价已有",
+      "remaining": "真实终端、成员任务",
+      "evidence": [
+        "evidence/audit-v5/late-season-workspace-440.json",
+        "tests/governance.test.js",
+        "tests/teaching-eight-team.test.js",
+        "tests/teaching.test.js"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q03",
+      "title": "业务范围",
+      "decision": "传统客运向现代出行转型",
+      "priority": "P0",
+      "historicalStatus": "partial",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-03",
+        "AUD-30",
+        "AUD-33"
+      ],
+      "packets": [
+        "PK-02",
+        "PK-09"
+      ],
+      "evidenceSummary": "11业务、8市场池及季度主账已联算；快巴教学口径与导入已验证；资产模型有调度；主季度为模拟分配；主季度新增逐车教学成本、闲置成本及固定资产折旧勾稽（PK-02第一批）",
+      "remaining": "原主工程同口径、自由创新",
+      "evidence": [
+        "src/assets.js",
+        "src/quarter-energy-ledger.js",
+        "src/vehicle-ledger-adapter.js",
+        "tests/calibration-440.test.js",
+        "tests/full-business.test.js",
+        "tests/joint-rounding-440.test.js",
+        "tests/season-integration-430.test.js",
+        "src/league.js",
+        "tests/vehicle-quarter-fusion-v5.test.js",
+        "evidence/pk02/special.log"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q04",
+      "title": "经营周期",
+      "decision": "1–2天工作坊，模拟约10年；历史赛制支持5/8/10年",
+      "priority": "P0",
+      "historicalStatus": "partial",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-04",
+        "AUD-29"
+      ],
+      "packets": [
+        "PK-07",
+        "PK-10"
+      ],
+      "evidenceSummary": "三赛制引擎已运行至终局；64身份32季度自动化彩排已通过",
+      "remaining": "三种赛制治理教学及现场节奏",
+      "evidence": [
+        "evidence/audit-v5/workshop-rehearsal-440.json",
+        "tests/season-format.test.js",
+        "tests/season-integration-430.test.js"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q05",
+      "title": "小组人数",
+      "decision": "8组，每组6–8人（48–64人）",
+      "priority": "P0",
+      "historicalStatus": "partial",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-16",
+        "AUD-24"
+      ],
+      "packets": [
+        "PK-05",
+        "PK-10"
+      ],
+      "evidenceSummary": "固定角色及字段权限已有；64身份本地HTTP已测试",
+      "remaining": "真实多人和动态岗位",
+      "evidence": [
+        "evidence/audit-v5/late-season-workspace-440.json",
+        "tests/governance.test.js"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q06",
+      "title": "角色设置",
+      "decision": "CEO固定，高管动态调整与轮岗",
+      "priority": "P1",
+      "historicalStatus": "partial",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-16"
+      ],
+      "packets": [
+        "PK-05"
+      ],
+      "evidenceSummary": "固定角色及字段权限已有",
+      "remaining": "轮岗与自定义岗位",
+      "evidence": [
+        "tests/governance.test.js"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q07",
+      "title": "竞争程度",
+      "decision": "竞争与合作并存，动态市场博弈",
+      "priority": "P0",
+      "historicalStatus": "partial",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-07",
+        "AUD-13",
+        "AUD-14"
+      ],
+      "packets": [
+        "PK-04",
+        "PK-09"
+      ],
+      "evidenceSummary": "16类代表性HTTP与Chromium桥接流程通过；共享市场及价格弹性已有；未发现完整外部交通主体闭环",
+      "remaining": "外部竞争与异常合作",
+      "evidence": [
+        "docs/RC430-browser-final-acceptance.md",
+        "evidence/audit-v5/rc440-structured-capital.log",
+        "src/league.js",
+        "tests/full-business.test.js",
+        "tests/strategy-league.test.js",
+        "tests/transaction-http-coverage-r5.test.js"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q08",
+      "title": "胜负评价",
+      "decision": "经营成果、团队能力与长期价值双评价",
+      "priority": "P1",
+      "historicalStatus": "partial",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-22",
+        "AUD-17"
+      ],
+      "packets": [
+        "PK-05",
+        "PK-07"
+      ],
+      "evidenceSummary": "综合冠军与权重已有；教学评价已有",
+      "remaining": "分榜奖项与个人评价",
+      "evidence": [
+        "src/championship.js",
+        "tests/natural-season-430.test.js",
+        "tests/teaching-eight-team.test.js",
+        "tests/teaching.test.js"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q09",
+      "title": "规则真实度",
+      "decision": "基础/进阶/战略分层",
+      "priority": "P1",
+      "historicalStatus": "not_implemented",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-04",
+        "AUD-28"
+      ],
+      "packets": [
+        "PK-07"
+      ],
+      "evidenceSummary": "三赛制引擎已运行至终局；已有经营驾驶舱；未发现接管诊断闭环",
+      "remaining": "三难度模板及公平性",
+      "evidence": [
+        "src/workspace.js",
+        "tests/season-format.test.js",
+        "tests/season-integration-430.test.js"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q10",
+      "title": "AI角色",
+      "decision": "AI五角色全面融合",
+      "priority": "P1",
+      "historicalStatus": "partial",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-19",
+        "AUD-20",
+        "AUD-21"
+      ],
+      "packets": [
+        "PK-06"
+      ],
+      "evidenceSummary": "模型服务及数据授权接口已有；主持人治理存在；AI自主主持未形成闭环；已有AI投资及本地顾问；新增本地只读四情景引擎推演，真实对手私有数据隔离。；PK06自适应AI读取本企业贡献和公开市场未满足需求，四种策略切换、六票审批八年专项通过。",
+      "remaining": "自主主持与真实模型",
+      "evidence": [
+        "src/advisors.js",
+        "src/ai-investment.js",
+        "src/governance.js",
+        "src/model-provider.js",
+        "tests/advisors.test.js",
+        "src/ai-simulation-v5.js",
+        "tests/ai-simulation-v5.test.js",
+        "docs/PK06-simulation.md",
+        "evidence/pk06-sim/special-final.log",
+        "src/adaptive-strategy-v5.js",
+        "src/quarter-ai.js",
+        "src/strategy-league.js",
+        "public/ai.html",
+        "tests/adaptive-strategy-v5.test.js",
+        "docs/PK06-adaptive.md",
+        "evidence/pk06-adaptive/special.log",
+        "evidence/pk06-adaptive/season.json",
+        "evidence/pk06-adaptive/compat.log"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q11",
+      "title": "方法论融入",
+      "decision": "体验、点拨、复盘、挑战任务",
+      "priority": "P1",
+      "historicalStatus": "partial",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-18",
+        "AUD-17"
+      ],
+      "packets": [
+        "PK-05",
+        "PK-07"
+      ],
+      "evidenceSummary": "已有教学方法论；五理念原文未核实；教学评价已有",
+      "remaining": "五理念原文及方法论任务闭环",
+      "evidence": [
+        "src/teaching.js",
+        "tests/teaching-eight-team.test.js",
+        "tests/teaching.test.js"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q12",
+      "title": "信息透明度",
+      "decision": "动态信息机制与不完全信息",
+      "priority": "P0",
+      "historicalStatus": "partial",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-21",
+        "AUD-25"
+      ],
+      "packets": [
+        "PK-06",
+        "PK-10"
+      ],
+      "evidenceSummary": "已有AI投资及本地顾问；权限、预检及凭证测试已有",
+      "remaining": "经营情报与分层公开",
+      "evidence": [
+        "evidence/audit-v5/rc440-final-deploy-smoke.log",
+        "src/advisors.js",
+        "src/ai-investment.js",
+        "tests/deployment-preflight-440.test.js",
+        "tests/governance.test.js"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q13",
+      "title": "协作与个人评价",
+      "decision": "综合评价并取得隐私授权",
+      "priority": "P1",
+      "historicalStatus": "partial",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-17",
+        "AUD-16"
+      ],
+      "packets": [
+        "PK-05"
+      ],
+      "evidenceSummary": "教学评价已有；固定角色及字段权限已有",
+      "remaining": "个人证据与互评隐私",
+      "evidence": [
+        "tests/governance.test.js",
+        "tests/teaching-eight-team.test.js",
+        "tests/teaching.test.js"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q14",
+      "title": "故事背景",
+      "decision": "企业生命周期四阶段",
+      "priority": "P1",
+      "historicalStatus": "partial",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-04",
+        "AUD-28"
+      ],
+      "packets": [
+        "PK-07"
+      ],
+      "evidenceSummary": "三赛制引擎已运行至终局；已有经营驾驶舱；未发现接管诊断闭环",
+      "remaining": "四阶段剧情与事件驱动",
+      "evidence": [
+        "src/workspace.js",
+        "tests/season-format.test.js",
+        "tests/season-integration-430.test.js"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q15",
+      "title": "决策机制",
+      "decision": "年度战略、季度决策、事件和博弈",
+      "priority": "P0",
+      "historicalStatus": "partial",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-04",
+        "AUD-07"
+      ],
+      "packets": [
+        "PK-07",
+        "PK-09"
+      ],
+      "evidenceSummary": "三赛制引擎已运行至终局；16类代表性HTTP与Chromium桥接流程通过",
+      "remaining": "年度战略、半年复盘、谈判窗口",
+      "evidence": [
+        "docs/RC430-browser-final-acceptance.md",
+        "evidence/audit-v5/rc440-structured-capital.log",
+        "tests/season-format.test.js",
+        "tests/season-integration-430.test.js",
+        "tests/transaction-http-coverage-r5.test.js"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q16",
+      "title": "操作颗粒度",
+      "decision": "战略与精细经营分层",
+      "priority": "P1",
+      "historicalStatus": "partial",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-33",
+        "AUD-34",
+        "AUD-16"
+      ],
+      "packets": [
+        "PK-02",
+        "PK-05"
+      ],
+      "evidenceSummary": "资产模型有调度；主季度为模拟分配；维护保险成本和基础租赁已存在；固定角色及字段权限已有；主季度新增逐车教学成本、闲置成本及固定资产折旧勾稽（PK-02第一批）",
+      "remaining": "精细运营层与权限",
+      "evidence": [
+        "src/assets.js",
+        "src/quarter-energy-ledger.js",
+        "src/vehicle-ledger-adapter.js",
+        "tests/assets.test.js",
+        "tests/governance.test.js",
+        "src/league.js",
+        "tests/vehicle-quarter-fusion-v5.test.js",
+        "evidence/pk02/special.log"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q17",
+      "title": "使用者",
+      "decision": "先内部验证再产品化",
+      "priority": "P0",
+      "historicalStatus": "not_implemented",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-29",
+        "AUD-32"
+      ],
+      "packets": [
+        "PK-10"
+      ],
+      "evidenceSummary": "64身份32季度自动化彩排已通过；部署、主持人、学员文档已有",
+      "remaining": "实际内部试点",
+      "evidence": [
+        "docs/RC440-部署交接手册.md",
+        "evidence/audit-v5/workshop-rehearsal-440.json",
+        "workshop/RC440-工作坊运行与验收手册.md"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q18",
+      "title": "初始规模",
+      "decision": "约1亿元起步，动态成长至10亿元以上",
+      "priority": "P0",
+      "historicalStatus": "not_implemented",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-05"
+      ],
+      "packets": [
+        "PK-09"
+      ],
+      "evidenceSummary": "教学初值及校准工具已存在",
+      "remaining": "初始规模及成长校准",
+      "evidence": [
+        "src/calibration-440.js"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q19",
+      "title": "数据关联",
+      "decision": "行业标准模型并支持配置",
+      "priority": "P0",
+      "historicalStatus": "partial",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-06",
+        "AUD-30"
+      ],
+      "packets": [
+        "PK-09"
+      ],
+      "evidenceSummary": "CSV导入、来源登记、参数指纹及历史保护；快巴教学口径与导入已验证",
+      "remaining": "参数审批流及真实数据",
+      "evidence": [
+        "tests/calibration-440.test.js",
+        "tests/calibration-csv-440.test.js",
+        "tests/joint-rounding-440.test.js"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q20",
+      "title": "操作方式",
+      "decision": "电脑、手机和讲师控制台多端",
+      "priority": "P1",
+      "historicalStatus": "partial",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-24",
+        "AUD-25"
+      ],
+      "packets": [
+        "PK-10"
+      ],
+      "evidenceSummary": "64身份本地HTTP已测试；权限、预检及凭证测试已有",
+      "remaining": "移动端真实设备与通知",
+      "evidence": [
+        "evidence/audit-v5/late-season-workspace-440.json",
+        "evidence/audit-v5/rc440-final-deploy-smoke.log",
+        "tests/deployment-preflight-440.test.js",
+        "tests/governance.test.js"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q21",
+      "title": "思维目标",
+      "decision": "综合培养经营、战略、创新、协作和复盘思维",
+      "priority": "P1",
+      "historicalStatus": "not_implemented",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-17",
+        "AUD-29"
+      ],
+      "packets": [
+        "PK-05",
+        "PK-10"
+      ],
+      "evidenceSummary": "教学评价已有；64身份32季度自动化彩排已通过",
+      "remaining": "前后测及90天转化",
+      "evidence": [
+        "evidence/audit-v5/workshop-rehearsal-440.json",
+        "tests/teaching-eight-team.test.js",
+        "tests/teaching.test.js"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q22",
+      "title": "核心理念",
+      "decision": "五理念与大运征途主题融合",
+      "priority": "P1",
+      "historicalStatus": "not_implemented",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-18",
+        "AUD-31"
+      ],
+      "packets": [
+        "PK-07"
+      ],
+      "evidenceSummary": "已有教学方法论；五理念原文未核实；现有复盘输出；成果边界待确认",
+      "remaining": "理念—行动映射",
+      "evidence": [
+        "src/teaching.js"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q23",
+      "title": "技术形态",
+      "decision": "独立Web并支持微信/飞书入口",
+      "priority": "P2",
+      "historicalStatus": "not_implemented",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-27"
+      ],
+      "packets": [
+        "PK-08"
+      ],
+      "evidenceSummary": "Web入口可用；企业平台待选择",
+      "remaining": "平台身份及通知",
+      "evidence": [],
+      "closure": null
+    },
+    {
+      "id": "Q24",
+      "title": "事件控制",
+      "decision": "预设剧本、AI生成和讲师控制",
+      "priority": "P1",
+      "historicalStatus": "partial",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-04",
+        "AUD-20"
+      ],
+      "packets": [
+        "PK-06",
+        "PK-07"
+      ],
+      "evidenceSummary": "三赛制引擎已运行至终局；主持人治理存在；AI自主主持未形成闭环",
+      "remaining": "事件编辑器、AI生成、撤销",
+      "evidence": [
+        "src/governance.js",
+        "tests/season-format.test.js",
+        "tests/season-integration-430.test.js"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q25",
+      "title": "胜负规则",
+      "decision": "综合排名、双榜与专项荣誉",
+      "priority": "P1",
+      "historicalStatus": "partial",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-22"
+      ],
+      "packets": [
+        "PK-07"
+      ],
+      "evidenceSummary": "综合冠军与权重已有",
+      "remaining": "奖项、同分规则",
+      "evidence": [
+        "src/championship.js",
+        "tests/natural-season-430.test.js"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q26",
+      "title": "模拟年限",
+      "decision": "默认8年，可选5/10年，四阶段推进",
+      "priority": "P0",
+      "historicalStatus": "partial",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-04",
+        "AUD-26"
+      ],
+      "packets": [
+        "PK-07",
+        "PK-08"
+      ],
+      "evidenceSummary": "三赛制引擎已运行至终局；WAL、进程终止、恢复已测试",
+      "remaining": "全赛制治理教学及迁移",
+      "evidence": [
+        "docs/RC440-WAL.md",
+        "tests/incremental-store-440.test.js",
+        "tests/season-format.test.js",
+        "tests/season-integration-430.test.js"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q27",
+      "title": "一期优先级",
+      "decision": "设计、MVP、验证、平台、商业化",
+      "priority": "P0",
+      "historicalStatus": "not_implemented",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-29",
+        "AUD-32",
+        "AUD-25"
+      ],
+      "packets": [
+        "PK-10"
+      ],
+      "evidenceSummary": "64身份32季度自动化彩排已通过；部署、主持人、学员文档已有；权限、预检及凭证测试已有",
+      "remaining": "实际发布与运维",
+      "evidence": [
+        "docs/RC440-部署交接手册.md",
+        "evidence/audit-v5/rc440-final-deploy-smoke.log",
+        "evidence/audit-v5/workshop-rehearsal-440.json",
+        "tests/deployment-preflight-440.test.js",
+        "tests/governance.test.js",
+        "workshop/RC440-工作坊运行与验收手册.md"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q28",
+      "title": "业务展开",
+      "decision": "逐步解锁并允许自由创新",
+      "priority": "P0",
+      "historicalStatus": "partial",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-03",
+        "AUD-20",
+        "AUD-21"
+      ],
+      "packets": [
+        "PK-06",
+        "PK-09"
+      ],
+      "evidenceSummary": "11业务、8市场池及季度主账已联算；主持人治理存在；AI自主主持未形成闭环；已有AI投资及本地顾问",
+      "remaining": "自由创新提案及独立损益",
+      "evidence": [
+        "src/advisors.js",
+        "src/ai-investment.js",
+        "src/governance.js",
+        "tests/full-business.test.js",
+        "tests/season-integration-430.test.js"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q29",
+      "title": "资本博弈",
+      "decision": "融资、交易、重组、并购和破产",
+      "priority": "P0",
+      "historicalStatus": "partial",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-07",
+        "AUD-10",
+        "AUD-12",
+        "AUD-35"
+      ],
+      "packets": [
+        "PK-03",
+        "PK-09"
+      ],
+      "evidenceSummary": "16类代表性HTTP与Chromium桥接流程通过；资本交易和累计账已对账；危机交易与清算已融合；finance存在合并/PPA等函数",
+      "remaining": "集团会计和自然危机",
+      "evidence": [
+        "docs/RC430-browser-final-acceptance.md",
+        "evidence/audit-v5/rc440-structured-capital.log",
+        "src/finance.js",
+        "tests/crisis-bridge.test.js",
+        "tests/cumulative-ledger.test.js",
+        "tests/finance.test.js",
+        "tests/quarterly-transaction-integration.test.js",
+        "tests/transaction-http-coverage-r5.test.js"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q30",
+      "title": "重大决策",
+      "decision": "动态治理制度",
+      "priority": "P1",
+      "historicalStatus": "partial",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-16",
+        "AUD-07"
+      ],
+      "packets": [
+        "PK-05",
+        "PK-09"
+      ],
+      "evidenceSummary": "固定角色及字段权限已有；16类代表性HTTP与Chromium桥接流程通过",
+      "remaining": "动态章程及利益回避",
+      "evidence": [
+        "docs/RC430-browser-final-acceptance.md",
+        "evidence/audit-v5/rc440-structured-capital.log",
+        "tests/governance.test.js",
+        "tests/transaction-http-coverage-r5.test.js"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q31",
+      "title": "讨论数据",
+      "decision": "多源数据与自愿录音授权",
+      "priority": "P2",
+      "historicalStatus": "not_implemented",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-17",
+        "AUD-25"
+      ],
+      "packets": [
+        "PK-05",
+        "PK-10"
+      ],
+      "evidenceSummary": "教学评价已有；权限、预检及凭证测试已有",
+      "remaining": "录音自愿授权、最小化及保存期",
+      "evidence": [
+        "evidence/audit-v5/rc440-final-deploy-smoke.log",
+        "tests/deployment-preflight-440.test.js",
+        "tests/governance.test.js",
+        "tests/teaching-eight-team.test.js",
+        "tests/teaching.test.js"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q32",
+      "title": "组织推动",
+      "decision": "讲师主持与AI自主双模式",
+      "priority": "P1",
+      "historicalStatus": "not_implemented",
+      "status": "develop",
+      "relatedTasks": [
+        "AUD-20"
+      ],
+      "packets": [
+        "PK-06"
+      ],
+      "evidenceSummary": "主持人治理存在；AI自主主持未形成闭环",
+      "remaining": "AI自主主持与人工接管",
+      "evidence": [
+        "src/governance.js"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q33",
+      "title": "AI顾问权限",
+      "decision": "分层AI服务与资源经营",
+      "priority": "P2",
+      "historicalStatus": "partial",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-19",
+        "AUD-21"
+      ],
+      "packets": [
+        "PK-06"
+      ],
+      "evidenceSummary": "模型服务及数据授权接口已有；已有AI投资及本地顾问；新增本地只读四情景引擎推演，真实对手私有数据隔离。",
+      "remaining": "AI预算、配额及情报",
+      "evidence": [
+        "src/advisors.js",
+        "src/ai-investment.js",
+        "src/model-provider.js",
+        "tests/advisors.test.js",
+        "src/ai-simulation-v5.js",
+        "tests/ai-simulation-v5.test.js",
+        "docs/PK06-simulation.md",
+        "evidence/pk06-sim/special-final.log"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q34",
+      "title": "岗位体系",
+      "decision": "基础岗位与自定义组织架构",
+      "priority": "P1",
+      "historicalStatus": "partial",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-16"
+      ],
+      "packets": [
+        "PK-05"
+      ],
+      "evidenceSummary": "固定角色及字段权限已有",
+      "remaining": "自定义岗位",
+      "evidence": [
+        "tests/governance.test.js"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q35",
+      "title": "个人能力",
+      "decision": "差异化画像、成长与人才管理",
+      "priority": "P1",
+      "historicalStatus": "partial",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-17"
+      ],
+      "packets": [
+        "PK-05"
+      ],
+      "evidenceSummary": "教学评价已有",
+      "remaining": "个人证据及隐私",
+      "evidence": [
+        "tests/teaching-eight-team.test.js",
+        "tests/teaching.test.js"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q36",
+      "title": "初始能力",
+      "decision": "AI测评并支持自主选择",
+      "priority": "P2",
+      "historicalStatus": "not_implemented",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-17",
+        "AUD-16"
+      ],
+      "packets": [
+        "PK-05"
+      ],
+      "evidenceSummary": "教学评价已有；固定角色及字段权限已有",
+      "remaining": "AI初始测评与岗位推荐",
+      "evidence": [
+        "tests/governance.test.js",
+        "tests/teaching-eight-team.test.js",
+        "tests/teaching.test.js"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q37",
+      "title": "组队方式",
+      "decision": "双组队模式",
+      "priority": "P1",
+      "historicalStatus": "not_implemented",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-16",
+        "AUD-17"
+      ],
+      "packets": [
+        "PK-05"
+      ],
+      "evidenceSummary": "固定角色及字段权限已有；教学评价已有",
+      "remaining": "自由/均衡组队",
+      "evidence": [
+        "tests/governance.test.js",
+        "tests/teaching-eight-team.test.js",
+        "tests/teaching.test.js"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q38",
+      "title": "策略提出",
+      "decision": "结构化操作与AI创新提案",
+      "priority": "P2",
+      "historicalStatus": "not_implemented",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-20",
+        "AUD-21"
+      ],
+      "packets": [
+        "PK-06"
+      ],
+      "evidenceSummary": "主持人治理存在；AI自主主持未形成闭环；已有AI投资及本地顾问；新增本地只读四情景引擎推演，真实对手私有数据隔离。；PK06自适应AI读取本企业贡献和公开市场未满足需求，四种策略切换、六票审批八年专项通过。",
+      "remaining": "开放式提案与沙盒预演",
+      "evidence": [
+        "src/advisors.js",
+        "src/ai-investment.js",
+        "src/governance.js",
+        "src/ai-simulation-v5.js",
+        "tests/ai-simulation-v5.test.js",
+        "docs/PK06-simulation.md",
+        "evidence/pk06-sim/special-final.log",
+        "src/adaptive-strategy-v5.js",
+        "src/quarter-ai.js",
+        "src/strategy-league.js",
+        "public/ai.html",
+        "tests/adaptive-strategy-v5.test.js",
+        "docs/PK06-adaptive.md",
+        "evidence/pk06-adaptive/special.log",
+        "evidence/pk06-adaptive/season.json",
+        "evidence/pk06-adaptive/compat.log"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q39",
+      "title": "市场空间",
+      "decision": "虚拟区域市场",
+      "priority": "P1",
+      "historicalStatus": "partial",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-13",
+        "AUD-15"
+      ],
+      "packets": [
+        "PK-04"
+      ],
+      "evidenceSummary": "共享市场及价格弹性已有；未发现省域线路编辑闭环",
+      "remaining": "区域线路及跨区调度",
+      "evidence": [
+        "public/workspace.js",
+        "tests/full-business.test.js",
+        "tests/strategy-league.test.js"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q40",
+      "title": "省份原型",
+      "decision": "可配置省份/区域模式",
+      "priority": "P2",
+      "historicalStatus": "not_implemented",
+      "status": "develop",
+      "relatedTasks": [
+        "AUD-15"
+      ],
+      "packets": [
+        "PK-04"
+      ],
+      "evidenceSummary": "未发现省域线路编辑闭环",
+      "remaining": "贵州地图模板及编辑",
+      "evidence": [
+        "public/workspace.js"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q41",
+      "title": "冠军权重",
+      "decision": "动态权重与多赛制配置",
+      "priority": "P1",
+      "historicalStatus": "partial",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-22"
+      ],
+      "packets": [
+        "PK-07"
+      ],
+      "evidenceSummary": "综合冠军与权重已有",
+      "remaining": "同分与权重锁定",
+      "evidence": [
+        "src/championship.js",
+        "tests/natural-season-430.test.js"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q42",
+      "title": "谈判合作",
+      "decision": "线上线下融合交易系统",
+      "priority": "P0",
+      "historicalStatus": "partial",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-07",
+        "AUD-09"
+      ],
+      "packets": [
+        "PK-03",
+        "PK-09"
+      ],
+      "evidenceSummary": "16类代表性HTTP与Chromium桥接流程通过；已有交易台账与状态追踪",
+      "remaining": "交易异常、谈判过程",
+      "evidence": [
+        "docs/RC430-browser-final-acceptance.md",
+        "evidence/audit-v5/rc440-structured-capital.log",
+        "src/quarterly-transactions.js",
+        "src/workspace.js",
+        "tests/transaction-http-coverage-r5.test.js"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q43",
+      "title": "客流模拟",
+      "decision": "多因素动态客流与客户细分",
+      "priority": "P0",
+      "historicalStatus": "partial",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-13",
+        "AUD-14",
+        "AUD-30"
+      ],
+      "packets": [
+        "PK-04",
+        "PK-09"
+      ],
+      "evidenceSummary": "共享市场及价格弹性已有；未发现完整外部交通主体闭环；快巴教学口径与导入已验证",
+      "remaining": "多客群及替代交通",
+      "evidence": [
+        "src/league.js",
+        "tests/calibration-440.test.js",
+        "tests/full-business.test.js",
+        "tests/joint-rounding-440.test.js",
+        "tests/strategy-league.test.js"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q44",
+      "title": "外部竞争",
+      "decision": "分阶段引入外部交通力量",
+      "priority": "P1",
+      "historicalStatus": "not_implemented",
+      "status": "develop",
+      "relatedTasks": [
+        "AUD-14"
+      ],
+      "packets": [
+        "PK-04"
+      ],
+      "evidenceSummary": "未发现完整外部交通主体闭环",
+      "remaining": "外部竞争主体",
+      "evidence": [
+        "src/league.js"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q45",
+      "title": "初始状态",
+      "decision": "混合经营状态与接管诊断",
+      "priority": "P1",
+      "historicalStatus": "partial",
+      "status": "develop",
+      "relatedTasks": [
+        "AUD-28"
+      ],
+      "packets": [
+        "PK-07"
+      ],
+      "evidenceSummary": "已有经营驾驶舱；未发现接管诊断闭环",
+      "remaining": "开局体检与接管",
+      "evidence": [
+        "src/workspace.js"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q46",
+      "title": "财务系统",
+      "decision": "完整财务、经营分析与岗位决策",
+      "priority": "P0",
+      "historicalStatus": "partial",
+      "status": "partial",
+      "relatedTasks": [
+        "AUD-10",
+        "AUD-11",
+        "AUD-35",
+        "AUD-36"
+      ],
+      "packets": [
+        "PK-03"
+      ],
+      "evidenceSummary": "资本交易和累计账已对账；三表及应收应付已验证；finance存在合并/PPA等函数；企业ROIC、ROA、ROE已有",
+      "remaining": "权益变动、合并财务及分业务ROIC",
+      "evidence": [
+        "src/finance.js",
+        "tests/cumulative-ledger.test.js",
+        "tests/finance-kpi-audit.test.js",
+        "tests/finance.test.js",
+        "tests/operating-journals.test.js",
+        "tests/quarter-close-audit.test.js",
+        "tests/quarterly-transaction-integration.test.js"
+      ],
+      "closure": null
+    },
+    {
+      "id": "Q47",
+      "title": "成果带回",
+      "decision": "原始记录未回答；建议综合成果包但须用户确认",
+      "priority": "P2",
+      "historicalStatus": "pending_user",
+      "status": "confirm",
+      "relatedTasks": [
+        "AUD-31"
+      ],
+      "packets": [
+        "PK-07"
+      ],
+      "evidenceSummary": "现有复盘输出；成果边界待确认",
+      "remaining": "成果范围、格式及隐私",
+      "evidence": [
+        "src/teaching.js"
+      ],
+      "closure": null
+    }
+  ],
+  "tasks": [
+    {
+      "id": "AUD-01",
+      "title": "原始RC4.1.6-02主工程接收与SHA256无损预检",
+      "priority": "P0",
+      "historicalStatus": "blocked_input",
+      "historicalDependency": "提供完整原始ZIP及文件清单",
+      "historicalAcceptance": "原始包哈希、归档安全报告、主目录唯一性、源码特征检查通过；原包只读保存",
+      "packet": "PK-08",
+      "status": "external",
+      "evidenceSummary": "未取得RC4.1.6-02原始包",
+      "remaining": "提供原始ZIP及清单并校验；不可由17H代替",
+      "evidence": [],
+      "scope": "open",
+      "closure": null
+    },
+    {
+      "id": "AUD-02",
+      "title": "原主工程启动、基线测试及金样本回放",
+      "priority": "P0",
+      "historicalStatus": "blocked_dependency",
+      "historicalDependency": "AUD-01",
+      "historicalAcceptance": "原工程原测试通过；建立8组/5-8-10年代表赛局金样本；记录财务/业务结果",
+      "packet": "PK-08",
+      "status": "external",
+      "evidenceSummary": "原始金样本尚不可核验",
+      "remaining": "取得原工程后回放并记录差异",
+      "evidence": [
+        "docs/17J-主工程真正融合报告.md"
+      ],
+      "scope": "open",
+      "closure": null
+    },
+    {
+      "id": "AUD-03",
+      "title": "11类业务逐项主工程融合与单一市场/财务权威源",
+      "priority": "P0",
+      "historicalStatus": "blocked_dependency",
+      "historicalDependency": "AUD-01、AUD-02",
+      "historicalAcceptance": "11业务、8市场池、车辆/合同/总账只有一个权威分配与记账路径；旧开关关闭时金样本不变",
+      "packet": "PK-09",
+      "status": "partial",
+      "evidenceSummary": "11业务、8市场池及季度主账已联算",
+      "remaining": "验证原工程同口径、逐车账单一权威源",
+      "evidence": [
+        "tests/season-integration-430.test.js",
+        "tests/full-business.test.js"
+      ],
+      "scope": "open",
+      "closure": null
+    },
+    {
+      "id": "AUD-04",
+      "title": "5/8/10年赛制与四阶段状态机",
+      "priority": "P0",
+      "historicalStatus": "in_progress",
+      "historicalDependency": "当前候选工程",
+      "historicalAcceptance": "三种年限完整运行；终局排名、业务解锁、教学任务、事件和存档边界一致",
+      "packet": "PK-07",
+      "status": "partial",
+      "evidenceSummary": "三赛制引擎已运行至终局",
+      "remaining": "三种赛制完整治理、教学、阶段边界与计时验收",
+      "evidence": [
+        "tests/season-integration-430.test.js",
+        "tests/season-format.test.js"
+      ],
+      "scope": "open",
+      "closure": null
+    },
+    {
+      "id": "AUD-05",
+      "title": "约1亿元起步至10亿元以上成长路径校准",
+      "priority": "P0",
+      "historicalStatus": "blocked_data",
+      "historicalDependency": "脱敏企业经营数据",
+      "historicalAcceptance": "首年营收、收入结构、成本率、现金、资产周转和增长路径通过行业对照；不得用利润率硬调",
+      "packet": "PK-09",
+      "status": "external",
+      "evidenceSummary": "教学初值及校准工具已存在",
+      "remaining": "真实收入规模、资产周转、现金和增长路径审核",
+      "evidence": [
+        "src/calibration-440.js"
+      ],
+      "scope": "open",
+      "closure": null
+    },
+    {
+      "id": "AUD-06",
+      "title": "行业经营参数采集、来源分层及参数审批",
+      "priority": "P0",
+      "historicalStatus": "blocked_data",
+      "historicalDependency": "脱敏数据、用户确认参数",
+      "historicalAcceptance": "每个参数标注实测/用户确认/行业观察/教学假设；单位、范围、版本、审批和快照可追溯",
+      "packet": "PK-09",
+      "status": "partial",
+      "evidenceSummary": "CSV导入、来源登记、参数指纹及历史保护",
+      "remaining": "参数审批/签署及所有生效字段的验证，真实数据另列门禁",
+      "evidence": [
+        "tests/calibration-csv-440.test.js",
+        "tests/calibration-440.test.js"
+      ],
+      "scope": "open",
+      "closure": null
+    },
+    {
+      "id": "AUD-07",
+      "title": "16类交易浏览器端到端全覆盖",
+      "priority": "P0",
+      "historicalStatus": "in_progress",
+      "historicalDependency": "17D交易中心",
+      "historicalAcceptance": "16类逐项完成真实浏览器HTTP操作、授权、审批/同意、统一结算、三表/总账/台账核对及失败回滚；当前仅2/16代表性路径通过",
+      "packet": "PK-09",
+      "status": "verify",
+      "evidenceSummary": "16类代表性HTTP与Chromium桥接流程通过",
+      "remaining": "逐类型异常路径、失败回滚及原生浏览器验收",
+      "evidence": [
+        "tests/transaction-http-coverage-r5.test.js",
+        "docs/RC430-browser-final-acceptance.md",
+        "evidence/audit-v5/rc440-structured-capital.log"
+      ],
+      "scope": "open",
+      "closure": null
+    },
+    {
+      "id": "AUD-08",
+      "title": "交易合同条款可视化构建器（替代原始JSON编辑）",
+      "priority": "P1",
+      "historicalStatus": "in_progress",
+      "historicalDependency": "AUD-07",
+      "historicalAcceptance": "六类合同按字段表单输入；实时单位/主体/期间/金额/车辆/市场校验；提交前预览JSON和风险",
+      "packet": "PK-07",
+      "status": "closed_software",
+      "evidenceSummary": "普通交易已结构化；复杂条款保留高级录入",
+      "remaining": "本范围关闭；真实学员体验归AUD-29",
+      "evidence": [
+        "public/workspace.js",
+        "evidence/audit-v5/rc440-structured-capital.log",
+        "evidence/audit-v5/rc440-final-extra-contract.log"
+      ],
+      "scope": "software_only",
+      "closure": {
+        "decision": "软件范围关闭，非正式发布",
+        "scope": "普通交易已结构化；复杂条款保留高级录入",
+        "review": "本轮人工审计",
+        "evidence": [
+          "public/workspace.js",
+          "evidence/audit-v5/rc440-structured-capital.log",
+          "evidence/audit-v5/rc440-final-extra-contract.log"
+        ]
+      }
+    },
+    {
+      "id": "AUD-09",
+      "title": "交易审计时间轴与风险预警",
+      "priority": "P1",
+      "historicalStatus": "ready",
+      "historicalDependency": "AUD-07",
+      "historicalAcceptance": "每笔交易显示发起、报价、还价、决议、审批、履约、结算、冲正/拒绝时间线；展示责任人及凭证引用",
+      "packet": "PK-03",
+      "status": "partial",
+      "evidenceSummary": "已有交易台账与状态追踪",
+      "remaining": "补齐时间轴、风险预警与权限证据",
+      "evidence": [
+        "src/quarterly-transactions.js",
+        "src/workspace.js"
+      ],
+      "scope": "open",
+      "closure": null
+    },
+    {
+      "id": "AUD-10",
+      "title": "资本权益变动表与股权/投资双账彻底对账",
+      "priority": "P0",
+      "historicalStatus": "partial",
+      "historicalDependency": "AUD-02、AUD-03",
+      "historicalAcceptance": "增资、转让、收购、债转股、清算后权益变动表与资产负债表/总账一致",
+      "packet": "PK-03",
+      "status": "partial",
+      "evidenceSummary": "资本交易和累计账已对账；稳定控股范围集团权益变动表由当期来源凭证驱动，八年及外部增资、内部车辆折旧场景对账通过；PK03新增车辆全额提前清偿、首次外部股权收购及商誉情景减值、分业务平均经营资本回报专项7项通过（详见PK03-close.md）。 企业间借款、独立本金、现金利息、部分及全额还本、单层收购后借款抵销及未清偿退出保护通过专项4项。 欠息非现金确认、恢复支付、合并抵销、旧底稿兼容及车辆融资部分提前还款专项通过。",
+      "remaining": "控制范围变更、债转股、清算、股利及双方股权/投资双账完整跨期核验；稳定范围集团权益变动已融合",
+      "evidence": [
+        "tests/cumulative-ledger.test.js",
+        "tests/quarterly-transaction-integration.test.js",
+        "src/group-equity-v5.js",
+        "src/group-finance-v5.js",
+        "tests/group-finance-v5.test.js",
+        "public/workspace.js",
+        "evidence/pk03-equity/special.log",
+        "evidence/pk03-equity/asset-equity.log",
+        "docs/PK03-equity.md",
+        "evidence/pk03-equity/batch-a.log",
+        "evidence/pk03-equity/batch-b.log",
+        "evidence/pk03-equity/batch-a.exit",
+        "evidence/pk03-equity/batch-b.exit",
+        "evidence/pk03-equity/batch-a-files.txt",
+        "evidence/pk03-equity/batch-b-files.txt",
+        "evidence/pk03-equity/check.log",
+        "evidence/pk03-equity/check.exit",
+        "evidence/pk03-equity/audit.log",
+        "evidence/pk03-equity/audit.exit",
+        "evidence/pk03-equity/audit-v5.log",
+        "evidence/pk03-equity/audit-v5.exit",
+        "src/group-goodwill-v5.js",
+        "src/quarterly-transactions.js",
+        "src/vehicle-finance-v5.js",
+        "src/business-roic-v5.js",
+        "src/league.js",
+        "tests/pk03-close-v5.test.js",
+        "docs/PK03-close.md",
+        "config/group-goodwill-assessments.example.json",
+        "evidence/pk03-close/special.log",
+        "src/capital.js",
+        "src/quarter-close-audit.js",
+        "src/group-loan-v5.js",
+        "tests/intercompany-loan-v5.test.js",
+        "docs/PK03-loans.md",
+        "evidence/pk03-loans/special.log",
+        "evidence/pk03-loans/report.md",
+        "evidence/pk03-loans/compatibility.log",
+        "evidence/pk03-loans/batch-1-retry.log",
+        "evidence/pk03-loans/batch-1-retry.exit",
+        "evidence/pk03-loans/batch-2-retry.log",
+        "evidence/pk03-loans/batch-2-retry.exit",
+        "evidence/pk03-loans/batch-3-retry.log",
+        "evidence/pk03-loans/batch-3-retry.exit",
+        "evidence/pk03-loans/batch-1-files.txt",
+        "evidence/pk03-loans/batch-2-files.txt",
+        "evidence/pk03-loans/batch-3-files.txt",
+        "docs/PK03-arrears.md",
+        "evidence/pk03-arrears/special.log",
+        "evidence/pk03-arrears/audit.exit",
+        "evidence/pk03-arrears/audit.log",
+        "evidence/pk03-arrears/batch-1-files.txt",
+        "evidence/pk03-arrears/batch-1.exit",
+        "evidence/pk03-arrears/batch-1.log",
+        "evidence/pk03-arrears/batch-2-files.txt",
+        "evidence/pk03-arrears/batch-2.exit",
+        "evidence/pk03-arrears/batch-2.log",
+        "evidence/pk03-arrears/batch-3-files.txt",
+        "evidence/pk03-arrears/batch-3.exit",
+        "evidence/pk03-arrears/batch-3.log",
+        "evidence/pk03-arrears/check.exit",
+        "evidence/pk03-arrears/check.log",
+        "evidence/pk03-arrears/report.md"
+      ],
+      "scope": "open",
+      "closure": null
+    },
+    {
+      "id": "AUD-11",
+      "title": "营运资本、税费及完整财务科目体系",
+      "priority": "P0",
+      "historicalStatus": "partial",
+      "historicalDependency": "AUD-02、AUD-03",
+      "historicalAcceptance": "应收应付、预收预付、税金、折旧、融资成本和现金流分类可追溯；三表平衡",
+      "packet": "PK-03",
+      "status": "partial",
+      "evidenceSummary": "三表及应收应付已验证",
+      "remaining": "细化营运资本与税费科目，确认教学口径",
+      "evidence": [
+        "tests/operating-journals.test.js",
+        "tests/quarter-close-audit.test.js"
+      ],
+      "scope": "open",
+      "closure": null
+    },
+    {
+      "id": "AUD-12",
+      "title": "危机保护、重整后恢复经营及清算全周期",
+      "priority": "P0",
+      "historicalStatus": "ready",
+      "historicalDependency": "AUD-10、AUD-11",
+      "historicalAcceptance": "保护期限制、救助条件、债权人排序、持续合同、恢复条件、退出后顾问身份和资产释放均有端到端测试",
+      "packet": "PK-03",
+      "status": "partial",
+      "evidenceSummary": "危机交易与清算已融合；PK03新增车辆全额提前清偿、首次外部股权收购及商誉情景减值、分业务平均经营资本回报专项7项通过（详见PK03-close.md）。 企业间借款、独立本金、现金利息、部分及全额还本、单层收购后借款抵销及未清偿退出保护通过专项4项。 欠息非现金确认、恢复支付、合并抵销、旧底稿兼容及车辆融资部分提前还款专项通过。 双方决议批准的内部借款本金减免及后续利息、集团权益勾稽、32季度专项通过。",
+      "remaining": "自然危机触发、保护、重整后恢复经营全过程；内部借款欠息减免、债转股、实际清算债权分配仍开放（车辆融资部分提前还款已通过）。",
+      "evidence": [
+        "tests/crisis-bridge.test.js",
+        "tests/quarterly-transaction-integration.test.js",
+        "src/group-goodwill-v5.js",
+        "src/group-finance-v5.js",
+        "src/quarterly-transactions.js",
+        "src/vehicle-finance-v5.js",
+        "src/business-roic-v5.js",
+        "src/league.js",
+        "public/workspace.js",
+        "tests/pk03-close-v5.test.js",
+        "docs/PK03-close.md",
+        "config/group-goodwill-assessments.example.json",
+        "evidence/pk03-close/special.log",
+        "src/capital.js",
+        "src/quarter-close-audit.js",
+        "src/group-loan-v5.js",
+        "tests/intercompany-loan-v5.test.js",
+        "docs/PK03-loans.md",
+        "evidence/pk03-loans/special.log",
+        "evidence/pk03-loans/report.md",
+        "evidence/pk03-loans/compatibility.log",
+        "evidence/pk03-loans/batch-1-retry.log",
+        "evidence/pk03-loans/batch-1-retry.exit",
+        "evidence/pk03-loans/batch-2-retry.log",
+        "evidence/pk03-loans/batch-2-retry.exit",
+        "evidence/pk03-loans/batch-3-retry.log",
+        "evidence/pk03-loans/batch-3-retry.exit",
+        "evidence/pk03-loans/batch-1-files.txt",
+        "evidence/pk03-loans/batch-2-files.txt",
+        "evidence/pk03-loans/batch-3-files.txt",
+        "docs/PK03-arrears.md",
+        "evidence/pk03-arrears/special.log",
+        "evidence/pk03-arrears/audit.exit",
+        "evidence/pk03-arrears/audit.log",
+        "evidence/pk03-arrears/batch-1-files.txt",
+        "evidence/pk03-arrears/batch-1.exit",
+        "evidence/pk03-arrears/batch-1.log",
+        "evidence/pk03-arrears/batch-2-files.txt",
+        "evidence/pk03-arrears/batch-2.exit",
+        "evidence/pk03-arrears/batch-2.log",
+        "evidence/pk03-arrears/batch-3-files.txt",
+        "evidence/pk03-arrears/batch-3.exit",
+        "evidence/pk03-arrears/batch-3.log",
+        "evidence/pk03-arrears/check.exit",
+        "evidence/pk03-arrears/check.log",
+        "evidence/pk03-arrears/report.md",
+        "docs/PK03-restructure.md",
+        "evidence/pk03-restructure/special.log",
+        "evidence/pk03-restructure/audit-v5.exit",
+        "evidence/pk03-restructure/audit-v5.log",
+        "evidence/pk03-restructure/audit.exit",
+        "evidence/pk03-restructure/audit.log",
+        "evidence/pk03-restructure/batch-1-files.txt",
+        "evidence/pk03-restructure/batch-1.exit",
+        "evidence/pk03-restructure/batch-1.log",
+        "evidence/pk03-restructure/batch-2-files.txt",
+        "evidence/pk03-restructure/batch-2.exit",
+        "evidence/pk03-restructure/batch-2.log",
+        "evidence/pk03-restructure/batch-3-files.txt",
+        "evidence/pk03-restructure/batch-3.exit",
+        "evidence/pk03-restructure/batch-3.log",
+        "evidence/pk03-restructure/check.exit",
+        "evidence/pk03-restructure/check.log",
+        "evidence/pk03-restructure/report.md"
+      ],
+      "scope": "open",
+      "closure": null
+    },
+    {
+      "id": "AUD-13",
+      "title": "多客群、季节、区域及交通替代需求模型",
+      "priority": "P0",
+      "historicalStatus": "ready",
+      "historicalDependency": "AUD-03、AUD-06",
+      "historicalAcceptance": "分客群需求弹性、H1/H2季节、区域差异、外部选择和市场守恒；八组不重复分配",
+      "packet": "PK-04",
+      "status": "partial",
+      "evidenceSummary": "共享市场及价格弹性已有；PK04可选区域客群拆分、外部方式固定分流、8池32季度守恒及便民快巴专项通过。 PK04四条教学线路独立容量分配及CEO/COO线路权重，真实审批结算和快巴专项通过。 PK04单线票价、实际收入及容量分摊成本、权限隔离专项通过。；九市州九线路组合32季度专项通过（教学配置）；营销及服务成本、八策略32季度专项通过。",
+      "remaining": "客群独立价格/服务偏好和共享运力已实现；动态外部主体细化、实际区域参数、客户留存/营销投入联动、浏览器与性能验收开放。；本轮末段64身份连接重置，浏览器环境阻断，需复验。",
+      "evidence": [
+        "tests/full-business.test.js",
+        "tests/strategy-league.test.js",
+        "src/regional-market-v5.js",
+        "src/league.js",
+        "config/regional-market-policy.example.json",
+        "tests/regional-market-v5.test.js",
+        "docs/PK04-market.md",
+        "evidence/pk04-market/special.log",
+        "evidence/pk04-market/audit.exit",
+        "evidence/pk04-market/audit.log",
+        "evidence/pk04-market/batch-1-files.txt",
+        "evidence/pk04-market/batch-1.exit",
+        "evidence/pk04-market/batch-1.log",
+        "evidence/pk04-market/batch-2-files.txt",
+        "evidence/pk04-market/batch-2.exit",
+        "evidence/pk04-market/batch-2.log",
+        "evidence/pk04-market/batch-3-files.txt",
+        "evidence/pk04-market/batch-3.exit",
+        "evidence/pk04-market/batch-3.log",
+        "evidence/pk04-market/check.exit",
+        "evidence/pk04-market/check.log",
+        "src/governance.js",
+        "src/line-market-v5.js",
+        "public/governance.html",
+        "public/workspace.js",
+        "tests/line-market-v5.test.js",
+        "docs/PK04-decisions.md",
+        "evidence/pk04-decisions/special.log",
+        "evidence/pk04-lines/batch-1-files.txt",
+        "evidence/pk04-lines/batch-2.log",
+        "evidence/pk04-lines/batch-0.exit",
+        "evidence/pk04-lines/batch-0.log",
+        "evidence/pk04-lines/batch-1.log",
+        "evidence/pk04-lines/batch-1.exit",
+        "evidence/pk04-lines/batch-2.exit",
+        "evidence/pk04-lines/batch-2-files.txt",
+        "evidence/pk04-lines/batch-0-files.txt",
+        "evidence/pk04-decisions/audit.log",
+        "evidence/pk04-decisions/batch-0-files.txt",
+        "evidence/pk04-decisions/batch-0.exit",
+        "evidence/pk04-decisions/batch-0.log",
+        "evidence/pk04-decisions/batch-1-files.txt",
+        "evidence/pk04-decisions/batch-1.exit",
+        "evidence/pk04-decisions/batch-1.log",
+        "evidence/pk04-decisions/batch-2-files.txt",
+        "evidence/pk04-decisions/batch-2.exit",
+        "evidence/pk04-decisions/batch-2.log",
+        "evidence/pk04-decisions/check.exit",
+        "evidence/pk04-decisions/check.log",
+        "evidence/pk04-decisions/release-audit.log",
+        "evidence/pk04-decisions/report.md",
+        "src/workspace.js",
+        "docs/PK04-prices.md",
+        "evidence/pk04-prices/special-final.log",
+        "evidence/pk04-prices/final-0.log",
+        "evidence/pk04-prices/final-2.exit",
+        "evidence/pk04-prices/final-0.exit",
+        "evidence/pk04-prices/final-1.log",
+        "evidence/pk04-prices/final-2.log",
+        "evidence/pk04-prices/final-1.exit",
+        "evidence/pk04-prices/check-final.log",
+        "evidence/pk04-prices/release-final.log",
+        "evidence/pk04-prices/audit-final.log",
+        "src/customer-market-v5.js",
+        "package.json",
+        "tests/customer-market-v5.test.js",
+        "config/customer-market-policy.example.json",
+        "config/customer-asset-policy.example.json",
+        "docs/PK04-customers.md",
+        "evidence/pk04-customers/special.log",
+        "evidence/pk04-customers/full.log",
+        "evidence/pk04-customers/full.exit",
+        "evidence/pk04-customers/check.log",
+        "evidence/pk04-customers/release-audit.log",
+        "evidence/pk04-customers/audit-v5.log",
+        "evidence/pk04-customers/customer-choice.json",
+        "evidence/pk04-customers/customer-season.json",
+        "src/advisors.js",
+        "src/quarter-ai.js",
+        "src/strategy-league.js",
+        "config/customer-commercial-policy.example.json",
+        "tests/customer-commercial-v5.test.js",
+        "docs/PK04-growth.md",
+        "evidence/pk04-growth/special.log",
+        "docs/PK05-handoff.md",
+        "README.md",
+        "tools/late-season-market-v5.js",
+        "tools/browser-market-v5.py",
+        "evidence/pk04-growth/browser.exit",
+        "evidence/pk04-growth/perf.exit",
+        "evidence/pk04-growth/audit-v5.log",
+        "evidence/pk04-growth/browser.log",
+        "evidence/pk04-growth/full.exit",
+        "evidence/pk04-growth/check.log",
+        "evidence/pk04-growth/full.log",
+        "evidence/pk04-growth/perf.log",
+        "evidence/pk04-growth/release-audit.log"
+      ],
+      "scope": "open",
+      "closure": null
+    },
+    {
+      "id": "AUD-14",
+      "title": "高铁/航空/网约车等外部交通竞争主体",
+      "priority": "P1",
+      "historicalStatus": "ready",
+      "historicalDependency": "AUD-13",
+      "historicalAcceptance": "外部主体有容量、价格、服务/时刻策略及可解释客流反馈；不是简单固定扣减比例",
+      "packet": "PK-04",
+      "status": "develop",
+      "evidenceSummary": "未发现完整外部交通主体闭环；营销及服务成本、八策略32季度专项通过。",
+      "remaining": "实现外部主体策略响应与共享需求守恒；本轮末段64身份连接重置，浏览器环境阻断，需复验。",
+      "evidence": [
+        "src/league.js",
+        "src/customer-market-v5.js",
+        "src/governance.js",
+        "src/advisors.js",
+        "src/quarter-ai.js",
+        "src/strategy-league.js",
+        "public/governance.html",
+        "public/workspace.js",
+        "package.json",
+        "config/customer-commercial-policy.example.json",
+        "tests/customer-commercial-v5.test.js",
+        "docs/PK04-growth.md",
+        "evidence/pk04-growth/special.log",
+        "docs/PK05-handoff.md",
+        "README.md",
+        "tools/late-season-market-v5.js",
+        "tools/browser-market-v5.py",
+        "evidence/pk04-growth/browser.exit",
+        "evidence/pk04-growth/perf.exit",
+        "evidence/pk04-growth/audit-v5.log",
+        "evidence/pk04-growth/browser.log",
+        "evidence/pk04-growth/full.exit",
+        "evidence/pk04-growth/check.log",
+        "evidence/pk04-growth/full.log",
+        "evidence/pk04-growth/perf.log",
+        "evidence/pk04-growth/release-audit.log"
+      ],
+      "scope": "open",
+      "closure": null
+    },
+    {
+      "id": "AUD-15",
+      "title": "贵州/省域市场地图与线路编辑器",
+      "priority": "P1",
+      "historicalStatus": "ready",
+      "historicalDependency": "AUD-03、AUD-13",
+      "historicalAcceptance": "可配置区域节点、走廊、里程、站点、班次、容量和地图快照；地图与市场池/运力一致",
+      "packet": "PK-04",
+      "status": "develop",
+      "evidenceSummary": "未发现省域线路编辑闭环 PK04四条教学线路独立容量分配及CEO/COO线路权重，真实审批结算和快巴专项通过。 PK04单线票价、实际收入及容量分摊成本、权限隔离专项通过。；九市州九线路组合32季度专项通过（教学配置）",
+      "remaining": "分客群弹性、动态外部主体、真实区域参数、真实里程及班次成本、地图编辑器、浏览器与性能验收。；本轮末段64身份连接重置，浏览器环境阻断，需复验。",
+      "evidence": [
+        "public/workspace.js",
+        "src/league.js",
+        "src/governance.js",
+        "src/line-market-v5.js",
+        "public/governance.html",
+        "tests/line-market-v5.test.js",
+        "docs/PK04-decisions.md",
+        "evidence/pk04-decisions/special.log",
+        "evidence/pk04-lines/batch-1-files.txt",
+        "evidence/pk04-lines/batch-2.log",
+        "evidence/pk04-lines/batch-0.exit",
+        "evidence/pk04-lines/batch-0.log",
+        "evidence/pk04-lines/batch-1.log",
+        "evidence/pk04-lines/batch-1.exit",
+        "evidence/pk04-lines/batch-2.exit",
+        "evidence/pk04-lines/batch-2-files.txt",
+        "evidence/pk04-lines/batch-0-files.txt",
+        "evidence/pk04-decisions/audit.log",
+        "evidence/pk04-decisions/batch-0-files.txt",
+        "evidence/pk04-decisions/batch-0.exit",
+        "evidence/pk04-decisions/batch-0.log",
+        "evidence/pk04-decisions/batch-1-files.txt",
+        "evidence/pk04-decisions/batch-1.exit",
+        "evidence/pk04-decisions/batch-1.log",
+        "evidence/pk04-decisions/batch-2-files.txt",
+        "evidence/pk04-decisions/batch-2.exit",
+        "evidence/pk04-decisions/batch-2.log",
+        "evidence/pk04-decisions/check.exit",
+        "evidence/pk04-decisions/check.log",
+        "evidence/pk04-decisions/release-audit.log",
+        "evidence/pk04-decisions/report.md",
+        "src/workspace.js",
+        "docs/PK04-prices.md",
+        "evidence/pk04-prices/special-final.log",
+        "evidence/pk04-prices/final-0.log",
+        "evidence/pk04-prices/final-2.exit",
+        "evidence/pk04-prices/final-0.exit",
+        "evidence/pk04-prices/final-1.log",
+        "evidence/pk04-prices/final-2.log",
+        "evidence/pk04-prices/final-1.exit",
+        "evidence/pk04-prices/check-final.log",
+        "evidence/pk04-prices/release-final.log",
+        "evidence/pk04-prices/audit-final.log",
+        "docs/PK04-growth.md",
+        "docs/PK05-handoff.md",
+        "README.md",
+        "tools/late-season-market-v5.js",
+        "tools/browser-market-v5.py",
+        "evidence/pk04-growth/browser.exit",
+        "evidence/pk04-growth/perf.exit",
+        "evidence/pk04-growth/audit-v5.log",
+        "evidence/pk04-growth/browser.log",
+        "evidence/pk04-growth/full.exit",
+        "evidence/pk04-growth/check.log",
+        "evidence/pk04-growth/full.log",
+        "evidence/pk04-growth/perf.log",
+        "evidence/pk04-growth/special.log",
+        "evidence/pk04-growth/release-audit.log"
+      ],
+      "scope": "open",
+      "closure": null
+    },
+    {
+      "id": "AUD-16",
+      "title": "可配置岗位库、自定义组织结构和权限继承",
+      "priority": "P1",
+      "historicalStatus": "ready",
+      "historicalDependency": "现有治理模块",
+      "historicalAcceptance": "可配置岗位、职责、可操作字段、审批门槛、轮岗、回避和权限审计",
+      "packet": "PK-05",
+      "status": "partial",
+      "evidenceSummary": "既有岗位权限；可选赛季冻结权限收缩模板与严格多数以上审批门槛，八年轮岗专项通过；HR/CEO季度培训预算、审批及组织能力管理费用联动已融合；689项全量回归通过",
+      "remaining": "任意岗位、层级继承、赛中撤权及回避、实际浏览器与真人验收",
+      "evidence": [
+        "tests/governance.test.js",
+        "src/talent-v5.js",
+        "src/governance.js",
+        "governance-server.js",
+        "public/talent.html",
+        "public/governance.html",
+        "config/organization-policy.example.json",
+        "tests/talent-v5.test.js",
+        "tools/check-talent-ui.js",
+        "docs/PK05-talent.md",
+        "evidence/pk05-talent/special.log",
+        "evidence/pk05-talent/season.json",
+        "package.json",
+        "docs/PK05-acceptance.md",
+        "evidence/pk05-talent/full.log",
+        "evidence/pk05-talent/full.exit",
+        "evidence/pk05-talent/check.log",
+        "evidence/pk05-talent/release-audit.log",
+        "evidence/pk05-talent/audit.log",
+        "src/organization-capability-v5.js",
+        "src/league.js",
+        "public/workspace.js",
+        "tests/organization-capability-v5.test.js",
+        "config/organization-capability-policy.example.json",
+        "evidence/pk05-training/special.log",
+        "evidence/pk05-training/season.json",
+        "docs/PK05-training.md",
+        "README.md",
+        "evidence/pk05-training/full.log",
+        "evidence/pk05-training/full.exit",
+        "evidence/pk05-training/check.log",
+        "evidence/pk05-training/check.exit",
+        "evidence/pk05-training/release-audit.log",
+        "evidence/pk05-training/release-audit.exit",
+        "evidence/pk05-training/audit.log",
+        "evidence/pk05-training/audit.exit"
+      ],
+      "scope": "open",
+      "closure": null
+    },
+    {
+      "id": "AUD-17",
+      "title": "个人前后测、自评/互评及成长证据",
+      "priority": "P1",
+      "historicalStatus": "ready",
+      "historicalDependency": "AUD-16、隐私规则",
+      "historicalAcceptance": "自愿授权；前测后测、岗位行为证据和讲师观察分开；个人数据按最小权限访问",
+      "packet": "PK-05",
+      "status": "partial",
+      "evidenceSummary": "自愿独立档案、前后自评、历史岗位行为证据、授权讲师观察、HTTP持久化及隔离通过；组织培养投入及经营效率代理指标独立于个人自评；689项全量回归通过；新增固定六维案例前后测、实际季度证据复盘、服务端判分及隐私隔离专项。 692项全量回归通过。 新增独立双向授权互评与CEO团队证据复盘、聚合行为指标。 694项全量回归通过（退出码0）。",
+      "remaining": "客观测评校准、旧治理互评迁移与授权统一、人才激励晋升流失、团队共同确认、真实讲师与学员验收",
+      "evidence": [
+        "tests/teaching.test.js",
+        "tests/teaching-eight-team.test.js",
+        "src/talent-v5.js",
+        "src/governance.js",
+        "governance-server.js",
+        "public/talent.html",
+        "public/governance.html",
+        "config/organization-policy.example.json",
+        "tests/talent-v5.test.js",
+        "tools/check-talent-ui.js",
+        "docs/PK05-talent.md",
+        "evidence/pk05-talent/special.log",
+        "evidence/pk05-talent/season.json",
+        "package.json",
+        "docs/PK05-acceptance.md",
+        "evidence/pk05-talent/full.log",
+        "evidence/pk05-talent/full.exit",
+        "evidence/pk05-talent/check.log",
+        "evidence/pk05-talent/release-audit.log",
+        "evidence/pk05-talent/audit.log",
+        "src/organization-capability-v5.js",
+        "src/league.js",
+        "public/workspace.js",
+        "tests/organization-capability-v5.test.js",
+        "config/organization-capability-policy.example.json",
+        "evidence/pk05-training/special.log",
+        "evidence/pk05-training/season.json",
+        "docs/PK05-training.md",
+        "README.md",
+        "evidence/pk05-training/full.log",
+        "evidence/pk05-training/full.exit",
+        "evidence/pk05-training/check.log",
+        "evidence/pk05-training/check.exit",
+        "evidence/pk05-training/release-audit.log",
+        "evidence/pk05-training/release-audit.exit",
+        "evidence/pk05-training/audit.log",
+        "evidence/pk05-training/audit.exit",
+        "src/talent-cases-v5.js",
+        "tests/talent-cases-v5.test.js",
+        "docs/PK05-assessment.md",
+        "evidence/pk05-assessment/special.log",
+        "evidence/pk05-assessment/special.exit",
+        "evidence/pk05-assessment/season.json",
+        "evidence/pk05-assessment/audit.exit",
+        "evidence/pk05-assessment/full.exit",
+        "evidence/pk05-assessment/check.log",
+        "evidence/pk05-assessment/full.log",
+        "evidence/pk05-assessment/check.exit",
+        "evidence/pk05-assessment/release-audit.exit",
+        "evidence/pk05-assessment/audit.log",
+        "evidence/pk05-assessment/release-audit.log",
+        "tests/talent-team-v5.test.js",
+        "docs/PK05-team.md",
+        "evidence/pk05-team/season.json",
+        "evidence/pk05-team/special.log",
+        "evidence/pk05-team/special.exit",
+        "docs/PK06-handoff.md",
+        "evidence/pk05-team/full.exit",
+        "evidence/pk05-team/check.log",
+        "evidence/pk05-team/full.log",
+        "evidence/pk05-team/check.exit",
+        "evidence/pk05-team/release-audit.exit",
+        "evidence/pk05-team/release-audit.log"
+      ],
+      "scope": "open",
+      "closure": null
+    },
+    {
+      "id": "AUD-18",
+      "title": "五理念、价值链、TCO、动态能力方法论映射",
+      "priority": "P1",
+      "historicalStatus": "needs_user_source",
+      "historicalDependency": "提供五理念准确原文",
+      "historicalAcceptance": "每个理念映射到经营决策、任务、证据、复盘和行动；新增TCO/价值链/动态能力任务",
+      "packet": "PK-07",
+      "status": "confirm",
+      "evidenceSummary": "已有教学方法论；五理念原文未核实",
+      "remaining": "提供准确五理念原文及确认映射",
+      "evidence": [
+        "src/teaching.js"
+      ],
+      "scope": "open",
+      "closure": null
+    },
+    {
+      "id": "AUD-19",
+      "title": "真实外部大模型服务验收",
+      "priority": "P1",
+      "historicalStatus": "blocked_config",
+      "historicalDependency": "管理员配置模型端点/密钥和数据授权",
+      "historicalAcceptance": "完成连接、质量评测、敏感数据脱敏、费用、速率、超时、降级及审计；密钥不入包",
+      "packet": "PK-06",
+      "status": "external",
+      "evidenceSummary": "模型服务及数据授权接口已有；PK06本地顾问新增本组11业务、线路诊断及隔离测试，真实外部服务仍未验收。；PK06投资规则测算、利润桥和回调最小摘要隔离专项通过，原待办保留。",
+      "remaining": "真实模型服务、授权、费用与安全实测",
+      "evidence": [
+        "src/model-provider.js",
+        "tests/advisors.test.js",
+        "src/ai-diagnostics-v5.js",
+        "tests/ai-diagnostics-v5.test.js",
+        "src/ai-mentor-v5.js",
+        "tests/ai-mentor-v5.test.js",
+        "docs/PK06-mentor.md"
+      ],
+      "scope": "open",
+      "closure": null
+    },
+    {
+      "id": "AUD-20",
+      "title": "AI自主主持与人工接管状态机",
+      "priority": "P1",
+      "historicalStatus": "ready",
+      "historicalDependency": "AUD-19可选",
+      "historicalAcceptance": "AI仅执行被授权的赛事推进动作；所有动作可预览、审计、撤销；人工随时接管",
+      "packet": "PK-06",
+      "status": "develop",
+      "evidenceSummary": "新增单步授权主持状态机、版本预览、暂停接管、审计及32季度专项；保留原未完成状态。",
+      "remaining": "事件与教学任务调度、完整自主主持、已结算不可撤销边界、正式发布验收",
+      "evidence": [
+        "src/governance.js",
+        "src/ai-host-v5.js",
+        "tests/ai-host-v5.test.js",
+        "docs/PK06-host.md",
+        "evidence/pk06-host/special.log"
+      ],
+      "scope": "open",
+      "closure": null
+    },
+    {
+      "id": "AUD-21",
+      "title": "AI预算、调用配额、情报产品及资源扣费",
+      "priority": "P2",
+      "historicalStatus": "ready",
+      "historicalDependency": "AUD-19",
+      "historicalAcceptance": "额度、成本、预算、购买记录和使用收益透明；超额阻止并有回退",
+      "packet": "PK-06",
+      "status": "partial",
+      "evidenceSummary": "已有AI投资及本地顾问；PK06投资规则测算、利润桥和回调最小摘要隔离专项通过，原待办保留。",
+      "remaining": "AI配额、预算、情报资源扣费与审计",
+      "evidence": [
+        "src/ai-investment.js",
+        "src/advisors.js",
+        "src/ai-mentor-v5.js",
+        "tests/ai-mentor-v5.test.js",
+        "docs/PK06-mentor.md",
+        "src/model-provider.js"
+      ],
+      "scope": "open",
+      "closure": null
+    },
+    {
+      "id": "AUD-22",
+      "title": "冠军评分、双榜、奖项和公平性回放",
+      "priority": "P0",
+      "historicalStatus": "ready",
+      "historicalDependency": "AUD-04、真实教学评价",
+      "historicalAcceptance": "权重赛前锁定；经营榜/团队榜/综合榜/专项荣誉；同分规则；策略公平性回放",
+      "packet": "PK-07",
+      "status": "partial",
+      "evidenceSummary": "综合冠军与权重已有",
+      "remaining": "独立分榜、专项奖项、同分及公平性回放",
+      "evidence": [
+        "src/championship.js",
+        "tests/natural-season-430.test.js"
+      ],
+      "scope": "open",
+      "closure": null
+    },
+    {
+      "id": "AUD-23",
+      "title": "多场次/多赛季/跨场次档案管理",
+      "priority": "P1",
+      "historicalStatus": "ready",
+      "historicalDependency": "AUD-04、AUD-02",
+      "historicalAcceptance": "赛季创建、复制模板、归档、恢复、对比和权限隔离",
+      "packet": "PK-08",
+      "status": "develop",
+      "evidenceSummary": "单赛局目录及存档已支持",
+      "remaining": "多赛季管理、模板复制、跨赛季档案与隔离",
+      "evidence": [
+        "src/durable-store.js"
+      ],
+      "scope": "open",
+      "closure": null
+    },
+    {
+      "id": "AUD-24",
+      "title": "48–64名真实设备局域网联网与断线重连",
+      "priority": "P0",
+      "historicalStatus": "field_acceptance",
+      "historicalDependency": "稳定部署包",
+      "historicalAcceptance": "真实设备签到、并发投票/提交、网络抖动、重连、重复提交防护及全量日志",
+      "packet": "PK-10",
+      "status": "external",
+      "evidenceSummary": "64身份本地HTTP已测试；PK02本地64身份末段压力测试通过；三种采购方式同季财务及岗位权限专项通过。",
+      "remaining": "48–64台实际终端联网、重连及性能",
+      "evidence": [
+        "evidence/audit-v5/late-season-workspace-440.json",
+        "evidence/pk02-perf/late-season-vehicles.json",
+        "evidence/pk02-perf/mixed.log"
+      ],
+      "scope": "open",
+      "closure": null
+    },
+    {
+      "id": "AUD-25",
+      "title": "TLS、凭证生命周期、部署边界及安全审计",
+      "priority": "P0",
+      "historicalStatus": "ready",
+      "historicalDependency": "部署架构确认",
+      "historicalAcceptance": "HTTPS、主持人凭证轮换、强制撤销、持久化限流、CSP/CSRF/安全头、备份加密和渗透检查",
+      "packet": "PK-10",
+      "status": "partial",
+      "evidenceSummary": "权限、预检及凭证测试已有",
+      "remaining": "目标环境TLS、原生及嵌入登录、凭证生命周期与审计",
+      "evidence": [
+        "tests/deployment-preflight-440.test.js",
+        "tests/governance.test.js",
+        "evidence/audit-v5/rc440-final-deploy-smoke.log"
+      ],
+      "scope": "open",
+      "closure": null
+    },
+    {
+      "id": "AUD-26",
+      "title": "断电硬恢复、多版本备份及历史存档迁移",
+      "priority": "P0",
+      "historicalStatus": "partial",
+      "historicalDependency": "AUD-01、AUD-02",
+      "historicalAcceptance": "模拟进程崩溃/断电、主档损坏、备份恢复、迁移失败回滚；旧赛局可读可回放可继续",
+      "packet": "PK-08",
+      "status": "partial",
+      "evidenceSummary": "WAL、进程终止、恢复已测试",
+      "remaining": "真实断电/介质、长期容量及旧存档迁移",
+      "evidence": [
+        "tests/incremental-store-440.test.js",
+        "docs/RC440-WAL.md"
+      ],
+      "scope": "open",
+      "closure": null
+    },
+    {
+      "id": "AUD-27",
+      "title": "飞书/微信入口、身份映射与消息通知",
+      "priority": "P2",
+      "historicalStatus": "needs_user_platform",
+      "historicalDependency": "明确接入平台及组织授权",
+      "historicalAcceptance": "单点登录/深链/通知/用户映射通过沙盒验收；不绕过本系统角色权限",
+      "packet": "PK-08",
+      "status": "confirm",
+      "evidenceSummary": "Web入口可用；企业平台待选择",
+      "remaining": "确认飞书/微信、授权及身份映射",
+      "evidence": [],
+      "scope": "open",
+      "closure": null
+    },
+    {
+      "id": "AUD-28",
+      "title": "企业接管体检、问题诊断和接管计划",
+      "priority": "P1",
+      "historicalStatus": "ready",
+      "historicalDependency": "AUD-03、AUD-11",
+      "historicalAcceptance": "开局混合经营状态、财务/线路/车辆问题清单、接管方案、董事会/团队确认",
+      "packet": "PK-07",
+      "status": "develop",
+      "evidenceSummary": "已有经营驾驶舱；未发现接管诊断闭环",
+      "remaining": "开局体检、风险诊断、接管计划与审批",
+      "evidence": [
+        "src/workspace.js"
+      ],
+      "scope": "open",
+      "closure": null
+    },
+    {
+      "id": "AUD-29",
+      "title": "内部工作坊试点及教学效果闭环",
+      "priority": "P0",
+      "historicalStatus": "field_acceptance",
+      "historicalDependency": "AUD-04、AUD-07、AUD-22、AUD-24",
+      "historicalAcceptance": "至少一次真实试点；签到、任务完成、系统问题、讲师评价、学员反馈和整改关闭",
+      "packet": "PK-10",
+      "status": "external",
+      "evidenceSummary": "64身份32季度自动化彩排已通过",
+      "remaining": "真人工作坊、教学反馈与实际行动计划",
+      "evidence": [
+        "evidence/audit-v5/workshop-rehearsal-440.json"
+      ],
+      "scope": "open",
+      "closure": null
+    },
+    {
+      "id": "AUD-30",
+      "title": "便民快巴真实行业参数与总账口径校准",
+      "priority": "P0",
+      "historicalStatus": "blocked_data",
+      "historicalDependency": "快巴真实线路/车型/油耗/票价/班次数据",
+      "historicalAcceptance": "FB-28/29/30关闭；票务、平台GMV佣金、成本、EBITDA、折旧不重复",
+      "packet": "PK-09",
+      "status": "external",
+      "evidenceSummary": "快巴教学口径与导入已验证",
+      "remaining": "提供真实客流、票价、班次、成本、车辆数据并对账",
+      "evidence": [
+        "tests/calibration-440.test.js",
+        "tests/joint-rounding-440.test.js"
+      ],
+      "scope": "open",
+      "closure": null
+    },
+    {
+      "id": "AUD-31",
+      "title": "Q47学员成果带回范围确认",
+      "priority": "P2",
+      "historicalStatus": "pending_user",
+      "historicalDependency": "用户确认",
+      "historicalAcceptance": "明确团队/个人成果、格式、是否包含90天行动计划及隐私边界",
+      "packet": "PK-07",
+      "status": "confirm",
+      "evidenceSummary": "现有复盘输出；成果边界待确认",
+      "remaining": "确认团队/个人成果、格式和隐私范围",
+      "evidence": [
+        "src/teaching.js"
+      ],
+      "scope": "open",
+      "closure": null
+    },
+    {
+      "id": "AUD-32",
+      "title": "部署、主持人、学员和讲师操作手册/SOP",
+      "priority": "P1",
+      "historicalStatus": "partial",
+      "historicalDependency": "AUD-24、AUD-25",
+      "historicalAcceptance": "安装、备份、赛前检查、主持脚本、学员操作、故障应急、赛后导出齐备",
+      "packet": "PK-10",
+      "status": "closed_software",
+      "evidenceSummary": "部署、主持人、学员文档已有",
+      "remaining": "文档交付范围关闭；现场适用性归AUD-29",
+      "evidence": [
+        "docs/RC440-部署交接手册.md",
+        "workshop/RC440-工作坊运行与验收手册.md"
+      ],
+      "scope": "software_only",
+      "closure": {
+        "decision": "软件范围关闭，非正式发布",
+        "scope": "部署、主持人、学员文档已有",
+        "review": "本轮人工审计",
+        "evidence": [
+          "docs/RC440-部署交接手册.md",
+          "workshop/RC440-工作坊运行与验收手册.md"
+        ]
+      }
+    },
+    {
+      "id": "AUD-33",
+      "title": "车辆分钟级排班、同车多班次、驾驶员与充电时序",
+      "priority": "P1",
+      "historicalStatus": "ready",
+      "historicalDependency": "AUD-03、AUD-13",
+      "historicalAcceptance": "车辆可按班次/日期分配，驾驶员工时、充电窗口、SOC、充电桩并发、维修停运互相校验；不得同一时段重复派车",
+      "packet": "PK-02",
+      "status": "partial",
+      "evidenceSummary": "资产模型有调度；主季度为模拟分配；主季度新增逐车教学成本、闲置成本及固定资产折旧勾稽（PK-02第一批）；第二批可选代表日驾驶员数量、工时与充电时段约束实际进入主季度运力；第三批里程触发整季度保养停运、电池健康度与费用化更换服务，已实际接入季度引擎，车辆出售保留生命周期信息；启用策略的32季度专项通过。；PK02本地64身份末段压力测试通过；三种采购方式同季财务及岗位权限专项通过。；三方式独立32季度直接引擎联算通过，资产负债及累计账全部勾稽。",
+      "remaining": "真实司机ID、日期多班次、跨线路排班、连续SOC及实际充电流水、正式配置界面",
+      "evidence": [
+        "src/assets.js",
+        "src/quarter-energy-ledger.js",
+        "src/vehicle-ledger-adapter.js",
+        "src/league.js",
+        "tests/vehicle-quarter-fusion-v5.test.js",
+        "evidence/pk02/special.log",
+        "src/dispatch-policy.js",
+        "tests/dispatch-policy-v5.test.js",
+        "evidence/pk02-dispatch/special.log",
+        "src/vehicle-lifecycle-v5.js",
+        "tests/vehicle-lifecycle-v5.test.js",
+        "evidence/pk02-lifecycle/special.log",
+        "config/lifecycle-policy.example.json",
+        "evidence/pk02-perf/late-season-vehicles.json",
+        "evidence/pk02-perf/mixed.log",
+        "evidence/pk02-perf/mixed-season.json"
+      ],
+      "scope": "open",
+      "closure": null
+    },
+    {
+      "id": "AUD-34",
+      "title": "车辆保险续保、事故、维修停运、融资租赁及电池租赁/回收",
+      "priority": "P1",
+      "historicalStatus": "ready",
+      "historicalDependency": "AUD-33、AUD-10",
+      "historicalAcceptance": "保险期限、事故停运、维修工单、融资租赁负债、电池租赁/更换/回收残值进入资产与财务台账",
+      "packet": "PK-02",
+      "status": "partial",
+      "evidenceSummary": "维护保险成本和基础租赁已存在；主季度新增逐车教学成本、闲置成本及固定资产折旧勾稽（PK-02第一批）；第三批里程触发整季度保养停运、电池健康度与费用化更换服务，已实际接入季度引擎，车辆出售保留生命周期信息；启用策略的32季度专项通过。；第四批可选里程风险、四季度自动续保、事故停运、总额理赔与损失正式入账；32季度专项通过。等本金融资报价工具仅用于决策比较，未入账。；重建分期购车主工程，独立债权人、按季还本付息、混合全款与融资选择、CFO授权和原32季度联算已复验。；期满产权转移教学租赁非现金初始确认及子账、独立电池组件折旧/更换/回收和三种32季度专项通过。；PK02本地64身份末段压力测试通过；三种采购方式同季财务及岗位权限专项通过。；三方式独立32季度直接引擎联算通过，资产负债及累计账全部勾稽。；PK03新增车辆全额提前清偿、首次外部股权收购及商誉情景减值、分业务平均经营资本回报专项7项通过（详见PK03-close.md）。",
+      "remaining": "真实理赔与跨期结算、日期级停运与维修工单、通用租赁合同/部分还款、展期及清算、电池独立租赁、正式会计科目与参数界面、浏览器及末段性能复验",
+      "evidence": [
+        "src/assets.js",
+        "tests/assets.test.js",
+        "src/vehicle-ledger-adapter.js",
+        "src/quarter-energy-ledger.js",
+        "src/league.js",
+        "tests/vehicle-quarter-fusion-v5.test.js",
+        "evidence/pk02/special.log",
+        "src/vehicle-lifecycle-v5.js",
+        "tests/vehicle-lifecycle-v5.test.js",
+        "evidence/pk02-lifecycle/special.log",
+        "config/lifecycle-policy.example.json",
+        "src/vehicle-insurance-v5.js",
+        "tests/vehicle-insurance-v5.test.js",
+        "config/insurance-policy.example.json",
+        "evidence/pk02-insurance/special.log",
+        "src/vehicle-finance-quote-v5.js",
+        "tests/vehicle-finance-quote-v5.test.js",
+        "tools/vehicle-finance-quote-v5.js",
+        "evidence/pk02-insurance/finance-quote.log",
+        "evidence/pk02-insurance/finance-quote.json",
+        "src/vehicle-finance-v5.js",
+        "tests/vehicle-finance-v5.test.js",
+        "tests/vehicle-finance-choice-v5.test.js",
+        "config/vehicle-finance-choice.example.json",
+        "config/vehicle-finance-policy.example.json",
+        "docs/PK02-finance.md",
+        "docs/PK02-mixed-purchase.md",
+        "evidence/pk02-close/rebuild.log",
+        "evidence/pk02-close/choice.log",
+        "src/operating-journals.js",
+        "public/governance.html",
+        "src/battery-asset-v5.js",
+        "src/finance.js",
+        "src/quarter-close-audit.js",
+        "src/quarterly-transactions.js",
+        "src/governance.js",
+        "tests/battery-asset-v5.test.js",
+        "tests/vehicle-lease-v5.test.js",
+        "config/battery-asset-policy.example.json",
+        "config/vehicle-lease-policy.example.json",
+        "docs/PK02-lease-battery.md",
+        "evidence/pk02-lease/combined.log",
+        "evidence/pk02-perf/late-season-vehicles.json",
+        "evidence/pk02-perf/mixed.log",
+        "evidence/pk02-perf/mixed-season.json",
+        "src/group-goodwill-v5.js",
+        "src/group-finance-v5.js",
+        "src/business-roic-v5.js",
+        "public/workspace.js",
+        "tests/pk03-close-v5.test.js",
+        "docs/PK03-close.md",
+        "config/group-goodwill-assessments.example.json",
+        "evidence/pk03-close/special.log"
+      ],
+      "scope": "open",
+      "closure": null
+    },
+    {
+      "id": "AUD-35",
+      "title": "集团合并、PPA、商誉减值、少数股东与递延税完整对账",
+      "priority": "P0",
+      "historicalStatus": "partial",
+      "historicalDependency": "AUD-10、AUD-11、AUD-02",
+      "historicalAcceptance": "并购后母子公司报表、投资抵销、NCI、PPA、商誉减值、递延税和内部交易抵销与总账一致；标明简化口径",
+      "packet": "PK-03",
+      "status": "partial",
+      "evidenceSummary": "主季度资本交易首次控股冻结账面价值PPA；单层稳定范围合并三表、NCI及投资抵销；32季度专项；内部租赁应收应付、押金及联营往来抵销（快巴32季度专项）；单次内部车辆及线路资产转让收益抵销、折旧滚动、上游NCI调整专项通过；稳定控股范围集团权益变动表由当期来源凭证驱动，八年及外部增资、内部车辆折旧场景对账通过；PK03新增车辆全额提前清偿、首次外部股权收购及商誉情景减值、分业务平均经营资本回报专项7项通过（详见PK03-close.md）。 企业间借款、独立本金、现金利息、部分及全额还本、单层收购后借款抵销及未清偿退出保护通过专项4项。 欠息非现金确认、恢复支付、合并抵销、旧底稿兼容及车辆融资部分提前还款专项通过。 双方决议批准的内部借款本金减免及后续利息、集团权益勾稽、32季度专项通过。",
+      "remaining": "分步及多层控股、资产再次转让与退出集团、组件变化及低价转让、跨收购内部借款、欠息减免及重整、内部往来结清、完整CGU商誉减值、公允价值及递延税、实际浏览器验收",
+      "evidence": [
+        "src/finance.js",
+        "tests/finance.test.js",
+        "src/group-finance-v5.js",
+        "src/quarterly-transactions.js",
+        "src/workspace.js",
+        "public/workspace.js",
+        "tests/group-finance-v5.test.js",
+        "docs/PK03-group-finance.md",
+        "evidence/pk03/group-special.log",
+        "evidence/pk03/full.log",
+        "evidence/pk03/full.exit",
+        "evidence/pk03/check.log",
+        "evidence/pk03/season-summary.json",
+        "src/group-elimination-v5.js",
+        "docs/PK03-elimination.md",
+        "evidence/pk03-elimination/special.log",
+        "evidence/pk03-elimination/season-summary.json",
+        "evidence/pk03-elimination/batch-a-files.txt",
+        "evidence/pk03-elimination/batch-b-files.txt",
+        "evidence/pk03-elimination/batch-a.log",
+        "evidence/pk03-elimination/batch-b.log",
+        "evidence/pk03-elimination/batch-a.exit",
+        "evidence/pk03-elimination/batch-b.exit",
+        "src/group-asset-elimination-v5.js",
+        "src/quarter-close-audit.js",
+        "docs/PK03-assets.md",
+        "evidence/pk03-assets/special.log",
+        "evidence/pk03-assets/batch-a-files.txt",
+        "evidence/pk03-assets/batch-b-files.txt",
+        "evidence/pk03-assets/batch-a.log",
+        "evidence/pk03-assets/batch-b.log",
+        "evidence/pk03-assets/batch-a.exit",
+        "evidence/pk03-assets/batch-b.exit",
+        "evidence/pk03-assets/asset-rollforward.json",
+        "evidence/pk03-assets/check.log",
+        "evidence/pk03-assets/check.exit",
+        "evidence/pk03-assets/audit.log",
+        "evidence/pk03-assets/audit.exit",
+        "evidence/pk03-assets/audit-v5.log",
+        "evidence/pk03-assets/audit-v5.exit",
+        "src/group-equity-v5.js",
+        "evidence/pk03-equity/special.log",
+        "evidence/pk03-equity/asset-equity.log",
+        "docs/PK03-equity.md",
+        "evidence/pk03-equity/batch-a.log",
+        "evidence/pk03-equity/batch-b.log",
+        "evidence/pk03-equity/batch-a.exit",
+        "evidence/pk03-equity/batch-b.exit",
+        "evidence/pk03-equity/batch-a-files.txt",
+        "evidence/pk03-equity/batch-b-files.txt",
+        "evidence/pk03-equity/check.log",
+        "evidence/pk03-equity/check.exit",
+        "evidence/pk03-equity/audit.log",
+        "evidence/pk03-equity/audit.exit",
+        "evidence/pk03-equity/audit-v5.log",
+        "evidence/pk03-equity/audit-v5.exit",
+        "src/group-goodwill-v5.js",
+        "src/vehicle-finance-v5.js",
+        "src/business-roic-v5.js",
+        "src/league.js",
+        "tests/pk03-close-v5.test.js",
+        "docs/PK03-close.md",
+        "config/group-goodwill-assessments.example.json",
+        "evidence/pk03-close/special.log",
+        "src/capital.js",
+        "src/group-loan-v5.js",
+        "tests/intercompany-loan-v5.test.js",
+        "docs/PK03-loans.md",
+        "evidence/pk03-loans/special.log",
+        "evidence/pk03-loans/report.md",
+        "evidence/pk03-loans/compatibility.log",
+        "evidence/pk03-loans/batch-1-retry.log",
+        "evidence/pk03-loans/batch-1-retry.exit",
+        "evidence/pk03-loans/batch-2-retry.log",
+        "evidence/pk03-loans/batch-2-retry.exit",
+        "evidence/pk03-loans/batch-3-retry.log",
+        "evidence/pk03-loans/batch-3-retry.exit",
+        "evidence/pk03-loans/batch-1-files.txt",
+        "evidence/pk03-loans/batch-2-files.txt",
+        "evidence/pk03-loans/batch-3-files.txt",
+        "docs/PK03-arrears.md",
+        "evidence/pk03-arrears/special.log",
+        "evidence/pk03-arrears/audit.exit",
+        "evidence/pk03-arrears/audit.log",
+        "evidence/pk03-arrears/batch-1-files.txt",
+        "evidence/pk03-arrears/batch-1.exit",
+        "evidence/pk03-arrears/batch-1.log",
+        "evidence/pk03-arrears/batch-2-files.txt",
+        "evidence/pk03-arrears/batch-2.exit",
+        "evidence/pk03-arrears/batch-2.log",
+        "evidence/pk03-arrears/batch-3-files.txt",
+        "evidence/pk03-arrears/batch-3.exit",
+        "evidence/pk03-arrears/batch-3.log",
+        "evidence/pk03-arrears/check.exit",
+        "evidence/pk03-arrears/check.log",
+        "evidence/pk03-arrears/report.md",
+        "docs/PK03-restructure.md",
+        "evidence/pk03-restructure/special.log",
+        "evidence/pk03-restructure/audit-v5.exit",
+        "evidence/pk03-restructure/audit-v5.log",
+        "evidence/pk03-restructure/audit.exit",
+        "evidence/pk03-restructure/audit.log",
+        "evidence/pk03-restructure/batch-1-files.txt",
+        "evidence/pk03-restructure/batch-1.exit",
+        "evidence/pk03-restructure/batch-1.log",
+        "evidence/pk03-restructure/batch-2-files.txt",
+        "evidence/pk03-restructure/batch-2.exit",
+        "evidence/pk03-restructure/batch-2.log",
+        "evidence/pk03-restructure/batch-3-files.txt",
+        "evidence/pk03-restructure/batch-3.exit",
+        "evidence/pk03-restructure/batch-3.log",
+        "evidence/pk03-restructure/check.exit",
+        "evidence/pk03-restructure/check.log",
+        "evidence/pk03-restructure/report.md"
+      ],
+      "scope": "open",
+      "closure": null
+    },
+    {
+      "id": "AUD-36",
+      "title": "ROIC/ROA/ROE、资产周转及业务资本回报指标",
+      "priority": "P0",
+      "historicalStatus": "in_progress",
+      "historicalDependency": "AUD-10、AUD-11、AUD-06",
+      "historicalAcceptance": "分业务及企业层面计算投入资本、税后经营利润、ROIC、ROA、ROE、资产周转和现金回报；分母/口径透明且可追溯",
+      "packet": "PK-03",
+      "status": "partial",
+      "evidenceSummary": "企业级ROIC及交易前分业务期末经营资本回报已融合；32季度11类业务勾稽通过；PK03新增车辆全额提前清偿、首次外部股权收购及商誉情景减值、分业务平均经营资本回报专项7项通过（详见PK03-close.md）。",
+      "remaining": "交易后分业务资本归属、首期与旧存档期初分账、集团层面分业务及现金回报待融合",
+      "evidence": [
+        "tests/finance-kpi-audit.test.js",
+        "src/finance.js",
+        "src/business-roic-v5.js",
+        "tests/business-roic-v5.test.js",
+        "evidence/pk03-roic/special.log",
+        "src/league.js",
+        "public/workspace.js",
+        "src/group-goodwill-v5.js",
+        "src/group-finance-v5.js",
+        "src/quarterly-transactions.js",
+        "src/vehicle-finance-v5.js",
+        "tests/pk03-close-v5.test.js",
+        "docs/PK03-close.md",
+        "config/group-goodwill-assessments.example.json",
+        "evidence/pk03-close/special.log"
+      ],
+      "scope": "open",
+      "closure": null
+    }
+  ],
+  "fastbus": [
+    {
+      "id": "FB-01",
+      "title": "便民快巴必须独立业务ID fastbus",
+      "domain": "业务目录",
+      "historicalStatus": "integration_or_calibration_pending",
+      "status": "representative_pass",
+      "packet": "PK-09",
+      "evidence": [
+        "config/business-catalog.json",
+        "tests/full-business.test.js"
+      ],
+      "remaining": "真实数据校准及正式环境回归",
+      "closure": null
+    },
+    {
+      "id": "FB-02",
+      "title": "快巴与城际、县域共用short_trip_shared",
+      "domain": "市场映射",
+      "historicalStatus": "integration_or_calibration_pending",
+      "status": "representative_pass",
+      "packet": "PK-09",
+      "evidence": [
+        "config/market-pool-mapping.json",
+        "tests/full-business.test.js"
+      ],
+      "remaining": "真实数据校准及正式环境回归",
+      "closure": null
+    },
+    {
+      "id": "FB-03",
+      "title": "共享短途市场需求只生成一次",
+      "domain": "需求守恒",
+      "historicalStatus": "candidate_tested",
+      "status": "representative_pass",
+      "packet": "PK-09",
+      "evidence": [
+        "tests/full-business.test.js",
+        "tests/season-integration-430.test.js"
+      ],
+      "remaining": "真实数据校准及正式环境回归",
+      "closure": null
+    },
+    {
+      "id": "FB-04",
+      "title": "票价8至28元",
+      "domain": "价格边界",
+      "historicalStatus": "candidate_tested",
+      "status": "representative_pass",
+      "packet": "PK-09",
+      "evidence": [
+        "tests/business-economics.test.js",
+        "tests/full-business.test.js"
+      ],
+      "remaining": "真实数据校准及正式环境回归",
+      "closure": null
+    },
+    {
+      "id": "FB-05",
+      "title": "每日1至8班",
+      "domain": "班次边界",
+      "historicalStatus": "candidate_tested",
+      "status": "representative_pass",
+      "packet": "PK-09",
+      "evidence": [
+        "tests/business-economics.test.js",
+        "tests/full-business.test.js"
+      ],
+      "remaining": "真实数据校准及正式环境回归",
+      "closure": null
+    },
+    {
+      "id": "FB-06",
+      "title": "阶段至少2且组织能力至少45",
+      "domain": "解锁条件",
+      "historicalStatus": "candidate_tested",
+      "status": "representative_pass",
+      "packet": "PK-09",
+      "evidence": [
+        "tests/business-economics.test.js",
+        "tests/full-business.test.js"
+      ],
+      "remaining": "真实数据校准及正式环境回归",
+      "closure": null
+    },
+    {
+      "id": "FB-07",
+      "title": "39座教学参考进入容量模型",
+      "domain": "座位容量",
+      "historicalStatus": "candidate_tested",
+      "status": "partial",
+      "packet": "PK-02",
+      "evidence": [
+        "tests/business-economics.test.js",
+        "tests/full-business.test.js"
+      ],
+      "remaining": "确认该项参数/功能在主季度链路实际生效；保留原始模型测试与现实校准差异",
+      "closure": null
+    },
+    {
+      "id": "FB-08",
+      "title": "320天教学参考进入季度/半年容量",
+      "domain": "运营天数",
+      "historicalStatus": "candidate_tested",
+      "status": "partial",
+      "packet": "PK-02",
+      "evidence": [
+        "tests/business-economics.test.js",
+        "tests/full-business.test.js"
+      ],
+      "remaining": "确认该项参数/功能在主季度链路实际生效；保留原始模型测试与现实校准差异",
+      "closure": null
+    },
+    {
+      "id": "FB-09",
+      "title": "35公里教学参考进入车公里成本",
+      "domain": "线路距离",
+      "historicalStatus": "candidate_tested",
+      "status": "partial",
+      "packet": "PK-02",
+      "evidence": [
+        "tests/business-economics.test.js",
+        "tests/full-business.test.js"
+      ],
+      "remaining": "确认该项参数/功能在主季度链路实际生效；保留原始模型测试与现实校准差异",
+      "closure": null
+    },
+    {
+      "id": "FB-10",
+      "title": "6班/日教学参考进入运力容量",
+      "domain": "班次容量",
+      "historicalStatus": "candidate_tested",
+      "status": "partial",
+      "packet": "PK-02",
+      "evidence": [
+        "tests/business-economics.test.js",
+        "tests/full-business.test.js",
+        "src/dispatch-policy.js",
+        "tests/dispatch-policy-v5.test.js",
+        "evidence/pk02-dispatch/special.log"
+      ],
+      "remaining": "已验证可选代表日班次数及充电资源约束进入季度容量，真实逐日排班、实际充电可用率与流水仍待验证",
+      "closure": null
+    },
+    {
+      "id": "FB-11",
+      "title": "票款按ticket_gross确认",
+      "domain": "票务收入",
+      "historicalStatus": "candidate_tested",
+      "status": "representative_pass",
+      "packet": "PK-02",
+      "evidence": [
+        "tests/business-economics.test.js",
+        "tests/full-business.test.js"
+      ],
+      "remaining": "真实数据校准及正式环境回归",
+      "closure": null
+    },
+    {
+      "id": "FB-12",
+      "title": "快巴票务不计入平台GMV佣金收入",
+      "domain": "收入防重",
+      "historicalStatus": "candidate_tested",
+      "status": "representative_pass",
+      "packet": "PK-02",
+      "evidence": [
+        "tests/business-economics.test.js",
+        "tests/full-business.test.js"
+      ],
+      "remaining": "真实数据校准及正式环境回归",
+      "closure": null
+    },
+    {
+      "id": "FB-13",
+      "title": "燃料/电费/通行费/人工/维修/保险/站点/折旧",
+      "domain": "车辆成本",
+      "historicalStatus": "candidate_tested",
+      "status": "partial",
+      "packet": "PK-02",
+      "evidence": [
+        "tests/quarter-energy-ledger.test.js",
+        "tests/business-economics.test.js",
+        "src/vehicle-ledger-adapter.js",
+        "src/quarter-energy-ledger.js",
+        "src/league.js",
+        "tests/vehicle-quarter-fusion-v5.test.js",
+        "evidence/pk02/special.log"
+      ],
+      "remaining": "主季度教学分账已通过专项；真实逐车流水、班次与校准尚待融合",
+      "closure": null,
+      "evidenceSummary": "；主季度新增逐车教学成本、闲置成本及固定资产折旧勾稽（PK-02第一批）"
+    },
+    {
+      "id": "FB-14",
+      "title": "同一车辆同一期间不可跨业务重复占用",
+      "domain": "车辆唯一性",
+      "historicalStatus": "candidate_tested",
+      "status": "representative_pass",
+      "packet": "PK-02",
+      "evidence": [
+        "tests/quarter-energy-ledger.test.js",
+        "tests/league.test.js"
+      ],
+      "remaining": "真实数据校准及正式环境回归",
+      "closure": null
+    },
+    {
+      "id": "FB-15",
+      "title": "共享车队成本按vehicleKm分摊并对账",
+      "domain": "共享成本",
+      "historicalStatus": "candidate_tested",
+      "status": "partial",
+      "packet": "PK-02",
+      "evidence": [
+        "tests/business-economics.test.js"
+      ],
+      "remaining": "确认该项参数/功能在主季度链路实际生效；保留原始模型测试与现实校准差异",
+      "closure": null
+    },
+    {
+      "id": "FB-16",
+      "title": "H1/H2分别使用季节需求倍率",
+      "domain": "季节变化",
+      "historicalStatus": "candidate_tested",
+      "status": "partial",
+      "packet": "PK-02",
+      "evidence": [
+        "tests/full-business.test.js"
+      ],
+      "remaining": "确认该项参数/功能在主季度链路实际生效；保留原始模型测试与现实校准差异",
+      "closure": null
+    },
+    {
+      "id": "FB-17",
+      "title": "车公里×kWh/km计算电量需求",
+      "domain": "新能源能耗",
+      "historicalStatus": "candidate_tested",
+      "status": "partial",
+      "packet": "PK-02",
+      "evidence": [
+        "tests/business-economics.test.js",
+        "tests/fuel-config.test.js"
+      ],
+      "remaining": "确认该项参数/功能在主季度链路实际生效；保留原始模型测试与现实校准差异",
+      "closure": null
+    },
+    {
+      "id": "FB-18",
+      "title": "充电桩功率、时长、可用率约束",
+      "domain": "充电容量",
+      "historicalStatus": "candidate_tested",
+      "status": "partial",
+      "packet": "PK-02",
+      "evidence": [
+        "tests/assets.test.js",
+        "tests/business-economics.test.js",
+        "src/dispatch-policy.js",
+        "tests/dispatch-policy-v5.test.js",
+        "evidence/pk02-dispatch/special.log"
+      ],
+      "remaining": "已验证可选代表日班次数及充电资源约束进入季度容量，真实逐日排班、实际充电可用率与流水仍待验证",
+      "closure": null
+    },
+    {
+      "id": "FB-19",
+      "title": "换电站数量、日换电次数、电池容量约束",
+      "domain": "换电容量",
+      "historicalStatus": "candidate_tested",
+      "status": "partial",
+      "packet": "PK-02",
+      "evidence": [
+        "tests/business-economics.test.js"
+      ],
+      "remaining": "逐车充换电/租赁生命周期与季度财务主账联动尚待专项验收",
+      "closure": null
+    },
+    {
+      "id": "FB-20",
+      "title": "电池租赁费用单独归集",
+      "domain": "电池租赁",
+      "historicalStatus": "candidate_tested",
+      "status": "partial",
+      "packet": "PK-02",
+      "evidence": [
+        "tests/business-economics.test.js"
+      ],
+      "remaining": "逐车充换电/租赁生命周期与季度财务主账联动尚待专项验收",
+      "closure": null
+    },
+    {
+      "id": "FB-21",
+      "title": "自有电池更换成本单独归集",
+      "domain": "电池更换",
+      "historicalStatus": "candidate_tested",
+      "status": "partial",
+      "packet": "PK-02",
+      "evidence": [
+        "tests/assets.test.js"
+      ],
+      "remaining": "逐车充换电/租赁生命周期与季度财务主账联动尚待专项验收",
+      "closure": null
+    },
+    {
+      "id": "FB-22",
+      "title": "租赁车辆租金计成本、不重复计提承租方折旧",
+      "domain": "车辆租赁",
+      "historicalStatus": "candidate_tested",
+      "status": "partial",
+      "packet": "PK-02",
+      "evidence": [
+        "tests/business-economics.test.js",
+        "tests/quarterly-transaction-integration.test.js"
+      ],
+      "remaining": "逐车充换电/租赁生命周期与季度财务主账联动尚待专项验收",
+      "closure": null
+    },
+    {
+      "id": "FB-23",
+      "title": "能力建设投资与营业成本分离",
+      "domain": "资本开支",
+      "historicalStatus": "candidate_tested",
+      "status": "partial",
+      "packet": "PK-02",
+      "evidence": [
+        "tests/business-economics.test.js"
+      ],
+      "remaining": "确认该项参数/功能在主季度链路实际生效；保留原始模型测试与现实校准差异",
+      "closure": null
+    },
+    {
+      "id": "FB-24",
+      "title": "NPV/IRR/回收期用于快巴车辆投资比较",
+      "domain": "投资回报",
+      "historicalStatus": "candidate_tested",
+      "status": "partial",
+      "packet": "PK-02",
+      "evidence": [
+        "tests/business-economics.test.js",
+        "tests/finance.test.js"
+      ],
+      "remaining": "确认该项参数/功能在主季度链路实际生效；保留原始模型测试与现实校准差异",
+      "closure": null
+    },
+    {
+      "id": "FB-25",
+      "title": "需求下降、价格战、燃油/通行涨价、组合冲击",
+      "domain": "压力测试",
+      "historicalStatus": "candidate_tested",
+      "status": "representative_pass",
+      "packet": "PK-09",
+      "evidence": [
+        "tests/season-integration-430.test.js",
+        "tests/fuel-config.test.js"
+      ],
+      "remaining": "真实数据校准及正式环境回归",
+      "closure": null
+    },
+    {
+      "id": "FB-26",
+      "title": "快巴GMV、营业收入、成本、EBITDA、经营利润独立输出",
+      "domain": "独立损益",
+      "historicalStatus": "candidate_tested",
+      "status": "representative_pass",
+      "packet": "PK-09",
+      "evidence": [
+        "tests/business-economics.test.js",
+        "tests/full-business.test.js"
+      ],
+      "remaining": "真实数据校准及正式环境回归",
+      "closure": null
+    },
+    {
+      "id": "FB-27",
+      "title": "快巴数值参数标注来源类型和版本",
+      "domain": "配置来源",
+      "historicalStatus": "candidate_tested",
+      "status": "partial",
+      "packet": "PK-09",
+      "evidence": [
+        "tests/calibration-440.test.js"
+      ],
+      "remaining": "确认该项参数/功能在主季度链路实际生效；保留原始模型测试与现实校准差异",
+      "closure": null
+    },
+    {
+      "id": "FB-28",
+      "title": "实测行业值、用户确认值、教学假设分层管理",
+      "domain": "行业校准",
+      "historicalStatus": "integration_or_calibration_pending",
+      "status": "partial",
+      "packet": "PK-09",
+      "evidence": [
+        "tests/calibration-csv-440.test.js"
+      ],
+      "remaining": "确认该项参数/功能在主季度链路实际生效；保留原始模型测试与现实校准差异",
+      "closure": null
+    },
+    {
+      "id": "FB-29",
+      "title": "收入成本与RC4.2.0-08三表模型口径一致",
+      "domain": "财务衔接",
+      "historicalStatus": "integration_or_calibration_pending",
+      "status": "representative_pass",
+      "packet": "PK-09",
+      "evidence": [
+        "tests/quarter-energy-ledger.test.js",
+        "tests/joint-rounding-440.test.js",
+        "evidence/audit-v5/workshop-rehearsal-440.json"
+      ],
+      "remaining": "真实数据校准及正式环境回归",
+      "closure": null
+    },
+    {
+      "id": "FB-30",
+      "title": "原主工程接入前仅影子计算，不覆盖旧结算",
+      "domain": "历史兼容",
+      "historicalStatus": "integration_or_calibration_pending",
+      "status": "partial",
+      "packet": "PK-09",
+      "evidence": [
+        "docs/17J-主工程真正融合报告.md",
+        "tests/season-integration-430.test.js"
+      ],
+      "remaining": "17H以后已主工程融合；原RC4.1.6-02影子金样本仍待验证",
+      "closure": null
+    }
+  ],
+  "transactions": [
+    {
+      "id": "CON-01",
+      "title": "客户服务合同",
+      "action": "customer_service",
+      "status": "representative_pass",
+      "engine": "representative_pass",
+      "http": "representative_pass",
+      "browserBridge": "representative_pass",
+      "nativeBrowser": "pending",
+      "negativePaths": "pending_full_matrix",
+      "packet": "PK-09",
+      "evidence": [
+        "evidence/audit-v5/rc440-structured-baseline.log",
+        "tools/browser-baseline-430.py",
+        "docs/RC430-browser-acceptance.md",
+        "tests/transaction-http-coverage-r5.test.js"
+      ],
+      "remaining": "原生浏览器与真实设备；逐类异常路径/回滚；不等同于完整真人操作",
+      "closure": null
+    },
+    {
+      "id": "CON-02",
+      "title": "车辆租赁合同",
+      "action": "vehicle_lease",
+      "status": "representative_pass",
+      "engine": "representative_pass",
+      "http": "representative_pass",
+      "browserBridge": "representative_pass",
+      "nativeBrowser": "pending",
+      "negativePaths": "pending_full_matrix",
+      "packet": "PK-09",
+      "evidence": [
+        "evidence/audit-v5/rc440-structured-contract.log",
+        "evidence/audit-v5/rc440-final-contract.log",
+        "tests/transaction-http-coverage-r5.test.js"
+      ],
+      "remaining": "原生浏览器与真实设备；逐类异常路径/回滚；不等同于完整真人操作",
+      "closure": null
+    },
+    {
+      "id": "CON-03",
+      "title": "车辆出售合同",
+      "action": "vehicle_sale",
+      "status": "representative_pass",
+      "engine": "representative_pass",
+      "http": "representative_pass",
+      "browserBridge": "representative_pass",
+      "nativeBrowser": "pending",
+      "negativePaths": "pending_full_matrix",
+      "packet": "PK-09",
+      "evidence": [
+        "evidence/audit-v5/rc440-structured-contract.log",
+        "evidence/audit-v5/rc440-final-contract.log",
+        "tests/transaction-http-coverage-r5.test.js"
+      ],
+      "remaining": "原生浏览器与真实设备；逐类异常路径/回滚；不等同于完整真人操作",
+      "closure": null
+    },
+    {
+      "id": "CON-04",
+      "title": "线路经营权转让",
+      "action": "route_right_transfer",
+      "status": "representative_pass",
+      "engine": "representative_pass",
+      "http": "representative_pass",
+      "browserBridge": "representative_pass",
+      "nativeBrowser": "pending",
+      "negativePaths": "pending_full_matrix",
+      "packet": "PK-09",
+      "evidence": [
+        "evidence/audit-v5/rc440-final-extra-contract.log",
+        "tests/transaction-http-coverage-r5.test.js"
+      ],
+      "remaining": "原生浏览器与真实设备；逐类异常路径/回滚；不等同于完整真人操作",
+      "closure": null
+    },
+    {
+      "id": "CON-05",
+      "title": "联营合作合同",
+      "action": "joint_operation",
+      "status": "representative_pass",
+      "engine": "representative_pass",
+      "http": "representative_pass",
+      "browserBridge": "representative_pass",
+      "nativeBrowser": "pending",
+      "negativePaths": "pending_full_matrix",
+      "packet": "PK-09",
+      "evidence": [
+        "evidence/audit-v5/rc440-final-extra-contract.log",
+        "tests/transaction-http-coverage-r5.test.js"
+      ],
+      "remaining": "原生浏览器与真实设备；逐类异常路径/回滚；不等同于完整真人操作",
+      "closure": null
+    },
+    {
+      "id": "CON-06",
+      "title": "股权转让合同",
+      "action": "equity_transfer",
+      "status": "representative_pass",
+      "engine": "representative_pass",
+      "http": "representative_pass",
+      "browserBridge": "representative_pass",
+      "nativeBrowser": "pending",
+      "negativePaths": "pending_full_matrix",
+      "packet": "PK-09",
+      "evidence": [
+        "evidence/audit-v5/rc440-final-extra-contract.log",
+        "tests/transaction-http-coverage-r5.test.js"
+      ],
+      "remaining": "原生浏览器与真实设备；逐类异常路径/回滚；不等同于完整真人操作",
+      "closure": null
+    },
+    {
+      "id": "CAP-01",
+      "title": "增资扩股",
+      "action": "capitalIncrease",
+      "status": "representative_pass",
+      "engine": "representative_pass",
+      "http": "representative_pass",
+      "browserBridge": "representative_pass",
+      "nativeBrowser": "pending",
+      "negativePaths": "pending_full_matrix",
+      "packet": "PK-09",
+      "evidence": [
+        "evidence/audit-v5/rc440-structured-baseline.log",
+        "tools/browser-baseline-430.py",
+        "docs/RC430-browser-acceptance.md",
+        "tests/transaction-http-coverage-r5.test.js"
+      ],
+      "remaining": "原生浏览器与真实设备；逐类异常路径/回滚；不等同于完整真人操作",
+      "closure": null
+    },
+    {
+      "id": "CAP-02",
+      "title": "股权转让",
+      "action": "transferShares",
+      "status": "representative_pass",
+      "engine": "representative_pass",
+      "http": "representative_pass",
+      "browserBridge": "representative_pass",
+      "nativeBrowser": "pending",
+      "negativePaths": "pending_full_matrix",
+      "packet": "PK-09",
+      "evidence": [
+        "evidence/audit-v5/rc440-structured-transferShares.log",
+        "evidence/audit-v5/rc440-structured-transfer.log",
+        "tests/transaction-http-coverage-r5.test.js"
+      ],
+      "remaining": "原生浏览器与真实设备；逐类异常路径/回滚；不等同于完整真人操作",
+      "closure": null
+    },
+    {
+      "id": "CAP-03",
+      "title": "股权收购",
+      "action": "acquireShares",
+      "status": "representative_pass",
+      "engine": "representative_pass",
+      "http": "representative_pass",
+      "browserBridge": "representative_pass",
+      "nativeBrowser": "pending",
+      "negativePaths": "pending_full_matrix",
+      "packet": "PK-09",
+      "evidence": [
+        "evidence/audit-v5/rc440-structured-acquireShares.log",
+        "tests/transaction-http-coverage-r5.test.js"
+      ],
+      "remaining": "原生浏览器与真实设备；逐类异常路径/回滚；不等同于完整真人操作",
+      "closure": null
+    },
+    {
+      "id": "CAP-04",
+      "title": "资产收购（车辆/线路权）",
+      "action": "acquireAsset",
+      "status": "representative_pass",
+      "engine": "representative_pass",
+      "http": "representative_pass",
+      "browserBridge": "representative_pass",
+      "nativeBrowser": "pending",
+      "negativePaths": "pending_full_matrix",
+      "packet": "PK-09",
+      "evidence": [
+        "evidence/audit-v5/rc440-structured-capital.log",
+        "tests/transaction-http-coverage-r5.test.js"
+      ],
+      "remaining": "原生浏览器与真实设备；逐类异常路径/回滚；不等同于完整真人操作",
+      "closure": null
+    },
+    {
+      "id": "CAP-05",
+      "title": "债务重整",
+      "action": "debtRestructure",
+      "status": "representative_pass",
+      "engine": "representative_pass",
+      "http": "representative_pass",
+      "browserBridge": "representative_pass",
+      "nativeBrowser": "pending",
+      "negativePaths": "pending_full_matrix",
+      "packet": "PK-09",
+      "evidence": [
+        "evidence/audit-v5/rc440-structured-capital.log",
+        "tests/transaction-http-coverage-r5.test.js"
+      ],
+      "remaining": "原生浏览器与真实设备；逐类异常路径/回滚；不等同于完整真人操作",
+      "closure": null
+    },
+    {
+      "id": "CAP-06",
+      "title": "企业清算",
+      "action": "liquidateCompany",
+      "status": "representative_pass",
+      "engine": "representative_pass",
+      "http": "representative_pass",
+      "browserBridge": "representative_pass",
+      "nativeBrowser": "pending",
+      "negativePaths": "pending_full_matrix",
+      "packet": "PK-09",
+      "evidence": [
+        "evidence/audit-v5/rc440-structured-liquidateCompany.log",
+        "tests/transaction-http-coverage-r5.test.js"
+      ],
+      "remaining": "原生浏览器与真实设备；逐类异常路径/回滚；不等同于完整真人操作",
+      "closure": null
+    },
+    {
+      "id": "CRI-01",
+      "title": "偿还债务",
+      "action": "repay",
+      "status": "representative_pass",
+      "engine": "representative_pass",
+      "http": "representative_pass",
+      "browserBridge": "representative_pass",
+      "nativeBrowser": "pending",
+      "negativePaths": "pending_full_matrix",
+      "packet": "PK-09",
+      "evidence": [
+        "evidence/audit-v5/rc440-structured-repay.log",
+        "tests/transaction-http-coverage-r5.test.js"
+      ],
+      "remaining": "原生浏览器与真实设备；逐类异常路径/回滚；不等同于完整真人操作",
+      "closure": null
+    },
+    {
+      "id": "CRI-02",
+      "title": "救助增资",
+      "action": "rescue",
+      "status": "representative_pass",
+      "engine": "representative_pass",
+      "http": "representative_pass",
+      "browserBridge": "representative_pass",
+      "nativeBrowser": "pending",
+      "negativePaths": "pending_full_matrix",
+      "packet": "PK-09",
+      "evidence": [
+        "evidence/audit-v5/rc440-structured-rescue.log",
+        "tests/transaction-http-coverage-r5.test.js"
+      ],
+      "remaining": "原生浏览器与真实设备；逐类异常路径/回滚；不等同于完整真人操作",
+      "closure": null
+    },
+    {
+      "id": "CRI-03",
+      "title": "债转股",
+      "action": "convert",
+      "status": "representative_pass",
+      "engine": "representative_pass",
+      "http": "representative_pass",
+      "browserBridge": "representative_pass",
+      "nativeBrowser": "pending",
+      "negativePaths": "pending_full_matrix",
+      "packet": "PK-09",
+      "evidence": [
+        "evidence/audit-v5/rc440-structured-convert.log",
+        "tests/transaction-http-coverage-r5.test.js"
+      ],
+      "remaining": "原生浏览器与真实设备；逐类异常路径/回滚；不等同于完整真人操作",
+      "closure": null
+    },
+    {
+      "id": "CRI-04",
+      "title": "债务减免",
+      "action": "haircut",
+      "status": "representative_pass",
+      "engine": "representative_pass",
+      "http": "representative_pass",
+      "browserBridge": "representative_pass",
+      "nativeBrowser": "pending",
+      "negativePaths": "pending_full_matrix",
+      "packet": "PK-09",
+      "evidence": [
+        "evidence/audit-v5/rc440-structured-haircut.log",
+        "tests/transaction-http-coverage-r5.test.js"
+      ],
+      "remaining": "原生浏览器与真实设备；逐类异常路径/回滚；不等同于完整真人操作",
+      "closure": null
+    }
+  ],
+  "packets": [
+    {
+      "id": "PK-01",
+      "title": "全历史需求与版本审计闭环",
+      "status": "tracking_ready",
+      "taskIds": [],
+      "requirementIds": [],
+      "note": "统一台账建立，不代表历史需求已全部关闭"
+    },
+    {
+      "id": "PK-02",
+      "title": "车辆资产与能源经营深度融合",
+      "status": "open",
+      "taskIds": [
+        "AUD-33",
+        "AUD-34"
+      ],
+      "requirementIds": [
+        "Q03",
+        "Q16"
+      ],
+      "note": "按原验收标准逐项关单；P0优先，首发范围须显式确认；已完成逐车教学成本与折旧勾稽，分钟级排班、生命周期及真实流水未完成；第二批代表日约束已融合，仍非真实多班次排班系统。；第三批保养停运和电池衰减及更换服务入账通过；事故保险、融资租赁等仍未关单。；独立分期融资与混合购车已融合，正式融资租赁和电池资产未关单。；期满产权转移租赁、电池组件资本化及回收已通过专项，仍保留真实排班、独立电池租赁及上线验收边界。"
+    },
+    {
+      "id": "PK-03",
+      "title": "集团财务与资本经营补齐",
+      "status": "in_progress",
+      "taskIds": [
+        "AUD-09",
+        "AUD-10",
+        "AUD-11",
+        "AUD-12",
+        "AUD-35",
+        "AUD-36"
+      ],
+      "requirementIds": [
+        "Q29",
+        "Q42",
+        "Q46"
+      ],
+      "note": "单层集团报表、租赁联营及单次内部车辆/线路资产抵销已融合；其他原始验收项开放；稳定范围集团权益变动表已融合，其他原始验收项开放；首次外部股权收购、预注册商誉上限减值、全额提前清偿及受限平均经营资本回报通过专项；复杂会计与验收仍开放。 企业间借款及现金清偿、合并抵销已融合；欠息、复杂重整与清算仍开放。 欠息确认与恢复、部分提前还款教学机制已融合；复杂并购、风险退出及综合验收仍开放。 内部借款本金减免教学模型通过；欠息减免、债转股、复杂并购及最终验收继续开放。 教学基线阶段收官，转移研发优先级；历史未完成验收不关闭。"
+    },
+    {
+      "id": "PK-04",
+      "title": "市场竞争与区域线路模型",
+      "status": "in_progress",
+      "taskIds": [
+        "AUD-13",
+        "AUD-14",
+        "AUD-15"
+      ],
+      "requirementIds": [
+        "Q07",
+        "Q39",
+        "Q40",
+        "Q43",
+        "Q44"
+      ],
+      "note": "九市州九线路、逐车定线、动态外部分流、13种细分客群独立分配和分业务服务声誉完成32季度专项；真实客户资产、营销、AI策略、地图编辑、线路级外部竞争及最终验收开放。 追加营销费用、服务升级成本及八策略真实审批32季度组合通过；客户留存、地图编辑及最终验收仍开放。 教学阶段收官，682/682回归；64身份末段连接重置（30季度快照37.32MB），Chromium被环境策略阻断，发布门禁未过；其他历史需求仍开放。"
+    },
+    {
+      "id": "PK-05",
+      "title": "组织治理与人才发展",
+      "status": "open",
+      "taskIds": [
+        "AUD-16",
+        "AUD-17"
+      ],
+      "requirementIds": [
+        "Q02",
+        "Q05",
+        "Q06",
+        "Q08",
+        "Q11",
+        "Q13",
+        "Q16",
+        "Q21",
+        "Q30",
+        "Q31",
+        "Q34",
+        "Q35",
+        "Q36",
+        "Q37"
+      ],
+      "note": "已启动运行时研发：岗位收缩模板、轮岗及自评档案、培训投入和跨季管理效率；原验收标准及发布门禁不变。 新增固定六维案例测评与证据化个人复盘。 新增双向授权互评及团队证据复盘，教学版阶段收敛；原任务仍开放。"
+    },
+    {
+      "id": "PK-06",
+      "title": "AI高级经营及自主主持",
+      "status": "open",
+      "taskIds": [
+        "AUD-19",
+        "AUD-20",
+        "AUD-21"
+      ],
+      "requirementIds": [
+        "Q10",
+        "Q12",
+        "Q24",
+        "Q28",
+        "Q32",
+        "Q33",
+        "Q38"
+      ],
+      "note": "按原验收标准逐项关单；P0优先，首发范围须显式确认"
+    },
+    {
+      "id": "PK-07",
+      "title": "教学游戏机制与复盘增强",
+      "status": "open",
+      "taskIds": [
+        "AUD-04",
+        "AUD-08",
+        "AUD-18",
+        "AUD-22",
+        "AUD-28",
+        "AUD-31"
+      ],
+      "requirementIds": [
+        "Q04",
+        "Q08",
+        "Q09",
+        "Q11",
+        "Q14",
+        "Q15",
+        "Q22",
+        "Q24",
+        "Q25",
+        "Q26",
+        "Q41",
+        "Q45",
+        "Q47"
+      ],
+      "note": "按原验收标准逐项关单；P0优先，首发范围须显式确认"
+    },
+    {
+      "id": "PK-08",
+      "title": "多赛季运营与历史迁移",
+      "status": "open",
+      "taskIds": [
+        "AUD-01",
+        "AUD-02",
+        "AUD-23",
+        "AUD-26",
+        "AUD-27"
+      ],
+      "requirementIds": [
+        "Q01",
+        "Q23",
+        "Q26"
+      ],
+      "note": "按原验收标准逐项关单；P0优先，首发范围须显式确认"
+    },
+    {
+      "id": "PK-09",
+      "title": "全面回归及真实参数校准",
+      "status": "open",
+      "taskIds": [
+        "AUD-03",
+        "AUD-05",
+        "AUD-06",
+        "AUD-07",
+        "AUD-30"
+      ],
+      "requirementIds": [
+        "Q03",
+        "Q07",
+        "Q15",
+        "Q18",
+        "Q19",
+        "Q28",
+        "Q29",
+        "Q30",
+        "Q42",
+        "Q43"
+      ],
+      "note": "按原验收标准逐项关单；P0优先，首发范围须显式确认"
+    },
+    {
+      "id": "PK-10",
+      "title": "正式部署与真人工作坊验收",
+      "status": "open",
+      "taskIds": [
+        "AUD-24",
+        "AUD-25",
+        "AUD-29",
+        "AUD-32"
+      ],
+      "requirementIds": [
+        "Q01",
+        "Q02",
+        "Q04",
+        "Q05",
+        "Q12",
+        "Q17",
+        "Q20",
+        "Q21",
+        "Q27",
+        "Q31"
+      ],
+      "note": "按原验收标准逐项关单；P0优先，首发范围须显式确认"
+    }
+  ],
+  "releaseGates": [
+    {
+      "id": "G-01",
+      "title": "真实参数审核",
+      "status": "pending",
+      "closure": null
+    },
+    {
+      "id": "G-02",
+      "title": "目标环境部署验收",
+      "status": "pending",
+      "closure": null
+    },
+    {
+      "id": "G-03",
+      "title": "真人工作坊验收",
+      "status": "pending",
+      "closure": null
+    }
+  ],
+  "evidenceSha256": {
+    "config/business-catalog.json": "09d172cba09edd66be5fe7308527aa8f639e6f24f3c5e03e429e424a8fbda965",
+    "config/market-pool-mapping.json": "1f01f774a718829c8bc31f7e49b5a93fafdd560cb099196142b4919318f5874e",
+    "docs/17J-主工程真正融合报告.md": "b4801cf35c70600adcb7e66b4800d42cbe611be54f2b5d51d3831336b66d6a8f",
+    "docs/RC430-browser-acceptance.md": "3d1bcfdb4296ebc5f6b3ac55655af03fde870df2648531513cd38572c4cc4d67",
+    "docs/RC430-browser-final-acceptance.md": "3f7c1a80e3a83e3e790b70232c18e0028ddbe95ea55d3cfa312626f3575bac23",
+    "docs/RC440-WAL.md": "b3d3b4b112dc0056f7c9aa3ab30f1b7a59e5ed971da4f9cf9a2c4849ffae3e55",
+    "docs/RC440-部署交接手册.md": "359b6b1f2380be63b865212c3c80b73c094fce8a9a6d2cd092951c75635c450a",
+    "evidence/audit-v5/late-season-workspace-440.json": "cc525c595d7b2386c0ced54351661596bfb21301df2dee92b5f7849867a65165",
+    "evidence/audit-v5/rc440-final-contract.log": "e8ab94d671db05634fd32e6e6b2e9beafc9cb20dc6ef196865e4a8f063609716",
+    "evidence/audit-v5/rc440-final-deploy-smoke.log": "8c1016df0fb200d754d982c83d0539819878a3c0dcec47ea2b5119b62ce01d71",
+    "evidence/audit-v5/rc440-final-extra-contract.log": "d9f89829cadb10fdecb7433c942835d33c73e9a4ccda700636eb1437f061c03c",
+    "evidence/audit-v5/rc440-structured-acquireShares.log": "ec555129bc89a1539b70edc21124424b40d34901b16e555cf46e276f1f314dba",
+    "evidence/audit-v5/rc440-structured-baseline.log": "c1cb0e4dc29352772a470dbc08351f623a3d9c7ef3c8146c5025284272b2bf94",
+    "evidence/audit-v5/rc440-structured-capital.log": "3140ef8bcf0f053d94264d64e8b8890d0191a202f6f36d4844763ff589fa9ba8",
+    "evidence/audit-v5/rc440-structured-contract.log": "e8ab94d671db05634fd32e6e6b2e9beafc9cb20dc6ef196865e4a8f063609716",
+    "evidence/audit-v5/rc440-structured-convert.log": "43064a50efb482dc079bf7cd5bc95a8f95ab7ec7faa604fb9e6974ad8450516e",
+    "evidence/audit-v5/rc440-structured-haircut.log": "cbd496a2a0a9da745747a2742f9228341308bdad8340fc2493d12d99993cb3c2",
+    "evidence/audit-v5/rc440-structured-liquidateCompany.log": "b0e50ae2c21fda5bc16707f7c830dc6decf958aa8b4525e7b65feab5fd95301c",
+    "evidence/audit-v5/rc440-structured-repay.log": "a610f6254c544c6e76b84c8aa45d60268d6046656f3edfd0833423c60af0fd0f",
+    "evidence/audit-v5/rc440-structured-rescue.log": "e3d025348b5eb744852deb41d426bd601e4d700fe9b4a3bd038790ad29d08883",
+    "evidence/audit-v5/rc440-structured-transfer.log": "0b21e15d1a41c4fa64f60e37ae8c1e465eb714a0d541d5eb797a3d879aa4e1fe",
+    "evidence/audit-v5/rc440-structured-transferShares.log": "0b21e15d1a41c4fa64f60e37ae8c1e465eb714a0d541d5eb797a3d879aa4e1fe",
+    "evidence/audit-v5/workshop-rehearsal-440.json": "6d047b8ccea573900066370a7f9195659e329e008ab1856cf3ab64e532c95ff4",
+    "public/workspace.js": "f15800746037e1192a27ad61e5196154eb60399f88fa7c5b558ee2c95c1043d1",
+    "src/advisors.js": "ddc01d7335a719ae4d954dcf509e42fc706a84412b584be5f127069d1aafb38c",
+    "src/ai-investment.js": "9df7662f006ca18d6cdb91c489b68209e41c833b7e6529b04d7c12f4499efb8f",
+    "src/assets.js": "79a4c6952f58e2a5df736519e825bc1cabe83e3c7ab813cc0e77a6580ce665c3",
+    "src/calibration-440.js": "31263914e54ce4c4ebfbe45c6e47cbe5f90c771d18bb5e5aa639803e9df66bb2",
+    "src/championship.js": "151cbeb68fcfc91339f1c7b64f9a3069be55f0bd23b3505da63c26c192173c5d",
+    "src/durable-store.js": "2f2f388b6afa0ba3c6ac60fa339ed86972a1223a7941df4be0558db30adaca90",
+    "src/finance.js": "9685f88d2e9f8cad543de1e38e3b305e2e91ea8e806e9cba6a377f06754991bc",
+    "src/governance.js": "78e69c66c5311315b3b335bf05562c43fb35f6c82a17cf59c77a0386095ade3f",
+    "src/league.js": "8c47ae05f6f34c0d4805d848ea0405296f51b0dbbecd79256d48ae4380427fba",
+    "src/model-provider.js": "76a15a28f87061fe8d4e84218d93ccc9725fb36b63281001b4f270f0168cb628",
+    "src/quarter-energy-ledger.js": "13eca44002585829eba8af70cfbb53423a18362710721f85e362b3bd800d434e",
+    "src/quarterly-transactions.js": "3646a93a11a69d89e05669a7a8e6dfeae01b60e56c3084504aba0ccdd0e3879d",
+    "src/teaching.js": "5eedd5691832339accc8473d8f16549e8ba64f231b9342f0e6c78c36a140eddb",
+    "src/vehicle-ledger-adapter.js": "b1fa008b4d34bf6c9af8d45b01f536e1e1c70adaa1b5cc3e28397fea8baf2314",
+    "src/workspace.js": "1e38b52a14559b8d804f037ec20c7dfcaf028a6d77b15016aa6d3cfd1de77213",
+    "tests/advisors.test.js": "5c32866ad931651b0eb6da9ef4da9119ba7326f8aae26764848b473491af238e",
+    "tests/assets.test.js": "bb96ed94a22b92bbb08dd59f1d455b181863cfdca2069d117800b55cb892f571",
+    "tests/business-economics.test.js": "d36a400ab28dd750ec4c6d05c7bcc2b40359d94b93763a3dd6526ac47b06121d",
+    "tests/calibration-440.test.js": "1e3c5c03ebd66ea89e19675b10936d36df5fbbd6c11871b9e83b9f347e8a33c4",
+    "tests/calibration-csv-440.test.js": "880c91a937c38c6f8bc7b229db4a8f2333e60f8157ce1e0ef59ee111c6fdb41d",
+    "tests/crisis-bridge.test.js": "9f906737bee57dfa431db08b26578ed53f34da0bb01a75dd3869746efa478088",
+    "tests/cumulative-ledger.test.js": "0360975be49ac9890e51663c3ed0a2f7f0a54181f323fe33f78b1a4c04fb5558",
+    "tests/deployment-preflight-440.test.js": "52ca8eece7f112f2000d5ee611a7407864e3bb065ba095be64e61fdd86ea8e07",
+    "tests/finance-kpi-audit.test.js": "b0ad338ce6b07d44afde72c8c71103fff61bc49c158c0a1b6f3d9aec6527214d",
+    "tests/finance.test.js": "d7577edce4f4ba52d426882f17267316183c1b4bd33a5f5bfd0bdc459e46ca2b",
+    "tests/fuel-config.test.js": "6068cd4d73e3ae0efc6d53bcbfdee00edb1d0139b88f9c20501fd901e211217d",
+    "tests/full-business.test.js": "4e52ed929e2a9675aa1cd3d6d054baab2a94de6d31d6787ec44b70537f53ac62",
+    "tests/governance.test.js": "78d1ae7addb862540750e97d6718f210053394dbf98cdf341eee345287345641",
+    "tests/incremental-store-440.test.js": "39b7d46496f7eff7e4a3432e52b68f0ad52eaabdcce732225a8907a33c2d9f6b",
+    "tests/joint-rounding-440.test.js": "a2f990721a684e9d9d8dc293b377d365cbae8a2bb70ea016ca7f2eea042b8a38",
+    "tests/league.test.js": "af75016b5c22a4428c4f1e7f574a882d0c9917991f9cdf9d130dddd36aefff82",
+    "tests/natural-season-430.test.js": "71187187eaf81abde9995e2b004008f23ef53beed64fa833495ffbed5d4347bd",
+    "tests/operating-journals.test.js": "30c83066e29548ca39dba300bc22ac81cb89bb2d2822ecfb65d2d4984e42cb5d",
+    "tests/quarter-close-audit.test.js": "6c7fe77133b36b9f8b94939e2f6868e49a5a8095ff8f75c9c7154cd1c57d30d4",
+    "tests/quarter-energy-ledger.test.js": "dde1054b48651e26c36a076f324b191517746f63d60209166c324f85d170d04a",
+    "tests/quarterly-transaction-integration.test.js": "b491485b5dae189d6e186494b2deb6a8888b38d54d683191b253ac967853b6a6",
+    "tests/season-format.test.js": "e9c0eb8b196525c99fe3296c68bfb6a082b0140fb3da45283806500cce020c40",
+    "tests/season-integration-430.test.js": "b192b2fabbe4f2086914fbf1086b73d941ef88fb1b9caf26934a80d193bd4258",
+    "tests/strategy-league.test.js": "49212813e36d6e595c5a402ec3be86dbb353f930c3a55a1884714cce44e8db4a",
+    "tests/teaching-eight-team.test.js": "9af00e298f8057025602be867ca35fb6972d9838aa9df40ed4eb07516071b643",
+    "tests/teaching.test.js": "524f2a5c50d3ac978965bbfc73a728c3ea0c9fcf2e0d4db0aec6c24d05907150",
+    "tests/transaction-http-coverage-r5.test.js": "2377b620474e43b33025d0ad5cf9d35a5dfc2b71d09c405f8808971ba3bf82bf",
+    "tools/browser-baseline-430.py": "a449b8dad09e424499e8f968587c8336d57476263d4d6a470802614b16090523",
+    "workshop/RC440-工作坊运行与验收手册.md": "df84eda5f83c8a64e831ea6233b283d3705f1f39bb7d746f1c0a52edbff72c0f",
+    "tests/vehicle-quarter-fusion-v5.test.js": "7bcb334ed6420199a2e8c68d3d6bd1424082ec5e851c478682ab378e0353b816",
+    "evidence/pk02/special.log": "fa073b2df29125accc79fbf15b3fc293f4aad8c603ea2b036f60aa052508fb4a",
+    "src/dispatch-policy.js": "8d448076b22419eb6064d59bb9c3325326baab016416af792970eaa65d765554",
+    "tests/dispatch-policy-v5.test.js": "ce20c50e7420f3bc0c1f5ed950fb3ea915fa0e9eddf72af784a8882f560e7c5b",
+    "evidence/pk02-dispatch/special.log": "61cf297b1998c2d90f918deb9dafe83013d5a61f6da2b07cbe3d16aa8d07b3a1",
+    "src/vehicle-lifecycle-v5.js": "cc5f6196d9ea01b2a190be23f12ee8bab5592c60263b2e9c70773570141df788",
+    "tests/vehicle-lifecycle-v5.test.js": "0436c532baff46b4186436c3290e8670a54983d6dc02669f8d2c238d5923edaa",
+    "evidence/pk02-lifecycle/special.log": "34bebd4c671d3d37cededcd2da07ba09468c58a9ba0aac60fb376efe98dd5f84",
+    "config/lifecycle-policy.example.json": "2a15f2c5cef8317293b84bb97454e92c94edcd7a986a73ff52e99bd298f28798",
+    "tests/vehicle-finance-quote-v5.test.js": "47fd39ac92e82c37e4f7da741849f441171a6c98c75cd357bd84d7883b334965",
+    "evidence/pk02-insurance/finance-quote.json": "4772ea4e7573a8afcf72890ad9188d02f478cce919886e9b765f87c75057ff61",
+    "tests/vehicle-insurance-v5.test.js": "1da8db107f65990a6d2c4f0075841e3819392917d6a28d5c771bf8f069756707",
+    "src/vehicle-finance-quote-v5.js": "609c0a21a16275611ce28466b25b8610672fd658fcff9b53f61f4aa394e5b039",
+    "tools/vehicle-finance-quote-v5.js": "7e7de86376e2a5b7d64cab7d5a91bdeceffd1410b1cf5a8bc2b60d6490807991",
+    "evidence/pk02-insurance/finance-quote.log": "52db6ab755e318376ecde6b080af9da470f9ef3e155f5c3786d105c10bc61fc3",
+    "src/vehicle-insurance-v5.js": "b8555b9aeeb46307d4e9eac7e7631f5d05874b08720ac6c0f7a472f3939e89c6",
+    "evidence/pk02-insurance/special.log": "be15bec56ca261226d7296ab1e4728ef248e664ae54be04df24f797e4a3d6291",
+    "config/insurance-policy.example.json": "98ed2cd594f3fd190a8463ba3f39aba6382b1e239a9419094eb5c7103c654094",
+    "docs/PK02-finance.md": "6374bee23df1accfa0094ac2debac2b692e625141ed7af862ce7d59845ccc013",
+    "config/vehicle-finance-choice.example.json": "7327e5a88ac826dbf0a31473b864c33b9f97425fc962aa338ba62125b97813cd",
+    "evidence/pk02-close/rebuild.log": "a4fb10b266e738cbaccfe721674fe290dfa9e8ff3c3439f76006ef2bd214c07d",
+    "src/vehicle-finance-v5.js": "5c3150c03de3d788f5a5a07fe23810a5711215ceaf2c9b77c0c3e6d1d0979464",
+    "tests/vehicle-finance-v5.test.js": "910ec5f500cdd4f1b2c968c95226861b3a3895de947b4bac63dd39e01f5fd3c8",
+    "evidence/pk02-close/choice.log": "68d847aada9b8ea79df3e67ff355a473cbbd45fb48df8060a3c405d0878f51cf",
+    "docs/PK02-mixed-purchase.md": "a98d9404c2d395cb0e0b6a8be546f4e8411e6f7437040e078bb1b0b3d297979f",
+    "tests/vehicle-finance-choice-v5.test.js": "fc61e65ebb610e2d4fc5a5b35043a08d1e3e432558ebbbd52328b97636ff1b43",
+    "public/governance.html": "a21eb1f1f3f391cc3e7940a4dd47c6482ada39b40e6d12aa6f5d1afd9589f784",
+    "src/operating-journals.js": "6024616c9f37940ebef8a8314ecd6d77d2b3ac523e551990730f6a8b394b3a1a",
+    "config/vehicle-finance-policy.example.json": "33f5493e6e4a58b1243b2291a2be29bc7655eed0ec68e618140f122ccd64a0f2",
+    "src/battery-asset-v5.js": "234d827612cdb79ee2bbf6eb741ad0cb3a240646fe9ad45eff8afcc1dff6bb4d",
+    "evidence/pk02-lease/combined.log": "89d7fec10a743373c05d015a2bf90634f900de67a83a6f6da0b33b36899e58f9",
+    "docs/PK02-lease-battery.md": "b7562f41b2a993834a286a055ef7541bd89a3360b64f25bd11ffdf5852cb920e",
+    "src/quarter-close-audit.js": "47752fecb2bd258efbd446f990ea8c241d15abccfdc66dfc477ac41634983487",
+    "config/vehicle-lease-policy.example.json": "d40361d20955c2fda7e956d50a5e874e624dd5bc15525ba917ec4cc6e5818e51",
+    "tests/vehicle-lease-v5.test.js": "ece3734c75f79f29f1a9a09daa6b45e0f6db3f131ccb6d913882daeda0de092c",
+    "tests/battery-asset-v5.test.js": "bf645d8ec2b8047242c0ba4bbbaf867043af2cdf157aa4d9cc56bafdbbf5adf1",
+    "config/battery-asset-policy.example.json": "26ddc5551f5c5ec8281dd6cb53b80d4094b6885a1b01e6662c711c9bb788faac",
+    "config/vehicle-finance-mixed.example.json": "f776bde20b6dd8ae655ec049a71072ef5a7d173d4adb27b1c2f09a01e733e70b",
+    "tests/vehicle-finance-mixed-v5.test.js": "269e02671dd4f4b91b1e4ab27b4855b2eb54b4b0f637454ad6d10894d726c11f",
+    "tools/late-season-vehicles-v5.js": "6dcf1dd147f179a8db5f064c5dbdaa0540543d54fad416edd48f08fe9caba66c",
+    "evidence/pk02-perf/late-season-vehicles.json": "59cc1b4dd8294e49a3c870aab77559d218317cb75da69f49c55a794035177633",
+    "evidence/pk02-perf/mixed.log": "fd439d2c6731b632a58d3e3abe96f5ed132e46aada9429f680e22c97802d069d",
+    "tools/mixed-fleet-season-v5.js": "ae51ba02b78b5702b0561cba0ddaa671317d60c07ed7afce1b2a25051fc513e7",
+    "evidence/pk02-perf/mixed-season.json": "a63b9b621889f2c79a4ed24641ea5ae2fac1a5db0e6d2cfd692fd9e8907f5cdb",
+    "evidence/pk02-perf/mixed-season.log": "ccf2dc6e9f28b45c4dc4c3f98aa91dd11a1e1267fe1a9e417b9c44518e509bc2",
+    "src/group-finance-v5.js": "ce8040d7df5fdbd92d3a02e498679b65d856a516564121dc6ed952417bc90937",
+    "tests/group-finance-v5.test.js": "d08bd17f5e1accbd6a472a2545d4bd13cd425ac3a4cc0bedab0ff57975e386a4",
+    "docs/PK03-group-finance.md": "7dd29dae5cf9c5b6494b14b51b2164dd895ce0c72cadbe590d4a6b0fa91963ea",
+    "evidence/pk03/group-special.log": "41778fe1639b44434907ce7ba8ed66fda80bf3a7e4bb588272ee70c36f80be39",
+    "evidence/pk03/full.log": "87e7b9ceffe3de7613821f1c8b7d8e3ac8306a091004ac7276a46496df820fb7",
+    "evidence/pk03/full.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk03/check.log": "2b1f7e1dc63a9d397d8d16ad0e83a20c1bcff1d0725f42a77c85a64565c273eb",
+    "evidence/pk03/season-summary.json": "bc17e0e1d0af9c50f9f16c286f7e5316dc2d0a17e2b5a5a66bf60e83f2fc3da6",
+    "src/group-elimination-v5.js": "529f72af94468bd415baa11bf46f7a02b714d13a7cd8512fa00971147a287f44",
+    "docs/PK03-elimination.md": "b580eb6c817c798f9166d900b847ced6876a5e4b6d3fe87a3f2b50abe361206d",
+    "evidence/pk03-elimination/special.log": "470e14e8981aa4193760bacbd9d4db0fc03591401f302a5ad298e9312ab68a0c",
+    "evidence/pk03-elimination/season-summary.json": "85ddf5ba877cf63db330ad3a5d0c214c90bcbb7df9690ce7731116dff428c76c",
+    "evidence/pk03-elimination/batch-a-files.txt": "90dd9ee3a477c34b64c4b43b4ccbd43d825ea34e9bf1184c5b889b748a4554a4",
+    "evidence/pk03-elimination/batch-b-files.txt": "94ed54dee9fed64f9e5aa26b7e5cdab69fe8e3ad67d724b9cb0912c855f044ce",
+    "evidence/pk03-elimination/batch-a.log": "51d8c3a4ab834ab3c12da2e96975b6d1a34421c86e59978b65b94c99cbd928ea",
+    "evidence/pk03-elimination/batch-b.log": "2db9d2b0b127673c554a82a14ae2b7fb7441b2fa726333820bd23475f04484b8",
+    "evidence/pk03-elimination/batch-a.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk03-elimination/batch-b.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk03-assets/special.log": "3c02652083dd52dd115a5250380ea02cdf5f326ba344f414d6ce3e98f3a40a0d",
+    "docs/PK03-assets.md": "131d592fe2ddc1a7f8e8d08fae97d813a6789caf94ce63ccc01539a83e46c56f",
+    "src/group-asset-elimination-v5.js": "71902484fbd618829489bc450a6a13cfa1ad431913021cf77450c4179e9dca1e",
+    "evidence/pk03-assets/batch-a-files.txt": "90dd9ee3a477c34b64c4b43b4ccbd43d825ea34e9bf1184c5b889b748a4554a4",
+    "evidence/pk03-assets/batch-b-files.txt": "94ed54dee9fed64f9e5aa26b7e5cdab69fe8e3ad67d724b9cb0912c855f044ce",
+    "evidence/pk03-assets/batch-a.log": "bdba9ea902796ec8e9a71531da8b3f36dbe8101835d2b448f6e87344bd0f46d9",
+    "evidence/pk03-assets/batch-b.log": "7a436bdf359e88bd07df234f17da1e8ac02afd5f6cfa4ddf8a726be2e91f69f1",
+    "evidence/pk03-assets/batch-a.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk03-assets/batch-b.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk03-assets/asset-rollforward.json": "247995ae8cc01468e2307460cb6bee0e24cb6181571c9b151c6028e0386822b9",
+    "evidence/pk03-assets/check.log": "6a7c1b7f2ea12779b65a9f12cc51a22c80d7dca375930ee3a02264cc985045b9",
+    "evidence/pk03-assets/check.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk03-assets/audit.log": "fb03851822ee8eabb23f33cd017dd9aee2f1151159a21ed693fc7e1d485848f6",
+    "evidence/pk03-assets/audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk03-assets/audit-v5.log": "b4b5f65b74c3758f657cb8deb168de79cb010287e6dc00c040ac7cb608db416b",
+    "evidence/pk03-assets/audit-v5.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "src/group-equity-v5.js": "ac99d4542847e62a47ff11665ce6ad91c48d6d6c789bb89b75f8080b4100157a",
+    "evidence/pk03-equity/special.log": "5fada57d6116217e095f42757afd7c80ab4dc0ca2b90d7990c3dfd873a33d078",
+    "evidence/pk03-equity/asset-equity.log": "c0977bd4f17f79dfe0edbff3ca6e678f7cafd38349d53521e463147f4a962827",
+    "docs/PK03-equity.md": "160f9ecad651d9880b30c6746ed3adffdfcdf3c36cdcb366b1297ae827083b64",
+    "evidence/pk03-equity/batch-a.log": "70833ec93ba310fd917986275ba9d0e55ed749d882d9a9beabee586351d7124a",
+    "evidence/pk03-equity/batch-b.log": "86b0aa864865e219f3cc7b9c453a8295018bbb1713c200c4338504e0e18f7b37",
+    "evidence/pk03-equity/batch-a.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk03-equity/batch-b.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk03-equity/batch-a-files.txt": "90dd9ee3a477c34b64c4b43b4ccbd43d825ea34e9bf1184c5b889b748a4554a4",
+    "evidence/pk03-equity/batch-b-files.txt": "94ed54dee9fed64f9e5aa26b7e5cdab69fe8e3ad67d724b9cb0912c855f044ce",
+    "evidence/pk03-equity/check.log": "47f2a2d2a69cb62fa375fe6b21760914e6c441c83f57ad18f5113adfd8d5ab84",
+    "evidence/pk03-equity/check.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk03-equity/audit.log": "1a377c86a7366ba33eb0e82253752b345e70de556095d7570c9fa8c75f41131d",
+    "evidence/pk03-equity/audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk03-equity/audit-v5.log": "863f78bf775022559fcc000900271a282d6bedd72c0948eed18a3a815bbc83c8",
+    "evidence/pk03-equity/audit-v5.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "src/business-roic-v5.js": "b9390445dac9351c4dc15fc9f9e6c776803d1fb9b996265d164cbbc932f494fa",
+    "tests/business-roic-v5.test.js": "e50da659aface7cfc9308d053c91e419b32242a31a3bed7f3695e45aa38b351f",
+    "evidence/pk03-roic/special.log": "0a22cfaaa79e90c4d888a6ebe3299ef30e7659316712429b9808bedd68bc447c",
+    "docs/PK03-close.md": "e682a74d80ac9ae6e79c35c7bab69472f0eb0045311325020f03c94b59092f79",
+    "src/group-goodwill-v5.js": "0e8a0fd7b575a2927ca01381814f6ad22fb1d161a77151f54b1992f52a0484fc",
+    "evidence/pk03-close/special.log": "723afdd8932c9b6b57f145e13b49300aa815427e5fd1a841488a2aaba13763d3",
+    "config/group-goodwill-assessments.example.json": "f5146286db6de0a9653dcb9ac448c131f50bd9a860de85041cad9f0363d8616d",
+    "tests/pk03-close-v5.test.js": "3a140a6fce1933d36120b8697879b0b77c70073d4a48fe4224655b9f3f515c1e",
+    "evidence/pk03-loans/special.log": "7ada09bcb58503abef4aece6dc41eb74eda23b2d382fb1e4667ce5d278c4f952",
+    "src/group-loan-v5.js": "3fcf2f58ed73803366e442a796d89130de9c475dd37a4c449785702123e15106",
+    "docs/PK03-loans.md": "28e13ad380461539ed671ca46d3dec8ceb957dd9a5e64695135ebc5d93e08275",
+    "src/capital.js": "1de519a842d2f8c18a31dd2ff32b44db6bace9dff83267b3a65caa88e665360a",
+    "tests/intercompany-loan-v5.test.js": "7c9d9c75aac184c7ccaab4e8dfe71300040b95f26ea0f29e1dbbe8b5a4dfb96b",
+    "evidence/pk03-loans/report.md": "9c22a955150a3fd28d0308eafaa9fa728f45422d80ad532e9b69582b9b481d90",
+    "evidence/pk03-loans/compatibility.log": "1b5099fc9c6764ec5b4919d31708b171030dd9c5c7d13c4de2482bd05a8becca",
+    "evidence/pk03-loans/batch-1-retry.log": "fbde85e5a314f7b6da04c1eb28842d05347ec743017497f9d14bbce08f8725bc",
+    "evidence/pk03-loans/batch-1-retry.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk03-loans/batch-2-retry.log": "52806b1d133c1d42fb7432b428e02b30f542eaf920cc077fd456a859e89bc48b",
+    "evidence/pk03-loans/batch-2-retry.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk03-loans/batch-3-retry.log": "912023e7f43c04a1df7d1473ac2fc26cf39e7e83b91ab456921fd9914ffec1d6",
+    "evidence/pk03-loans/batch-3-retry.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk03-loans/batch-1-files.txt": "056dbd46a06f0d1e015d60b9ddce1140d49e65cbb323075115ffdbe9ebf6b26d",
+    "evidence/pk03-loans/batch-2-files.txt": "4edb23be2c320a2acddb7faabdcac9b4e22540d857605820df40bb409399412a",
+    "evidence/pk03-loans/batch-3-files.txt": "a0a511d94bb47ce85b1b32c56dcd58176f233b267b457b4388d82a7f8076fcd4",
+    "docs/PK03-arrears.md": "fab36db6b7dffeebee18881429f8efa01e4890fc7269f166abd962b2d507d90c",
+    "evidence/pk03-arrears/special.log": "7b5f0a1dce9e0328476e160adfaddd5839e050f4881225d6322ebbaf02c20a32",
+    "evidence/pk03-arrears/audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk03-arrears/audit.log": "ed82262f0e5ac02cab6317f4c0989db6ff8b1dfca268a13fb5f697f956dd1e9d",
+    "evidence/pk03-arrears/batch-1-files.txt": "056dbd46a06f0d1e015d60b9ddce1140d49e65cbb323075115ffdbe9ebf6b26d",
+    "evidence/pk03-arrears/batch-1.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk03-arrears/batch-1.log": "63bbe7c8f6bd9d13f529497c84c4d859f6b918e24b330d1096125db1973662b3",
+    "evidence/pk03-arrears/batch-2-files.txt": "4edb23be2c320a2acddb7faabdcac9b4e22540d857605820df40bb409399412a",
+    "evidence/pk03-arrears/batch-2.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk03-arrears/batch-2.log": "62d2cfb830ff3b479f20a328f2ae272a4730d2499847660e086e4800ffaf56db",
+    "evidence/pk03-arrears/batch-3-files.txt": "a0a511d94bb47ce85b1b32c56dcd58176f233b267b457b4388d82a7f8076fcd4",
+    "evidence/pk03-arrears/batch-3.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk03-arrears/batch-3.log": "efe352560d8df14ccfdaadc06f220292796eab1f5f29bf1dbb4b20d3e8942aff",
+    "evidence/pk03-arrears/check.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk03-arrears/check.log": "5593860cbb65974b9882359db357bcccd118ed890d19c36b5272c7cc0ae9e8fe",
+    "evidence/pk03-arrears/report.md": "15d78ab745fc6d744bd3866252bbf4ab01c88bf31233226590191b0dda4a163d",
+    "docs/PK03-restructure.md": "e8ebf54ab60d199a237a17573f34ff14ff280133dbaf1ede2f92eec992d386ca",
+    "evidence/pk03-restructure/special.log": "3efac32a01138be126be4ae3e7419cbcc69318f783fba4afd23218332364343e",
+    "evidence/pk03-restructure/audit-v5.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk03-restructure/audit-v5.log": "aade141bc14f5967799e717d47129d5f81751b6b6a50fbfee0fdaab0e388db0c",
+    "evidence/pk03-restructure/audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk03-restructure/audit.log": "9bfa2d558f1dd820c2ee6210a31eeedef861abe4bd174be5e849734fd504604b",
+    "evidence/pk03-restructure/batch-1-files.txt": "6877d8389d79a2a5a3247f2651b61e0ca30a34a95a727718e12b1036e291669c",
+    "evidence/pk03-restructure/batch-1.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk03-restructure/batch-1.log": "94c6711886711c2abff9ac2a15212de7a3114b562c41682afba24e094fb6ac03",
+    "evidence/pk03-restructure/batch-2-files.txt": "a84c40a86475cf5fd20c4b9a87ff750c01b9f738ca00fe60b45dfee20cd9817d",
+    "evidence/pk03-restructure/batch-2.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk03-restructure/batch-2.log": "fcdc7813120a3b36a7bbce03795d98b9a0c343a7e0724cfad23ed4c3ddb6c755",
+    "evidence/pk03-restructure/batch-3-files.txt": "2c68825548c2b0a279ae732cd6384534a033016b2e75912429bdedd0357edd51",
+    "evidence/pk03-restructure/batch-3.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk03-restructure/batch-3.log": "f1084d65d75c5d2cfa14400f0d95451219993002d81eb03625098fb040cec786",
+    "evidence/pk03-restructure/check.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk03-restructure/check.log": "5593860cbb65974b9882359db357bcccd118ed890d19c36b5272c7cc0ae9e8fe",
+    "evidence/pk03-restructure/report.md": "f508ed93010464edd0872185d9da435486eecb2ff5d4d2727eb82b8b3f4a3983",
+    "tests/regional-market-v5.test.js": "ae0d396cb83f14f1face9d48a66be792ed59c0b9626acca61cc2751b0dd4dcc4",
+    "evidence/pk04-market/special.log": "a6e1e1ce3de1bab83d79168cf318525d479552e0efda84c1101e2ca3c6e890bf",
+    "config/regional-market-policy.example.json": "7a52ae951d1b5dea8c98152cfff0cf4144f42ecd7fedf1d5de74ea51e550c04f",
+    "src/regional-market-v5.js": "2cca13a1ca2f3f48b5a2494d364fd234106ef6d75d0133e9a8edfc5123ed1e8b",
+    "docs/PK04-market.md": "925fa5c5cb15e84112f0f6a437f179f634b22ae06a7b7c1b288b32111afb3513",
+    "evidence/pk04-market/audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk04-market/audit.log": "77f1bd53587c4820db03a762de987ad0eba124a352c672071225ae99759fe834",
+    "evidence/pk04-market/batch-1-files.txt": "f934f6f99a9d4751dace80eecd9bae89d6d6cdb34df60e20493fab09e2e412e3",
+    "evidence/pk04-market/batch-1.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk04-market/batch-1.log": "d6e63a31249adf8deb6fe63b8cc3198594ed92aa9bda1097c3c9bdda0155f903",
+    "evidence/pk04-market/batch-2-files.txt": "31ca807948651fab17f3af0ba66c855b2cc9e208f3ce31f557058c736265b628",
+    "evidence/pk04-market/batch-2.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk04-market/batch-2.log": "654084bd562267270ec683c5b5c3f0db89b37264f1c868ca7c59a7eb4271941d",
+    "evidence/pk04-market/batch-3-files.txt": "bbbfce0497313217daeae62d88cbf7d358c8a258f5126ab5b23d96012ead1430",
+    "evidence/pk04-market/batch-3.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk04-market/batch-3.log": "f857f01c26a825e4fa8ebee194ea4de4118c9932e7cac4782f19981630f05848",
+    "evidence/pk04-market/check.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk04-market/check.log": "5593860cbb65974b9882359db357bcccd118ed890d19c36b5272c7cc0ae9e8fe",
+    "src/line-market-v5.js": "aa2093b10b6cb48546523b508cd83b4f7f7f55d9eba0f8802e9ff2e386d818d5",
+    "config/line-market-policy.example.json": "b73c44cdec28c9331c0ef154399137d40c1b655eeebb82223d79b5b54f8715bc",
+    "tests/line-market-v5.test.js": "f4482c02a2c63225abda22d6764736fdca2973f0505b367aa1df0fb40c928b44",
+    "evidence/pk04-lines/special.log": "fae8142270f696878a93ea20f0089d61443c5a12bc762400a469e1706c81d3b0",
+    "docs/PK04-decisions.md": "67e047cb5d3367f57ce909f51384d3ddacd7e901461c97b9cde80b7cd2df1fd9",
+    "evidence/pk04-decisions/special.log": "63e994b5632ba5e3a12aa2868918f378a3910a64ba6d2e1c23bcbf420e415359",
+    "evidence/pk04-lines/batch-1-files.txt": "31ef158740b2fd79d5bdb9577b8578d1ce8fe0e22265a5c3ab84a11eb8373f56",
+    "evidence/pk04-lines/batch-2.log": "310f72034bad551f428fbd75d8b0c1f26744931bafd8e434b1d27924517326ac",
+    "evidence/pk04-lines/batch-0.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk04-lines/batch-0.log": "f0e3811c97e79e9a2ec190cce36f85d78af8284f85ec5775bd5a9fb7b9b21cec",
+    "evidence/pk04-lines/batch-1.log": "75d23dae2c4a5d4fe85ec0325679556f00c0a9b3774ff67e2a826f72f69c6098",
+    "evidence/pk04-lines/batch-1.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk04-lines/batch-2.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk04-lines/batch-2-files.txt": "2496c3344cd689d11b771decea8891b00984db5b34c810d313df4aa5ad2abe1b",
+    "evidence/pk04-lines/batch-0-files.txt": "270b61aec891b3610467f2860cd8725136cddf2ae52d21c261552cb52fca86ed",
+    "evidence/pk04-decisions/audit.log": "0414c74c182f05ed430dead6c9404acf6b9d6afbab8ea90df1941dcf963a63b0",
+    "evidence/pk04-decisions/batch-0-files.txt": "270b61aec891b3610467f2860cd8725136cddf2ae52d21c261552cb52fca86ed",
+    "evidence/pk04-decisions/batch-0.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk04-decisions/batch-0.log": "f21be60360303b6790992471ad6bce064f5b7aea6532462b830102f563f84303",
+    "evidence/pk04-decisions/batch-1-files.txt": "31ef158740b2fd79d5bdb9577b8578d1ce8fe0e22265a5c3ab84a11eb8373f56",
+    "evidence/pk04-decisions/batch-1.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk04-decisions/batch-1.log": "acdb25d8448df7f9da63e45aef9345d9222663c0fd8ce3991f99df8611b70674",
+    "evidence/pk04-decisions/batch-2-files.txt": "2496c3344cd689d11b771decea8891b00984db5b34c810d313df4aa5ad2abe1b",
+    "evidence/pk04-decisions/batch-2.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk04-decisions/batch-2.log": "fa37556131a7ca8c7ea3b565d890bfe0073364454445a7ae9e17beb003276f06",
+    "evidence/pk04-decisions/check.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk04-decisions/check.log": "5593860cbb65974b9882359db357bcccd118ed890d19c36b5272c7cc0ae9e8fe",
+    "evidence/pk04-decisions/release-audit.log": "51f1e5e9185453ef476787a30fc7c98785c7ed9b93086352bcc152ff9e1b29a5",
+    "evidence/pk04-decisions/report.md": "818a208b2b2bbbbf36ef759fb98b2da6ddd1f95e02110005dacfe987f331eb20",
+    "evidence/pk04-prices/special.log": "4e85e729629c07660b9ad153bf68bd4bd182dddf0b18133a1f9260b565255543",
+    "docs/PK04-prices.md": "cd0bede1875184e0ff6c707dc9013e5578c7bd37886f7195a9e274dae2616670",
+    "evidence/pk04-prices/special-final.log": "ff2a5ed3c1a808aa36881d940bce4cee1f6f13e87802f815dbdd595cd62e0b72",
+    "evidence/pk04-prices/final-0.log": "9832854ebb72b3233d66be09594922add483a7f3c559c2d810540defb29ce0d8",
+    "evidence/pk04-prices/final-2.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk04-prices/final-0.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk04-prices/final-1.log": "5b72b0d0ea51249a13854b79fe984cb359b1bb1b06c4e1742dfc45ac23f13aba",
+    "evidence/pk04-prices/final-2.log": "5ff38ab2b6b250cc43890adafe43a1530753c550a99257349822ca5f87ad67ae",
+    "evidence/pk04-prices/final-1.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk04-prices/check-final.log": "5593860cbb65974b9882359db357bcccd118ed890d19c36b5272c7cc0ae9e8fe",
+    "evidence/pk04-prices/release-final.log": "a81e28f44aea1084ca78ff24947c17c200cab5b6e163c4180a86215341ad361d",
+    "evidence/pk04-prices/audit-final.log": "af20c63fcee18907cbabde1650a2a7df942b9027fd17dbc700c5586052a0d5f2",
+    "tests/line-mileage-v5.test.js": "cae8b6dfd5e6416966787fb932f018ee54008bf4d1c760942dd2c30cab29ea36",
+    "tests/dynamic-transport-v5.test.js": "fe0b0fa9847f5c8cdda0217196d9a6b0779be7137af80d2afe167fb2cf20f4e7",
+    "config/line-mileage-policy.example.json": "26c2a554080f47ac611f6f00b1d96225a6ad49d847e9fbb08cf14b9270963ec5",
+    "evidence/pk04-mileage/special-final.log": "472681f928e974c8c080be3b0426e59e5d75d94c06e0572db6167ff96e30206e",
+    "config/guizhou-nine-network.example.json": "3a6a1cac5b5d07fb05c21bcc8bcb4592970d3935aa269ab2d2e3f54ea6716e13",
+    "tests/guizhou-network-v5.test.js": "1aaed56cd7dda82d3d73e570065c0b8feb92f1f99122a30c59458fa105a9bb7e",
+    "docs/PK04-network.md": "480700c34d25b739eca3796761ab14dc8bd4ed40f269e9a7f6ea3743db818123",
+    "evidence/pk04-network/special.log": "5a27dbd7ce176d64b9e329cedfd2550b3b24e0286012b2ff9a39a1a774a3cfa1",
+    "evidence/pk04-mileage/full.log": "5bc8022f160726f20ffada1bc5fa7610f15447575132cd1a659d121d5cbc1cb9",
+    "evidence/pk04-mileage/full.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk04-network/audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk04-network/season-summary.json": "39288b2315023fd05da0cba00f02fc8c96865cb6bbe81d1aaf6f38387cbdf9a8",
+    "evidence/pk04-network/full.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk04-network/check.log": "5593860cbb65974b9882359db357bcccd118ed890d19c36b5272c7cc0ae9e8fe",
+    "evidence/pk04-network/full.log": "402135074483b21f15dfdab954c4e091b76d7bd17085646807abdb5ba02ceef7",
+    "evidence/pk04-network/check.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk04-network/audit.log": "aacbbb2daa352c643e409e7b37af8aa6d596fb60d5e40e1acbdb8cd5e429208a",
+    "evidence/pk04-customers/special.log": "3b53ea46ab5139f94a665093ae3278a91d2e878009c80f75636d3e4f13fb438e",
+    "package.json": "0d5ade1536bc567eb3899bef940446c02051f9de3ddbc3043df7c4f1b8f1ec93",
+    "config/customer-market-policy.example.json": "360e3c044a36ac05217d4e662e159e679461711cbfb1c478adbeab952a7d51cb",
+    "tests/customer-market-v5.test.js": "2275204460379d1f9910b477b647c60a6a0bbd51aa5ebeac9069b2f797bf652a",
+    "config/customer-asset-policy.example.json": "9e2242a838c1a58e5972539ad943702e7d0055abae7f2d10295700d7e3d83e2c",
+    "src/customer-market-v5.js": "a6c84af713639e2a059e1a54fd318e8a98d05418d00137dbde24921fe87b5ccc",
+    "docs/PK04-customers.md": "188d768af7d5a0ee72357ae52f6c707a476949fab01bc6e11540817e9a394213",
+    "evidence/pk04-customers/full.log": "597414d52bf6aec8a7dd8b33a0ec4d1fed22062845dc38f2ff69166a97a17a86",
+    "evidence/pk04-customers/full.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk04-customers/check.log": "fd7ee194540c61c6e79c754bf601203a55ec6d3993226f50e6b8f5488be94506",
+    "evidence/pk04-customers/release-audit.log": "0ab4d7c6b7f11a4f817ffa0efba2241dae015e1f135bceedd42f921ed704cac5",
+    "evidence/pk04-customers/audit-v5.log": "242e037253cb789e374e96b67d8a6287fffe6791cf228a164e56f2e5912a5572",
+    "evidence/pk04-customers/customer-choice.json": "f15bfd123f62696dc467a1bc2724af37c304ac7d571e209f91401ba3eb61f4ea",
+    "evidence/pk04-customers/customer-season.json": "6f6bcb1136501706e922d295cf271eeb3da65530b3ba43863ad6094086a4afde",
+    "src/quarter-ai.js": "7dea8b8f6f7451a1d5756741bd25fb51812399d2f576b33fbd0cdd39a7153976",
+    "src/strategy-league.js": "00147dae7f111fb05d5929c59ee5ea6e4c54ecc0e02e825f4f3a94a3d89ee07d",
+    "config/customer-commercial-policy.example.json": "7ee54745f982432165aa256777b305882b3484f252d41547ed39b3cf4aa52070",
+    "tests/customer-commercial-v5.test.js": "88202e44c862e219e9017087ebfb22570b31a4d787bad515e5eb7a8dcbe34307",
+    "docs/PK04-growth.md": "c8c6916fa57198c34a8c58affc13ef97d81c6788c2312e161cd6061a6facb316",
+    "evidence/pk04-growth/special.log": "ff7f4df2bdd2ff1982a12155f667a3b556dec075e02846e47a80ce66c00d51e8",
+    "docs/PK05-handoff.md": "0b93e679d32fd1e4fd0d8e939c4c01507d03a965597ec34dc53534fbf90e5193",
+    "README.md": "ea8c98ece789b29712bfdb7f1899dfa55c6bddc27455077b6317ac5615605b17",
+    "tools/late-season-market-v5.js": "4072ba326023fff178a2825d3a2ec3284f0e35e42ce8538da05fcba8c54901f5",
+    "tools/browser-market-v5.py": "6054b0e6158700e381516b548ba9a37e3b27dd06d6fe281ef27e97c0e43db5e3",
+    "evidence/pk04-growth/browser.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "evidence/pk04-growth/perf.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "evidence/pk04-growth/audit-v5.log": "8858530d7e82024789c35998f368a27b3c6eb8380068a5e6d4fc8530f96b005c",
+    "evidence/pk04-growth/browser.log": "793121f25010e426fd7664d7ed0b6d0b8d35c1461c2e7a2cc612825c61ff88b1",
+    "evidence/pk04-growth/full.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk04-growth/check.log": "e1af3a707144d8fe9016e1b88f67192ce15748d5ae4887ea9ed8a6ff8002d454",
+    "evidence/pk04-growth/full.log": "fe49fcb3153d6df48c5f0ecdd74b9f6dc212e317a0a4554826a8ccf7af97e165",
+    "evidence/pk04-growth/perf.log": "31287ddce346e141747b17c4349c4ec800bbb0c814f1b93f62213c24db10026b",
+    "evidence/pk04-growth/release-audit.log": "5837b3e262be62aeb7ae069e88af6a85a33456b44c0b45bd35797a1bcbf10052",
+    "tools/check-talent-ui.js": "e73a708af1a67d4b55abaab6fbd61c4df0c5c3df604d330e68228ca22f249ca8",
+    "public/talent.html": "d49655c7004c8f5a15752257f6416def952526015a5766c9a4ea613e346f0d0d",
+    "docs/PK05-talent.md": "e4c33acef0f0a64a89748b037b4557b741d5017fb7570679117f547446f653f5",
+    "src/talent-v5.js": "536349f3192a61f3581044986eb81dda22aba285606ff90c1d59342c2567f1f7",
+    "governance-server.js": "c342290abbf54575041f61c7e7822bc69c2e5ead1feff76eb84e6bed5f5f4b9d",
+    "evidence/pk05-talent/special.log": "b83bb0ff00d80cb60ce44c77a5ad80018ea44d70c927c3e08e3256f3e4c3ee95",
+    "tests/talent-v5.test.js": "3203a71b35f44faa7be8d4be8ef092cd0fd133dc09922aa34fea1e1260a911d3",
+    "config/organization-policy.example.json": "b464b07c04c775187b76ea725bab506cdb0f261f3a53dbbfff1b348512bff7fa",
+    "evidence/pk05-talent/season.json": "cdb369c1188231d600ee7a321056285cd62c471b01903f9ef555ad5bb180677b",
+    "public/teaching.html": "d6ba7b4c065a81fc0a6b4b93cc7bf60f7da1837f528e3884d7effd61d1ae90f3",
+    "docs/PK05-acceptance.md": "ff91b711a6cc47eabc41613311221c32589b772f6368442fd0127cb2522863e8",
+    "evidence/pk05-talent/full.log": "3bb9c110153eec97ce78b79acd2847340ec99ea9f40982375b542edaff3e85f7",
+    "evidence/pk05-talent/full.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk05-talent/check.log": "5ea38ab363d2f230d8a104c11b8ece237c1d99009efec720f7971f3a16ce4e7e",
+    "evidence/pk05-talent/release-audit.log": "d4f12fb90a96fbdf59a7f81417ee0226d317ac7dc31c0b0ba064173ada2f8d71",
+    "evidence/pk05-talent/audit.log": "76ab309bdb670133bef58db2c93e4d6b85ea211ac01d52d24cfa33d7f29c323c",
+    "src/organization-capability-v5.js": "c404e6e40ff26eddeaeb1a02a874bb131928d657877f64bcc42fb4a762fe23d3",
+    "tests/organization-capability-v5.test.js": "209f6b50e5e1aedc11a3bfc670282e1ae29a722e1bb92281636a9974bc6b17de",
+    "config/organization-capability-policy.example.json": "bb967c76bf9fb2d8050dbb9e1f4e12a5a50ac9a7af0771afac8439b56d024526",
+    "evidence/pk05-training/special.log": "94e2c6a8c295e212fe6b6e9d1f4cb624801d0abcd09d3c7f8fd04e6f14f4278e",
+    "evidence/pk05-training/season.json": "d8998272a7a3c206e72367bdb76b1bc727377b378247d1a8d4a7513fd89aca75",
+    "docs/PK05-training.md": "90a33e029009a62170ab3f8ac89d3cda36552c7dbf8e1030d456a8be67ed2d60",
+    "evidence/pk05-training/full.log": "715c288ab1ba72e76d91b859659ebf518675fc1d8e1fd19facca9d8b3dc447a3",
+    "evidence/pk05-training/full.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk05-training/check.log": "7a93029a94c186973ba32568efad1e10649f8c836b4745f2db5dd5c8e8eb86f1",
+    "evidence/pk05-training/check.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk05-training/release-audit.log": "b1a3d0597c66d3e5b5c88d47c77284c308d908eb3bfcc6e28e85d2a877635f3c",
+    "evidence/pk05-training/release-audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk05-training/audit.log": "b6becde5f41cbe849c6239f1d54452cbd8ed8afb543facd6c9347ebf6c8fa5da",
+    "evidence/pk05-training/audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk05-assessment/season.json": "40fe15045b74134f4eb173e2fe5cbdd66711faf39fbc0f63f4093a17f6a603ef",
+    "tests/talent-cases-v5.test.js": "0113b514d91e4ad8856a9f729e65ef6677b1acdce0fc9d26882f9dee3b40e415",
+    "docs/PK05-assessment.md": "4869e6adb152374937328587e559337e6e64fe264845fc67c01c8380b25d351c",
+    "src/talent-cases-v5.js": "bb64ec04fa54be37c92e07e424fa81d1f328169a6d8d5b369b499623683ea68c",
+    "evidence/pk05-assessment/special.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk05-assessment/special.log": "e20e512bbca97d6ec58fff99ba6926932ff6e4a0a379a2225e2edb0ea4946e7b",
+    "evidence/pk05-assessment/audit.log": "ccdb5c7ab98371f798997492bc5c6f3973397abf9454ad61df0b9b1a456be129",
+    "evidence/pk05-assessment/check.log": "dd29b80a48a286e05212e87507fa14e342f8c376add9e9c3914fa9e67af493f2",
+    "evidence/pk05-assessment/full.log": "072b6c73b20cd34175dea0cca39a991653fb35f464f46e4019481a8b260d0c78",
+    "evidence/pk05-assessment/release-audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk05-assessment/full.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk05-assessment/check.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk05-assessment/audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk05-assessment/release-audit.log": "ac6a288d2f97de8a9806ff97638f4818ee39179cf639d2677b4c6148ec5650d1",
+    "tests/talent-team-v5.test.js": "f6bbe6c2f6515ee3e312901112903106567e370d808db517a1d2b4c3d39d473c",
+    "evidence/pk05-team/season.json": "cc09c9d260a49104eeeae389c200a2487cfaaa78ec8fb35a07d930d0537f2661",
+    "docs/PK05-team.md": "6f3ba467bacdbe5890fabf9b6d302039c0d230b5665c174b262019c9ce57dc31",
+    "evidence/pk05-team/special.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk05-team/special.log": "fc37c8413a955b9b7908c23b2220b643c2639c32e8e85e1318f6d160ef0a745e",
+    "evidence/pk05-team/release-audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk05-team/release-audit.log": "cdca808bc08f5d00175025be1fdf7f92257cb0202284bce297b98c27b1c34178",
+    "docs/PK06-handoff.md": "5831d226239fdc6817c2a2bcd868dfe37e9ea40b1369ccc902b9b34a61fd84b3",
+    "evidence/pk05-team/full.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk05-team/check.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk05-team/full.log": "af9ed81cec0f015c51e9c4c25d472ca723903630494cdc37b7c8e7f8039f9fde",
+    "evidence/pk05-team/check.log": "7f0b2738592803cb2457002af368b3573e9cedcd7208cfe5abc6c18e34dfbbcc",
+    "src/ai-diagnostics-v5.js": "905fecec921a0332f1f4616ddab31e032c2cf40844db8f0ce9e6614fb2433607",
+    "tests/ai-diagnostics-v5.test.js": "5be10d1fed6463665a12f1dd78f32ddb017ce4d18803ce48c71f39a28875f788",
+    "public/ai.html": "9a5efe284956f12ba3512f24224899e33da159788911ce5ad9356923af1e5f29",
+    "evidence/pk06-advice/special.log": "133beac83614bb6e9b71ce3ab1bbdd009f4b6274bbef3df048da9f2cd4dfc4f4",
+    "docs/PK06-diagnostics.md": "4087434cb740a264eb3c29a77ca4c0e556fb38c7f0a96e55b174c7ab8463d3e0",
+    "tools/ai-diagnostic-season-v5.js": "b44e7b027c4ebe5aff3d7d1075fb11359a490512cf9a5e2856c76ae2b0b77196",
+    "evidence/pk06-advice/season.json": "a421a933415f079cfccbb41425aa803737aa9524877802a93143760ce96a3af7",
+    "evidence/pk06-advice/audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk06-advice/season.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk06-advice/full.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk06-advice/check.log": "f1b65e3f9360e0b6c8eb47feac831ca2349aedb4292ca76c33fe96f270d44237",
+    "evidence/pk06-advice/render.log": "1f1f1ed8b948f7e32eadb9880175a6ff9f625adde26264ff92584ec0dab3cde1",
+    "evidence/pk06-advice/full.log": "8d2e7fe72ab3d3efe46158694dbc63db311c9e963832c9475791f71411a4edbc",
+    "evidence/pk06-advice/check.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk06-advice/season.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/pk06-advice/release-audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk06-advice/audit.log": "cfc45d83451a1ccd667bf381216659783fbbbf5587ded3c38a3bd7d5401a1185",
+    "evidence/pk06-advice/release-audit.log": "6c999debade36bb9def8e6b5a9a1dc719dbd649a53e52c3e87c979ae8ea9e8c1",
+    "src/ai-simulation-v5.js": "188c26b1578d939960bb396db770abff5a7d0d1d2116bc580859c9d99c717f64",
+    "tests/ai-simulation-v5.test.js": "20e4ffdf97f077ac5a444bdf0e412e73cadc354142eca6e2ebe50e2b3c5cfa6b",
+    "docs/PK06-simulation.md": "d05aeb5afba488b126db854788ba15abc31c26177f5cee9d7200f130dbaa2310",
+    "evidence/pk06-sim/special-final.log": "3cc4bd04689aed20313bb47524e1bf879026590fde2abcf7d31f3de087505641",
+    "tools/ai-simulation-season-v5.js": "dcbb4651f7f2590fef2cc8d6c5640c21f5bc72b137b5f4a9b2c97d9f6ab7d9bc",
+    "docs/PK06-simulation-report.md": "07e84025cd86fb875c55cf3f39ca248044bca9a257fc2191aa76688474b70e17",
+    "evidence/pk06-sim/scenario.json": "5d7123b1fd1c4f5827a5377cbe30cb7e76acf2e6e704894d57d06cb708ac7782",
+    "evidence/pk06-sim/line.json": "bc25198dd6c2d3d09438a8841d493d687ef0f72396598950ad09eae042a6f534",
+    "evidence/pk06-sim/season.json": "4318ec55daf33412e7d0c762b9c666a87b9ddb5df4f9ee616d39ca9f32dd00ee",
+    "evidence/pk06-sim/season.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk06-sim/full-final.log": "d4d536e6d1435f2a8a3411b488aff9489e5bfe09427b6fe533050136dfb8187b",
+    "evidence/pk06-sim/full-final.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk06-sim/check-final.log": "6962463fdcd93970a0ffdc22dc6bc6f137788b5a684395639b8292243c20c982",
+    "evidence/pk06-sim/check-final.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "src/ai-host-v5.js": "9de70638fc75447060c504389aa72f87a2cc4a97b08b700719535af1128bf49e",
+    "tests/ai-host-v5.test.js": "0b00f312c77b7ee98730645c3ff365f7d2c90223649f3c8831c1f3d5702560c8",
+    "docs/PK06-host.md": "d1c65b440278a852c41299889f777e9b7b990d5c33e96163ebd3118b9d6755d5",
+    "evidence/pk06-host/special.log": "6efe5b3ab71ca98ba449ef70d015155f9264985264667263025c08b4cb8990a6",
+    "evidence/pk06-host/full.log": "6aee5aebbac0521ee092f8882a94f0ec1739dae433528338ef504ab4dca25ab1",
+    "evidence/pk06-host/full.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk06-host/check.log": "25b4bbcd73313b95ceb7430cf3c8ac8db5270cdd0b95e4a0b0a4949641ea5f30",
+    "evidence/pk06-host/check.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk06-adaptive/season.json": "5eaea1126cce18b6d6293b0c86cee7dbea91875d0870bb3ccf83873e2faac29a",
+    "src/adaptive-strategy-v5.js": "fb26f54626987cfeb22327edc7efa6f8dd24ac9dce7f21ab644022ff2fa01727",
+    "evidence/pk06-adaptive/special.log": "236108eeebf3bafb71bb5b1a9c1629e47d96571864b9cd76a3e0f98a90dbadb0",
+    "evidence/pk06-adaptive/compat.log": "c9a0672a9187589c0384c79ef70db0f534c2f7149a39ebb31c4dc6cf8b5e9f57",
+    "docs/PK06-adaptive.md": "f3fc47dcaedbdcaae2ff03aee13d80d4216b7b1b041fe130f25911d4e6d60253",
+    "tests/adaptive-strategy-v5.test.js": "84a2423d3ab2fcdc05e89ecb71801cf4f136f6ded022ab33008c13bb5bde950b",
+    "evidence/pk06-adaptive/full.log": "541c9c0c5de82404e25a44b88093e2df3143067baa3b6ec69f49e37e591d7f81",
+    "evidence/pk06-adaptive/release.log": "996650922f8f50b2f2dbacb27299627417ca61c60f5719d9c24c04ac9b48e4fe",
+    "evidence/pk06-adaptive/audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk06-adaptive/release.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk06-adaptive/full.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk06-adaptive/check.log": "8d1fa29cb1cd5054cb83504bce507ec7a6ecc9ecf729f5258abb8d86d9a94c58",
+    "evidence/pk06-adaptive/check.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk06-adaptive/audit.log": "5f690eed76d19ef9587896859c838da567eac95662cfe29ce4a9e6f83f03d9c2",
+    "evidence/pk06-mentor/season.json": "347467aa2a8f9e1de82059731d21538e79ce05b653486325686bf54756bdcc3f",
+    "evidence/pk06-mentor/special.log": "8f53c0e452eb5a97b3c5af3337699061eb8d1c863ad91198709f6db8813d3dca",
+    "docs/PK06-mentor.md": "5c7022c238999a904ebe6d5fcfac0f34e8a63ce45a4df8475ca29bf65a193bba",
+    "tests/ai-mentor-v5.test.js": "150d5b510af7674561fbe9dd4547e13fcd15ff2bedd20bd83025d400c95b4868",
+    "src/ai-mentor-v5.js": "e58747ff29851a7a4be0ebcea4f58e807471d90a08bf3820073ac46e39f4f395",
+    "evidence/pk06-mentor/investment.json": "4367375cb91708e67c2469aabbc850434271c9071f1683c889755a1005f343c3",
+    "evidence/pk06-mentor/audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk06-mentor/audit.log": "58662942828848cddbab222e4d14fc43d658ac5ae08a8217f82cbeebe522b107",
+    "evidence/pk06-mentor/full.log": "172bfa6568830d7da66361953b107ff84059486426a8a23aa0b1d03e502ff99c",
+    "evidence/pk06-mentor/full.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk06-mentor/check.log": "834725e94aa1a69e2881ded6c8454fb49bee48b4e641e3a72275260e115a9799",
+    "evidence/pk06-mentor/release.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk06-mentor/check.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/pk06-mentor/release.log": "3e02c0c98033fc3f6224d18570d8e4d900c81bf92088a634b835b3d87f913128"
+  },
+  "counts": {
+    "requirements": {
+      "partial": 42,
+      "develop": 4,
+      "confirm": 1
+    },
+    "tasks": {
+      "external": 7,
+      "partial": 18,
+      "verify": 1,
+      "closed_software": 2,
+      "develop": 5,
+      "confirm": 3
+    },
+    "fastbus": {
+      "representative_pass": 12,
+      "partial": 18
+    },
+    "transactions": {
+      "representative_pass": 16
+    }
+  },
+  "notes": [
+    "47+36+30+16=129条追踪记录，存在交叉，不是129项开发工作。",
+    "原始台账为历史快照，不修改。",
+    "上一轮586项通过日志为冻结基线；本轮另跑新台账测试。",
+    "证据路径存在及哈希正确不代表业务语义通过；状态为人工审计判定。",
+    "软件范围关闭不等于正式发布；所有正式发布门禁待人工签署。",
+    "PK-02第一批：保留历史任务状态；模型均摊不是实际油卡/充电/班次流水，所有发布门禁不变。",
+    "PK-02第二批：可选代表日调度约束，默认保留历史赛局规则；未关单AUD-33或AUD-34。",
+    "PK-02第四批：教学保险事故与自动续保进入季度财务，融资报价仅计算不入账，AUD-34保持部分完成。",
+    "PK02末段测试使用全款+租赁策略，485次请求P95 1287ms；三种采购方式新增季度专项，不等于真实联网或完整新策略赛季验收。历史任务保持原状态。",
+    "PK02三方式32季度联算通过，尚未在三方式配置下重跑64身份HTTP；原生浏览器、真实运营精细排班、跨期理赔与债务提前清偿仍待办。",
+    "PK03 第一批：单层控股PPA及稳定季度合并报表专项；不关闭AUD-35，不变更外部发布门禁。",
+    "PK03 第三批：内部车辆及线路资产抵销，支持单次留存集团的教学场景，未关闭AUD-35；真实外部发布门禁不变。",
+    "PK03分业务资本回报：仅为交易前季度NOPAT/期末经营资本教学指标，非完整平均资本ROIC。",
+    "PK04线路教学模型：四条短途共享市场线路独立分配；需求、外部分流、运输容量及便民快巴成交守恒。自主开停线、线路成本、动态竞争仍未完成。",
+    "PK04线路基础回归664项通过；新增自主线路运力权重与真实审批结算，历史任务状态和外部发布门禁保持不变。",
+    "PK04自主线路决策：69个测试文件667项分批回归通过，原状态及发布门禁不变。",
+    "PK04 逐车定线及动态交通竞争：三种动力32季度专项通过；动态分流按池级道路相对价格及外部吸引力和容量限制计算，尚非完整线路级多方式选择模型。原任务未关单。",
+    "PK04 九市州代表节点及九条教学线路配置与32季度组合专项通过；区域客群仍为原两类，未关闭历史需求。",
+    "PK06本地顾问：697项完整回归及256份八年诊断通过；修复顾问市场池成本隔离及实际审批门槛。真实模型及自主主持未验收，历史状态不变。",
+    "PK06本地战略推演：本组真实状态及七个合成对手，四情景调用季度经营引擎，独立票务与单线测试通过。期末交易层、外部模型、自主主持与发布门禁仍开放。",
+    "PK06战略推演最终验收：80个测试文件700项通过，32季度真实治理结算、五时点八组共160情景抽样通过。原发布门禁保留。",
+    "PK06单步授权辅助主持：新增3项专项通过，32季度八组正式审批结算；默认关闭，人工接管使预览失效，保留历史自主主持任务和发布门禁。",
+    "PK06辅助主持最终回归：81个测试文件703项全部通过，耗时66.34秒，退出码0；静态检查与9项审计通过。自主主持仍为单步人工授权，保留原发布门禁。",
+    "PK06自适应动态竞争：新增3项专项通过，八组32季度六票审批；真实外部模型、费用配额及原发布门禁仍保留。",
+    "PK06动态竞争最终回归：82个测试文件706项全部通过，67.24秒，退出码0；静态及9项审计通过。真实模型及原发布门禁保留。",
+    "PK06导师：新增3项专项通过，32季度256份复盘，实际AI投入规则、期限及回调摘要隔离；原发布门禁保留。",
+    "PK06投资与复盘导师最终回归：83个文件709/709通过，66.87秒，退出码0；静态检查与9项审计通过。真实大模型、费用预算、情景调度及发布门禁继续保留。"
+  ]
+}

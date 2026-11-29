@@ -1,0 +1,38 @@
+[
+  {
+    "mode": "original",
+    "T1": {
+      "teamId": "T1",
+      "positiveQuarters": 12,
+      "contributionWan": -6.2,
+      "revenueWan": 472.74,
+      "served": 214892,
+      "netProfitWan": 20416.48
+    },
+    "positiveTeams": 0
+  },
+  {
+    "mode": "single-local",
+    "T1": {
+      "teamId": "T1",
+      "positiveQuarters": 20,
+      "contributionWan": 320.86,
+      "revenueWan": 720.32,
+      "served": 327392,
+      "netProfitWan": 20605.34
+    },
+    "positiveTeams": 1
+  },
+  {
+    "mode": "all-local",
+    "T1": {
+      "teamId": "T1",
+      "positiveQuarters": 11,
+      "contributionWan": -53.63,
+      "revenueWan": 345.83,
+      "served": 157190,
+      "netProfitWan": 21226.04
+    },
+    "positiveTeams": 0
+  }
+]

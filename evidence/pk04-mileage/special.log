@@ -1,0 +1,17 @@
+TAP version 13
+# dedicated-season {"quarters":32,"fastbusServed":8530592,"types":["diesel","gasoline","electric"]}
+# Subtest: dedicated line fleet 32 quarters: unique vehicles, route economics, fastbus and financial closure
+ok 1 - dedicated line fleet 32 quarters: unique vehicles, route economics, fastbus and financial closure
+  ---
+  duration_ms: 1353.283933
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1426.031118

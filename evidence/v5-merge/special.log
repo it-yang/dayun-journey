@@ -1,0 +1,59 @@
+TAP version 13
+# merge-real-season {"years":5,"quarters":20,"teams":8,"decisions":160,"winners":["T1"],"awards":{"profit":["T1"],"cashFlow":["T1"],"fastbus":[],"portfolio":["T1","T2","T3","T4","T5","T6","T7","T8"]},"fastbusRevenue":8710.88}
+# Subtest: 主工程 5 年真实阶段函数、教学开放与锁定一致
+ok 1 - 主工程 5 年真实阶段函数、教学开放与锁定一致
+  ---
+  duration_ms: 40.774296
+  type: 'test'
+  ...
+# Subtest: 主工程 8 年真实阶段函数、教学开放与锁定一致
+ok 2 - 主工程 8 年真实阶段函数、教学开放与锁定一致
+  ---
+  duration_ms: 28.184654
+  type: 'test'
+  ...
+# Subtest: 主工程 10 年真实阶段函数、教学开放与锁定一致
+ok 3 - 主工程 10 年真实阶段函数、教学开放与锁定一致
+  ---
+  duration_ms: 11.992642
+  type: 'test'
+  ...
+# Subtest: 真实治理事件+教学调度原子落盘、八组结算、客户费用及方法论读取
+ok 4 - 真实治理事件+教学调度原子落盘、八组结算、客户费用及方法论读取
+  ---
+  duration_ms: 573.528576
+  type: 'test'
+  ...
+# Subtest: 真实接管计划由CEO起草、两个独立岗位评审、原治理状态保持
+ok 5 - 真实接管计划由CEO起草、两个独立岗位评审、原治理状态保持
+  ---
+  duration_ms: 23.61551
+  type: 'test'
+  ...
+# Subtest: 真实5年20季度八组结算、官方冠军规则三榜一致、独立快巴奖及未评价门禁
+ok 6 - 真实5年20季度八组结算、官方冠军规则三榜一致、独立快巴奖及未评价门禁
+  ---
+  duration_ms: 2270.661918
+  type: 'test'
+  ...
+# Subtest: 真实HTTP统一入口、权限、WAL重启、难度和教学发布保留
+ok 7 - 真实HTTP统一入口、权限、WAL重启、难度和教学发布保留
+  ---
+  duration_ms: 138.970377
+  type: 'test'
+  ...
+# Subtest: 真实HTTP预算网关明确同意、角色隔离、独立持久费用和旧入口防绕过
+ok 8 - 真实HTTP预算网关明确同意、角色隔离、独立持久费用和旧入口防绕过
+  ---
+  duration_ms: 35.532088
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3261.303949

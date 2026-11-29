@@ -1,0 +1,166 @@
+{
+  "version": "RC4.2.0-17J-R5",
+  "baseline": "RC4.2.0-17G",
+  "summary": {
+    "transactionTypes": 16,
+    "engineIntegrationCovered": 16,
+    "browserHttpE2ECovered": 2,
+    "browserHttpE2EPending": 14,
+    "physicalDeviceAcceptance": "pending",
+    "browserHttpStageOnly": 0,
+    "serverHttpE2ECovered": 16,
+    "serverHttpE2EPending": 0
+  },
+  "items": [
+    {
+      "id": "CON-01",
+      "name": "客户服务合同",
+      "action": "customer_service",
+      "engineTests": "17C-01、17C-27",
+      "uiStatus": "browser_http_bridge_passed",
+      "evidence": "本轮服务端HTTP结算代表性测试通过；Chromium桥接代表性完整流程通过。",
+      "serverHttpStatus": "server_http_e2e_passed"
+    },
+    {
+      "id": "CON-02",
+      "name": "车辆租赁合同",
+      "action": "vehicle_lease",
+      "engineTests": "17C-02",
+      "uiStatus": "browser_e2e_pending",
+      "evidence": "本轮服务端HTTP结算代表性测试通过；独立浏览器操作全流程待验。",
+      "serverHttpStatus": "server_http_e2e_passed"
+    },
+    {
+      "id": "CON-03",
+      "name": "车辆出售合同",
+      "action": "vehicle_sale",
+      "engineTests": "17C-03",
+      "uiStatus": "browser_e2e_pending",
+      "evidence": "本轮服务端HTTP结算代表性测试通过；独立浏览器操作全流程待验。",
+      "serverHttpStatus": "server_http_e2e_passed"
+    },
+    {
+      "id": "CON-04",
+      "name": "线路经营权转让",
+      "action": "route_right_transfer",
+      "engineTests": "17C-04、17C-20、17C-21",
+      "uiStatus": "browser_e2e_pending",
+      "evidence": "本轮服务端HTTP结算代表性测试通过；独立浏览器操作全流程待验。",
+      "serverHttpStatus": "server_http_e2e_passed"
+    },
+    {
+      "id": "CON-05",
+      "name": "联营合作合同",
+      "action": "joint_operation",
+      "engineTests": "17C-05、17C-06",
+      "uiStatus": "browser_e2e_pending",
+      "evidence": "本轮服务端HTTP结算代表性测试通过；独立浏览器操作全流程待验。",
+      "serverHttpStatus": "server_http_e2e_passed"
+    },
+    {
+      "id": "CON-06",
+      "name": "股权转让合同",
+      "action": "equity_transfer",
+      "engineTests": "17C-07",
+      "uiStatus": "browser_e2e_pending",
+      "evidence": "本轮服务端HTTP结算代表性测试通过；独立浏览器操作全流程待验。",
+      "serverHttpStatus": "server_http_e2e_passed"
+    },
+    {
+      "id": "CAP-01",
+      "name": "增资扩股",
+      "action": "capitalIncrease",
+      "engineTests": "17C-08、17C-19",
+      "uiStatus": "browser_http_bridge_passed",
+      "evidence": "本轮服务端HTTP结算代表性测试通过；Chromium桥接代表性完整流程通过。",
+      "serverHttpStatus": "server_http_e2e_passed"
+    },
+    {
+      "id": "CAP-02",
+      "name": "股权转让",
+      "action": "transferShares",
+      "engineTests": "17C-09",
+      "uiStatus": "browser_e2e_pending",
+      "evidence": "本轮服务端HTTP结算代表性测试通过；独立浏览器操作全流程待验。",
+      "serverHttpStatus": "server_http_e2e_passed"
+    },
+    {
+      "id": "CAP-03",
+      "name": "股权收购",
+      "action": "acquireShares",
+      "engineTests": "17C-09",
+      "uiStatus": "browser_e2e_pending",
+      "evidence": "本轮服务端HTTP结算代表性测试通过；独立浏览器操作全流程待验。",
+      "serverHttpStatus": "server_http_e2e_passed"
+    },
+    {
+      "id": "CAP-04",
+      "name": "资产收购（车辆/线路权）",
+      "action": "acquireAsset",
+      "engineTests": "17C-10、17C-24、17C-25",
+      "uiStatus": "browser_e2e_pending",
+      "evidence": "本轮服务端HTTP结算代表性测试通过；独立浏览器操作全流程待验。",
+      "serverHttpStatus": "server_http_e2e_passed"
+    },
+    {
+      "id": "CAP-05",
+      "name": "债务重整",
+      "action": "debtRestructure",
+      "engineTests": "17C-11",
+      "uiStatus": "browser_e2e_pending",
+      "evidence": "本轮服务端HTTP结算代表性测试通过；独立浏览器操作全流程待验。",
+      "serverHttpStatus": "server_http_e2e_passed"
+    },
+    {
+      "id": "CAP-06",
+      "name": "企业清算",
+      "action": "liquidateCompany",
+      "engineTests": "17C-12、17C-15、17C-26",
+      "uiStatus": "browser_e2e_pending",
+      "evidence": "本轮服务端HTTP结算代表性测试通过；独立浏览器操作全流程待验。",
+      "serverHttpStatus": "server_http_e2e_passed"
+    },
+    {
+      "id": "CRI-01",
+      "name": "偿还债务",
+      "action": "repay",
+      "engineTests": "17C-13、17C-22",
+      "uiStatus": "browser_e2e_pending",
+      "evidence": "本轮服务端HTTP结算代表性测试通过；独立浏览器操作全流程待验。",
+      "serverHttpStatus": "server_http_e2e_passed"
+    },
+    {
+      "id": "CRI-02",
+      "name": "救助增资",
+      "action": "rescue",
+      "engineTests": "17C-14",
+      "uiStatus": "browser_e2e_pending",
+      "evidence": "本轮服务端HTTP结算代表性测试通过；独立浏览器操作全流程待验。",
+      "serverHttpStatus": "server_http_e2e_passed"
+    },
+    {
+      "id": "CRI-03",
+      "name": "债转股",
+      "action": "convert",
+      "engineTests": "17C-14",
+      "uiStatus": "browser_e2e_pending",
+      "evidence": "本轮服务端HTTP结算代表性测试通过；独立浏览器操作全流程待验。",
+      "serverHttpStatus": "server_http_e2e_passed"
+    },
+    {
+      "id": "CRI-04",
+      "name": "债务减免",
+      "action": "haircut",
+      "engineTests": "17C-14",
+      "uiStatus": "browser_e2e_pending",
+      "evidence": "本轮服务端HTTP结算代表性测试通过；独立浏览器操作全流程待验。",
+      "serverHttpStatus": "server_http_e2e_passed"
+    }
+  ],
+  "notes": [
+    "R5重新执行16类服务端HTTP代表性结算；其中12个新增测试及4类既有测试。",
+    "本轮Chromium真实HTTP桥接实际完整代表性流程为客户服务合同和增资扩股；其余14类独立UI流程未在本轮验证。旧覆盖表把HTTP测试混入浏览器覆盖，已更正。",
+    "部分测试使用预置股权、线路及危机状态；不是完整历史交易生成测试。",
+    "真实设备、直接浏览器访问、完整赛季及实际部署仍为后续发布门禁。"
+  ]
+}

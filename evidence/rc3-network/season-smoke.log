@@ -1,0 +1,3 @@
+{"years":5,"quarters":20,"spendWan":500,"fastbusServed":4792306,"allFinancialCloseReconciled":true}
+{"years":10,"quarters":40,"spendWan":940,"fastbusServed":11322502,"allFinancialCloseReconciled":true}
+{"test":"same-demand fastbus network effect","fastbusBefore":{"id":"fastbus","active":true,"revenueWan":16.08,"costWan":112.73,"depreciationWan":11.3,"servedUnits":8934,"vehicles":8,"dieselLitres":32928,"gasolineLitres":3024,"electricKwh":0},"fastbusAfter":{"id":"fastbus","active":true,"revenueWan":16.47,"costWan":112.73,"depreciationWan":11.3,"servedUnits":9149,"vehicles":8,"dieselLitres":32928,"gasolineLitres":3024,"electricKwh":0}}

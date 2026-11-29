@@ -1,0 +1,32 @@
+TAP version 13
+# training-quarter 1 {"source":"teaching-organization-capability","openingIndex":0,"closingIndex":0.25,"trainingWan":20,"headquartersBaselineWan":80,"savingsWan":0,"netExpenseWan":20}
+# training-quarter 2 {"source":"teaching-organization-capability","openingIndex":0.25,"closingIndex":0.225,"trainingWan":0,"headquartersBaselineWan":80,"savingsWan":5,"netExpenseWan":-5}
+# training-quarter 3 {"source":"teaching-organization-capability","openingIndex":0.225,"closingIndex":0.2025,"trainingWan":0,"headquartersBaselineWan":80,"savingsWan":4.5,"netExpenseWan":-4.5}
+# training-season {"periods":32,"teams":8,"trainingWan":960,"savingsWan":1086.56,"fastbusServed":7591350,"businesses":["provincial_route","intercity_express","county_route","fastbus","airport_shuttle","custom_mobility_brokerage","enterprise_commute","tourism_route","digital_mobility_platform","tourism_charter","study_tourism"]}
+# Subtest: training expense is posted once, delayed savings and decay, no changes to vehicles or revenue
+ok 1 - training expense is posted once, delayed savings and decay, no changes to vehicles or revenue
+  ---
+  duration_ms: 190.766896
+  type: 'test'
+  ...
+# Subtest: HR permission, approved draft, budget limit and cash gate, default compatibility
+ok 2 - HR permission, approved draft, budget limit and cash gate, default compatibility
+  ---
+  duration_ms: 73.696111
+  type: 'test'
+  ...
+# Subtest: 32 quarters with nine lines, customer commercial and training, cumulative ledger and fastbus
+ok 3 - 32 quarters with nine lines, customer commercial and training, cumulative ledger and fastbus
+  ---
+  duration_ms: 2651.093696
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3003.64494

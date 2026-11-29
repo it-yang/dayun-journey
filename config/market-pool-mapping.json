@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "marketPoolCount": 8,
+  "marketPools": [
+    {
+      "id": "provincial_network",
+      "name": "省际干线市场",
+      "businessIds": [
+        "provincial_route"
+      ],
+      "allocation": "independent"
+    },
+    {
+      "id": "short_trip_shared",
+      "name": "短途共享市场",
+      "businessIds": [
+        "intercity_express",
+        "county_route",
+        "fastbus"
+      ],
+      "allocation": "shared_once",
+      "note": "需求只录入一次，按各业务marketShare分配。"
+    },
+    {
+      "id": "airport_custom_shared",
+      "name": "航旅/定制共享市场",
+      "businessIds": [
+        "airport_shuttle",
+        "custom_mobility_brokerage"
+      ],
+      "allocation": "shared_once",
+      "note": "机场接驳与定制出行共享池需求只录入一次。"
+    },
+    {
+      "id": "tourism_route",
+      "name": "文旅专线市场",
+      "businessIds": [
+        "tourism_route"
+      ],
+      "allocation": "independent"
+    },
+    {
+      "id": "enterprise_commute",
+      "name": "企业通勤市场",
+      "businessIds": [
+        "enterprise_commute"
+      ],
+      "allocation": "contracted"
+    },
+    {
+      "id": "digital_platform",
+      "name": "数字出行平台市场",
+      "businessIds": [
+        "digital_mobility_platform"
+      ],
+      "allocation": "platform"
+    },
+    {
+      "id": "charter_service",
+      "name": "旅游包车市场",
+      "businessIds": [
+        "tourism_charter"
+      ],
+      "allocation": "service"
+    },
+    {
+      "id": "study_product",
+      "name": "研学文旅市场",
+      "businessIds": [
+        "study_tourism"
+      ],
+      "allocation": "product"
+    }
+  ],
+  "businessMapping": [
+    {
+      "businessId": "provincial_route",
+      "name": "省际干线",
+      "marketPoolId": "provincial_network",
+      "allocation": "independent",
+      "revenuePolicy": "ticket_gross"
+    },
+    {
+      "businessId": "intercity_express",
+      "name": "城际快线",
+      "marketPoolId": "short_trip_shared",
+      "allocation": "shared_once",
+      "revenuePolicy": "ticket_gross"
+    },
+    {
+      "businessId": "county_route",
+      "name": "县域班线",
+      "marketPoolId": "short_trip_shared",
+      "allocation": "shared_once",
+      "revenuePolicy": "ticket_gross"
+    },
+    {
+      "businessId": "airport_shuttle",
+      "name": "机场接驳",
+      "marketPoolId": "airport_custom_shared",
+      "allocation": "shared_once",
+      "revenuePolicy": "ticket_gross"
+    },
+    {
+      "businessId": "tourism_route",
+      "name": "文旅专线",
+      "marketPoolId": "tourism_route",
+      "allocation": "independent",
+      "revenuePolicy": "ticket_gross"
+    },
+    {
+      "businessId": "fastbus",
+      "name": "便民快巴",
+      "marketPoolId": "short_trip_shared",
+      "allocation": "shared_once",
+      "revenuePolicy": "ticket_gross"
+    },
+    {
+      "businessId": "custom_mobility_brokerage",
+      "name": "定制出行撮合",
+      "marketPoolId": "airport_custom_shared",
+      "allocation": "shared_once",
+      "revenuePolicy": "net_commission"
+    },
+    {
+      "businessId": "enterprise_commute",
+      "name": "企业通勤",
+      "marketPoolId": "enterprise_commute",
+      "allocation": "contracted",
+      "revenuePolicy": "contract_service_gross"
+    },
+    {
+      "businessId": "digital_mobility_platform",
+      "name": "数字出行平台",
+      "marketPoolId": "digital_platform",
+      "allocation": "platform",
+      "revenuePolicy": "net_commission"
+    },
+    {
+      "businessId": "tourism_charter",
+      "name": "旅游包车",
+      "marketPoolId": "charter_service",
+      "allocation": "service",
+      "revenuePolicy": "charter_principal_gross"
+    },
+    {
+      "businessId": "study_tourism",
+      "name": "研学文旅",
+      "marketPoolId": "study_product",
+      "allocation": "product",
+      "revenuePolicy": "study_principal_gross"
+    }
+  ],
+  "rule": "同一marketPoolId只录入一次市场需求；共享池按份额和价格弹性分配，禁止每个业务重复录入同一批客流。"
+}

@@ -1,0 +1,15 @@
+{
+  "enabled": false,
+  "model": "replace-with-provider-model",
+  "roomBudgetMicro": 5000000,
+  "teamBudgetMicro": 2000000,
+  "roomQuarterCalls": 16,
+  "teamQuarterCalls": 4,
+  "maxInputTokens": 8192,
+  "maxOutputTokens": 512,
+  "inputMicroPer1000": 10000,
+  "outputMicroPer1000": 20000,
+  "timeoutMs": 10000,
+  "maxConcurrent": 2,
+  "maxResponseBytes": 32768
+}

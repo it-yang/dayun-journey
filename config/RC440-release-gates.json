@@ -1,0 +1,56 @@
+{
+  "version": "RC4.4.0",
+  "releaseStatus": "candidate_not_V5",
+  "fullTests": {
+    "passed": 586,
+    "failed": 0,
+    "skipped": 0
+  },
+  "tasks": [
+    {
+      "name": "稳定性与并发性能",
+      "status": "local_automated_pass",
+      "remaining": "目标服务器、实际设备及网络复测"
+    },
+    {
+      "name": "权限与安全",
+      "status": "local_automated_pass",
+      "remaining": "原生浏览器、真实嵌入登录和目标部署安全验收"
+    },
+    {
+      "name": "数据持久化与灾难恢复",
+      "status": "local_automated_pass",
+      "remaining": "实际故障与备份介质恢复、长期日志容量"
+    },
+    {
+      "name": "真实经营参数校准",
+      "status": "tooling_pass_evidence_pending",
+      "remaining": "企业原始数据、业务口径审核、真实参数验证；AI独立项目参数及车辆实测需专项适配"
+    },
+    {
+      "name": "正式部署与使用体验",
+      "status": "local_smoke_pass_target_pending",
+      "remaining": "目标服务器、TLS、访问控制、原生浏览器、真实学员表单易用性"
+    },
+    {
+      "name": "完整工作坊实战验收",
+      "status": "automated_rehearsal_pass_human_pending",
+      "remaining": "48—64人真人演练、学习成效、自然资本及危机交易观察与反馈"
+    }
+  ],
+  "externalReleaseGates": [
+    {
+      "name": "真实参数审核",
+      "status": "pending"
+    },
+    {
+      "name": "目标环境部署验收",
+      "status": "pending"
+    },
+    {
+      "name": "真人工作坊验收",
+      "status": "pending"
+    }
+  ],
+  "distribution": "V5.0-release-candidate"
+}

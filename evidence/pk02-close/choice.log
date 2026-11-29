@@ -1,0 +1,54 @@
+TAP version 13
+# Subtest: mixed cash and financed purchases in same quarter; actual accounts and collateral
+ok 1 - mixed cash and financed purchases in same quarter; actual accounts and collateral
+  ---
+  duration_ms: 81.889139
+  type: 'test'
+  ...
+# Subtest: invalid choice rejects without altering original state; legacy modes unchanged
+ok 2 - invalid choice rejects without altering original state; legacy modes unchanged
+  ---
+  duration_ms: 9.91438
+  type: 'test'
+  ...
+# Subtest: governance CFO choice, permissions and proposal fingerprint
+ok 3 - governance CFO choice, permissions and proposal fingerprint
+  ---
+  duration_ms: 16.768157
+  type: 'test'
+  ...
+# financing lifecycle {"principal":52,"interest":5.04,"quarters":13}
+# finance 32Q evidence {"quarters":32,"drawWan":3801.6,"repayWan":3273.92,"interestWan":345.84,"closingWan":527.68,"fastbusServedUnits":8086082,"businesses":["provincial_route","intercity_express","county_route","fastbus","airport_shuttle","custom_mobility_brokerage","enterprise_commute","tourism_route","digital_mobility_platform","tourism_charter","study_tourism"]}
+# Subtest: separate vehicle financing creditor, draw, installments, interest and collateral release
+ok 4 - separate vehicle financing creditor, draw, installments, interest and collateral release
+  ---
+  duration_ms: 579.895967
+  type: 'test'
+  ...
+# Subtest: financed vehicle sale and lease are blocked atomically; liquidation and debt modification refused
+ok 5 - financed vehicle sale and lease are blocked atomically; liquidation and debt modification refused
+  ---
+  duration_ms: 102.742581
+  type: 'test'
+  ...
+# Subtest: policy validates, default stays full cash, total credit limit enforced
+ok 6 - policy validates, default stays full cash, total credit limit enforced
+  ---
+  duration_ms: 12.091073
+  type: 'test'
+  ...
+# Subtest: 32 quarters, mixed propulsion purchases, six core businesses and fastbus revenue conservation
+ok 7 - 32 quarters, mixed propulsion purchases, six core businesses and fastbus revenue conservation
+  ---
+  duration_ms: 2412.312833
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3201.097485

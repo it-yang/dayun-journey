@@ -1,0 +1,11 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {convert,parseCsv}=require('../scripts/convert-vehicle-calibration-csv');
+const header='vehicleId,propulsion,status,effectiveFrom,seats,litresPer100Km,kwhPer100Km,batteryCapacityKwh,acquisitionCostWan,residualValueWan,usefulLifeQuarters,dieselPricePerLitre,gasolinePricePerLitre,electricityPricePerKwh,vehicleRegistryEvidence,energyConsumptionEvidence,energyPriceEvidence,maintenanceEvidence,notes';
+const row=(id='BUS-01',power='diesel',price='7.2')=>`${id},${power},verified,2026-01-01,39,28,100,500,120,10,32,${power==='diesel'?price:''},${power==='gasoline'?price:''},${power==='electric'?price:''},FA-001,TEST-001,PRICE-001,MAINT-001,ok`;
+test('PT20 CSV converter builds a verified diesel manifest',()=>{const out=convert(`${header}\n${row()}`,{fleetId:'FLEET-A',effectiveFrom:'2026-01-01'});assert.equal(out.vehicles.length,1);assert.equal(out.vehicles[0].energyPrices.dieselPricePerLitre,7.2);assert.equal(out.vehicles[0].energyPrices.gasolinePricePerLitre,null);});
+test('PT20 CSV converter supports gasoline and electric price fields independently',()=>{const out=convert(`${header}\n${row('BUS-G','gasoline','9.1')}\n${row('BUS-E','electric','1.25')}`,{fleetId:'FLEET-A',effectiveFrom:'2026-01-01'});assert.equal(out.vehicles[0].energyPrices.gasolinePricePerLitre,9.1);assert.equal(out.vehicles[1].energyPrices.electricityPricePerKwh,1.25);});
+test('PT20 CSV converter rejects duplicate vehicle IDs',()=>{assert.throws(()=>convert(`${header}\n${row()}\n${row()}`,{fleetId:'FLEET-A',effectiveFrom:'2026-01-01'}),/vehicleId重复/);});
+test('PT20 CSV converter rejects missing evidence and wrong powertrain price',()=>{assert.throws(()=>convert(`${header}\n${row().replace('FA-001','')}`,{fleetId:'FLEET-A',effectiveFrom:'2026-01-01'}),/缺少证据引用/);assert.throws(()=>convert(`${header}\n${row('BUS-02','gasoline','')}`,{fleetId:'FLEET-A',effectiveFrom:'2026-01-01'}),/缺少当前动力类型/);});
+test('PT20 CSV parser supports quoted commas and escaped quotes',()=>{const line=row().replace(',ok',',"a, b and ""quoted"""');const rows=parseCsv(`${header}\n${line}`);assert.equal(rows[0].notes,'a, b and "quoted"');});

@@ -1,0 +1,11 @@
+# Local secrets and runtime files (do not commit actual competition state)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+node_modules/
+.DS_Store
+session.json
+*.local
+# Keep generated state outside the tracked engineering tree.

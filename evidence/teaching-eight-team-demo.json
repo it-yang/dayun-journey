@@ -1,0 +1,732 @@
+{
+  "periods": 32,
+  "approvedDecisions": 256,
+  "assignments": [
+    {
+      "id": "1-game",
+      "taskId": "game",
+      "period": 1,
+      "parameterHash": "c1e63a8479eba2ebacb5b7b324013ce36d242f5142bad18a6ad410f18a9dbc01"
+    },
+    {
+      "id": "1-forces",
+      "taskId": "forces",
+      "period": 1,
+      "parameterHash": "c1e63a8479eba2ebacb5b7b324013ce36d242f5142bad18a6ad410f18a9dbc01"
+    },
+    {
+      "id": "1-swot",
+      "taskId": "swot",
+      "period": 1,
+      "parameterHash": "c1e63a8479eba2ebacb5b7b324013ce36d242f5142bad18a6ad410f18a9dbc01"
+    },
+    {
+      "id": "1-cash",
+      "taskId": "cash",
+      "period": 1,
+      "parameterHash": "c1e63a8479eba2ebacb5b7b324013ce36d242f5142bad18a6ad410f18a9dbc01"
+    },
+    {
+      "id": "2-marginal",
+      "taskId": "marginal",
+      "period": 2,
+      "parameterHash": "c1e63a8479eba2ebacb5b7b324013ce36d242f5142bad18a6ad410f18a9dbc01"
+    },
+    {
+      "id": "9-blue",
+      "taskId": "blue",
+      "period": 9,
+      "parameterHash": "c1e63a8479eba2ebacb5b7b324013ce36d242f5142bad18a6ad410f18a9dbc01"
+    },
+    {
+      "id": "9-opportunity",
+      "taskId": "opportunity",
+      "period": 9,
+      "parameterHash": "c1e63a8479eba2ebacb5b7b324013ce36d242f5142bad18a6ad410f18a9dbc01"
+    },
+    {
+      "id": "9-long",
+      "taskId": "long",
+      "period": 9,
+      "parameterHash": "c1e63a8479eba2ebacb5b7b324013ce36d242f5142bad18a6ad410f18a9dbc01"
+    },
+    {
+      "id": "17-portfolio",
+      "taskId": "portfolio",
+      "period": 17,
+      "parameterHash": "c1e63a8479eba2ebacb5b7b324013ce36d242f5142bad18a6ad410f18a9dbc01"
+    },
+    {
+      "id": "17-disrupt",
+      "taskId": "disrupt",
+      "period": 17,
+      "parameterHash": "c1e63a8479eba2ebacb5b7b324013ce36d242f5142bad18a6ad410f18a9dbc01"
+    }
+  ],
+  "teamRecords": 80,
+  "actionPlans": 8,
+  "fastbusExample": {
+    "id": "fastbus",
+    "name": "便民快巴",
+    "unit": "人次",
+    "active": true,
+    "vehicles": 7,
+    "propulsion": {
+      "diesel": 5,
+      "gasoline": 1,
+      "electric": 1
+    },
+    "servedUnits": 32831,
+    "gmvWan": 59.1,
+    "supplierWan": 0,
+    "revenueWan": 59.1,
+    "directCostWan": 96.14,
+    "allocatedDepreciationWan": 10.29,
+    "contributionWan": -47.33,
+    "dieselLitres": 23520,
+    "gasolineLitres": 3024,
+    "electricKwh": 15960,
+    "poolId": "short_trip_shared",
+    "poolServedShare": 3.68,
+    "prior": null
+  },
+  "example": {
+    "id": "9-blue:T1",
+    "assignmentId": "9-blue",
+    "teamId": "T1",
+    "hypothesis": "保持现金安全并检验业务投入",
+    "metric": "经营现金流",
+    "expected": "不低于0",
+    "prePeriod": 8,
+    "preDraftHash": "7a6842795e0292ba7e320125f76f74b54d89214dc125355c72d1140af4f79a5b",
+    "preEvent": {},
+    "parameterHash": "c1e63a8479eba2ebacb5b7b324013ce36d242f5142bad18a6ad410f18a9dbc01",
+    "author": "T1-M1",
+    "debrief": {
+      "observation": "核对实际经营数据",
+      "explanation": "检验原假设并考虑事件变化",
+      "alternative": "比较保留现金与投资",
+      "nextAction": "下一季复测",
+      "evidenceHash": "e71a76d77a742a912bb2460baef10edfadc88212b769793bd754478090e18272",
+      "eventChanged": false,
+      "draftChanged": false,
+      "evidence": {
+        "period": 9,
+        "periodId": "Y3Q1",
+        "parameterHash": "c1e63a8479eba2ebacb5b7b324013ce36d242f5142bad18a6ad410f18a9dbc01",
+        "event": {},
+        "finance": {
+          "revenueWan": 3030.47,
+          "profitWan": 971.37,
+          "operatingCashFlowWan": 880.01,
+          "investingCashFlowWan": 0,
+          "financingCashFlowWan": 0,
+          "cashWan": 8332.57,
+          "debtWan": 1000,
+          "receivableWan": 454.57,
+          "payableWan": 152.73,
+          "capexWan": 0,
+          "gmvWan": 3054.82,
+          "supplierWan": 24.35
+        },
+        "decision": {
+          "plan": {
+            "teamId": "T1",
+            "weights": {
+              "provincial_route": 30,
+              "intercity_express": 15,
+              "county_route": 20,
+              "airport_shuttle": 8,
+              "fastbus": 10,
+              "custom_mobility_brokerage": 0,
+              "enterprise_commute": 0
+            },
+            "prices": {
+              "provincial_route": 120,
+              "intercity_express": 40,
+              "county_route": 20,
+              "airport_shuttle": 90,
+              "fastbus": 18,
+              "custom_mobility_brokerage": 100,
+              "enterprise_commute": 2500
+            },
+            "service": 1,
+            "buy": {
+              "diesel": 0,
+              "gasoline": 0,
+              "electric": 0
+            }
+          },
+          "proposalHash": "5da3e548b80c82311c7e2e2bb073286e336946765597a13e52f9b79a2fe088ce"
+        },
+        "markets": [
+          {
+            "poolId": "provincial_network",
+            "gross": 806284,
+            "external": 120942,
+            "served": 685342,
+            "unmet": 0,
+            "unit": "人次",
+            "priorGross": 865200,
+            "priorYearGross": 782800,
+            "assumedAnnualGrowth": 0.03
+          },
+          {
+            "poolId": "short_trip_shared",
+            "gross": 992250,
+            "external": 99225,
+            "served": 893025,
+            "unmet": 0,
+            "unit": "人次",
+            "priorGross": 1155000,
+            "priorYearGross": 945000,
+            "assumedAnnualGrowth": 0.05
+          },
+          {
+            "poolId": "airport_custom_shared",
+            "gross": 229840,
+            "external": 27580,
+            "served": 202260,
+            "unmet": 0,
+            "unit": "人次等价",
+            "priorGross": 299000,
+            "priorYearGross": 221000,
+            "assumedAnnualGrowth": 0.04
+          },
+          {
+            "poolId": "tourism_route",
+            "gross": 255619,
+            "external": 46011,
+            "served": 0,
+            "unmet": 209608,
+            "unit": "人次",
+            "priorGross": 500850,
+            "priorYearGross": 241150,
+            "assumedAnnualGrowth": 0.06
+          },
+          {
+            "poolId": "enterprise_commute",
+            "gross": 124848,
+            "external": 12484,
+            "served": 50000,
+            "unmet": 62364,
+            "unit": "车辆月/服务单",
+            "priorGross": 122400,
+            "priorYearGross": 122400,
+            "assumedAnnualGrowth": 0.02
+          },
+          {
+            "poolId": "digital_platform",
+            "gross": 699840,
+            "external": 174960,
+            "served": 0,
+            "unmet": 524880,
+            "unit": "订单",
+            "priorGross": 648000,
+            "priorYearGross": 648000,
+            "assumedAnnualGrowth": 0.08
+          },
+          {
+            "poolId": "charter_service",
+            "gross": 52920,
+            "external": 10584,
+            "served": 0,
+            "unmet": 42336,
+            "unit": "订单/车日",
+            "priorGross": 75600,
+            "priorYearGross": 50400,
+            "assumedAnnualGrowth": 0.05
+          },
+          {
+            "poolId": "study_product",
+            "gross": 68694,
+            "external": 10304,
+            "served": 0,
+            "unmet": 58390,
+            "unit": "人次",
+            "priorGross": 107000,
+            "priorYearGross": 64200,
+            "assumedAnnualGrowth": 0.07
+          }
+        ],
+        "businesses": [
+          {
+            "id": "provincial_route",
+            "name": "省际干线",
+            "unit": "人次",
+            "active": true,
+            "vehicles": 22,
+            "propulsion": {
+              "diesel": 18,
+              "gasoline": 2,
+              "electric": 2
+            },
+            "servedUnits": 85668,
+            "gmvWan": 1028.02,
+            "supplierWan": 0,
+            "revenueWan": 1028.02,
+            "directCostWan": 576.07,
+            "allocatedDepreciationWan": 32.26,
+            "contributionWan": 419.69,
+            "dieselLitres": 241920,
+            "gasolineLitres": 17280,
+            "electricKwh": 91200,
+            "poolId": "provincial_network",
+            "poolServedShare": 12.5,
+            "prior": {
+              "vehicles": 28,
+              "servedUnits": 91929,
+              "contributionWan": 333.2
+            }
+          },
+          {
+            "id": "intercity_express",
+            "name": "城际快线",
+            "unit": "人次",
+            "active": true,
+            "vehicles": 11,
+            "propulsion": {
+              "diesel": 9,
+              "gasoline": 1,
+              "electric": 1
+            },
+            "servedUnits": 45966,
+            "gmvWan": 183.86,
+            "supplierWan": 0,
+            "revenueWan": 183.86,
+            "directCostWan": 130.57,
+            "allocatedDepreciationWan": 16.13,
+            "contributionWan": 37.16,
+            "dieselLitres": 36288,
+            "gasolineLitres": 2592,
+            "electricKwh": 13680,
+            "poolId": "short_trip_shared",
+            "poolServedShare": 5.15,
+            "prior": {
+              "vehicles": 14,
+              "servedUnits": 75797,
+              "contributionWan": 115.56
+            }
+          },
+          {
+            "id": "county_route",
+            "name": "县域班线",
+            "unit": "人次",
+            "active": true,
+            "vehicles": 14,
+            "propulsion": {
+              "diesel": 12,
+              "gasoline": 1,
+              "electric": 1
+            },
+            "servedUnits": 32832,
+            "gmvWan": 65.66,
+            "supplierWan": 0,
+            "revenueWan": 65.66,
+            "directCostWan": 118.92,
+            "allocatedDepreciationWan": 20.51,
+            "contributionWan": -73.77,
+            "dieselLitres": 25200,
+            "gasolineLitres": 1350,
+            "electricKwh": 7125,
+            "poolId": "short_trip_shared",
+            "poolServedShare": 3.68,
+            "prior": {
+              "vehicles": 18,
+              "servedUnits": 54141,
+              "contributionWan": -69.48
+            }
+          },
+          {
+            "id": "airport_shuttle",
+            "name": "机场接驳",
+            "unit": "人次",
+            "active": true,
+            "vehicles": 6,
+            "propulsion": {
+              "diesel": 4,
+              "gasoline": 1,
+              "electric": 1
+            },
+            "servedUnits": 14223,
+            "gmvWan": 128.01,
+            "supplierWan": 0,
+            "revenueWan": 128.01,
+            "directCostWan": 67.27,
+            "allocatedDepreciationWan": 8.83,
+            "contributionWan": 51.91,
+            "dieselLitres": 11200,
+            "gasolineLitres": 1800,
+            "electricKwh": 9500,
+            "poolId": "airport_custom_shared",
+            "poolServedShare": 7.03,
+            "prior": null
+          },
+          {
+            "id": "tourism_route",
+            "name": "文旅专线",
+            "unit": "人次",
+            "active": false,
+            "vehicles": 0,
+            "propulsion": {
+              "diesel": 0,
+              "gasoline": 0,
+              "electric": 0
+            },
+            "servedUnits": 0,
+            "gmvWan": 0,
+            "supplierWan": 0,
+            "revenueWan": 0,
+            "directCostWan": 0,
+            "allocatedDepreciationWan": 0,
+            "contributionWan": 0,
+            "dieselLitres": 0,
+            "gasolineLitres": 0,
+            "electricKwh": 0,
+            "poolId": "tourism_route",
+            "poolServedShare": null,
+            "prior": null
+          },
+          {
+            "id": "fastbus",
+            "name": "便民快巴",
+            "unit": "人次",
+            "active": true,
+            "vehicles": 7,
+            "propulsion": {
+              "diesel": 5,
+              "gasoline": 1,
+              "electric": 1
+            },
+            "servedUnits": 32831,
+            "gmvWan": 59.1,
+            "supplierWan": 0,
+            "revenueWan": 59.1,
+            "directCostWan": 96.14,
+            "allocatedDepreciationWan": 10.29,
+            "contributionWan": -47.33,
+            "dieselLitres": 23520,
+            "gasolineLitres": 3024,
+            "electricKwh": 15960,
+            "poolId": "short_trip_shared",
+            "poolServedShare": 3.68,
+            "prior": null
+          },
+          {
+            "id": "custom_mobility_brokerage",
+            "name": "定制出行撮合",
+            "unit": "订单",
+            "active": true,
+            "vehicles": 0,
+            "propulsion": {
+              "diesel": 0,
+              "gasoline": 0,
+              "electric": 0
+            },
+            "servedUnits": 2767,
+            "gmvWan": 27.67,
+            "supplierWan": 24.35,
+            "revenueWan": 3.32,
+            "directCostWan": 8.33,
+            "allocatedDepreciationWan": 0,
+            "contributionWan": -5.01,
+            "dieselLitres": 0,
+            "gasolineLitres": 0,
+            "electricKwh": 0,
+            "poolId": "airport_custom_shared",
+            "poolServedShare": 5.47,
+            "prior": null
+          },
+          {
+            "id": "enterprise_commute",
+            "name": "企业通勤",
+            "unit": "车辆月/服务单",
+            "active": true,
+            "vehicles": 0,
+            "propulsion": {
+              "diesel": 0,
+              "gasoline": 0,
+              "electric": 0
+            },
+            "servedUnits": 6250,
+            "gmvWan": 1562.5,
+            "supplierWan": 0,
+            "revenueWan": 1562.5,
+            "directCostWan": 530,
+            "allocatedDepreciationWan": 0,
+            "contributionWan": 1032.5,
+            "dieselLitres": 0,
+            "gasolineLitres": 0,
+            "electricKwh": 0,
+            "poolId": "enterprise_commute",
+            "poolServedShare": 12.5,
+            "prior": null
+          },
+          {
+            "id": "digital_mobility_platform",
+            "name": "数字出行平台",
+            "unit": "订单",
+            "active": false,
+            "vehicles": 0,
+            "propulsion": {
+              "diesel": 0,
+              "gasoline": 0,
+              "electric": 0
+            },
+            "servedUnits": 0,
+            "gmvWan": 0,
+            "supplierWan": 0,
+            "revenueWan": 0,
+            "directCostWan": 0,
+            "allocatedDepreciationWan": 0,
+            "contributionWan": 0,
+            "dieselLitres": 0,
+            "gasolineLitres": 0,
+            "electricKwh": 0,
+            "poolId": "digital_platform",
+            "poolServedShare": null,
+            "prior": null
+          },
+          {
+            "id": "tourism_charter",
+            "name": "旅游包车",
+            "unit": "订单/车日",
+            "active": false,
+            "vehicles": 0,
+            "propulsion": {
+              "diesel": 0,
+              "gasoline": 0,
+              "electric": 0
+            },
+            "servedUnits": 0,
+            "gmvWan": 0,
+            "supplierWan": 0,
+            "revenueWan": 0,
+            "directCostWan": 0,
+            "allocatedDepreciationWan": 0,
+            "contributionWan": 0,
+            "dieselLitres": 0,
+            "gasolineLitres": 0,
+            "electricKwh": 0,
+            "poolId": "charter_service",
+            "poolServedShare": null,
+            "prior": null
+          },
+          {
+            "id": "study_tourism",
+            "name": "研学文旅",
+            "unit": "人次",
+            "active": false,
+            "vehicles": 0,
+            "propulsion": {
+              "diesel": 0,
+              "gasoline": 0,
+              "electric": 0
+            },
+            "servedUnits": 0,
+            "gmvWan": 0,
+            "supplierWan": 0,
+            "revenueWan": 0,
+            "directCostWan": 0,
+            "allocatedDepreciationWan": 0,
+            "contributionWan": 0,
+            "dieselLitres": 0,
+            "gasolineLitres": 0,
+            "electricKwh": 0,
+            "poolId": "study_product",
+            "poolServedShare": null,
+            "prior": null
+          }
+        ],
+        "models": {
+          "diesel": {
+            "seats": 39,
+            "purchaseWan": 65,
+            "energyCostYuanPerKm": 2.1,
+            "energyUnit": "L"
+          },
+          "gasoline": {
+            "seats": 19,
+            "purchaseWan": 48,
+            "energyCostYuanPerKm": 1.44,
+            "energyUnit": "L"
+          },
+          "electric": {
+            "seats": 39,
+            "purchaseWan": 85,
+            "energyCostYuanPerKm": 0.95,
+            "energyUnit": "kWh"
+          }
+        },
+        "chargeLimitKwh": 650000,
+        "limitations": [
+          "业务贡献扣除直接成本及分配折旧，未扣总部、税及融资费用",
+          "市场池成交份额为本企业该业务占同池成交的比例，不是行业相对市场份额",
+          "季度对比非因果识别，所有参数为教学假设"
+        ]
+      },
+      "author": "T1-M1"
+    }
+  },
+  "summary": {
+    "version": "RC4.2.0-12-teaching-v1",
+    "parameterHash": "c1e63a8479eba2ebacb5b7b324013ce36d242f5142bad18a6ad410f18a9dbc01",
+    "periods": 32,
+    "teams": [
+      {
+        "teamId": "T1",
+        "status": "active",
+        "cash": 49651.48,
+        "equity": 50393.08,
+        "debt": 1000,
+        "fleet": 60,
+        "revenueWan": 120851.2,
+        "profitWan": 41475.08
+      },
+      {
+        "teamId": "T2",
+        "status": "active",
+        "cash": 49651.22,
+        "equity": 50392.82,
+        "debt": 1000,
+        "fleet": 60,
+        "revenueWan": 120850.6,
+        "profitWan": 41474.82
+      },
+      {
+        "teamId": "T3",
+        "status": "active",
+        "cash": 49650.9,
+        "equity": 50392.5,
+        "debt": 1000,
+        "fleet": 60,
+        "revenueWan": 120849.9,
+        "profitWan": 41474.5
+      },
+      {
+        "teamId": "T4",
+        "status": "active",
+        "cash": 49650.7,
+        "equity": 50392.3,
+        "debt": 1000,
+        "fleet": 60,
+        "revenueWan": 120849.36,
+        "profitWan": 41474.3
+      },
+      {
+        "teamId": "T5",
+        "status": "active",
+        "cash": 49650.57,
+        "equity": 50392.16,
+        "debt": 1000,
+        "fleet": 60,
+        "revenueWan": 120849.04,
+        "profitWan": 41474.16
+      },
+      {
+        "teamId": "T6",
+        "status": "active",
+        "cash": 49650.47,
+        "equity": 50392.06,
+        "debt": 1000,
+        "fleet": 60,
+        "revenueWan": 120848.88,
+        "profitWan": 41474.06
+      },
+      {
+        "teamId": "T7",
+        "status": "active",
+        "cash": 49650.25,
+        "equity": 50391.84,
+        "debt": 1000,
+        "fleet": 60,
+        "revenueWan": 120848.62,
+        "profitWan": 41473.84
+      },
+      {
+        "teamId": "T8",
+        "status": "active",
+        "cash": 49650.03,
+        "equity": 50391.62,
+        "debt": 1000,
+        "fleet": 60,
+        "revenueWan": 120848.2,
+        "profitWan": 41473.62
+      }
+    ],
+    "annual": [
+      {
+        "year": 1,
+        "revenueWan": 44040.08,
+        "profitWan": 2902.24,
+        "fastbusRevenueWan": 0,
+        "dieselLitres": 11950848,
+        "gasolineLitres": 998784,
+        "electricKwh": 5271360
+      },
+      {
+        "year": 2,
+        "revenueWan": 45589.16,
+        "profitWan": 4063.84,
+        "fastbusRevenueWan": 0,
+        "dieselLitres": 11950848,
+        "gasolineLitres": 998784,
+        "electricKwh": 5271360
+      },
+      {
+        "year": 3,
+        "revenueWan": 100544.38,
+        "profitWan": 33757.2,
+        "fastbusRevenueWan": 2101.28,
+        "dieselLitres": 10820096,
+        "gasolineLitres": 833472,
+        "electricKwh": 4398880
+      },
+      {
+        "year": 4,
+        "revenueWan": 102329.52,
+        "profitWan": 35095.1,
+        "fastbusRevenueWan": 2206.24,
+        "dieselLitres": 10820096,
+        "gasolineLitres": 833472,
+        "electricKwh": 4398880
+      },
+      {
+        "year": 5,
+        "revenueWan": 160496.96,
+        "profitWan": 60020.38,
+        "fastbusRevenueWan": 2352,
+        "dieselLitres": 8115968,
+        "gasolineLitres": 820800,
+        "electricKwh": 4163280
+      },
+      {
+        "year": 6,
+        "revenueWan": 165677.92,
+        "profitWan": 62580.2,
+        "fastbusRevenueWan": 2467.2,
+        "dieselLitres": 8115968,
+        "gasolineLitres": 820800,
+        "electricKwh": 4163280
+      },
+      {
+        "year": 7,
+        "revenueWan": 171159.18,
+        "profitWan": 65272.08,
+        "fastbusRevenueWan": 2585.92,
+        "dieselLitres": 8115968,
+        "gasolineLitres": 820800,
+        "electricKwh": 4163280
+      },
+      {
+        "year": 8,
+        "revenueWan": 176958.6,
+        "profitWan": 68103.34,
+        "fastbusRevenueWan": 2710.72,
+        "dieselLitres": 8115968,
+        "gasolineLitres": 820800,
+        "electricKwh": 4163280
+      }
+    ]
+  }
+}

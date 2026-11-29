@@ -1,0 +1,13 @@
+'use strict';
+const fs=require('fs'),path=require('path');
+const {createGovernanceServer}=require('../governance-server');
+const F=require('../src/finance'),L=require('../src/league');
+const dir=process.env.DAYUN_GOV_DIR;
+const app=createGovernanceServer({config:{...require('../config/league.json'),years:Number(process.env.DAYUN_SEASON_YEARS||8)}});const s=app.getState(),seller=s.league.teams[0];
+seller.balance.otherAssets=65;seller.balance.investments=25;seller.balance.shareCapital+=90;seller.balance=F.normalizeBS(seller.balance);
+s.transactions.capTables.T3={companyId:'T3',holders:[{teamId:'T1',sharesPct:100}],revision:1,history:[]};
+s.transactions.capitalState.capTables.T3={companyId:'T3',holders:[{holderId:'T1',sharesPct:100}],revision:1,history:[]};
+s.transactions.capitalState.companies.T1.investmentsIn.T3=25;s.transactions.capitalState.companies.T1.investments=25;
+const b=L.runQuarter(s.league,Object.values(s.teams).map(t=>t.draft),{}).history[0].rows.find(r=>r.teamId==='T1').byBusiness.find(b=>b.id==='provincial_route');
+fs.writeFileSync(path.join(dir,'joint.json'),JSON.stringify({grossRevenue:b.revenueWan,directCost:b.costWan,sourceSettlementId:'Y1Q1:T1:provincial_route',revenueAlreadyRecognized:true,recognizedByTeamId:'T1',costRecognizedByTeamId:'T1'}));
+app.server.listen(8790,'127.0.0.1',()=>fs.writeFileSync(path.join(dir,'credentials.json'),JSON.stringify(app.credentials),{mode:0o600}));

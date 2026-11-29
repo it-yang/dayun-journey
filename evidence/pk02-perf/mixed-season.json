@@ -1,0 +1,26 @@
+{
+  "quarters": 32,
+  "teams": 8,
+  "cashCount": 24,
+  "purchaseCount": 24,
+  "leaseCount": 24,
+  "drawWan": 2880,
+  "noncashLeaseWan": 1632,
+  "principalRepaidWan": 2480.32,
+  "closingWan": 399.68,
+  "fastbus": 8086082,
+  "replacements": 42,
+  "businesses": [
+    "provincial_route",
+    "intercity_express",
+    "county_route",
+    "fastbus",
+    "airport_shuttle",
+    "custom_mobility_brokerage",
+    "enterprise_commute",
+    "tourism_route",
+    "digital_mobility_platform",
+    "tourism_charter",
+    "study_tourism"
+  ]
+}

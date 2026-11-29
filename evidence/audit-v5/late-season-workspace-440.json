@@ -1,0 +1,57 @@
+{
+  "scope": "单机回环真实HTTP、64个脚本身份；第31—32季度，额外192次完整工作台读取；增量日志同步落盘、季度快照；非实际64设备或公网性能承诺",
+  "node": "v22.16.0",
+  "requests": 485,
+  "quarters": 2,
+  "approvedDecisions": 16,
+  "votes": 128,
+  "p95Ms": 757,
+  "maxMs": 1089,
+  "phaseMetrics": {
+    "workspaceRead": {
+      "count": 192,
+      "p95Ms": 141,
+      "maxMs": 156
+    },
+    "stateRead": {
+      "count": 131,
+      "p95Ms": 758,
+      "maxMs": 787
+    },
+    "propose": {
+      "count": 16,
+      "p95Ms": 107,
+      "maxMs": 107
+    },
+    "vote": {
+      "count": 128,
+      "p95Ms": 808,
+      "maxMs": 837
+    },
+    "submit": {
+      "count": 16,
+      "p95Ms": 110,
+      "maxMs": 110
+    },
+    "settle": {
+      "count": 2,
+      "p95Ms": 1089,
+      "maxMs": 1089
+    }
+  },
+  "totalRoundMs": 9729,
+  "rounds": [
+    {
+      "period": 31,
+      "elapsedMs": 5091,
+      "saveBytes": 13041228
+    },
+    {
+      "period": 32,
+      "elapsedMs": 4638,
+      "saveBytes": 13490297
+    }
+  ],
+  "restartAtQuarter": 31,
+  "backupVerified": true
+}

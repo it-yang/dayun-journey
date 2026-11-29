@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "pt19-fastbus-powertrain-v1",
+  "units": {"money": "万元", "fuel": "升", "distance": "公里", "electricity": "kWh", "seats": "座"},
+  "profiles": {
+    "diesel90_gasoline10": {
+      "label": "柴油90%＋汽油考斯特10%（教学默认）",
+      "combustionMix": {"dieselShare": 0.9, "gasolineShare": 0.1, "dieselLitresPer100Km": 28, "gasolineLitresPer100Km": 20, "dieselYuanPerLitre": 7.5, "gasolineYuanPerLitre": 8.5},
+      "models": {"diesel": {"seats": 39}, "gasolineCoaster": {"seats": 23}},
+      "note": "教学默认组合；实际应按企业车辆档案、快巴线路实际派车比例和油卡结算价格配置，不应推断每条线路均固定90/10。"
+    },
+    "diesel_bus": {
+      "label": "柴油大巴",
+      "combustionMix": {"dieselShare": 1, "gasolineShare": 0, "dieselLitresPer100Km": 28, "gasolineLitresPer100Km": 20, "dieselYuanPerLitre": 7.5, "gasolineYuanPerLitre": 8.5},
+      "models": {"diesel": {"seats": 39}},
+      "note": "柴油对照组。"
+    },
+    "gasoline_coaster": {
+      "label": "汽油考斯特",
+      "combustionMix": {"dieselShare": 0, "gasolineShare": 1, "dieselLitresPer100Km": 28, "gasolineLitresPer100Km": 20, "dieselYuanPerLitre": 7.5, "gasolineYuanPerLitre": 8.5},
+      "models": {"gasolineCoaster": {"seats": 23}},
+      "note": "汽油考斯特对照组。"
+    }
+  },
+  "electricVehicleBoundary": "纯电车辆继续使用既有车辆资产台账、evRoute5分配、95kWh/100km与电价参数；不将纯电份额混入柴油/汽油燃烧份额。"
+}

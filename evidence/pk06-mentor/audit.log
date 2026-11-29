@@ -1,0 +1,70 @@
+
+> dayun-journey-rc420-17h@4.4.0-rc.1 audit:v5
+> node tools/audit-v5.js && node --test tests/audit-v5.test.js
+
+{
+  "ok": true,
+  "errors": [],
+  "counts": {
+    "requirements": {
+      "partial": 42,
+      "develop": 4,
+      "confirm": 1
+    },
+    "tasks": {
+      "external": 7,
+      "partial": 18,
+      "verify": 1,
+      "closed_software": 2,
+      "develop": 5,
+      "confirm": 3
+    },
+    "fastbus": {
+      "representative_pass": 12,
+      "partial": 18
+    },
+    "transactions": {
+      "representative_pass": 16
+    }
+  }
+}
+TAP version 13
+# Subtest: V5 audit preserves all 129 trace records, historical sources and evidence hashes
+ok 1 - V5 audit preserves all 129 trace records, historical sources and evidence hashes
+  ---
+  duration_ms: 29.781748
+  type: 'test'
+  ...
+# Subtest: audit rejects dropped or duplicated IDs and orphan requirements
+ok 2 - audit rejects dropped or duplicated IDs and orphan requirements
+  ---
+  duration_ms: 2.37338
+  type: 'test'
+  ...
+# Subtest: audit rejects unsupported closure and stale counts
+ok 3 - audit rejects unsupported closure and stale counts
+  ---
+  duration_ms: 2.801854
+  type: 'test'
+  ...
+# Subtest: audit prevents duplicate assignment, formal release and hidden external gates
+ok 4 - audit prevents duplicate assignment, formal release and hidden external gates
+  ---
+  duration_ms: 2.693871
+  type: 'test'
+  ...
+# Subtest: audit catches evidence tampering
+ok 5 - audit catches evidence tampering
+  ---
+  duration_ms: 21.406352
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 120.333015

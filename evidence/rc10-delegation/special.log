@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: 岗位别名只继承固定岗位，限制字段仍生效；不增加身份或表决权
+ok 1 - 岗位别名只继承固定岗位，限制字段仍生效；不增加身份或表决权
+  ---
+  duration_ms: 44.694981
+  type: 'test'
+  ...
+# Subtest: 只授予明确字段，不允许跨组、重复、转授、代签或提升CEO身份
+ok 2 - 只授予明确字段，不允许跨组、重复、转授、代签或提升CEO身份
+  ---
+  duration_ms: 27.646457
+  type: 'test'
+  ...
+# Subtest: 撤销即时生效、版本冲突、草稿保留、下季度过期、默认关闭
+ok 3 - 撤销即时生效、版本冲突、草稿保留、下季度过期、默认关闭
+  ---
+  duration_ms: 110.60171
+  type: 'test'
+  ...
+# Subtest: 代理不替代必签、回避不降低门槛、提案后禁止增加授权
+ok 4 - 代理不替代必签、回避不降低门槛、提案后禁止增加授权
+  ---
+  duration_ms: 19.494646
+  type: 'test'
+  ...
+# Subtest: 真实HTTP授权、代理修改、主持人即时撤权、WAL恢复及跨组隔离
+ok 5 - 真实HTTP授权、代理修改、主持人即时撤权、WAL恢复及跨组隔离
+  ---
+  duration_ms: 219.242537
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 510.226085

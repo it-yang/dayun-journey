@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: 自动授权仅主持人明确确认、未全部提交、限定时效，不绕过审批
+ok 1 - 自动授权仅主持人明确确认、未全部提交、限定时效，不绕过审批
+  ---
+  duration_ms: 190.195493
+  type: 'test'
+  ...
+# RC12_HTTP {"firstQuarter":"automatic","secondQuarter":"awaiting-manual","teams":8,"walRestarts":2}
+# RC12_SEASON {"years":5,"quarters":20,"autoSettlements":1,"fastbusRevenueWan":10616.64}
+# RC12_SEASON {"years":8,"quarters":32,"autoSettlements":1,"fastbusRevenueWan":18385.600000000002}
+# RC12_SEASON {"years":10,"quarters":40,"autoSettlements":1,"fastbusRevenueWan":24264.480000000007}
+# Subtest: 真实HTTP末组提交自动结算、两次WAL重启不重复、未授权下季保持人工
+ok 2 - 真实HTTP末组提交自动结算、两次WAL重启不重复、未授权下季保持人工
+  ---
+  duration_ms: 1251.272088
+  type: 'test'
+  ...
+# Subtest: 三种赛制最后季度自动授权执行一次且结束后不能再授权
+ok 3 - 三种赛制最后季度自动授权执行一次且结束后不能再授权
+  ---
+  duration_ms: 9781.960405
+  type: 'test'
+  ...
+1..0
+# Subtest: tests/external-competition-v5.test.js
+ok 2 - tests/external-competition-v5.test.js
+  ---
+  duration_ms: 126.478739
+  type: 'test'
+  ...
+# Subtest: 难度改变教学引导和事件，但不改主工程配置
+ok 5 - 难度改变教学引导和事件，但不改主工程配置
+  ---
+  duration_ms: 18.869316
+  type: 'test'
+  ...
+1..0
+# Subtest: tests/line-portfolio-v5.test.js
+ok 4 - tests/line-portfolio-v5.test.js
+  ---
+  duration_ms: 88.364213
+  type: 'test'
+  ...
+# Subtest: 主工程 5 年真实阶段函数、教学开放与锁定一致
+ok 7 - 主工程 5 年真实阶段函数、教学开放与锁定一致
+  ---
+  duration_ms: 39.397406
+  type: 'test'
+  ...
+# Subtest: 主工程 8 年真实阶段函数、教学开放与锁定一致
+ok 8 - 主工程 8 年真实阶段函数、教学开放与锁定一致
+  ---
+  duration_ms: 22.703686
+  type: 'test'
+  ...
+# Subtest: 主工程 10 年真实阶段函数、教学开放与锁定一致
+ok 9 - 主工程 10 年真实阶段函数、教学开放与锁定一致
+  ---
+  duration_ms: 11.01081
+  type: 'test'
+  ...
+# Subtest: 真实接管计划由CEO起草、两个独立岗位评审、原治理状态保持
+ok 10 - 真实接管计划由CEO起草、两个独立岗位评审、原治理状态保持
+  ---
+  duration_ms: 24.079607
+  type: 'test'
+  ...
+# Subtest: 真实HTTP统一入口、权限、WAL重启、难度和教学发布保留
+ok 11 - 真实HTTP统一入口、权限、WAL重启、难度和教学发布保留
+  ---
+  duration_ms: 223.778322
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11407.477011

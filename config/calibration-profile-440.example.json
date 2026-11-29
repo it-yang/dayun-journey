@@ -1,0 +1,1 @@
+{"schema":1,"profileId":"teaching-demo-440","changes":[{"path":"snapshot.businesses.fastbus.price.basePrice","value":19,"sourceType":"scenario_override","sourceRef":"教学情景示例，不是企业实测","reason":"便民快巴票价敏感性演练"},{"path":"league.models.diesel.pricePerLitre","value":7.8,"sourceType":"scenario_override","sourceRef":"教学情景示例，不是油价实测","reason":"能源成本波动演练"}]}
