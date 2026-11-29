@@ -96,8 +96,8 @@ function evaluate(s,key,b){
  return {source:'minute-roster-teaching-preview',readOnly:true,teamId:actor.teamId,period:p,revision:team.revision,parameterHash:l.parameterHash,contextFingerprint:x.contextFingerprint,totals:rounded(total),businesses,fastbus:businesses.find(x=>x.businessId==='fastbus')??null,vehicles:[...byVehicle].map(([vehicleId,data])=>({vehicleId,...rounded(data),endingSocKwh:soc.has(vehicleId)?round(soc.get(vehicleId)):null})),driverDays:[...driverDays.values()],chargeSessions:sessions,warnings:['班次座位为供给能力，不是成交客流或营业收入；不重复计入便民快巴与其他业务。','柴油/汽油按模型油耗及当期倍率；纯电充电支出与行驶电耗分开，默认期初满电是教学假设。','季度内相对日期、模拟驾驶员和充电枪；不提供实际法定工时、空驶调位或车辆日间地理定位。','只读预演，不修改草稿、正式审批、资产或财务账；季度引擎仍按原有代表日约束结算。']};
 }
 // Explicit selected ticket business, bounded by the existing representative-day supply.
-// Store only a compact server-computed proof; the client-supplied activities are hashed,
-// not copied into every governance snapshot. This is not actual trip-cost accounting.
+// Default is compact proof; raw roster copied only with frozen, size-bounded opt-in.
+// This is not actual trip-cost or repair-order accounting.
 function makeCap(s,key,request,businessId){
  const x=context(s,key);
  fail(request?.contextFingerprint===x.contextFingerprint,'排班预演指纹已变化','CONFLICT');
@@ -131,6 +131,7 @@ function history(s,key,period){
  const {proofHash,...proof}=cap;fail(cap.teamId===a.teamId&&cap.period===period&&proofHash===L.hash(proof),'历史排班证明损坏');
  const row=s.league.history[period-1]?.rows.find(r=>r.teamId===a.teamId);fail(row?.dispatchCapacityLimit?.proofHash===proofHash,'历史排班与结算不一致');
  if(cap.rosterArchive){fail(L.hash(cap.rosterArchive)===cap.rosterHash,'历史排班原件指纹不一致');}
- return {...base,status:cap.rosterArchive?'archived':'summary_only',businessId:cap.businessId,seatTrips:cap.seatTrips,proofHash,rosterHash:cap.rosterHash,roster:cap.rosterArchive?structuredClone(cap.rosterArchive):null,settlement:structuredClone(row.dispatchCapacityLimit)};
+ const maintenanceWindows=cap.rosterArchive?cap.rosterArchive.activities.filter(a=>a.kind==='maintenance').map(a=>({activityId:a.id,vehicleId:a.vehicleId,day:a.day,startMinute:a.startMinute,endMinute:a.endMinute,minutes:a.endMinute-a.startMinute,status:'approved_planned_window',quarterLifecycleJobs:(base.lifecycle?.jobs??[]).filter(j=>j.vehicleId===a.vehicleId).map(j=>({kind:j.kind,expenseWan:j.expenseWan}))})):null;
+ return {...base,maintenanceWindows,maintenanceNotice:'日期级审批计划窗口，不代表实际维修完工；季度生命周期费用仍以原模型为准，不再次入账。',status:cap.rosterArchive?'archived':'summary_only',businessId:cap.businessId,seatTrips:cap.seatTrips,proofHash,rosterHash:cap.rosterHash,roster:cap.rosterArchive?structuredClone(cap.rosterArchive):null,settlement:structuredClone(row.dispatchCapacityLimit)};
 }
 module.exports={options,evaluate,makeCap,assertCurrentCap,history};
