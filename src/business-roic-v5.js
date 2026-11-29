@@ -39,4 +39,22 @@ function postTransactionBridge(segment,statements){
  const amounts=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,money(v)]));
  return {basis:'legal-entity post-transaction bridge; no new segment attribution',status:statements.reconciliation?.transactionAdjusted?'unattributed_transaction_adjustments':'unchanged_or_no_transaction_adjustment',pre:amounts(pre),post:amounts(post),unattributedDelta:amounts(delta),preOperatingCapitalWan:money(preOperating),postOperatingCapitalWan:money(postOperating),unattributedOperatingCapitalDeltaWan:money(postOperating-preOperating),postOtherNetCapitalWan:money(post.investedCapital-postOperating),reconciliationDifferenceWan:money(preOperating+delta.fixedNet+delta.receivables-delta.payables-postOperating),notice:'保留原交易前分业务回报；交易调整单列未归属，不分摊到便民快巴或其他业务，不产生虚假交易后分业务ROIC。'};
 }
-module.exports={derive,split,postTransactionBridge};
+// Identify only source-verified customer-service contract movements; not a new P&L or ticket sale.
+function contractAttribution({row,periodId,contracts,results,refs,journals}){
+ const bridge=row.managementMetrics?.businessCapitalBridge,segment=row.managementMetrics?.businessCapitalReturn;
+ if(!bridge||row.financialCloseAudit?.status!=='reconciled')return {status:'review_required',rows:[],notice:'法人关账未核对，不提供交易归属'};
+ const rows=[],issues=[],seen=new Set(),catalog=require('./business-economics').CATALOG.businesses;
+ for(const x of results.filter(x=>x.kind==='contract'&&x.settlement?.type==='customer_service')){
+  const c=contracts[x.contractId],v=x.settlement;if(c?.terms?.providerTeamId!==row.teamId)continue;
+  const business=catalog.find(b=>b.id===c.terms.businessId),ref=refs.find(r=>r.contractId===c.id);
+  if(seen.has(c.id)||!business||business.marketPoolId!==c.terms.marketPoolId||v.periodId!==periodId||!segment.rows.some(r=>r.id===business.id)||!ref){issues.push(c.id);continue;}seen.add(c.id);
+  const source=journals.filter(j=>ref.journalIds.includes(j.id)&&j.periodId===periodId);
+  const entries=source.flatMap(j=>j.entries),amount=(account,side)=>sum(entries.filter(e=>e.teamId===row.teamId&&e.account===account&&e.side===side),e=>cents(e.amount));
+  const revenue=cents(v.revenue/10000),penalty=cents(v.penalty/10000);
+  if(new Set(ref.journalIds).size!==ref.journalIds.length||source.length!==ref.journalIds.length||amount('ContractServiceRevenue','credit')!==revenue||amount('AccountsReceivable','debit')!==revenue||amount('ContractPenaltyExpense','debit')!==penalty||amount('CustomerCompensationPayable','credit')!==penalty){issues.push(c.id);continue;}
+  rows.push({contractId:c.id,businessId:business.id,marketPoolId:business.marketPoolId,revenueWan:money(revenue),penaltyWan:money(penalty),receivableDeltaWan:money(revenue),accruedLiabilityDeltaWan:money(penalty),ebitDeltaWan:money(revenue-penalty),journalIds:[...ref.journalIds],revenueClass:'separate_contract_service_not_ticket'});
+ }
+ const r=sum(rows,x=>cents(x.revenueWan)),e=sum(rows,x=>cents(x.ebitDeltaWan));
+ return {status:issues.length?'review_required':'source_verified',rows,issues,remainingUnattributed:{revenueWan:money(cents(bridge.unattributedDelta.revenue)-r),ebitWan:money(cents(bridge.unattributedDelta.ebit)-e),receivableWan:money(cents(bridge.unattributedDelta.receivables)-r)},notice:'合同收入、应收与赔付仅作交易归属补充；不再次计入票务或原分业务报表，不计算交易后分业务ROIC。'};
+}
+module.exports={derive,split,postTransactionBridge,contractAttribution};
