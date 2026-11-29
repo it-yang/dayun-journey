@@ -39,3 +39,19 @@ test('AUD-06 range declarations match calibration boundary rejection and keep fa
  a.equal(built.snapshot.businesses.fastbus.marketPoolId,'short_trip_shared');
  a.equal(built.report.productionReady,false);
 });
+
+test('AUD-06 runtime evidence classification is exact, bounded and keeps original fingerprint',()=>{
+ const {state:s}=G.create(),h=L.hash(s),p=P.preview(s),c=p.runtimeCoverage;
+ a.equal(p.fingerprint,L.hash(P.inventory(s)));a.equal(L.hash(s),h);a.equal(c.counts.controlled_fixture_pass,5);
+ a.equal(Object.values(c.counts).reduce((a,b)=>a+b,0),p.rows.length);a.ok(c.counts.candidate_unverified>0);
+ a.deepEqual(p.rows.filter(r=>r.runtimeEvidence).map(r=>r.path).sort(),['/league/models/diesel/pricePerLitre','/league/models/gasoline/pricePerLitre','/league/models/electric/pricePerKwh','/snapshot/businesses/fastbus/price/basePrice','/snapshot/marketPools/short_trip_shared/annualDemand'].sort());
+ a.ok(p.rows.filter(r=>r.runtimeEvidence).every(r=>r.runtimeEvidence.currentFrozenValueVerified===false&&r.verification==='not_independently_verified'));
+ a.equal(c.businesses.length,6);const fb=c.businesses.find(b=>b.businessId==='fastbus');a.equal(fb.directFixtureCount,1);a.equal(fb.sharedPoolFixtureCount,1);a.ok(c.businesses.every(b=>b.sharedPoolEvidenceNotAdditive));
+ a.equal(c.independentApproval,false);a.equal(c.productionReady,false);a.equal(c.currentFrozenValueVerified,false);
+});
+test('AUD-06 changed teaching values never inherit independent approval from fixture coverage',()=>{
+ const b=Cal.build({schema:1,profileId:'runtime-classification',changes:[{path:'snapshot.businesses.fastbus.price.basePrice',value:20,sourceType:'teaching_assumption',sourceRef:'different frozen fixture',reason:'test'}]});
+ const {state:s}=G.create({config:b.config,snapshot:b.snapshot}),p=P.preview(s),r=p.rows.find(r=>r.path==='/snapshot/businesses/fastbus/price/basePrice');
+ a.equal(r.value,20);a.equal(r.runtimeEvidenceStatus,'controlled_fixture_pass');a.equal(r.runtimeEvidence.currentFrozenValueVerified,false);a.equal(r.verification,'not_independently_verified');
+ const host=P.confirm(s,{action:'confirmParameters',confirm:true,fingerprint:p.fingerprint,parameterHash:p.parameterHash},{host:true,id:'HOST'});a.equal(host.independentApproval,false);a.equal(host.productionReady,false);
+});

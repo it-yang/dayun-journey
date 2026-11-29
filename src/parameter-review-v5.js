@@ -29,13 +29,32 @@ function rangeReview(inv){
   return {...r,bounds:b,rangeStatus:valid?'within_single_value_bounds':'outside_single_value_bounds',rangeLabel:(b.minExclusive?'(':'[')+b.min+', '+b.max+']'+(b.integer?' 整数':'')};
  });
 }
+// Explicit evidence of controlled software fixtures, not verification of the current frozen value.
+const runtimeFixtures=Object.freeze({
+ '/league/models/diesel/pricePerLitre':'柴油价格单变量季度成本敏感性',
+ '/league/models/gasoline/pricePerLitre':'汽油价格单变量季度成本敏感性',
+ '/league/models/electric/pricePerKwh':'纯电价格单变量季度成本敏感性（含纯电车测试夹具）',
+ '/snapshot/businesses/fastbus/price/basePrice':'便民快巴解锁后独立票务收入',
+ '/snapshot/marketPools/short_trip_shared/annualDemand':'短途共享市场池需求守恒及快巴独立确认收入'
+});
+function runtimeReview(rows,core){
+ const labels={controlled_fixture_pass:'已验证受控软件夹具',candidate_unverified:'候选字段，未登记独立运行时证据',not_current_quarter:'当前季度引擎不可直接校准',unclassified:'使用未核验',metadata:'元数据，不适用'};
+ const mapped=rows.map(r=>{
+  const fixture=Object.hasOwn(runtimeFixtures,r.path)?runtimeFixtures[r.path]:null;
+  const status=r.modelUsage==='metadata'?'metadata':r.modelUsage==='quarter_model_candidate'?(fixture?'controlled_fixture_pass':'candidate_unverified'):r.modelUsage==='not_yet_verified'?'unclassified':'not_current_quarter';
+  return {...r,runtimeEvidenceStatus:status,runtimeEvidenceLabel:labels[status],runtimeEvidence:status==='controlled_fixture_pass'?{fixture,source:'tests/aud06-runtime-sensitivity.test.js',verifiedCommit:'ab4faeae4850912e34893ffee7fa815a2f5dce82',workflowRunId:46231173276,scope:'controlled_teaching_fixture_only',currentFrozenValueVerified:false}:null};
+ });
+ const counts=Object.fromEntries(Object.keys(labels).map(k=>[k,mapped.filter(r=>r.runtimeEvidenceStatus===k).length]));
+ const businesses=Object.values(core).map(b=>{const prefix='/snapshot/businesses/'+b.businessId+'/',poolPrefix='/snapshot/marketPools/'+b.marketPoolId+'/';const own=mapped.filter(r=>r.path.startsWith(prefix)),pool=mapped.filter(r=>r.path.startsWith(poolPrefix));return {businessId:b.businessId,marketPoolId:b.marketPoolId,directFixtureCount:own.filter(r=>r.runtimeEvidenceStatus==='controlled_fixture_pass').length,directCandidateUnverified:own.filter(r=>r.runtimeEvidenceStatus==='candidate_unverified').length,sharedPoolFixtureCount:pool.filter(r=>r.runtimeEvidenceStatus==='controlled_fixture_pass').length,sharedPoolEvidenceNotAdditive:true};});
+ return {rows:mapped,coverage:{scope:'registered_controlled_fixture_evidence_only',counts,businesses,independentApproval:false,productionReady:false,currentFrozenValueVerified:false,notice:'仅登记已有受控敏感性回归的具体路径；未登记不等于运行无效，静态范围及跨字段通过不等于运行时验证。共享需求池证据不得按业务重复计数；当前冻结值与真实行业数据仍未独立验证。'}};
+}
 function preview(s){
  const inv=inventory(s),fingerprint=L.hash(inv);
  const eligible=s.league.period===0&&!s.v5ParameterReview&&!Object.values(s.teams).some(t=>t.proposal||t.submitted)&&!s.audit.some(x=>x.action==='propose');
- const rows=rangeReview(inv);
+ const runtime=runtimeReview(rangeReview(inv),inv.core),rows=runtime.rows;
  const cross=Calibration.reviewCrossFields(s.league.config,s.league.snapshot);
  const crossFieldReview={ok:cross.ok,scope:cross.scope,checks:cross.checks,productionReady:false,independentApproval:false,notice:'仅为冻结教学配置的跨字段静态校验，不代表实际运营数据或独立签署；不改变主持人审阅指纹。'};
- return {...inv,rows,crossFieldReview,rangeCoverage:{catalogued:rows.filter(r=>r.bounds!==null).length,outside:rows.filter(r=>r.rangeStatus==='outside_single_value_bounds').length,notCatalogued:rows.filter(r=>r.rangeStatus==='not_catalogued').length,notEditable:rows.filter(r=>r.rangeStatus==='not_editable_in_current_quarter').length,scope:'single_value_only',crossFieldNotice:'单值范围不表示真实行业范围或运行时生效验证；业务票价排序、便民快巴8—28元教学票价等跨字段静态校验结果另列。'},fingerprint,eligible,review:s.v5ParameterReview??null,notice:'配置叶节点清单，不等于运行时有效字段或真实来源验证；未分类、单位未核验明确列出。主持人确认仅为教学参数快照审阅，不是独立审批或行业数据签署。'};
+ return {...inv,rows,runtimeCoverage:runtime.coverage,crossFieldReview,rangeCoverage:{catalogued:rows.filter(r=>r.bounds!==null).length,outside:rows.filter(r=>r.rangeStatus==='outside_single_value_bounds').length,notCatalogued:rows.filter(r=>r.rangeStatus==='not_catalogued').length,notEditable:rows.filter(r=>r.rangeStatus==='not_editable_in_current_quarter').length,scope:'single_value_only',crossFieldNotice:'单值范围不表示真实行业范围或运行时生效验证；业务票价排序、便民快巴8—28元教学票价等跨字段静态校验结果另列。'},fingerprint,eligible,review:s.v5ParameterReview??null,notice:'配置叶节点清单，不等于运行时有效字段或真实来源验证；未分类、单位未核验明确列出。主持人确认仅为教学参数快照审阅，不是独立审批或行业数据签署。'};
 }
 function confirm(s,b,actor){
  const p=preview(s);
