@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const LIMIT=512;
-const actions=new Set(['contractCreate','contractOffer','contractCounter','contractAccept','contractExternalAccept','contractWithdraw','contractApprove','contractActivate','contractTerminate','contractStageSettlement','routeRightRegister','capitalResolutionPropose','capitalResolutionVote','capitalResolutionClose','capitalStage','crisisStage','settle']);
+const actions=new Set(['contractCreate','contractOffer','contractCounter','contractAccept','contractExternalAccept','contractWithdraw','contractApprove','contractActivate','contractTerminate','contractStageSettlement','routeRightRegister','capitalResolutionPropose','capitalResolutionVote','capitalResolutionClose','capitalStage','crisisStage','transactionCancelPending','settle']);
 const hash=v=>crypto.createHash('sha256').update(v).digest('hex');
 const validRow=r=>r&&Number.isSafeInteger(r.seq)&&r.seq>0&&typeof r.at==='string'&&typeof r.actor==='string'&&typeof r.role==='string'&&Number.isInteger(r.period)&&Number.isInteger(r.rev)&&actions.has(r.action)&&typeof r.code==='string'&&/^[A-Z][A-Z0-9_]{0,79}$/.test(r.code)&&[400,403,409].includes(r.status)&&(r.referenceHash===null||/^[a-f0-9]{64}$/.test(r.referenceHash));
 function open(savePath,seasonKey){
@@ -19,7 +19,7 @@ function open(savePath,seasonKey){
   if(!actions.has(body?.action)||!actor||!healthy)return;
   const code=typeof error?.code==='string'&&/^[A-Z][A-Z0-9_]{0,79}$/.test(error.code)?error.code:'BAD_REQUEST';
   if(['AUTH','RATE','STORAGE'].includes(code))return;
-  const id=body.action==='contractCreate'?body.contract?.id:body.action==='capitalResolutionPropose'?body.id:body.contractId??body.resolutionId??body.input?.id??body.routeId;
+  const id=body.action==='contractCreate'?body.contract?.id:['capitalResolutionPropose','transactionCancelPending'].includes(body.action)?body.id:body.contractId??body.resolutionId??body.input?.id??body.routeId;
   const referenceHash=typeof id==='string'&&id.length>0?hash(id):null;
   const row={seq:data.nextSeq,at:new Date().toISOString(),actor:actor.id,role:actor.role||'HOST',teamId:actor.teamId||null,period:state.league.period+1,rev:state.rev,action:body.action,code,status:code==='FORBIDDEN'?403:code==='CONFLICT'?409:400,referenceHash};
   const next={...data,nextSeq:data.nextSeq+1,rows:[...data.rows,row].slice(-LIMIT)};

@@ -29,3 +29,35 @@ test('AUD-09 unapproved staged capital remains pending after failed official set
  a.equal(f.get().league.period,0);a.equal(f.get().transactions.settlementHistory.length,0);
  for(const r of f.view(f.c.host).rows.filter(r=>r.kind==='capital')){a.equal(r.status,'pending');a.ok(r.events.every(e=>e.journalIds.length===0&&e.action!=='capitalSettled'));}
 });
+
+function cancel(f,kind,id,patch={}){return {action:'transactionCancelPending',kind,id,reason:'核对后撤销未入账动作',rev:f.get().rev,expectedPeriod:f.get().league.period+1,confirm:true,...patch};}
+test('AUD-09 failed mixed settlement recovers by cancelling only invalid pending capital and retries without double posting',()=>{
+ const f=fixture();capitalApproval(f,0,'RECOVERY-R');
+ f.go(f.c.host,{action:'capitalStage',type:'capitalIncrease',input:{id:'RECOVERY-GOOD',companyId:'T1',investorId:'T2',amount:10,preMoneyValuation:1000,resolutionId:'RECOVERY-R'}});
+ f.go(f.c.host,{action:'capitalStage',type:'capitalIncrease',input:{id:'RECOVERY-BAD',companyId:'T3',investorId:'T4',amount:10,preMoneyValuation:1000,resolutionId:'MISSING'}});
+ a.throws(()=>submit(f),/决议/);const before=L.hash(f.get()),b=cancel(f,'capital','RECOVERY-BAD');
+ for(const [key,body] of [[f.token(0),b],[f.c.host,{...b,rev:-1}],[f.c.host,{...b,confirm:false}],[f.c.host,{...b,expectedPeriod:-1}]]){a.throws(()=>f.go(key,body));a.equal(L.hash(f.get()),before);}
+ const ledger=L.hash(f.get().transactions.ledger),league=L.hash(f.get().league);
+ f.go(f.c.host,b);a.equal(L.hash(f.get().transactions.ledger),ledger);a.equal(L.hash(f.get().league),league);
+ a.equal(f.get().transactions.pending.capitalActions.length,1);const row=f.view(f.c.host).rows.find(r=>r.id==='RECOVERY-BAD');a.equal(row.status,'cancelled-pending');a.equal(row.events.at(-1).reason,b.reason);a.equal(row.events.at(-1).actor,'HOST');a.deepEqual(row.events.at(-1).journalIds,[]);
+ a.equal(f.view(f.token(2)).rows.some(r=>r.id==='RECOVERY-BAD'),false);
+ a.throws(()=>f.go(f.c.host,{action:'capitalStage',type:'capitalIncrease',input:{id:'RECOVERY-BAD'}}));
+ f.go(f.c.host,{action:'settle',rev:f.get().rev});a.equal(f.get().league.period,1);a.deepEqual(f.get().transactions.settlementHistory.at(-1).operationJournalRefs.map(r=>r.id),['RECOVERY-GOOD']);
+ a.equal(f.get().transactions.ledger.journalIds.filter(id=>id==='CAP:RECOVERY-GOOD:capital-increase').length,1);a.ok(!f.get().transactions.ledger.journalIds.some(id=>id.startsWith('CAP:RECOVERY-BAD:')));
+ const settled=L.hash(f.get());a.throws(()=>f.go(f.c.host,cancel(f,'capital','RECOVERY-GOOD')));a.equal(L.hash(f.get()),settled);
+});
+test('AUD-09 cancelled contract staging can be corrected and staged again without terminating contract',()=>{
+ const f=fixture();lease(f);const id='TIMELINE-LEASE',b=cancel(f,'contract',id);
+ f.go(f.c.host,b);a.equal(f.get().transactions.pending.periodId,null);a.equal(f.get().transactions.contracts[id].status,'active');
+ let t=f.view(f.token(0)).rows.find(r=>r.id===id);a.equal(t.events.at(-1).action,'transactionCancelPending');a.equal(t.events.at(-1).reason,b.reason);a.ok(!t.risks.some(r=>r.code==='STAGED_NOT_SETTLED'));a.equal(f.view(f.token(2)).rows.length,0);
+ f.go(f.c.host,{action:'contractStageSettlement',contractId:id,input:{}});submit(f);t=f.view(f.token(0)).rows.find(r=>r.id===id);a.equal(t.events.at(-1).action,'contractSettled');a.equal(t.events.filter(e=>e.action==='contractStageSettlement').length,2);a.equal(t.events.filter(e=>e.action==='contractSettled').length,1);
+});
+test('AUD-09 year-end crisis pending cancellation retains audit but does not change crisis balances',()=>{
+ const f=fixture();for(let i=0;i<3;i++)submit(f);
+ f.go(f.c.host,{action:'crisisStage',teamId:'T1',type:'repay',input:{id:'CANCEL-CRISIS',amount:10}});
+ const before=L.hash(f.get().transactions.crisisTeams),ledger=L.hash(f.get().transactions.ledger);
+ f.go(f.c.host,cancel(f,'crisis','CANCEL-CRISIS'));a.equal(L.hash(f.get().transactions.crisisTeams),before);a.equal(L.hash(f.get().transactions.ledger),ledger);
+ a.equal(f.view(f.c.host).rows.find(r=>r.id==='CANCEL-CRISIS').status,'cancelled-pending');a.equal(f.view(f.token(0)).rows.some(r=>r.id==='CANCEL-CRISIS'),false);
+ a.throws(()=>f.go(f.c.host,{action:'crisisStage',teamId:'T1',type:'repay',input:{id:'CANCEL-CRISIS',amount:10}}));
+ submit(f);a.equal(f.get().league.period,4);a.equal(f.get().transactions.settlementHistory.at(-1).crisisOperationCount,0);
+});

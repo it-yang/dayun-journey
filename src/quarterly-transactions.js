@@ -77,7 +77,7 @@ function assertUniqueOperationId(s, id) {
     ...(s.pending?.crisisActions || []).map(x => x.input?.id)
   ];
   const priorCrisis = Object.values(s.crisisTeams || {}).flatMap(t => (t.audit || []).map(a => a.id));
-  if (pending.includes(id) || s.capitalState?.operationIds?.includes(id) || priorCrisis.includes(id)) {
+  if (pending.includes(id) || s.capitalState?.operationIds?.includes(id) || priorCrisis.includes(id) || (s.cancelledPending||[]).some(x=>x.kind!=='contract'&&x.id===id)) {
     fail('TRANSACTION_OPERATION_DUPLICATE', '交易编号已在本批次或历史记录中使用', { id });
   }
 }
@@ -155,6 +155,20 @@ function stageCrisisAction(s, teamId, type, input, periodId) {
   if (s.pending.crisisActions.some(x => x.teamId === teamId)) fail('CRISIS_ACTION_DUPLICATE', '同一企业本年度只能安排一项重整动作');
   s.pending.crisisActions.push({ teamId, type, input: { ...clone(input), periodId: p } });
   return s;
+}
+// Cancel only a staged, unposted action in its own current quarter. Never reverse posted journals.
+function cancelPending(s,{kind,id,reason},period){
+  const fields={contract:'contractSettlements',capital:'capitalActions',crisis:'crisisActions'};
+  if(!Object.hasOwn(fields,kind)||typeof id!=='string'||!id.trim()||typeof reason!=='string'||!reason.trim()||reason.length>300)fail('PENDING_CANCEL_INVALID','撤销必须指定交易类别、编号及原因');
+  const p=normalizePeriod(period);
+  if(s.pending.periodId!==p)fail('PENDING_CANCEL_NOT_FOUND','当前季度没有可撤销的暂存交易');
+  const rows=s.pending[fields[kind]],index=rows.findIndex(x=>(kind==='contract'?x.contractId:x.input?.id)===id);
+  if(index<0)fail('PENDING_CANCEL_NOT_FOUND','仅允许撤销尚未入账的暂存交易');
+  const item=rows[index],record={kind,id,type:kind==='contract'?s.contracts[id]?.type:item.type,periodId:p,reason:reason.trim(),inputHash:require('./league').hash(item)};
+  rows.splice(index,1);
+  (s.cancelledPending||=[]).push(record);
+  if(!s.pending.contractSettlements.length&&!s.pending.capitalActions.length&&!s.pending.crisisActions.length)s.pending.periodId=null;
+  return record;
 }
 function ensureHistoryRow(league, teamId) {
   const h = league.history.at(-1); if (!h) fail('SETTLEMENT_HISTORY_MISSING', '季度经营结算记录缺失');
@@ -609,4 +623,4 @@ function settle(sInput, leagueInput, decisions, event) {
 }
 // Late binding avoids a module cycle: league itself does not import this module.
 function LRun(league,decisions,event){return require('./league').runQuarter(league,decisions,event);}
-module.exports={create,ensure,addContract,registerRouteRight,updateContract,stageContractSettlement,stageCapitalAction,stageCrisisAction,settle,createCapitalState,syncCapitalState,applyTeamDelta,syncContractCapTablesFromCapital,syncCapitalCapTablesFromContracts,validateJointSource,normalizePeriod};
+module.exports={create,ensure,addContract,registerRouteRight,updateContract,stageContractSettlement,stageCapitalAction,stageCrisisAction,cancelPending,settle,createCapitalState,syncCapitalState,applyTeamDelta,syncContractCapTablesFromCapital,syncCapitalCapTablesFromContracts,validateJointSource,normalizePeriod};

@@ -2,6 +2,7 @@
 // Read-only projection of committed actions; never invent missing history timestamps.
 const acts=new Set(['contractCreate','contractOffer','contractCounter','contractAccept','contractExternalAccept','contractWithdraw','contractApprove','contractActivate','contractTerminate','contractStageSettlement','capitalResolutionPropose','capitalResolutionVote','capitalResolutionClose','capitalStage','crisisStage']);
 function reference(b,n){
+ if(b.action==='transactionCancelPending'){const x=n.transactions.cancelledPending.at(-1);return {transactionRef:{kind:x.kind,id:x.id,type:x.type,status:'cancelled-pending',reason:x.reason,inputHash:x.inputHash}};}
  if(!acts.has(b.action))return {};
  if(b.action.startsWith('contract')){
   const id=b.action==='contractCreate'?b.contract.id:b.contractId,c=n.transactions.contracts[id];
@@ -13,7 +14,7 @@ function reference(b,n){
  }
  return {transactionRef:{kind:b.action==='capitalStage'?'capital':'crisis',id:b.input.id,status:'staged',type:b.type,resolutionIds:[b.input.resolutionId,b.input.creditorResolutionId].filter(x=>typeof x==='string'&&x.length>0)}};
 }
-const event=a=>({seq:a.seq,at:a.at,period:a.period,actor:a.actor,role:a.role,action:a.action,status:a.transactionRef?.status??null,journalIds:[],source:'governance-audit'});
+const event=a=>({seq:a.seq,at:a.at,period:a.period,actor:a.actor,role:a.role,action:a.action,status:a.transactionRef?.status??null,...(a.transactionRef?.reason?{reason:a.transactionRef.reason}:{}),journalIds:[],source:'governance-audit'});
 function project(s,actor,visible){
  const tx=s.transactions||{},audit=s.audit||[],refs=audit.filter(a=>a.transactionRef),batches=tx.settlementHistory||[],journalById=new Map((tx.ledger?.journals||[]).map(j=>[j.id,j]));
  const contracts=visible.contracts.map(c=>{
@@ -44,7 +45,7 @@ function project(s,actor,visible){
   const rows=new Map(),key=(kind,id)=>JSON.stringify([kind,id]);
   const get=(kind,id,type)=>{const k=key(kind,id);if(!rows.has(k))rows.set(k,{kind,id,type,status:'staged-record',events:[],risks:[],resolutionIds:[]});return rows.get(k);};
   for(const a of refs.filter(a=>['capital','crisis'].includes(a.transactionRef.kind))){
-   const t=a.transactionRef,r=get(t.kind,t.id,t.type);r.events.push(event(a));r.resolutionIds=t.resolutionIds||[];
+   const t=a.transactionRef,r=get(t.kind,t.id,t.type);r.events.push(event(a));if(t.status==='cancelled-pending'){r.status='cancelled-pending';r.risks=[];}else r.resolutionIds=t.resolutionIds||[];
   }
   // Legacy pending operations may have no structured action reference. Do not invent actor/time.
   for(const [kind,pending] of [['capital',tx.pending?.capitalActions||[]],['crisis',tx.pending?.crisisActions||[]]])for(const x of pending){
@@ -62,6 +63,6 @@ function project(s,actor,visible){
   }
   operations.push(...rows.values());
  }
- return {scope:'role_scoped_committed_events',rows:[...contracts,...resolutions,...operations],notice:'仅显示已提交操作及业务拒绝状态；历史缺失时间不补造。HTTP拒绝及失败结算不写入赛局；资本/危机明细仅主持人可见；旧结算缺少精确关联不补造；冲正、拒绝请求日志及完整风险规则仍待。'};
+ return {scope:'role_scoped_committed_events',rows:[...contracts,...resolutions,...operations],notice:'仅显示已提交操作及业务拒绝状态；历史缺失时间不补造。HTTP拒绝及失败结算不写入赛局；资本/危机明细仅主持人可见；旧结算缺少精确关联不补造；主持人可撤销未入账的暂存交易；不得改写已结算账本。拒绝请求另有独立审计；已入账冲正及完整风险规则仍待。'};
 }
 module.exports={reference,project};
