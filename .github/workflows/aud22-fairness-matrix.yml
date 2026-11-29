@@ -1,0 +1,46 @@
+name: AUD-22 deterministic fairness matrix
+on:
+  pull_request:
+    paths:
+      - 'tools/fairness-multiscenario-v5.js'
+      - '.github/workflows/aud22-fairness-matrix.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: aud22-fairness-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  scenario:
+    name: ${{ matrix.profile }} eight seat rotations
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [cost-pressure, demand-expansion, prolonged-contraction]
+    env:
+      PROFILE: ${{ matrix.profile }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Execute eight real deterministic seasons
+        run: |
+          node - <<'NODE'
+          const fs=require('node:fs');
+          const {runMatrix}=require('./tools/fairness-multiscenario-v5');
+          const r=runMatrix({profiles:[process.env.PROFILE]});
+          fs.writeFileSync('fairness-evidence.json',JSON.stringify(r,null,2));
+          const g=r.groups[0];
+          console.log(JSON.stringify({profile:g.id,planned:r.planned,completed:r.completed,balanced:r.balanced,status:r.status,issues:g.report?.issues??[],failures:g.failures,metrics:g.report?.metrics??[]},null,2));
+          // A completed experiment can disclose unfair outcomes. This job verifies execution, not fairness approval.
+          if(r.status==='INCOMPLETE')process.exitCode=1;
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aud22-fairness-${{ matrix.profile }}
+          path: fairness-evidence.json
+          if-no-files-found: error
