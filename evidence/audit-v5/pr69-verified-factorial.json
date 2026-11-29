@@ -1,0 +1,69 @@
+{
+  "scope": "PR69 candidate verified actual logs",
+  "commit": "65b8570bc496cced71bc570715bf37b4b6bd7d2f",
+  "merged": "268236aa7288f67d75ad7c60e22685fe2e1c0464",
+  "regression": {
+    "runId": 46242707712,
+    "jobId": 141282890127,
+    "tests": 1073,
+    "passed": 1073,
+    "failed": 0,
+    "audit": 10
+  },
+  "browser": {
+    "runId": 46242707715,
+    "jobId": 141282890028,
+    "scope": "existing classroom clock browser",
+    "status": "PASS",
+    "pageErrors": 0
+  },
+  "matrix": {
+    "runId": 46242707755,
+    "runs": 32,
+    "quarters": 640,
+    "serviceWins": 32,
+    "status": "REVIEW_REQUIRED",
+    "variants": [
+      {
+        "id": "baseline",
+        "jobId": 141282890291,
+        "artifactId": 15302333689,
+        "costLeadership": {
+          "score": 0,
+          "fastbusContributionWan": -1271.67,
+          "profitWan": 15299.26
+        }
+      },
+      {
+        "id": "corridor",
+        "jobId": 141282890486,
+        "artifactId": 15302796461,
+        "costLeadership": {
+          "score": 0,
+          "fastbusContributionWan": -1255.18,
+          "profitWan": 15272.89
+        }
+      },
+      {
+        "id": "margin",
+        "jobId": 141282890501,
+        "artifactId": 15301809753,
+        "costLeadership": {
+          "score": 21.43,
+          "fastbusContributionWan": -704.42,
+          "profitWan": 18808.47
+        }
+      },
+      {
+        "id": "combined",
+        "jobId": 141282890455,
+        "artifactId": 15303230004,
+        "costLeadership": {
+          "score": 20.72,
+          "fastbusContributionWan": -673.77,
+          "profitWan": 18833.91
+        }
+      }
+    ]
+  }
+}
