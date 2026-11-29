@@ -49,6 +49,7 @@ function transitionActor(s,a,b,key){fail(b?.expectedPeriod===undefined||b.expect
  case 'capitalResolutionClose':host();open();n.transactions.capitalState=Capital.closeResolution(n.transactions.capitalState,b.resolutionId);break;
  case 'capitalStage':host();open();QT.stageCapitalAction(n.transactions,b.type,b.input,p);break;
  case 'crisisStage':host();open();QT.stageCrisisAction(n.transactions,b.teamId,b.type,b.input,p);break;
+ case 'transactionCancelPending':host();open();fail(b.confirm===true&&b.rev===s.rev&&b.expectedPeriod===p,'撤销须确认当前赛局版本和季度','CONFLICT');QT.cancelPending(n.transactions,{kind:b.kind,id:b.id,reason:text(b.reason,300)},p);break;
  case 'event': {
   host();
   before();
