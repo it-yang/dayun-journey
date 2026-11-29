@@ -1,11 +1,12 @@
 """Native Chromium contract acceptance. Only read-only API evidence; initial equity fixture is synthetic."""
 import os,json,pathlib,tempfile,subprocess,time,urllib.request,urllib.error
 from playwright.sync_api import sync_playwright, expect
+from aud07_persisted_evidence import saved_bytes, verify_ledger
 root=pathlib.Path(__file__).resolve().parents[1]
 kind=os.environ['DAYUN_SCENARIO']; years=8
 assert kind in ('customer_service','vehicle_lease','vehicle_sale','route_right_transfer','joint_operation','equity_transfer')
 with tempfile.TemporaryDirectory() as d:
-    proc=subprocess.Popen(['node','tools/browser-aud07-contract-fixture.js'],cwd=root,env={**os.environ,'DAYUN_GOV_DIR':d,'DAYUN_SEASON_YEARS':str(years)},stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+    proc=subprocess.Popen(['node','tools/browser-aud07-contract-fixture.js'],cwd=root,env={**os.environ,'DAYUN_GOV_DIR':d,'DAYUN_AUD07_PERSIST':'1','DAYUN_SEASON_YEARS':str(years)},stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
     try:
         f=pathlib.Path(d)/'credentials.json'
         for _ in range(100):
@@ -59,9 +60,10 @@ with tempfile.TemporaryDirectory() as d:
                 return rr.json()
             def settle_native():
                 gov_login(c['host'])
-                before=request('/api/state',c['host'])['rev']
+                before=request('/api/state',c['host'])['rev'];saved=saved_bytes(d)
                 action('settle',400)
                 assert request('/api/state',c['host'])['rev']==before
+                assert saved_bytes(d)==saved,'premature settle changed persisted state'
                 for team in c['teams']:
                     ceo=team['members'][0]['token']
                     gov_login(ceo)
@@ -122,7 +124,7 @@ with tempfile.TemporaryDirectory() as d:
                     card.locator('[data-structured-key="revenueAlreadyRecognized"]').check()
                 return '[data-tx-stage-contract="'+id+'"]'
             click(stage())
-            before=request('/api/state',host)
+            before=request('/api/state',host);saved=saved_bytes(d)
             assert len(before['transactions']['pending']['contractSettlements'])==1
             # Duplicate stage through the actual UI, must not change revision or pending list.
             selector=stage()
@@ -131,7 +133,9 @@ with tempfile.TemporaryDirectory() as d:
             expect(page.locator('#refresh')).to_be_enabled()
             after=request('/api/state',host)
             assert before['rev']==after['rev'] and before['transactions']['pending']==after['transactions']['pending']
+            assert saved_bytes(d)==saved,'duplicate contract stage changed persisted state'
             settle_native()
+            evidence=verify_ledger(d,id+':','Y1Q1')
             tx=request('/api/workspace',host)['transactions']
             contract=next(x for x in tx['contracts'] if x['id']==id)
             assert contract['settledPeriods']==['Y1Q1'],contract
@@ -145,5 +149,5 @@ with tempfile.TemporaryDirectory() as d:
             page.locator('#refresh').click();expect(page.locator('#refresh')).to_be_enabled(timeout=60000)
             expect(page.locator('.tx-card').filter(has_text=id)).to_contain_text('Y1Q1')
             assert not errors,errors
-            browser.close();print(json.dumps({'status':'PASS','scenario':kind,'transport':'native Chromium direct HTTP','checks':['structured contract create/offer','unrelated company isolation','counterparty acceptance and host approval/activation','stage settlement','duplicate stage rejection unchanged revision/pending','eight-team browser approvals','host browser settle','contract period and eight-team reconciliation'],'pageErrors':len(errors)},ensure_ascii=False))
+            browser.close();print(json.dumps({'status':'PASS','scenario':kind,'transport':'native Chromium direct HTTP','checks':['structured contract create/offer','unrelated company isolation','counterparty acceptance and host approval/activation','stage settlement','duplicate stage rejection unchanged revision/pending','eight-team browser approvals','host browser settle','contract period and eight-team reconciliation'],'pageErrors':len(errors),'ledgerEvidence':evidence},ensure_ascii=False))
     finally:proc.terminate();proc.wait(timeout=5)
