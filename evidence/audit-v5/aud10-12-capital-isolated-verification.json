@@ -1,0 +1,68 @@
+{
+  "baseCommit": "89c929920a796a0514d4a3e156c40028f45e9895",
+  "baselineCapitalBlob": "052134619c98047cbc9e35484db388b3c145e432",
+  "ledgerBlob": "d13c719deadbbfc6c40af8263ae5030a5373263c",
+  "environment": "isolated V8 JavaScript execution of exact retrieved capital and ledger modules; synchronous node:test and assertion adapters; JSON-compatible structuredClone adapter",
+  "candidateSha256": "1a073f057cf1574b0018aa352d680e071d5e166d2942837e017174be822be9f9",
+  "testSha256": "a43164a74a5c0372a9170563f77c7c91d355326bb641901edd7b3a26c7dac6a4",
+  "before": [
+    {
+      "name": "AUD-10 stale open resolution rejects new shareholder voting atomically",
+      "passed": false,
+      "error": "expected RESOLUTION_STALE, got no exception"
+    },
+    {
+      "name": "AUD-10 stale resolution cannot close; new revision can be approved",
+      "passed": false,
+      "error": "expected RESOLUTION_STALE, got no exception"
+    },
+    {
+      "name": "AUD-12 four cents distributed to eight equal shareholders without negative payment",
+      "passed": false,
+      "error": "not truthy"
+    },
+    {
+      "name": "AUD-12 deterministic exact fractional allocation and unchanged holder order",
+      "passed": false,
+      "error": "deepEqual: [0.01,0.01,0] vs [0,0.01,0.01]"
+    },
+    {
+      "name": "AUD-12 creditor priority remains unchanged before shareholder distribution",
+      "passed": true
+    },
+    {
+      "name": "AUD-12 large and fractional share distributions preserve cents and remain nonnegative",
+      "passed": true
+    }
+  ],
+  "after": [
+    {
+      "name": "AUD-10 stale open resolution rejects new shareholder voting atomically",
+      "passed": true
+    },
+    {
+      "name": "AUD-10 stale resolution cannot close; new revision can be approved",
+      "passed": true
+    },
+    {
+      "name": "AUD-12 four cents distributed to eight equal shareholders without negative payment",
+      "passed": true
+    },
+    {
+      "name": "AUD-12 deterministic exact fractional allocation and unchanged holder order",
+      "passed": true
+    },
+    {
+      "name": "AUD-12 creditor priority remains unchanged before shareholder distribution",
+      "passed": true
+    },
+    {
+      "name": "AUD-12 large and fractional share distributions preserve cents and remain nonnegative",
+      "passed": true
+    }
+  ],
+  "fullNodeRegressionExecuted": false,
+  "githubActionsTriggeredForTest": false,
+  "scope": "capital module synthetic fixtures; shareholder resolution revision and liquidation distribution; not quarterly enterprise or browser acceptance",
+  "releaseGateClosed": false
+}
