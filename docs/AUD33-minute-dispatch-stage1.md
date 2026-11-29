@@ -16,3 +16,7 @@
 先在本机环境变量 DAYUN_MEMBER_TOKEN 设置本人凭证（不要提交或在命令行传入）。通过 options 获取本组车辆、教学司机、业务线路、季度及草稿版本。evaluate 输入 expectedPeriod、revision、activities 和可选 initialSocKwh。活动 kind 为 trip（driverId/businessId/routeId/direction）、charge（connector/energyKwh）或 maintenance，均带 id/vehicleId/day/startMinute/endMinute。
 
 新增4项专项待CI：同车多班、三动力成本口径、快巴容量、SOC跨日、充电冲突、司机工时、权限、维修及原状态保护。真实司机身份、正式配置界面、真实充电流水及主季度融合仍未完成。
+
+## 第二批：统一工作台及可选教学配置
+
+首批独立CI 46215238877 实测958/958（旧954项基线）。继承最新main 962项基线，新增3项HTTP专项待综合CI。学员同源网页可添加、编辑、删除班次/充电/维修，设置期初SOC及显示业务供给与能源指标。API验证季度、草稿、资源、事件指纹，1MiB限制、每组1秒限频；草案只在页面内存，过期刷新清空。管理员创建时可选九项冻结调度教学参数，默认不启用；启用影响原正式代表日运力，明细预演仍不进入正式结算。保留原快巴、财务、审批、评分口径。下一步验证正式排班约束与现有代表日模型互斥融合，不重复记账；真实司机及充电流水另验。

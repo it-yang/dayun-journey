@@ -19,9 +19,13 @@ function createAdminServer({root,token}){
   if(closing)throw failure(503,'管理服务正在关闭');
   if(!b||typeof b.action!=='string')throw failure(400,'缺少操作');
   switch(b.action){
-   case 'create':exact(b,['action','id','label','years','size','businessWeight']);return m.create(b.id,{label:b.label,years:b.years,size:b.size,businessWeight:b.businessWeight});
+   case 'create':exact(b,['action','id','label','years','size','businessWeight','dispatchPolicy']);return m.create(b.id,{label:b.label,years:b.years,size:b.size,businessWeight:b.businessWeight,dispatchPolicy:b.dispatchPolicy});
    case 'clone':exact(b,['action','source','id','label']);return m.clone(b.source,b.id,b.label);
    case 'inspect':exact(b,['action','id']);return m.inspect(b.id);
+   case 'backupList':exact(b,['action','id']);return m.backupList(b.id);
+   case 'backupCreate':exact(b,['action','id','backupId','mode']);return m.backupCreate(b.id,b.backupId,b.mode);
+   case 'backupVerify':exact(b,['action','id','backupId']);return m.backupVerify(b.id,b.backupId);
+   case 'backupRecover':exact(b,['action','id','backupId','recoveryId','confirm','expectedSeasonFingerprint','expectedStateHash']);return m.backupRecover(b.id,b.backupId,b.recoveryId,{confirm:b.confirm,expectedSeasonFingerprint:b.expectedSeasonFingerprint,expectedStateHash:b.expectedStateHash});
    case 'compare':exact(b,['action','ids']);return m.compare(b.ids);
    case 'archive':case 'restore':exact(b,['action','id']);return m[b.action](b.id);
    case 'start':{

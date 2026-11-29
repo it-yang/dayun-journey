@@ -1,0 +1,40 @@
+'use strict';
+const test=require('node:test'),a=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),G=require('../src/governance'),L=require('../src/league'),D=require('../src/durable-store'),W=require('../src/incremental-store'),{repository}=require('../src/season-backup-v5');
+function setup(){
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'dayun-backup-')),source=path.join(root,'source'),other=path.join(root,'other'),restore=path.join(root,'restored'),backups=path.join(root,'backups');
+ for(const dir of [source,other,restore])fs.mkdirSync(dir,{mode:0o700});
+ const cfg=structuredClone(require('../config/league.json'));cfg.years=5;cfg.gates.fastbus=1;
+ const {state:s,credentials:c}=G.create({config:cfg}),file=path.join(source,'season.json'),store=W.open(file,s);
+ return {root,source,other,restore,backups,c,file,store,r:repository(backups),cleanup:()=>fs.rmSync(root,{recursive:true,force:true})};
+}
+function confirm(m){return {confirm:true,expectedSeasonFingerprint:m.seasonFingerprint,expectedStateHash:m.stateHash};}
+test('多版本离线备份保留实际八组结算、便民快巴、WAL及原身份，损坏主档不覆盖恢复',()=>{
+ const f=setup();try{
+  let s=f.store.state;const commit=n=>{f.store.commit(n);s=n;};
+  const initial=f.r.create(f.source,'initial');
+  for(const t of f.c.teams){const key=t.members[0].token;commit(G.transition(s,key,{action:'propose',revision:s.teams[t.teamId].revision,reason:'备份验收'}));const hash=s.teams[t.teamId].proposal.hash;for(const m of t.members.slice(0,5))commit(G.transition(s,m.token,{action:'vote',hash,approve:true}));commit(G.transition(s,key,{action:'submit',hash}));}
+  commit(G.transition(s,f.c.host,{action:'settle',rev:s.rev}));
+  commit(G.transition(s,f.c.host,{action:'event',event:{diesel:1.2},rev:s.rev,expectedPeriod:2}));
+  const latest=f.r.create(f.source,'latest'),previous=f.r.create(f.source,'previous',{mode:'previous-checkpoint'});
+  a.equal(latest.period,1);a.equal(latest.revision,s.rev);a.equal(initial.seasonFingerprint,latest.seasonFingerprint);a.equal(previous.period,0);a.equal(f.r.list().length,3);
+  a.deepEqual(f.r.verify('latest'),latest);a.equal(fs.statSync(path.join(f.backups,'latest','season.json')).mode&0o777,0o600);
+  fs.writeFileSync(f.file,'corrupt');a.throws(()=>W.recover(f.file));const dest=path.join(f.restore,'latest');
+  a.throws(()=>f.r.restore('latest',dest,{confirm:true}),/指纹/);
+  f.r.restore('latest',dest,confirm(latest));const n=W.recover(path.join(dest,'season.json')).state;
+  a.equal(L.hash(n),L.hash(s));a.equal(L.summary(n.league).annual[0].fastbusRevenueWan,L.summary(s.league).annual[0].fastbusRevenueWan);
+  a.equal(G.authenticate(n,f.c.host).host,true);a.deepEqual(n.event,{diesel:1.2});a.equal(fs.readFileSync(f.file,'utf8'),'corrupt');a.equal(fs.existsSync(path.join(dest,'credentials.json')),false);
+  a.throws(()=>f.r.restore('latest',dest,confirm(latest)),/禁止覆盖/);
+ }finally{f.cleanup();}
+});
+test('篡改备份、错误赛季指纹、路径越界、运行锁及恢复失败保护原目录',()=>{
+ const f=setup();try{
+  const m=f.r.create(f.source,'good');const dest=path.join(f.restore,'copy');
+  const other=G.create();D.write(path.join(f.other,'season.json'),other.state);const m2=f.r.create(f.other,'other');
+  a.notEqual(m.seasonFingerprint,m2.seasonFingerprint);a.throws(()=>f.r.restore('good',dest,confirm(m2)),/指纹/);a.equal(fs.existsSync(dest),false);
+  a.throws(()=>f.r.create(f.source,'../bad'),/ID/);a.throws(()=>f.r.create(f.source,'good'),/禁止覆盖/);
+  const release=D.lock(f.source);try{a.throws(()=>f.r.create(f.source,'busy'),/EEXIST/);}finally{release();}
+  const backup=path.join(f.backups,'good','season.json');fs.appendFileSync(backup,' ');
+  a.throws(()=>f.r.verify('good'),/SHA256/);a.throws(()=>f.r.restore('good',dest,confirm(m)),/SHA256/);a.equal(fs.existsSync(dest),false);
+  a.equal(f.r.list().find(x=>x.id==='good').ok,false);a.equal(f.r.verify('other').stateHash,m2.stateHash);a.equal(L.hash(W.recover(f.file).state),m.stateHash);
+ }finally{f.cleanup();}
+});

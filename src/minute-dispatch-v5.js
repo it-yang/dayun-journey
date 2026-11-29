@@ -14,20 +14,22 @@ function context(s,key){
  const stage=Season.phaseForYear(Math.floor((p-1)/4)+1,c.years);
  const routes=E.CATALOG.businesses.filter(b=>c.gates[b.id]<=stage&&l.snapshot.businesses[b.id]?.enabled&&l.snapshot.businesses[b.id].fleet.initialVehicles!=null).flatMap(b=>{
   const f=l.snapshot.businesses[b.id].fleet,lines=c.lineMarketPolicy?.pools[b.marketPoolId];
-  const make=(id,distanceKm,origin,destination)=>({businessId:b.id,routeId:id,distanceKm,origin,destination,maxTripsPerVehicleDay:f.tripsPerVehiclePerDay,operatingDays:Math.min(92,Math.floor(f.operatingDays/4)),seatUnit:'seat-trip'});
+  const make=(id,distanceKm,origin,destination)=>({businessId:b.id,businessLabel:b.name??b.id,routeId:id,distanceKm,origin,destination,maxTripsPerVehicleDay:f.tripsPerVehiclePerDay,operatingDays:Math.min(92,Math.floor(f.operatingDays/4)),seatUnit:'seat-trip'});
   return lines?.length?lines.map(x=>make(x.id,x.distanceKm,x.origin,x.destination)):[make(b.id,f.averageDistanceKm,null,null)];
  });
  const vehicleRows=vehicles.map(v=>{const m=c.models[v.type],capacity=v.type==='electric'?(v.batteryCapacityKwh??policy.batteryCapacityKwh)*(v.lifecycle?.batteryHealth??100)/100:null;return {id:v.id,type:v.type,seats:m.seats,blocked:blocked.has(v.id),capacityKwh:capacity,reserveKwh:capacity===null?null:capacity*policy.reserveFraction,energyPerKm:v.type==='electric'?m.energyKwhPerKm:m.litresPer100Km/100};});
  const drivers=Array.from({length:policy.driversPerTeam},(_,i)=>actor.teamId+'-D'+(i+1));
- return {actor,l,c,p,team,policy,vehicleRows,drivers,routes};
+ const contextFingerprint=L.hash({teamId:actor.teamId,parameterHash:l.parameterHash,p,revision:team.revision,vehicleRows,routes,event:s.event});
+ return {actor,l,c,p,team,policy,vehicleRows,drivers,routes,contextFingerprint};
 }
 function options(s,key){
- const x=context(s,key);return {readOnly:true,teamId:x.actor.teamId,period:x.p,revision:x.team.revision,parameterHash:x.l.parameterHash,vehicles:x.vehicleRows,drivers:x.drivers,routes:x.routes,policy:structuredClone(x.policy),limits:{maxActivities:3000,maxServiceDay:92},warning:'教学模拟司机编号和季度内相对日期，不是实际驾驶员身份、法定工时或真实调度记录。'};
+ const x=context(s,key);return {readOnly:true,teamId:x.actor.teamId,period:x.p,revision:x.team.revision,parameterHash:x.l.parameterHash,contextFingerprint:x.contextFingerprint,vehicles:x.vehicleRows,drivers:x.drivers,routes:x.routes,policy:structuredClone(x.policy),limits:{maxActivities:3000,maxServiceDay:92},warning:'教学模拟司机编号和季度内相对日期，不是实际驾驶员身份、法定工时或真实调度记录。'};
 }
 function evaluate(s,key,b){
  const x=context(s,key),{actor,l,c,p,team,policy,vehicleRows,drivers,routes}=x;
- fail(b&&typeof b==='object'&&!Array.isArray(b)&&Object.keys(b).every(k=>['expectedPeriod','revision','activities','initialSocKwh'].includes(k)),'排班字段非法');
+ fail(b&&typeof b==='object'&&!Array.isArray(b)&&Object.keys(b).every(k=>['expectedPeriod','revision','activities','initialSocKwh','contextFingerprint'].includes(k)),'排班字段非法');
  fail(b.expectedPeriod===p&&b.revision===team.revision,'季度或草稿版本变化','CONFLICT');
+ if(b.contextFingerprint!==undefined)fail(b.contextFingerprint===x.contextFingerprint,'排班资源或经营事件已变化，请刷新','CONFLICT');
  fail(Array.isArray(b.activities)&&b.activities.length>0&&b.activities.length<=3000,'请输入1–3000项班次/充电/维修窗口');
  const vm=new Map(vehicleRows.map(v=>[v.id,v])),dm=new Set(drivers),rm=new Map(routes.map(r=>[r.businessId+'::'+r.routeId,r]));
  const start=b.initialSocKwh??{};fail(start&&typeof start==='object'&&!Array.isArray(start),'期初SOC格式非法');
@@ -86,6 +88,6 @@ function evaluate(s,key,b){
  fail(total.chargedKwh<=c.quarterlyChargeKwhPerTeam+1e-8,'累计充电量超过本组季度能源预算');
  const rounded=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,typeof v==='number'?round(v):v]));
  const businesses=[...byBusiness].map(([businessId,data])=>({businessId,...rounded(data)}));
- return {source:'minute-roster-teaching-preview',readOnly:true,teamId:actor.teamId,period:p,revision:team.revision,parameterHash:l.parameterHash,totals:rounded(total),businesses,fastbus:businesses.find(x=>x.businessId==='fastbus')??null,vehicles:[...byVehicle].map(([vehicleId,data])=>({vehicleId,...rounded(data),endingSocKwh:soc.has(vehicleId)?round(soc.get(vehicleId)):null})),driverDays:[...driverDays.values()],chargeSessions:sessions,warnings:['班次座位为供给能力，不是成交客流或营业收入；不重复计入便民快巴与其他业务。','柴油/汽油按模型油耗及当期倍率；纯电充电支出与行驶电耗分开，默认期初满电是教学假设。','季度内相对日期、模拟驾驶员和充电枪；不提供实际法定工时、空驶调位或车辆日间地理定位。','只读预演，不修改草稿、正式审批、资产或财务账；季度引擎仍按原有代表日约束结算。']};
+ return {source:'minute-roster-teaching-preview',readOnly:true,teamId:actor.teamId,period:p,revision:team.revision,parameterHash:l.parameterHash,contextFingerprint:x.contextFingerprint,totals:rounded(total),businesses,fastbus:businesses.find(x=>x.businessId==='fastbus')??null,vehicles:[...byVehicle].map(([vehicleId,data])=>({vehicleId,...rounded(data),endingSocKwh:soc.has(vehicleId)?round(soc.get(vehicleId)):null})),driverDays:[...driverDays.values()],chargeSessions:sessions,warnings:['班次座位为供给能力，不是成交客流或营业收入；不重复计入便民快巴与其他业务。','柴油/汽油按模型油耗及当期倍率；纯电充电支出与行驶电耗分开，默认期初满电是教学假设。','季度内相对日期、模拟驾驶员和充电枪；不提供实际法定工时、空驶调位或车辆日间地理定位。','只读预演，不修改草稿、正式审批、资产或财务账；季度引擎仍按原有代表日约束结算。']};
 }
 module.exports={options,evaluate};
