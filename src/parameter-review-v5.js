@@ -33,7 +33,9 @@ function preview(s){
  const inv=inventory(s),fingerprint=L.hash(inv);
  const eligible=s.league.period===0&&!s.v5ParameterReview&&!Object.values(s.teams).some(t=>t.proposal||t.submitted)&&!s.audit.some(x=>x.action==='propose');
  const rows=rangeReview(inv);
- return {...inv,rows,rangeCoverage:{catalogued:rows.filter(r=>r.bounds!==null).length,outside:rows.filter(r=>r.rangeStatus==='outside_single_value_bounds').length,notCatalogued:rows.filter(r=>r.rangeStatus==='not_catalogued').length,notEditable:rows.filter(r=>r.rangeStatus==='not_editable_in_current_quarter').length,scope:'single_value_only',crossFieldNotice:'业务票价排序、便民快巴8—28元教学票价、佣金结算一致性及引擎配置需另过完整校准校验；不表示真实行业范围或运行时生效验证。'},fingerprint,eligible,review:s.v5ParameterReview??null,notice:'配置叶节点清单，不等于运行时有效字段或真实来源验证；未分类、单位未核验明确列出。主持人确认仅为教学参数快照审阅，不是独立审批或行业数据签署。'};
+ const cross=Calibration.reviewCrossFields(s.league.config,s.league.snapshot);
+ const crossFieldReview={ok:cross.ok,scope:cross.scope,checks:cross.checks,productionReady:false,independentApproval:false,notice:'仅为冻结教学配置的跨字段静态校验，不代表实际运营数据或独立签署；不改变主持人审阅指纹。'};
+ return {...inv,rows,crossFieldReview,rangeCoverage:{catalogued:rows.filter(r=>r.bounds!==null).length,outside:rows.filter(r=>r.rangeStatus==='outside_single_value_bounds').length,notCatalogued:rows.filter(r=>r.rangeStatus==='not_catalogued').length,notEditable:rows.filter(r=>r.rangeStatus==='not_editable_in_current_quarter').length,scope:'single_value_only',crossFieldNotice:'单值范围不表示真实行业范围或运行时生效验证；业务票价排序、便民快巴8—28元教学票价等跨字段静态校验结果另列。'},fingerprint,eligible,review:s.v5ParameterReview??null,notice:'配置叶节点清单，不等于运行时有效字段或真实来源验证；未分类、单位未核验明确列出。主持人确认仅为教学参数快照审阅，不是独立审批或行业数据签署。'};
 }
 function confirm(s,b,actor){
  const p=preview(s);
