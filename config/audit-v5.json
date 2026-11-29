@@ -1457,8 +1457,8 @@
       "historicalAcceptance": "每个参数标注实测/用户确认/行业观察/教学假设；单位、范围、版本、审批和快照可追溯",
       "packet": "PK-09",
       "status": "partial",
-      "evidenceSummary": "CSV导入、来源登记、参数指纹及历史保护；新增赛前冻结配置叶节点、六核心业务覆盖、主持人教学快照审阅与指纹绑定候选；3项专项待CI。；第一批融合CI 1004/1004通过并合并75c6414；第二批单值教学范围共用校验器与展示候选，待CI。；第二批已合并7c6f0a83、1006/1006；第三批5字段独立季度敏感性及快巴共享需求守恒候选待CI。；PR55已合并6afc72d、1046/1046，5项运行时敏感性通过；第四批跨字段静态校验及主持人审阅展示候选待CI。；PR56最终84b1796验证1050/1050、审计8/8、原生计时9/9，合并485dc4e。；第五批5条实际运行时夹具证据与其他候选分层，六业务独立/共享池覆盖展示候选待CI。；PR61融合64b0426两条CI全绿，1063/1063、审计8/8，合并9e8bc14；两项证据分类通过。；新增应收比例、应付比例、利率、所得税四条独立运行时敏感性候选，未将候选计入已验证参数。；PR85/86实际全量1106/1112全部通过，新增专项已验收并融合；不代表真实参数或公平性通过。",
-      "remaining": "五条受控敏感性与六业务证据分层已验收；其余独立运行时证据及真实参数审批/签署仍待。",
+      "evidenceSummary": "CSV导入、来源登记、参数指纹及历史保护；新增赛前冻结配置叶节点、六核心业务覆盖、主持人教学快照审阅与指纹绑定候选；3项专项待CI。；第一批融合CI 1004/1004通过并合并75c6414；第二批单值教学范围共用校验器与展示候选，待CI。；第二批已合并7c6f0a83、1006/1006；第三批5字段独立季度敏感性及快巴共享需求守恒候选待CI。；PR55已合并6afc72d、1046/1046，5项运行时敏感性通过；第四批跨字段静态校验及主持人审阅展示候选待CI。；PR56最终84b1796验证1050/1050、审计8/8、原生计时9/9，合并485dc4e。；第五批5条实际运行时夹具证据与其他候选分层，六业务独立/共享池覆盖展示候选待CI。；PR61融合64b0426两条CI全绿，1063/1063、审计8/8，合并9e8bc14；两项证据分类通过。；新增应收比例、应付比例、利率、所得税四条独立运行时敏感性候选，未将候选计入已验证参数。；PR85/86实际全量1106/1112全部通过，新增专项已验收并融合；不代表真实参数或公平性通过。；PR91源CI 46259690142，job 141336284046，1119/1119、审计12/12，四财务及四新增唯一市场池路径证据已确认；本批登记实现待集成复验。",
+      "remaining": "十三条受控运行时证据登记候选待集成复验；其余独立运行时证据及真实参数审批/签署仍待。",
       "evidence": [
         "tests/calibration-csv-440.test.js",
         "tests/calibration-440.test.js",
@@ -1475,7 +1475,8 @@
         "docs/AUD06-cross-field-review-stage4.md",
         "docs/AUD06-runtime-evidence-stage5.md",
         "tests/p0-market-coverage-sensitivity.test.js",
-        "evidence/audit-v5/pr85-86-verified.json"
+        "evidence/audit-v5/pr85-86-verified.json",
+        "tests/aud06-core-pool-regression.test.js"
       ],
       "scope": "open",
       "closure": null
@@ -5390,8 +5391,8 @@
     "tools/aud04-governance-season.js": "166cda6b7ab3a875cfdba7c3f5c6c3e888a5d1a8fe7fa5ce63704fa3bb46b63b",
     "docs/AUD04-AUD22-results-and-sensitivity.md": "b0477bf11aa2be5b2a7ae6a98c11aa3c04a63173da42347a0e9f67226a837aa3",
     "docs/AUD04-software-closure.md": "6a155a92947e9b9b742ce6b7359db008af2ecdcc83757706b96bd3a3386f5433",
-    "src/parameter-review-v5.js": "9b95ae1b7e6d1f9f05a71a0cc0272e2349a081c304dfe8a90b29aa40ef0abaf4",
-    "tests/parameter-review-v5.test.js": "80140f44ebf2808a8c4a3db836d02808a54d76794ce99b3f4cb6471c3ebb2e1e",
+    "src/parameter-review-v5.js": "0920e94829e9130c755e5e7e9aee7c3d54fb3c0332dfdb31b0ef68eaf3cfaa21",
+    "tests/parameter-review-v5.test.js": "e1e98dbfd40cbdd5c09ddffa7018b7f159b10382201b3e165a882c441d649c00",
     "docs/AUD06-parameter-review-stage1.md": "55a8dfbc5db120e63fdca3724de7e16cdd8d31f0b22809469cb5fbe0d139b2d7",
     "docs/AUD06-parameter-review-stage2.md": "14b89ab580d45af73de42ef42877a73ab178797a2ec7a74384863fd4532329d8",
     "tests/aud07-http-negative-matrix.test.js": "f118a07ea38d18734f0de6f7d2148506844d820164b99a0a2d907b176b921e80",
@@ -5486,7 +5487,8 @@
     "tests/p1-capital-continuity.test.js": "b197a597d888263658161edbdc70eef1ec1dbc6999de7febef4b7feca5ce0105",
     "deployment/preflight-440.js": "1b138b7117d70fa74dc0f8bcb4dea423e70f4cdfa2aa073451aa744b093e6303",
     "evidence/audit-v5/pr87-88-and-finance-closure.json": "db13f16a77a845b04eec9fd8d79d869496b0b5d11e00bd73d9de3971a3fa6019",
-    "docs/V5-bounded-transaction-finance-closure.md": "e01208016741075d894dca4b01f0ab3c24314d48c6658d3d96ce37aca991c4be"
+    "docs/V5-bounded-transaction-finance-closure.md": "e01208016741075d894dca4b01f0ab3c24314d48c6658d3d96ce37aca991c4be",
+    "tests/aud06-core-pool-regression.test.js": "dbd440b0dee95d20a9b0a54de06f2bb1050124c0c990291ca91f7d48362ae274"
   },
   "counts": {
     "requirements": {
