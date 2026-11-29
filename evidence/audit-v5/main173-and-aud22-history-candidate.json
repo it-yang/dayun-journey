@@ -1,0 +1,72 @@
+{
+  "mainVerification": {
+    "commit": "d8231a82825243a0c9a098dd46d9fe3bbb52533d",
+    "runId": 46268695177,
+    "jobId": 141364441062,
+    "conclusion": "success",
+    "staticCheck": true,
+    "audit": {
+      "tests": 13,
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0
+    },
+    "regression": {
+      "tests": 1147,
+      "passed": 1147,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "durationMs": 350450.999452
+    },
+    "artifactId": 15313800609,
+    "scope": "exact main source; no new native browser or live workshop"
+  },
+  "candidate": {
+    "scope": "read-only fastbus history period identity guard; no change to aggregate helper for controlled fixtures, pricing, scoring or official settlement",
+    "sourceBeforeBlob": "596a1f345c82c35f745152370b4b366bb03676d2",
+    "candidateSha256": "ea6564351f76fbbb1ad3cb3f8f278498043a6ae427e9acc3cbbbe511f44548c7",
+    "testSha256": "930c29c35b9a70bdfa9b6794cc616cde8b802e64e1dac17370481c168e2df6f6",
+    "environment": "isolated V8 exact module; synchronous node:test and assertion adapters; JSON-compatible clone",
+    "before": [
+      {
+        "name": "AUD-22 fastbus diagnostic accepts reconciled ticket-only revenue and stays read-only",
+        "pass": true
+      },
+      {
+        "name": "AUD-22 invalid revenue policy, duplicate fastbus row and negative energy fail closed",
+        "pass": true
+      },
+      {
+        "name": "AUD-22 repeated settled period cannot duplicate fastbus revenue or cost in private history",
+        "pass": false,
+        "error": "\"verified\" != \"review_required\""
+      },
+      {
+        "name": "AUD-22 invalid quarter labels cannot be presented as verified fastbus history",
+        "pass": false,
+        "error": "\"verified\" != \"review_required\""
+      }
+    ],
+    "after": [
+      {
+        "name": "AUD-22 fastbus diagnostic accepts reconciled ticket-only revenue and stays read-only",
+        "pass": true
+      },
+      {
+        "name": "AUD-22 invalid revenue policy, duplicate fastbus row and negative energy fail closed",
+        "pass": true
+      },
+      {
+        "name": "AUD-22 repeated settled period cannot duplicate fastbus revenue or cost in private history",
+        "pass": true
+      },
+      {
+        "name": "AUD-22 invalid quarter labels cannot be presented as verified fastbus history",
+        "pass": true
+      }
+    ],
+    "fullNodeRegressionExecuted": false
+  },
+  "releaseGatesClosed": false
+}

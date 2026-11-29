@@ -23,7 +23,9 @@ function aggregate(rows){
 }
 // Read-only workspace projection. One incomplete quarter suppresses cumulative claims.
 function history(league,teamId){
- const periods=league.history.map(h=>{try{const rows=h.rows.filter(r=>r.teamId===teamId);if(rows.length!==1)throw Error('missing team close');const x=quarter(h,rows[0]);return {periodId:h.periodId,status:x?'verified':'exited',metrics:x};}catch{return {periodId:h.periodId,status:'review_required',metrics:null};}});
+ const counts=new Map();
+ for(const h of league.history){const id=h?.periodId;counts.set(id,(counts.get(id)||0)+1);}
+ const periods=league.history.map(h=>{try{if(typeof h.periodId!=='string'||!/^Y[1-9]\d*Q[1-4]$/.test(h.periodId)||counts.get(h.periodId)!==1)throw Error('invalid or duplicate settled period');const rows=h.rows.filter(r=>r.teamId===teamId);if(rows.length!==1)throw Error('missing team close');const x=quarter(h,rows[0]);return {periodId:h.periodId,status:x?'verified':'exited',metrics:x};}catch{return {periodId:h.periodId,status:'review_required',metrics:null};}});
  if(periods.some(p=>p.status==='review_required'))return {status:'review_required',periods,totals:null,notice:'部分历史结算无法核对，不汇总或补造快巴数据。'};
  try{return {status:periods.length?'verified':'not_settled',periods,totals:periods.length?aggregate(periods.map(p=>p.metrics)):null,notice:'只读原结算票务诊断；容量利用率并非真实客座率；不包含独立客户合同收入。'};}catch{return {status:'review_required',periods,totals:null,notice:'累计勾稽不通过，暂不汇总。'};}
 }

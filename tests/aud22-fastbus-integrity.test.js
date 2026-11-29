@@ -12,3 +12,16 @@ test('AUD-22 invalid revenue policy, duplicate fastbus row and negative energy f
   const f=fixture();corrupt(f);a.throws(()=>D.quarter(f.h,f.row));const report=D.history({history:[fixture().h,f.h]},'T1');a.equal(report.status,'review_required');a.equal(report.totals,null);
  }
 });
+
+test('AUD-22 repeated settled period cannot duplicate fastbus revenue or cost in private history',()=>{
+ const {h}=fixture(),second=structuredClone(h);second.periodId='Y1Q2';
+ const before=JSON.stringify([h,second]),valid=D.history({history:[h,second]},'T1');
+ a.equal(valid.status,'verified');a.equal(valid.totals.revenueWan,4);a.equal(valid.totals.directCostWan,3);a.equal(valid.totals.contributionWan,.6);
+ const repeated=D.history({history:[h,second,structuredClone(h)]},'T1');
+ a.equal(repeated.status,'review_required');a.equal(repeated.totals,null);
+ a.deepEqual(repeated.periods.map(p=>p.status),['review_required','verified','review_required']);
+ a.equal(JSON.stringify([h,second]),before);
+});
+test('AUD-22 invalid quarter labels cannot be presented as verified fastbus history',()=>{
+ for(const periodId of ['',null,'Y0Q1','Y1Q5','Y01Q1']){const {h}=fixture();h.periodId=periodId;const r=D.history({history:[h]},'T1');a.equal(r.status,'review_required');a.equal(r.totals,null);}
+});
