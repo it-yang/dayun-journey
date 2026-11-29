@@ -19,7 +19,7 @@ function validate(d,{checkFiles=true}={}){
  for(const q of d.requirements){require(q.relatedTasks?.length&&q.relatedTasks.every(id=>sets.tasks.includes(id)),q.id+' orphan task');require(q.packets?.length&&q.packets.every(id=>pk.find(p=>p.id===id)?.requirementIds.includes(q.id)),q.id+' missing packet');}
  for(const p of pk)require(same(p.requirementIds,d.requirements.filter(q=>q.packets.includes(p.id)).map(q=>q.id)),p.id+' reverse Q mapping');
  require(d.fastbus.every(r=>pids.includes(r.packet)), 'fastbus orphan packet');
- require(d.transactions.every(r=>pids.includes(r.packet)&&r.nativeBrowser==='pending'&&r.negativePaths==='pending_full_matrix'),'transaction acceptance boundary');
+ require(d.transactions.every(r=>pids.includes(r.packet)&&['pending','representative_pass'].includes(r.nativeBrowser)&&r.negativePaths==='pending_full_matrix'&&(r.nativeBrowser!=='representative_pass'||(Number.isSafeInteger(r.nativeEvidence?.runId)&&r.nativeEvidence.runId>0&&Number.isSafeInteger(r.nativeEvidence?.artifactId)&&r.nativeEvidence.artifactId>0&&r.evidence?.includes('docs/AUD07-native-representative-evidence.md')))),'transaction acceptance boundary');
  require(d.releaseStatus==='candidate_only','candidate audit cannot authorize formal release');
  require(same((d.releaseGates||[]).map(g=>g.id),['G-01','G-02','G-03'])&&d.releaseGates.every(g=>g.status==='pending'),'external gates cannot be closed by this audit');
  const hist=['config/requirements-audit-17e.json','config/release-backlog-17e.json','config/fastbus-regression-matrix.json','config/transaction-coverage-17e.json','config/transaction-coverage-17j.json','docs/17J-融合验收状态.json'];
