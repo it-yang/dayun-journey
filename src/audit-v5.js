@@ -20,6 +20,11 @@ function validate(d,{checkFiles=true}={}){
  for(const p of pk)require(same(p.requirementIds,d.requirements.filter(q=>q.packets.includes(p.id)).map(q=>q.id)),p.id+' reverse Q mapping');
  require(d.fastbus.every(r=>pids.includes(r.packet)), 'fastbus orphan packet');
  require(d.transactions.every(r=>pids.includes(r.packet)&&['pending','representative_pass'].includes(r.nativeBrowser)&&r.negativePaths==='pending_full_matrix'&&(r.nativeBrowser!=='representative_pass'||(Number.isSafeInteger(r.nativeEvidence?.runId)&&r.nativeEvidence.runId>0&&Number.isSafeInteger(r.nativeEvidence?.artifactId)&&r.nativeEvidence.artifactId>0&&r.evidence?.includes('docs/AUD07-native-representative-evidence.md')))),'transaction acceptance boundary');
+ const aud07=d.tasks.find(t=>t.id==='AUD-07');
+ if(aud07?.status==='closed_software'){
+  require(aud07.scope==='software_only'&&aud07.closure?.evidence?.includes('docs/AUD07-software-closure.md')&&aud07.closure?.evidence?.includes('evidence/audit-v5/aud07-native-stage3-verification.json'),'AUD-07 scoped closure requires trace evidence');
+  require(d.transactions.every(r=>{const x=r.softwareAcceptance;return x?.scope==='enumerated_cross_layer'&&Number.isSafeInteger(x.runId)&&x.runId>0&&Number.isSafeInteger(x.jobId)&&x.jobId>0&&/^[a-f0-9]{40}$/.test(x.sourceHead)&&x.browserUnauthorized===403&&x.browserStaleQuarter===409&&x.persistedBytesUnchanged===true&&x.perEntityJournalBalanced===true&&Number.isSafeInteger(x.accountChecks)&&x.accountChecks>0&&x.engineRollback===true&&r.nativeBrowser==='representative_pass'&&r.negativePaths==='pending_full_matrix'&&r.evidence.includes('evidence/audit-v5/aud07-native-stage3-verification.json');})&&new Set(d.transactions.map(r=>r.softwareAcceptance?.jobId)).size===16,'AUD-07 closure requires sixteen bounded cross-layer evidence records');
+ }
  require(d.releaseStatus==='candidate_only','candidate audit cannot authorize formal release');
  require(same((d.releaseGates||[]).map(g=>g.id),['G-01','G-02','G-03'])&&d.releaseGates.every(g=>g.status==='pending'),'external gates cannot be closed by this audit');
  const hist=['config/requirements-audit-17e.json','config/release-backlog-17e.json','config/fastbus-regression-matrix.json','config/transaction-coverage-17e.json','config/transaction-coverage-17j.json','docs/17J-融合验收状态.json'];

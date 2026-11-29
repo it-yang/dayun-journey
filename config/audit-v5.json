@@ -1473,9 +1473,9 @@
       "historicalDependency": "17D交易中心",
       "historicalAcceptance": "16类逐项完成真实浏览器HTTP操作、授权、审批/同意、统一结算、三表/总账/台账核对及失败回滚；当前仅2/16代表性路径通过",
       "packet": "PK-09",
-      "status": "verify",
-      "evidenceSummary": "16类交易已有服务端HTTP及历史Chromium桥接代表性覆盖；历史原始验收中2/16为旧阶段数据，不代表当前覆盖。；三批16/16原生Chromium真实HTTP代表性路径已通过，六合同重复暂存拒绝及状态不变通过；完整负路径与真实设备仍开放。；新增16类HTTP暂存拒绝及1项正式结算原子回滚候选，待CI。；第二批16类正式引擎结算拒绝与混合批次纠正后的凭证及对账专项候选待CI。；PR51/52已合并，新增34项自动化全通过，综合1040/1040；第三批原生浏览器越权/过期和关键主账科目候选待CI。",
-      "remaining": "逐类完整负路径/回滚矩阵、总账细项、真实设备；代表性原生浏览器16/16已通过，非真人验收。",
+      "status": "closed_software",
+      "evidenceSummary": "16类交易已有服务端HTTP及历史Chromium桥接代表性覆盖；历史原始验收中2/16为旧阶段数据，不代表当前覆盖。；三批16/16原生Chromium真实HTTP代表性路径已通过，六合同重复暂存拒绝及状态不变通过；完整负路径与真实设备仍开放。；新增16类HTTP暂存拒绝及1项正式结算原子回滚候选，待CI。；第二批16类正式引擎结算拒绝与混合批次纠正后的凭证及对账专项候选待CI。；PR51/52已合并，新增34项自动化全通过，综合1040/1040；第三批原生浏览器越权/过期和关键主账科目候选待CI。；PR53已合并958ea4c，四条CI全通过，16类原生浏览器、越权403、过期409、持久化不变及关键科目16/16；跨层组合教学软件范围关单候选。",
+      "remaining": "明确教学软件验收范围关闭；未穷举全部UI异常及负路径矩阵，保留逐类代表性状态；复杂风险/权限/会计/自然危机归AUD-09/10/11/12/25/35，真实设备与真人教学归AUD-24/29，三项发布门禁待验收。",
       "evidence": [
         "tests/transaction-http-coverage-r5.test.js",
         "docs/RC430-browser-final-acceptance.md",
@@ -1489,10 +1489,23 @@
         "tools/browser-aud07-native-contracts.py",
         "tools/browser-aud07-native-capital.py",
         "tools/browser-aud07-native-capital-extra.py",
-        "docs/AUD07-native-ledger-detail-stage3.md"
+        "docs/AUD07-native-ledger-detail-stage3.md",
+        "docs/AUD07-software-closure.md",
+        "evidence/audit-v5/aud07-native-stage3-verification.json"
       ],
-      "scope": "open",
-      "closure": null
+      "scope": "software_only",
+      "closure": {
+        "decision": "枚举教学软件范围关闭，非正式发布",
+        "scope": "16类原生浏览器代表性正向流程及指定拒绝路径、正式引擎逐类回滚和混合批次纠正重试、关键主账科目及三表台账勾稽；非穷举异常矩阵或真实设备。",
+        "review": "PR51/52新增34项通过；PR53四条CI及16个实际浏览器日志逐项复核，1040/1040。",
+        "evidence": [
+          "docs/AUD07-software-closure.md",
+          "evidence/audit-v5/aud07-native-stage3-verification.json",
+          "tests/aud07-http-negative-matrix.test.js",
+          "tests/aud07-settlement-rollback.test.js",
+          "tools/aud07_persisted_evidence.py"
+        ]
+      }
     },
     {
       "id": "AUD-08",
@@ -3334,13 +3347,27 @@
         "tests/aud07-http-negative-matrix.test.js",
         "tests/aud07-settlement-rollback.test.js",
         "tools/aud07_persisted_evidence.py",
-        "docs/AUD07-native-ledger-detail-stage3.md"
+        "docs/AUD07-native-ledger-detail-stage3.md",
+        "docs/AUD07-software-closure.md",
+        "evidence/audit-v5/aud07-native-stage3-verification.json"
       ],
-      "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
+      "remaining": "教学软件枚举路径跨层通过；未穷举全部UI异常及负路径，真实设备与复杂业务规则仍待；不等于真人验收。",
       "closure": null,
       "nativeEvidence": {
         "runId": 46225200602,
         "artifactId": 15295911337
+      },
+      "softwareAcceptance": {
+        "scope": "enumerated_cross_layer",
+        "runId": 46230147363,
+        "jobId": 141243920919,
+        "sourceHead": "79bc084bed29443e3d6c1f8c682ec3721239f4b3",
+        "browserUnauthorized": 403,
+        "browserStaleQuarter": 409,
+        "persistedBytesUnchanged": true,
+        "perEntityJournalBalanced": true,
+        "accountChecks": 2,
+        "engineRollback": true
       }
     },
     {
@@ -3362,13 +3389,27 @@
         "tests/aud07-http-negative-matrix.test.js",
         "tests/aud07-settlement-rollback.test.js",
         "tools/aud07_persisted_evidence.py",
-        "docs/AUD07-native-ledger-detail-stage3.md"
+        "docs/AUD07-native-ledger-detail-stage3.md",
+        "docs/AUD07-software-closure.md",
+        "evidence/audit-v5/aud07-native-stage3-verification.json"
       ],
-      "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
+      "remaining": "教学软件枚举路径跨层通过；未穷举全部UI异常及负路径，真实设备与复杂业务规则仍待；不等于真人验收。",
       "closure": null,
       "nativeEvidence": {
         "runId": 46225200602,
         "artifactId": 15296020920
+      },
+      "softwareAcceptance": {
+        "scope": "enumerated_cross_layer",
+        "runId": 46230147363,
+        "jobId": 141243920891,
+        "sourceHead": "79bc084bed29443e3d6c1f8c682ec3721239f4b3",
+        "browserUnauthorized": 403,
+        "browserStaleQuarter": 409,
+        "persistedBytesUnchanged": true,
+        "perEntityJournalBalanced": true,
+        "accountChecks": 8,
+        "engineRollback": true
       }
     },
     {
@@ -3390,13 +3431,27 @@
         "tests/aud07-http-negative-matrix.test.js",
         "tests/aud07-settlement-rollback.test.js",
         "tools/aud07_persisted_evidence.py",
-        "docs/AUD07-native-ledger-detail-stage3.md"
+        "docs/AUD07-native-ledger-detail-stage3.md",
+        "docs/AUD07-software-closure.md",
+        "evidence/audit-v5/aud07-native-stage3-verification.json"
       ],
-      "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
+      "remaining": "教学软件枚举路径跨层通过；未穷举全部UI异常及负路径，真实设备与复杂业务规则仍待；不等于真人验收。",
       "closure": null,
       "nativeEvidence": {
         "runId": 46225200602,
         "artifactId": 15296120646
+      },
+      "softwareAcceptance": {
+        "scope": "enumerated_cross_layer",
+        "runId": 46230147363,
+        "jobId": 141243920707,
+        "sourceHead": "79bc084bed29443e3d6c1f8c682ec3721239f4b3",
+        "browserUnauthorized": 403,
+        "browserStaleQuarter": 409,
+        "persistedBytesUnchanged": true,
+        "perEntityJournalBalanced": true,
+        "accountChecks": 4,
+        "engineRollback": true
       }
     },
     {
@@ -3417,13 +3472,27 @@
         "tests/aud07-http-negative-matrix.test.js",
         "tests/aud07-settlement-rollback.test.js",
         "tools/aud07_persisted_evidence.py",
-        "docs/AUD07-native-ledger-detail-stage3.md"
+        "docs/AUD07-native-ledger-detail-stage3.md",
+        "docs/AUD07-software-closure.md",
+        "evidence/audit-v5/aud07-native-stage3-verification.json"
       ],
-      "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
+      "remaining": "教学软件枚举路径跨层通过；未穷举全部UI异常及负路径，真实设备与复杂业务规则仍待；不等于真人验收。",
       "closure": null,
       "nativeEvidence": {
         "runId": 46225200602,
         "artifactId": 15295104248
+      },
+      "softwareAcceptance": {
+        "scope": "enumerated_cross_layer",
+        "runId": 46230147363,
+        "jobId": 141243920953,
+        "sourceHead": "79bc084bed29443e3d6c1f8c682ec3721239f4b3",
+        "browserUnauthorized": 403,
+        "browserStaleQuarter": 409,
+        "persistedBytesUnchanged": true,
+        "perEntityJournalBalanced": true,
+        "accountChecks": 4,
+        "engineRollback": true
       }
     },
     {
@@ -3444,13 +3513,27 @@
         "tests/aud07-http-negative-matrix.test.js",
         "tests/aud07-settlement-rollback.test.js",
         "tools/aud07_persisted_evidence.py",
-        "docs/AUD07-native-ledger-detail-stage3.md"
+        "docs/AUD07-native-ledger-detail-stage3.md",
+        "docs/AUD07-software-closure.md",
+        "evidence/audit-v5/aud07-native-stage3-verification.json"
       ],
-      "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
+      "remaining": "教学软件枚举路径跨层通过；未穷举全部UI异常及负路径，真实设备与复杂业务规则仍待；不等于真人验收。",
       "closure": null,
       "nativeEvidence": {
         "runId": 46225200602,
         "artifactId": 15295562808
+      },
+      "softwareAcceptance": {
+        "scope": "enumerated_cross_layer",
+        "runId": 46230147363,
+        "jobId": 141243920988,
+        "sourceHead": "79bc084bed29443e3d6c1f8c682ec3721239f4b3",
+        "browserUnauthorized": 403,
+        "browserStaleQuarter": 409,
+        "persistedBytesUnchanged": true,
+        "perEntityJournalBalanced": true,
+        "accountChecks": 4,
+        "engineRollback": true
       }
     },
     {
@@ -3471,13 +3554,27 @@
         "tests/aud07-http-negative-matrix.test.js",
         "tests/aud07-settlement-rollback.test.js",
         "tools/aud07_persisted_evidence.py",
-        "docs/AUD07-native-ledger-detail-stage3.md"
+        "docs/AUD07-native-ledger-detail-stage3.md",
+        "docs/AUD07-software-closure.md",
+        "evidence/audit-v5/aud07-native-stage3-verification.json"
       ],
-      "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
+      "remaining": "教学软件枚举路径跨层通过；未穷举全部UI异常及负路径，真实设备与复杂业务规则仍待；不等于真人验收。",
       "closure": null,
       "nativeEvidence": {
         "runId": 46225200602,
         "artifactId": 15295237635
+      },
+      "softwareAcceptance": {
+        "scope": "enumerated_cross_layer",
+        "runId": 46230147363,
+        "jobId": 141243920954,
+        "sourceHead": "79bc084bed29443e3d6c1f8c682ec3721239f4b3",
+        "browserUnauthorized": 403,
+        "browserStaleQuarter": 409,
+        "persistedBytesUnchanged": true,
+        "perEntityJournalBalanced": true,
+        "accountChecks": 5,
+        "engineRollback": true
       }
     },
     {
@@ -3500,13 +3597,27 @@
         "tests/aud07-http-negative-matrix.test.js",
         "tests/aud07-settlement-rollback.test.js",
         "tools/aud07_persisted_evidence.py",
-        "docs/AUD07-native-ledger-detail-stage3.md"
+        "docs/AUD07-native-ledger-detail-stage3.md",
+        "docs/AUD07-software-closure.md",
+        "evidence/audit-v5/aud07-native-stage3-verification.json"
       ],
-      "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
+      "remaining": "教学软件枚举路径跨层通过；未穷举全部UI异常及负路径，真实设备与复杂业务规则仍待；不等于真人验收。",
       "closure": null,
       "nativeEvidence": {
         "runId": 46224686577,
         "artifactId": 15295072398
+      },
+      "softwareAcceptance": {
+        "scope": "enumerated_cross_layer",
+        "runId": 46230147346,
+        "jobId": 141243920793,
+        "sourceHead": "79bc084bed29443e3d6c1f8c682ec3721239f4b3",
+        "browserUnauthorized": 403,
+        "browserStaleQuarter": 409,
+        "persistedBytesUnchanged": true,
+        "perEntityJournalBalanced": true,
+        "accountChecks": 4,
+        "engineRollback": true
       }
     },
     {
@@ -3528,13 +3639,27 @@
         "tests/aud07-http-negative-matrix.test.js",
         "tests/aud07-settlement-rollback.test.js",
         "tools/aud07_persisted_evidence.py",
-        "docs/AUD07-native-ledger-detail-stage3.md"
+        "docs/AUD07-native-ledger-detail-stage3.md",
+        "docs/AUD07-software-closure.md",
+        "evidence/audit-v5/aud07-native-stage3-verification.json"
       ],
-      "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
+      "remaining": "教学软件枚举路径跨层通过；未穷举全部UI异常及负路径，真实设备与复杂业务规则仍待；不等于真人验收。",
       "closure": null,
       "nativeEvidence": {
         "runId": 46224543939,
         "artifactId": 15294954208
+      },
+      "softwareAcceptance": {
+        "scope": "enumerated_cross_layer",
+        "runId": 46230147397,
+        "jobId": 141243921134,
+        "sourceHead": "79bc084bed29443e3d6c1f8c682ec3721239f4b3",
+        "browserUnauthorized": 403,
+        "browserStaleQuarter": 409,
+        "persistedBytesUnchanged": true,
+        "perEntityJournalBalanced": true,
+        "accountChecks": 5,
+        "engineRollback": true
       }
     },
     {
@@ -3555,13 +3680,27 @@
         "tests/aud07-http-negative-matrix.test.js",
         "tests/aud07-settlement-rollback.test.js",
         "tools/aud07_persisted_evidence.py",
-        "docs/AUD07-native-ledger-detail-stage3.md"
+        "docs/AUD07-native-ledger-detail-stage3.md",
+        "docs/AUD07-software-closure.md",
+        "evidence/audit-v5/aud07-native-stage3-verification.json"
       ],
-      "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
+      "remaining": "教学软件枚举路径跨层通过；未穷举全部UI异常及负路径，真实设备与复杂业务规则仍待；不等于真人验收。",
       "closure": null,
       "nativeEvidence": {
         "runId": 46224543939,
         "artifactId": 15295710650
+      },
+      "softwareAcceptance": {
+        "scope": "enumerated_cross_layer",
+        "runId": 46230147397,
+        "jobId": 141243920827,
+        "sourceHead": "79bc084bed29443e3d6c1f8c682ec3721239f4b3",
+        "browserUnauthorized": 403,
+        "browserStaleQuarter": 409,
+        "persistedBytesUnchanged": true,
+        "perEntityJournalBalanced": true,
+        "accountChecks": 5,
+        "engineRollback": true
       }
     },
     {
@@ -3582,13 +3721,27 @@
         "tests/aud07-http-negative-matrix.test.js",
         "tests/aud07-settlement-rollback.test.js",
         "tools/aud07_persisted_evidence.py",
-        "docs/AUD07-native-ledger-detail-stage3.md"
+        "docs/AUD07-native-ledger-detail-stage3.md",
+        "docs/AUD07-software-closure.md",
+        "evidence/audit-v5/aud07-native-stage3-verification.json"
       ],
-      "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
+      "remaining": "教学软件枚举路径跨层通过；未穷举全部UI异常及负路径，真实设备与复杂业务规则仍待；不等于真人验收。",
       "closure": null,
       "nativeEvidence": {
         "runId": 46224686577,
         "artifactId": 15295322871
+      },
+      "softwareAcceptance": {
+        "scope": "enumerated_cross_layer",
+        "runId": 46230147346,
+        "jobId": 141243920522,
+        "sourceHead": "79bc084bed29443e3d6c1f8c682ec3721239f4b3",
+        "browserUnauthorized": 403,
+        "browserStaleQuarter": 409,
+        "persistedBytesUnchanged": true,
+        "perEntityJournalBalanced": true,
+        "accountChecks": 4,
+        "engineRollback": true
       }
     },
     {
@@ -3609,13 +3762,27 @@
         "tests/aud07-http-negative-matrix.test.js",
         "tests/aud07-settlement-rollback.test.js",
         "tools/aud07_persisted_evidence.py",
-        "docs/AUD07-native-ledger-detail-stage3.md"
+        "docs/AUD07-native-ledger-detail-stage3.md",
+        "docs/AUD07-software-closure.md",
+        "evidence/audit-v5/aud07-native-stage3-verification.json"
       ],
-      "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
+      "remaining": "教学软件枚举路径跨层通过；未穷举全部UI异常及负路径，真实设备与复杂业务规则仍待；不等于真人验收。",
       "closure": null,
       "nativeEvidence": {
         "runId": 46224686577,
         "artifactId": 15294784969
+      },
+      "softwareAcceptance": {
+        "scope": "enumerated_cross_layer",
+        "runId": 46230147346,
+        "jobId": 141243920850,
+        "sourceHead": "79bc084bed29443e3d6c1f8c682ec3721239f4b3",
+        "browserUnauthorized": 403,
+        "browserStaleQuarter": 409,
+        "persistedBytesUnchanged": true,
+        "perEntityJournalBalanced": true,
+        "accountChecks": 4,
+        "engineRollback": true
       }
     },
     {
@@ -3636,13 +3803,27 @@
         "tests/aud07-http-negative-matrix.test.js",
         "tests/aud07-settlement-rollback.test.js",
         "tools/aud07_persisted_evidence.py",
-        "docs/AUD07-native-ledger-detail-stage3.md"
+        "docs/AUD07-native-ledger-detail-stage3.md",
+        "docs/AUD07-software-closure.md",
+        "evidence/audit-v5/aud07-native-stage3-verification.json"
       ],
-      "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
+      "remaining": "教学软件枚举路径跨层通过；未穷举全部UI异常及负路径，真实设备与复杂业务规则仍待；不等于真人验收。",
       "closure": null,
       "nativeEvidence": {
         "runId": 46224543939,
         "artifactId": 15295476174
+      },
+      "softwareAcceptance": {
+        "scope": "enumerated_cross_layer",
+        "runId": 46230147397,
+        "jobId": 141243921019,
+        "sourceHead": "79bc084bed29443e3d6c1f8c682ec3721239f4b3",
+        "browserUnauthorized": 403,
+        "browserStaleQuarter": 409,
+        "persistedBytesUnchanged": true,
+        "perEntityJournalBalanced": true,
+        "accountChecks": 3,
+        "engineRollback": true
       }
     },
     {
@@ -3663,13 +3844,27 @@
         "tests/aud07-http-negative-matrix.test.js",
         "tests/aud07-settlement-rollback.test.js",
         "tools/aud07_persisted_evidence.py",
-        "docs/AUD07-native-ledger-detail-stage3.md"
+        "docs/AUD07-native-ledger-detail-stage3.md",
+        "docs/AUD07-software-closure.md",
+        "evidence/audit-v5/aud07-native-stage3-verification.json"
       ],
-      "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
+      "remaining": "教学软件枚举路径跨层通过；未穷举全部UI异常及负路径，真实设备与复杂业务规则仍待；不等于真人验收。",
       "closure": null,
       "nativeEvidence": {
         "runId": 46224543939,
         "artifactId": 15294967792
+      },
+      "softwareAcceptance": {
+        "scope": "enumerated_cross_layer",
+        "runId": 46230147397,
+        "jobId": 141243921018,
+        "sourceHead": "79bc084bed29443e3d6c1f8c682ec3721239f4b3",
+        "browserUnauthorized": 403,
+        "browserStaleQuarter": 409,
+        "persistedBytesUnchanged": true,
+        "perEntityJournalBalanced": true,
+        "accountChecks": 4,
+        "engineRollback": true
       }
     },
     {
@@ -3690,13 +3885,27 @@
         "tests/aud07-http-negative-matrix.test.js",
         "tests/aud07-settlement-rollback.test.js",
         "tools/aud07_persisted_evidence.py",
-        "docs/AUD07-native-ledger-detail-stage3.md"
+        "docs/AUD07-native-ledger-detail-stage3.md",
+        "docs/AUD07-software-closure.md",
+        "evidence/audit-v5/aud07-native-stage3-verification.json"
       ],
-      "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
+      "remaining": "教学软件枚举路径跨层通过；未穷举全部UI异常及负路径，真实设备与复杂业务规则仍待；不等于真人验收。",
       "closure": null,
       "nativeEvidence": {
         "runId": 46224543939,
         "artifactId": 15295187900
+      },
+      "softwareAcceptance": {
+        "scope": "enumerated_cross_layer",
+        "runId": 46230147397,
+        "jobId": 141243921008,
+        "sourceHead": "79bc084bed29443e3d6c1f8c682ec3721239f4b3",
+        "browserUnauthorized": 403,
+        "browserStaleQuarter": 409,
+        "persistedBytesUnchanged": true,
+        "perEntityJournalBalanced": true,
+        "accountChecks": 4,
+        "engineRollback": true
       }
     },
     {
@@ -3717,13 +3926,27 @@
         "tests/aud07-http-negative-matrix.test.js",
         "tests/aud07-settlement-rollback.test.js",
         "tools/aud07_persisted_evidence.py",
-        "docs/AUD07-native-ledger-detail-stage3.md"
+        "docs/AUD07-native-ledger-detail-stage3.md",
+        "docs/AUD07-software-closure.md",
+        "evidence/audit-v5/aud07-native-stage3-verification.json"
       ],
-      "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
+      "remaining": "教学软件枚举路径跨层通过；未穷举全部UI异常及负路径，真实设备与复杂业务规则仍待；不等于真人验收。",
       "closure": null,
       "nativeEvidence": {
         "runId": 46224543939,
         "artifactId": 15295421234
+      },
+      "softwareAcceptance": {
+        "scope": "enumerated_cross_layer",
+        "runId": 46230147397,
+        "jobId": 141243921044,
+        "sourceHead": "79bc084bed29443e3d6c1f8c682ec3721239f4b3",
+        "browserUnauthorized": 403,
+        "browserStaleQuarter": 409,
+        "persistedBytesUnchanged": true,
+        "perEntityJournalBalanced": true,
+        "accountChecks": 4,
+        "engineRollback": true
       }
     },
     {
@@ -3744,13 +3967,27 @@
         "tests/aud07-http-negative-matrix.test.js",
         "tests/aud07-settlement-rollback.test.js",
         "tools/aud07_persisted_evidence.py",
-        "docs/AUD07-native-ledger-detail-stage3.md"
+        "docs/AUD07-native-ledger-detail-stage3.md",
+        "docs/AUD07-software-closure.md",
+        "evidence/audit-v5/aud07-native-stage3-verification.json"
       ],
-      "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
+      "remaining": "教学软件枚举路径跨层通过；未穷举全部UI异常及负路径，真实设备与复杂业务规则仍待；不等于真人验收。",
       "closure": null,
       "nativeEvidence": {
         "runId": 46224543939,
         "artifactId": 15295925089
+      },
+      "softwareAcceptance": {
+        "scope": "enumerated_cross_layer",
+        "runId": 46230147397,
+        "jobId": 141243921003,
+        "sourceHead": "79bc084bed29443e3d6c1f8c682ec3721239f4b3",
+        "browserUnauthorized": 403,
+        "browserStaleQuarter": 409,
+        "persistedBytesUnchanged": true,
+        "perEntityJournalBalanced": true,
+        "accountChecks": 4,
+        "engineRollback": true
       }
     }
   ],
@@ -4701,8 +4938,8 @@
     "docs/AUD03-innovation-retention-stage4.md": "72b83876c1e9e621a38f3efd4ab7b25220f0453a318ae103363302dc4bb25186",
     "tests/innovation-retention-ui-v5.test.js": "22246f19f7909301582cd3b941949eca2b394c86024c832b94752a1ea05fdbbb",
     "docs/AUD07-native-representative-evidence.md": "92b7f48e33cfea92ff158ae27b55a97d844dd9f09806d32f073efc44e9b859b5",
-    "src/audit-v5.js": "fd73ea043d96112044e0f0c22edcb9ce8a7fb3bd3701e488ed22311457b20046",
-    "tests/audit-v5.test.js": "1e8fb6d027911bfc18bb2c3a79694f927c7c0bc766bbdc06594c990d0ebf869d",
+    "src/audit-v5.js": "2134ecb1bab07da80a5e311b0681095a1eda89ff7b9a8d7601397eed3d59bc21",
+    "tests/audit-v5.test.js": "49e3b6fe93b2927a0414ad50e38a9c29f603e9e18083c5438f64d12da35680ab",
     "src/classroom-clock-v5.js": "76ba34da6f675def7124d4563bcf83847ce2479e1dbf38009da306f90d3875b5",
     "tests/classroom-clock-v5.test.js": "65788a317d188e6698e889ad3ff3a90df30a7f3ce654d2f44ddb05be8be1cea0",
     "docs/AUD04-classroom-clock.md": "4031830ac43a7503f450e313e7d26c5e6b294c9dc89e345e6d57a3c22fb958ad",
@@ -4723,7 +4960,9 @@
     "tools/browser-aud07-native-contracts.py": "2362e1561691c80999dcb831066b2d81c6909d312816e860a1daf3540efcc34a",
     "tools/browser-aud07-native-capital.py": "2aeb47e5ddc676f387335a2daed0a1f22232c858f34106c2eaf33816516f963a",
     "tools/browser-aud07-native-capital-extra.py": "145297490eac0542590577c1877ef7183912ee28ac39ff2b027b438af83c9b83",
-    "docs/AUD07-native-ledger-detail-stage3.md": "78fdf81d9448f896cff08abaa92fdb47e508b758e40f6afd66b4c704abab068d"
+    "docs/AUD07-native-ledger-detail-stage3.md": "78fdf81d9448f896cff08abaa92fdb47e508b758e40f6afd66b4c704abab068d",
+    "evidence/audit-v5/aud07-native-stage3-verification.json": "9a422a043d2c9646ad213d6e4e93e6b37e6123eaf01b5b345b9ab6e50a9af628",
+    "docs/AUD07-software-closure.md": "c5b1a6713308dc4e31bb3bee4744d0a8e93df25a08de784f02d1f1004d87ca06"
   },
   "counts": {
     "requirements": {
@@ -4731,10 +4970,9 @@
       "confirm": 1
     },
     "tasks": {
-      "closed_software": 6,
+      "closed_software": 7,
       "partial": 21,
       "external": 5,
-      "verify": 1,
       "confirm": 3
     },
     "fastbus": {
@@ -4814,6 +5052,7 @@
     "AUD-03首批981/981通过；第二批可选正式非票务创新市场治理及主账联动，未实际验收、不关单；原11类及快巴独立核算不变。",
     "AUD-03第二批985/985通过，第三批创新经营页面与可选冻结配置候选，未验收、不关单。",
     "AUD-07三批代表性原生浏览器16/16，996项回归基线；新增台账证据字段及防提前关单校验。正式发布门禁保持pending。",
-    "AUD-04 软件范围关单候选，5→6项关闭、31→30项未关闭；待本台账CI及合并；正式发布门禁不变。"
+    "AUD-04 软件范围关单候选，5→6项关闭、31→30项未关闭；待本台账CI及合并；正式发布门禁不变。",
+    "AUD-07 枚举教学软件范围关单候选：7项关闭、29项未关闭；保留16类代表性及pending_full_matrix边界、实际CI汇总证据；正式发布门禁不变。"
   ]
 }
