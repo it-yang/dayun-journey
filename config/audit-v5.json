@@ -5591,7 +5591,8 @@
     "tests/aud17-case-scoring-calibration.test.js": "f207dc1b58759e6b7e8d310466b52ac08e6a89d9dd271fc9f4bc62a7ee7046f9",
     "tools/aud17-case-scoring-calibration-v5.js": "4d2c931efca0574503944af5470c327a2af2481e466534957ae89ee91a1404ef",
     "tests/finance-source-boundaries.test.js": "47e15efe666b6af54b1ed726a868e5fc83a9f0b75c91995b78350e16775da0be",
-    "evidence/audit-v5/finance-source-boundaries-local.json": "513d05c04b0623d33c491c09cb19662d89cbffef8176ab67cf4ec1d3fb8d1ce5"
+    "evidence/audit-v5/finance-source-boundaries-local.json": "513d05c04b0623d33c491c09cb19662d89cbffef8176ab67cf4ec1d3fb8d1ce5",
+    "evidence/audit-v5/integration-preflight-912c0ac0.json": "af690b17bc899822800f802481b76c0cb38a78226284050ebf93e5155e5269ea"
   },
   "counts": {
     "requirements": {

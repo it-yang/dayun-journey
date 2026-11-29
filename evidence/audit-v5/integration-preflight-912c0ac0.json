@@ -1,0 +1,85 @@
+{
+  "candidateSourceCommit": "912c0ac0ccae998f2c8dc7e625289e303f2f08d1",
+  "scope": "integration preflight only",
+  "changedPaths": 38,
+  "changedNonLedgerFilesSha256Verified": 37,
+  "changedJavaScriptFilesParsed": 29,
+  "changedEvidenceJsonFilesParsed": 6,
+  "auditStructure": {
+    "actualValidatorExecuted": true,
+    "checkFiles": false,
+    "errors": [],
+    "traceRecords": 129,
+    "registeredEvidenceHashes": 851,
+    "historicalSources": 6,
+    "counts": {
+      "requirements": {
+        "partial": 46,
+        "confirm": 1
+      },
+      "tasks": {
+        "closed_software": 14,
+        "partial": 14,
+        "external": 5,
+        "confirm": 3
+      },
+      "fastbus": {
+        "representative_pass": 12,
+        "partial": 18
+      },
+      "transactions": {
+        "representative_pass": 16
+      }
+    },
+    "negativeFixture": "AUD-33 actualTripCostVerified=true rejected",
+    "releaseGates": [
+      {
+        "id": "G-01",
+        "status": "pending"
+      },
+      {
+        "id": "G-02",
+        "status": "pending"
+      },
+      {
+        "id": "G-03",
+        "status": "pending"
+      }
+    ]
+  },
+  "isolatedExecution": {
+    "environment": "V8 JavaScript execution of exact candidate files with synchronous node:test/assert adapters and JSON-compatible structuredClone adapter; no native Node execution",
+    "tests": 21,
+    "passed": 21,
+    "failed": 0,
+    "files": {
+      "tests/aud10-12-capital-resolution-liquidation.test.js": 6,
+      "tests/aud16-delegation-boundaries.test.js": 3,
+      "tests/aud17-case-scoring-calibration.test.js": 1,
+      "tests/aud22-fastbus-integrity.test.js": 2,
+      "tests/external-choice-split-v5.test.js": 3,
+      "tests/finance-source-boundaries.test.js": 6
+    }
+  },
+  "remaining": [
+    "native Node22 npm run check",
+    "npm run audit:v5 with all evidence files including unchanged historical evidence",
+    "npm test",
+    "quarterly engine integrated and filesystem/HTTP/browser regression",
+    "target deployment and live workshop"
+  ],
+  "historicalCi": {
+    "sourceRunId": 46259023800,
+    "sourceJobId": 141334185066,
+    "tests": 1119,
+    "passed": 1119,
+    "testDurationMs": 350235.082098,
+    "scope": "PR90 only, not combined candidate",
+    "priorPr90Jobs": 20,
+    "jobBillingMinutesUnavailable": true
+  },
+  "newActionsRequested": false,
+  "fullRegressionExecuted": false,
+  "formalReleaseAuthorized": false,
+  "notes": "37 non-ledger hashes matched; full evidence registry not rehashed. Prior module test records retained as historical claims; this run independently verifies only the stated V8 fixtures."
+}
