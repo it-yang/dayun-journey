@@ -1,0 +1,45 @@
+name: P0 native organization and teaching acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/browser-p0-teaching-fixture.js'
+      - 'tools/browser-p0-teaching.py'
+      - 'public/talent.html'
+      - 'public/v5-center.html'
+      - 'public/governance.html'
+      - 'src/talent-v5.js'
+      - 'src/takeover-plan-v5.js'
+      - '.github/workflows/p0-native-teaching.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: p0-native-teaching-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium
+      - run: |
+          set -o pipefail
+          python tools/browser-p0-teaching.py 2>&1 | tee "${RUNNER_TEMP}/p0-teaching.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p0-native-teaching-evidence
+          path: ${{ runner.temp }}/p0-teaching.log
+          if-no-files-found: warn
