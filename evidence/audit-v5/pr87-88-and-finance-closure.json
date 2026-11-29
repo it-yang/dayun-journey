@@ -1,0 +1,55 @@
+{
+  "pr87": {
+    "head": "e779536983f146a4fb991a6d3f192d28966d6e87",
+    "merged": "8ad1ca1f301d6e84f2ebcec6f1da3875bdc2f304",
+    "runId": 46256821755,
+    "jobId": 141327198168,
+    "tests": 1112,
+    "passed": 1112,
+    "audit": 10,
+    "workflowRuns": [
+      46256821755,
+      46256821736,
+      46256821806
+    ]
+  },
+  "pr88": {
+    "head": "ee10cb34be41fd746495e333bf2d5c5de731037c",
+    "merged": "744546e0b49af57b982862d4e9d57697f2b55b02",
+    "runId": 46257485336,
+    "jobId": 141329352130,
+    "tests": 1114,
+    "passed": 1114,
+    "audit": 11,
+    "capitalContinuity": true
+  },
+  "transaction": {
+    "head": "f7ef1743889604df20ab9aff97fa4e2e19a450a5",
+    "runId": 46234708288,
+    "jobId": 141258061173,
+    "tests": 1061,
+    "passed": 1061,
+    "timeline": true,
+    "pendingCancellationRetry": true,
+    "rejectionAudit": true,
+    "backup": {
+      "runId": 46239119337,
+      "jobId": 141271689831,
+      "tests": 1066,
+      "passed": 1066,
+      "rejectionSidecarBackup": true
+    },
+    "postedReversalVerified": false,
+    "permanentComplianceLogVerified": false
+  },
+  "finance": {
+    "head": "2e644c31edf77e918f3dcd23f803455391550f9e",
+    "runId": 46255406516,
+    "jobId": 141322765421,
+    "tests": 1106,
+    "passed": 1106,
+    "settledCashTax": true,
+    "actualTaxRulesVerified": false,
+    "actualAgingVerified": false
+  }
+}
