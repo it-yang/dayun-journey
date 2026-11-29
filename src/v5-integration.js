@@ -4,6 +4,7 @@ const G=require('./governance'),L=require('./league'),T=require('./teaching'),C=
 const Schedule=require('./teaching-schedule-v5'),Event=require('./teaching-event-v5'),Difficulty=require('./season-teaching-v5'),Takeover=require('./takeover-plan-v5'),Methods=require('./methodology-v5'),Customer=require('./customer-value-v5'),Provider=require('./ai-provider-v5');
 const Health=require('./longitudinal-health-v5');
 const Clock=require('./classroom-clock-v5');
+const Param=require('./parameter-review-v5');
 const customerPolicy=require('../config/customer-value.example.json');
 const CORE=require('./rankings-v5').CORE;
 const fail=(ok,message,code='INVALID')=>{if(!ok)throw Object.assign(Error(message),{code})};
@@ -28,6 +29,7 @@ function boards(s,a){
 function view(s,key,{kind='status',teamId,p,code}={}){const a=G.authenticate(s,key),id=roomId(s),policy=s.v5TeachingPolicy;const deps={authenticate:G.authenticate,roomId:id,evidence:T.evidence};switch(kind){
  case 'status':return {actor:a,rev:s.rev,period:s.league.period,years:s.league.config.years,roomId:id,policy:policy??null,customerPolicy:customerPolicy.version,scorePolicy:s.scoringPolicy??C.policy(),scheduleRevision:s.teachingScheduleV5?.revision??0,scheduleIssued:s.teachingScheduleV5?Object.keys(s.teachingScheduleV5.issued).map(Number):[],note:'独立教学辅助不替代正式审批、结算、评分。'};
  case 'clock':return Clock.current(s);
+ case 'parameters':host(a);return Param.preview(s);
  case 'schedule-preview':host(a);ensurePreProposal(s);return scheduler.preview(s,key,code??null);
  case 'event-preview':host(a);ensurePreProposal(s);return events.preview(s,key,code);
  case 'schedule':return s.teachingScheduleV5?events.view(s,key,p??s.league.period+1):null;
@@ -44,6 +46,7 @@ function view(s,key,{kind='status',teamId,p,code}={}){const a=G.authenticate(s,k
  default:throw Error('未知V5视图');}}
 function transition(s,key,b){const a=G.authenticate(s,key);fail(b&&typeof b==='object'&&!Array.isArray(b)&&b.rev===s.rev,'赛局版本冲突','CONFLICT');const id=roomId(s),policy=s.v5TeachingPolicy;
  switch(b.action){
+ case 'confirmParameters':host(a);return withAudit(s,a,{v5ParameterReview:Param.confirm(s,b,a)},b.action);
  case 'classroomClock':host(a);fail(policy,'主持人尚未锁定教学难度');return withAudit(s,a,{v5ClassroomClock:Clock.change(s,b)},b.action);
  case 'lockDifficulty':host(a);ensurePreProposal(s);fail(!policy&&!s.audit.some(x=>x.action==='propose'),'教学难度已锁定或已开始审批','CONFLICT');{const next=Difficulty.makePolicy(s,key,G.authenticate,{mode:b.mode,roomId:id,phaseForYear:Season.phaseForYear});return withAudit(s,a,{v5TeachingPolicy:next,v5Takeover:Takeover.init(s,key,G.authenticate,next,id),v5CustomerPolicy:structuredClone(customerPolicy)},b.action);}
  case 'issueSchedule':host(a);ensurePreProposal(s);{const store=s.teachingScheduleV5??scheduler.empty(s,key);return withAudit(s,a,{teachingScheduleV5:scheduler.issue(s,key,store,{confirm:b.confirm,storeRevision:b.storeRevision,fingerprint:b.fingerprint,eventCode:b.eventCode})},b.action);}
