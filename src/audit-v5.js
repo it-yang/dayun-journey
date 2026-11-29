@@ -41,6 +41,12 @@ function validate(d,{checkFiles=true}={}){
   require(x?.browserRunId===46239813275&&x.browserJobId===141273828556&&b?.status==='PASS'&&b.nativeBrowser===true&&b.createdSeasons===3&&b.pageErrors===0&&['cloneFrozenParameters','comparisonGuard','independentPorts','crossSeasonCredentialRejected','archiveRestore','learnerConsentAndAssessment','consentWithdrawalRejected','credentialInputsCleared'].every(k=>b[k]===true),'AUD-23 native evidence incomplete');
   require(x?.realIdentityLinkageVerified===false&&x?.liveWorkshopVerified===false&&d.requirements.find(q=>q.id==='Q01')?.status==='partial'&&d.tasks.find(t=>t.id==='AUD-29')?.status==='external','AUD-23 unresolved scope must remain open');
  }
+ for(const [id,qs,browserRunId,jobId] of [['AUD-15',['Q39','Q40'],46237362740,141266246111],['AUD-28',['Q45'],46256821806,141327198220]]){
+  const t=d.tasks.find(x=>x.id===id);if(t?.status!=='closed_software')continue;const v=t.closure?.verification,b=v?.browser;
+  require(t.scope==='software_only'&&t.closure?.evidence?.includes('evidence/audit-v5/p1-line-takeover-scope.json')&&t.closure?.evidence?.includes('docs/V5-bounded-line-takeover-closure.md')&&v?.browserRunId===browserRunId&&v?.browserJobId===jobId&&b?.status==='PASS'&&b.pageErrors===0,id+' scoped native evidence missing');
+  require(id==='AUD-15'?v?.realRegionalVerified===false&&b?.exportedLines===10&&b?.quarters===2&&b?.eightTeamsApproved===true&&b?.marketConservation===true&&b?.financialReconciliation===true&&b?.closed==='closed'&&b?.reopened==='operating':v?.realHistoricalDataVerified===false&&v?.liveWorkshopVerified===false&&b?.nativeTakeoverReview===true&&b?.actualQuarterSettled===1,id+' scoped evidence incomplete');
+  require(qs.every(q=>d.requirements.find(x=>x.id===q)?.status==='partial')&&d.tasks.find(t=>t.id==='AUD-29')?.status==='external',id+' unresolved scope must remain open');
+ }
  require(d.releaseStatus==='candidate_only','candidate audit cannot authorize formal release');
  require(same((d.releaseGates||[]).map(g=>g.id),['G-01','G-02','G-03'])&&d.releaseGates.every(g=>g.status==='pending'),'external gates cannot be closed by this audit');
  const hist=['config/requirements-audit-17e.json','config/release-backlog-17e.json','config/fastbus-regression-matrix.json','config/transaction-coverage-17e.json','config/transaction-coverage-17j.json','docs/17J-融合验收状态.json'];
