@@ -78,6 +78,7 @@ function close(tx,league,periodId){
   }
   if(report.status==='teaching_three_statements'){try{report.equityMovement=EQ.derive({tx,rows,prev,report,periodId});}catch(e){report.equityMovement={status:'review_required',reason:e.code||e.message};}}
   report.capitalCashReturn=capitalCashReturn(prev,report);
+  report.businessCapitalBridge=businessCapitalBridge(report,rows);
   latest.push(report);
  }
  // Do not recycle an acquisition basis after control is lost and later regained.
@@ -95,4 +96,20 @@ function capitalCashReturn(prev,report){
  const opening=round(o.totalEquity+o.debt-o.cash),closing=round(c.totalEquity+c.debt-c.cash),avg=round((opening+closing)/2);
  return {status:avg>0?'calculated':'unavailable',reason:avg>0?null:'NONPOSITIVE_AVERAGE_CAPITAL',openingInvestedCapitalWan:opening,closingInvestedCapitalWan:closing,averageInvestedCapitalWan:avg,operatingCashFlowWan:f.operatingCashFlow,quarterCashReturnPct:avg>0?round(f.operatingCashFlow/avg*100):null,basis:'集团经营现金流/期初期末平均投入资本（权益含少数股东+有息债务-现金），季度教学估算，非年化、不分业务'};
 }
-module.exports={capture,close,controls,capitalCashReturn};
+// A conservative group teaching bridge, not a segment consolidation or new ROIC.
+// Do not allocate internal asset basis, lease/loan eliminations or transaction adjustments by guesswork.
+function businessCapitalBridge(report,rows){
+ const unavailable=reason=>({status:'unavailable',reason,rows:[],notice:'未满足集团分业务汇总条件；不分摊内部交易、商誉或未核实资本。'});
+ if(report.status!=='teaching_three_statements'||report.periodStatementStatus!=='stable_scope_full_quarter'||report.equityMovement?.status!=='reconciled')return unavailable('SCOPE_OR_CLOSE_NOT_VERIFIED');
+ const members=[report.parentId,...report.subsidiaries.map(x=>x.companyId)],e=report.internalEliminations;
+ if(!e||e.reasons?.length||[e.rent,e.deposit,e.joint,e.otherBalance,e.assets?.ppe,e.assets?.other,e.assets?.gain,e.assets?.depAdjustment,e.loans?.principal,e.loans?.interest,e.loans?.arrears,e.loans?.haircut].some(n=>!Number.isFinite(n)||n!==0))return unavailable('INTERNAL_ELIMINATION_REQUIRES_ATTRIBUTION');
+ if(rows.length!==members.length||new Set(rows.map(r=>r.teamId)).size!==members.length||rows.some(r=>!members.includes(r.teamId)||r.financialCloseAudit?.status!=='reconciled'||r.statements.reconciliation?.transactionAdjusted))return unavailable('ENTITY_TRANSACTION_OR_CLOSE_UNVERIFIED');
+ const segments=rows.map(r=>r.managementMetrics?.businessCapitalReturn),ids=segments[0]?.rows?.map(r=>r.id),keys=['revenueWan','ebitWan','fixedNetWan','receivableWan','payableWan','closingOperatingCapitalWan'];
+ if(!ids?.includes('fastbus')||new Set(ids).size!==ids.length||segments.some(s=>!s||!s.reconciliation||Object.values(s.reconciliation).some(x=>x!==0)||JSON.stringify(s.rows.map(r=>r.id))!==JSON.stringify(ids)||s.rows.some(r=>keys.some(k=>!Number.isFinite(r[k])))))return unavailable('SEGMENT_EVIDENCE_MISSING');
+ const cents=n=>Math.round(n*100),total=(a,k)=>a.reduce((n,x)=>n+cents(x[k]),0),out=ids.map((id,i)=>({id,...Object.fromEntries(keys.map(k=>[k,segments.reduce((n,s)=>n+cents(s.rows[i][k]),0)/100]))}));
+ const b=report.balanceSheet,inc=report.incomeStatement;
+ if(![b.netPPE,b.accountsReceivable,b.accountsPayable,b.totalEquity,b.debt,b.cash,inc.revenue,inc.operatingProfit].every(Number.isFinite)||total(out,'fixedNetWan')!==cents(b.netPPE)||total(out,'receivableWan')!==cents(b.accountsReceivable)||total(out,'payableWan')!==cents(b.accountsPayable)||total(out,'revenueWan')!==cents(inc.revenue)||total(out,'ebitWan')!==cents(inc.operatingProfit)||out.some(r=>cents(r.fixedNetWan)+cents(r.receivableWan)-cents(r.payableWan)!==cents(r.closingOperatingCapitalWan)))return unavailable('GROUP_SEGMENT_RECONCILIATION_FAILED');
+ const operating=total(out,'closingOperatingCapitalWan'),capital=cents(b.totalEquity)+cents(b.debt)-cents(b.cash);
+ return {status:'verified_sum_without_internal_eliminations',rows:out,closingOperatingCapitalWan:operating/100,groupInvestedCapitalWan:capital/100,unallocatedOtherNetCapitalWan:(capital-operating)/100,notice:'稳定范围内100%合并口径经营分账加总，与集团报表核对；其他净资本含商誉等单列，不计算分业务平均ROIC或现金回报。'};
+}
+module.exports={capture,close,controls,capitalCashReturn,businessCapitalBridge};
