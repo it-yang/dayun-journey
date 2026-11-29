@@ -1836,8 +1836,8 @@
       "historicalAcceptance": "分客群需求弹性、H1/H2季节、区域差异、外部选择和市场守恒；八组不重复分配",
       "packet": "PK-04",
       "status": "partial",
-      "evidenceSummary": "共享市场及价格弹性已有；PK04可选区域客群拆分、外部方式固定分流、8池32季度守恒及便民快巴专项通过。 PK04四条教学线路独立容量分配及CEO/COO线路权重，真实审批结算和快巴专项通过。 PK04单线票价、实际收入及容量分摊成本、权限隔离专项通过。；九市州九线路组合32季度专项通过（教学配置）；营销及服务成本、八策略32季度专项通过。；统一主工程RC1实际运行时融合及专项证据已补，保留原验收范围。；RC3恢复40/30/30网络投资、资源衰减维护、下一季度供给/吸引力，八组32季度审批联算专项通过。；95文件887/887统一回归、5/10年网络专项、HTTP与WAL复验通过。；RC4具名企业通勤客户竞标迁移：真实季度市场共享需求和容量、锁价履约、违约费用及团队审批专项通过；其他业务具名竞标、真实留存、行业参数及发布验收仍开放。；RC7可选11业务留存反馈已进入实际季度竞争，市场守恒及快巴核算通过；同起点追加0/10/20/50万元营销受控回放和三季度HTTP/WAL验证完成。；新增线路客群外部分流与剩余需求衔接候选，待CI。；PR70首轮全量回归1项失败：裸L.runQuarter没有正式关账审计；改用QT.settle真实统一结算，保留所有原断言，待复验。；PR70修复后1077/1077通过，已合并95a4647。PR71两浏览器通过，1077/1078，旧创新页面测试夹具缺开局字段，已补齐并增加接管确认拒绝/接受断言，待复验。；新增本组具名客户履约历史与收入证据核验。；新增真实市场客群与业务成交核对、零成交及外部供给约束专项候选。；PR85/86实际全量1106/1112全部通过，新增专项已验收并融合；不代表真实参数或公平性通过。",
-      "remaining": "模拟留存反馈与营销受控对照已实现；真实客户留存/行业参数、细分客群外部竞争（AUD-14）、其他业务具名客户（AUD-03）及原生浏览器和64设备验收仍开放。；真实客群参数、原生浏览器仍待。；真实客户参数仍待。",
+      "evidenceSummary": "共享市场及价格弹性已有；PK04可选区域客群拆分、外部方式固定分流、8池32季度守恒及便民快巴专项通过。 PK04四条教学线路独立容量分配及CEO/COO线路权重，真实审批结算和快巴专项通过。 PK04单线票价、实际收入及容量分摊成本、权限隔离专项通过。；九市州九线路组合32季度专项通过（教学配置）；营销及服务成本、八策略32季度专项通过。；统一主工程RC1实际运行时融合及专项证据已补，保留原验收范围。；RC3恢复40/30/30网络投资、资源衰减维护、下一季度供给/吸引力，八组32季度审批联算专项通过。；95文件887/887统一回归、5/10年网络专项、HTTP与WAL复验通过。；RC4具名企业通勤客户竞标迁移：真实季度市场共享需求和容量、锁价履约、违约费用及团队审批专项通过；其他业务具名竞标、真实留存、行业参数及发布验收仍开放。；RC7可选11业务留存反馈已进入实际季度竞争，市场守恒及快巴核算通过；同起点追加0/10/20/50万元营销受控回放和三季度HTTP/WAL验证完成。；新增线路客群外部分流与剩余需求衔接候选，待CI。；PR70首轮全量回归1项失败：裸L.runQuarter没有正式关账审计；改用QT.settle真实统一结算，保留所有原断言，待复验。；PR70修复后1077/1077通过，已合并95a4647。PR71两浏览器通过，1077/1078，旧创新页面测试夹具缺开局字段，已补齐并增加接管确认拒绝/接受断言，待复验。；新增本组具名客户履约历史与收入证据核验。；新增真实市场客群与业务成交核对、零成交及外部供给约束专项候选。；PR85/86实际全量1106/1112全部通过，新增专项已验收并融合；不代表真实参数或公平性通过。；新增需求整数守恒回退，独立分配测试3/3；线路及正式市场引擎待集成回归。",
+      "remaining": "模拟留存反馈与营销受控对照已实现；真实客户留存/行业参数、细分客群外部竞争（AUD-14）、其他业务具名客户（AUD-03）及原生浏览器和64设备验收仍开放。；真实客群参数、原生浏览器仍待。；真实客户参数仍待。；本批候选待主工程集成复验。",
       "evidence": [
         "tests/full-business.test.js",
         "tests/strategy-league.test.js",
@@ -1982,7 +1982,10 @@
         "evidence/audit-v5/pr82-verified.json",
         "src/market-release-review-v5.js",
         "tests/p0-market-coverage-sensitivity.test.js",
-        "evidence/audit-v5/pr85-86-verified.json"
+        "evidence/audit-v5/pr85-86-verified.json",
+        "src/external-choice-split-v5.js",
+        "tests/external-choice-split-v5.test.js",
+        "evidence/audit-v5/parallel-market-fastbus-governance-local-verification.json"
       ],
       "scope": "open",
       "closure": null
@@ -1996,8 +1999,8 @@
       "historicalAcceptance": "外部主体有容量、价格、服务/时刻策略及可解释客流反馈；不是简单固定扣减比例",
       "packet": "PK-04",
       "status": "partial",
-      "evidenceSummary": "未发现完整外部交通主体闭环；营销及服务成本、八策略32季度专项通过。 RC5新增可选九线路外部交通选择，线路价格、时效、服务及容量实际进入季度分流；非线路市场保留区域模型。 三种赛制92季度专项、真实HTTP/WAL及受控单线路价格对照通过；897/897完整回归通过。；新增可选客群价敏/服务敏感度外部交通分流，共享每线路方式容量，待CI。；PR70首轮全量回归1项失败：裸L.runQuarter没有正式关账审计；改用QT.settle真实统一结算，保留所有原断言，待复验。；PR70修复后1077/1077通过，已合并95a4647。PR71两浏览器通过，1077/1078，旧创新页面测试夹具缺开局字段，已补齐并增加接管确认拒绝/接受断言，待复验。；外部竞争公开摘要兼容新增客群分流basis，不改变旧口径。 待CI。；新增线路外部运力归零单变量、共享市场及细分客群守恒专项候选。；PR85/86实际全量1106/1112全部通过，新增专项已验收并融合；不代表真实参数或公平性通过。",
-      "remaining": "真实交通参数、线路级细分客群外部分流、完整省域网络、正式浏览器及现场验收仍开放。；真实外部方式数据及现场仍待。；真实参数仍待。",
+      "evidenceSummary": "未发现完整外部交通主体闭环；营销及服务成本、八策略32季度专项通过。 RC5新增可选九线路外部交通选择，线路价格、时效、服务及容量实际进入季度分流；非线路市场保留区域模型。 三种赛制92季度专项、真实HTTP/WAL及受控单线路价格对照通过；897/897完整回归通过。；新增可选客群价敏/服务敏感度外部交通分流，共享每线路方式容量，待CI。；PR70首轮全量回归1项失败：裸L.runQuarter没有正式关账审计；改用QT.settle真实统一结算，保留所有原断言，待复验。；PR70修复后1077/1077通过，已合并95a4647。PR71两浏览器通过，1077/1078，旧创新页面测试夹具缺开局字段，已补齐并增加接管确认拒绝/接受断言，待复验。；外部竞争公开摘要兼容新增客群分流basis，不改变旧口径。 待CI。；新增线路外部运力归零单变量、共享市场及细分客群守恒专项候选。；PR85/86实际全量1106/1112全部通过，新增专项已验收并融合；不代表真实参数或公平性通过。；外部方式共享分配复用守恒回退；独立分配测试通过，真实交通参数仍待。",
+      "remaining": "真实交通参数、线路级细分客群外部分流、完整省域网络、正式浏览器及现场验收仍开放。；真实外部方式数据及现场仍待。；真实参数仍待。；本批候选待主工程集成复验。",
       "evidence": [
         "src/league.js",
         "src/customer-market-v5.js",
@@ -2044,7 +2047,10 @@
         "evidence/audit-v5/pr70-71-verification.json",
         "tests/innovation-retention-ui-v5.test.js",
         "tests/p0-market-coverage-sensitivity.test.js",
-        "evidence/audit-v5/pr85-86-verified.json"
+        "evidence/audit-v5/pr85-86-verified.json",
+        "src/external-choice-split-v5.js",
+        "tests/external-choice-split-v5.test.js",
+        "evidence/audit-v5/parallel-market-fastbus-governance-local-verification.json"
       ],
       "scope": "open",
       "closure": null
@@ -2196,8 +2202,8 @@
       "historicalAcceptance": "可配置岗位、职责、可操作字段、审批门槛、轮岗、回避和权限审计",
       "packet": "PK-05",
       "status": "partial",
-      "evidenceSummary": "既有岗位权限；可选赛季冻结权限收缩模板与严格多数以上审批门槛，八年轮岗专项通过；HR/CEO季度培训预算、审批及组织能力管理费用联动已融合；689项全量回归通过 RC9新增可选现有岗位必签及非CEO当季表决回避，原多数门槛保持；真实HTTP、WAL、年度轮岗必签转移专项通过。 统一完整回归915/915通过，101测试文件，原生浏览器与真人验收尚未完成。 RC10增加固定岗位名称映射、原始字段限域代理、即时撤销、当季失效及审计；专项5/5（含HTTP及WAL）通过。 RC10统一全量920/920通过，0失败0跳过。 RC11复核原有凭证重置及旧凭证即时失效真实HTTP验收。；新增主持人确认单独停用成员凭证，冻结提案时拒绝，不降低全员审批门槛，相关代理撤销；原凭证恢复须重新签发；真实HTTP与持久化候选。；PR75实际1085/1085，凭证停用及重启重签测试通过，已合并c99a61a。；新增主持人原生凭证停用及API重签隔离专项候选。；PR87组织教学原生验收实际PASS（全量及融合待核验）。",
-      "remaining": "凭证停用、重签及组织隔离原生验收已通过；任意层级与CEO代签规则及真人验收仍待。",
+      "evidenceSummary": "既有岗位权限；可选赛季冻结权限收缩模板与严格多数以上审批门槛，八年轮岗专项通过；HR/CEO季度培训预算、审批及组织能力管理费用联动已融合；689项全量回归通过 RC9新增可选现有岗位必签及非CEO当季表决回避，原多数门槛保持；真实HTTP、WAL、年度轮岗必签转移专项通过。 统一完整回归915/915通过，101测试文件，原生浏览器与真人验收尚未完成。 RC10增加固定岗位名称映射、原始字段限域代理、即时撤销、当季失效及审计；专项5/5（含HTTP及WAL）通过。 RC10统一全量920/920通过，0失败0跳过。 RC11复核原有凭证重置及旧凭证即时失效真实HTTP验收。；新增主持人确认单独停用成员凭证，冻结提案时拒绝，不降低全员审批门槛，相关代理撤销；原凭证恢复须重新签发；真实HTTP与持久化候选。；PR75实际1085/1085，凭证停用及重启重签测试通过，已合并c99a61a。；新增主持人原生凭证停用及API重签隔离专项候选。；PR87组织教学原生验收实际PASS（全量及融合待核验）。；既有代理权限边界独立测试3/3，不修改表决回避或CEO代理规则。",
+      "remaining": "凭证停用、重签及组织隔离原生验收已通过；任意层级与CEO代签规则及真人验收仍待。；本批候选待主工程集成复验。",
       "evidence": [
         "tests/governance.test.js",
         "src/talent-v5.js",
@@ -2261,7 +2267,9 @@
         "tools/browser-p0-teaching-fixture.js",
         "tools/browser-p0-teaching.py",
         ".github/workflows/p0-native-teaching.yml",
-        "evidence/audit-v5/p1-line-takeover-scope.json"
+        "evidence/audit-v5/p1-line-takeover-scope.json",
+        "tests/aud16-delegation-boundaries.test.js",
+        "evidence/audit-v5/parallel-market-fastbus-governance-local-verification.json"
       ],
       "scope": "open",
       "closure": null
@@ -2606,8 +2614,8 @@
       "historicalAcceptance": "权重赛前锁定；经营榜/团队榜/综合榜/专项荣誉；同分规则；策略公平性回放",
       "packet": "PK-07",
       "status": "partial",
-      "evidenceSummary": "综合冠军与权重已有；统一主工程RC1实际运行时融合及专项证据已补，保留原验收范围。；RC7真实治理引擎五年20季度、需求/柴油冲击单场景八座次轮换8/8，原冠军经营分、逐季舍入对账及11业务记录；同策略座次分差0，服务差异化8/8胜，触发WIN_CONCENTRATION及NO_OBSERVED_WIN_PATH。；RC8五/八/十年代表场景均为服务差异化领先；可选成本领先贡献导向使同场景经营分0→21.43，未解决胜率集中。 RC8纠偏后完整八座次轮换8/8，评分差0但服务差异化仍8胜。；新增5/8/10年三情景24场完整八座次回放工具及失败/缺失门禁测试，待CI及实际回放。；PR68实际24/24完整回放，三情景服务差异化均8/8胜，所有策略快巴平均累计贡献为负，REVIEW_REQUIRED。新增5年2×2教学对照32场计划，待实测。；PR69 32/32对照实验完成，服务差异化32胜，成本领先组合快巴累计贡献-673.77万（基准-1271.67），集中度仍不通过。；新增最新引擎5/8/10年同情景基准/组合配对48场、1472联盟季度计划；6个独立CI作业，保留公平性待核验信号，执行结果尚待。；PR79实际48/48、1472联盟季度、11776企业季度，成本领先减亏597.90/992.21/1170.11万元；全部快巴策略均值负，服务差异化48胜，REVIEW_REQUIRED。新增按真实结算拆分收入、直接成本、能源、折旧、可售运力利用和缺口诊断，6场代表回放待CI。；PR80实际1093/1093、六个代表性诊断通过；成本领先组合单客收入17.95/17.97/17.98，直接成本加折旧35.57/33.30/35.21元，仍未扭亏。；新增本组快巴已结算逐季及累计诊断接入工作台，缺失证据不汇总，待CI。；新增外部供给控制对照，不改变正式评分或默认参数，不能视作公平性通过。；PR85/86实际全量1106/1112全部通过，新增专项已验收并融合；不代表真实参数或公平性通过。",
-      "remaining": "跨赛制48场配对、六场诊断及学员诊断专项已完成；策略胜率集中和快巴平均贡献为负仍未解决，真实线路及行业成本校准、360场原计划仍待。种子仅标识，未接入随机引擎；不修改评分强制冠军。",
+      "evidenceSummary": "综合冠军与权重已有；统一主工程RC1实际运行时融合及专项证据已补，保留原验收范围。；RC7真实治理引擎五年20季度、需求/柴油冲击单场景八座次轮换8/8，原冠军经营分、逐季舍入对账及11业务记录；同策略座次分差0，服务差异化8/8胜，触发WIN_CONCENTRATION及NO_OBSERVED_WIN_PATH。；RC8五/八/十年代表场景均为服务差异化领先；可选成本领先贡献导向使同场景经营分0→21.43，未解决胜率集中。 RC8纠偏后完整八座次轮换8/8，评分差0但服务差异化仍8胜。；新增5/8/10年三情景24场完整八座次回放工具及失败/缺失门禁测试，待CI及实际回放。；PR68实际24/24完整回放，三情景服务差异化均8/8胜，所有策略快巴平均累计贡献为负，REVIEW_REQUIRED。新增5年2×2教学对照32场计划，待实测。；PR69 32/32对照实验完成，服务差异化32胜，成本领先组合快巴累计贡献-673.77万（基准-1271.67），集中度仍不通过。；新增最新引擎5/8/10年同情景基准/组合配对48场、1472联盟季度计划；6个独立CI作业，保留公平性待核验信号，执行结果尚待。；PR79实际48/48、1472联盟季度、11776企业季度，成本领先减亏597.90/992.21/1170.11万元；全部快巴策略均值负，服务差异化48胜，REVIEW_REQUIRED。新增按真实结算拆分收入、直接成本、能源、折旧、可售运力利用和缺口诊断，6场代表回放待CI。；PR80实际1093/1093、六个代表性诊断通过；成本领先组合单客收入17.95/17.97/17.98，直接成本加折旧35.57/33.30/35.21元，仍未扭亏。；新增本组快巴已结算逐季及累计诊断接入工作台，缺失证据不汇总，待CI。；新增外部供给控制对照，不改变正式评分或默认参数，不能视作公平性通过。；PR85/86实际全量1106/1112全部通过，新增专项已验收并融合；不代表真实参数或公平性通过。；快巴票务政策、重复业务行和能耗字段完整性拒绝测试2/2；实际公平性和盈利诊断仍开放。",
+      "remaining": "跨赛制48场配对、六场诊断及学员诊断专项已完成；策略胜率集中和快巴平均贡献为负仍未解决，真实线路及行业成本校准、360场原计划仍待。种子仅标识，未接入随机引擎；不修改评分强制冠军。；本批候选待主工程集成复验。",
       "evidence": [
         "src/championship.js",
         "tests/natural-season-430.test.js",
@@ -2662,7 +2670,9 @@
         "tests/aud03-13-22-36-operating-evidence.test.js",
         "evidence/audit-v5/pr82-verified.json",
         "tests/p0-market-coverage-sensitivity.test.js",
-        "evidence/audit-v5/pr85-86-verified.json"
+        "evidence/audit-v5/pr85-86-verified.json",
+        "tests/aud22-fastbus-integrity.test.js",
+        "evidence/audit-v5/parallel-market-fastbus-governance-local-verification.json"
       ],
       "scope": "open",
       "closure": null
@@ -5189,7 +5199,7 @@
     "evidence/rc4-tender/http.log": "407ab727ad3cedc9fc12b74c95bf921973e582f5f7072aa68ac35c4410fc0f1c",
     "evidence/rc4-tender/full.log": "5cf0a1c2921a73186a90f646694f6bfdb7fe45e3c51ea74aa029e4de7ab5ed4b",
     "docs/V5-RC4具名客户竞标融合报告.md": "2766665c06c9eabe244fbbf4600b554c7f66938b808639690bd3fe2c8183e86e",
-    "src/external-competition-v5.js": "00c6b79ae4c47c447e5fb39bd97528aca09bf55e1fd34615fdc4fcde3296f04f",
+    "src/external-competition-v5.js": "20882ca767d6c8d25ec08b570a6481f931f5a5147bbdd61315c3f2ba391463aa",
     "config/line-external-competition.example.json": "2f23346a724d50e0929942830a3656c2e2784c9576938ee8a1e7aa82838f9864",
     "tests/external-competition-v5.test.js": "279ee66a626401fd8743d5910b82d0f6bbdcc16b1a01b418c13f407717c92a12",
     "docs/V5-RC5线路外部竞争融合报告.md": "29bf0a1893fe66e9c5f35786a97474ece11986c96e733d8f4df04c989c862afe",
@@ -5459,7 +5469,7 @@
     ".github/workflows/aud22-fastbus-cross-season.yml": "63d025c77a6e8a9a8f5c9c76d0f735644ffd690250ee454e7d85c633c72dbabb",
     "tests/aud22-cross-season-v5.test.js": "df433cd0a45521e218d69011a56260756dc75b18a6b141f46d2f6923c04b7ac5",
     "evidence/audit-v5/pr78-first-verification.json": "60ff4eab26bce596a948e8dffed4be45d4ff35869b80cf7d10e34ea84b0ef96a",
-    "src/fastbus-diagnostics-v5.js": "70787ee5257080aa94d73cf460e7c31671fdea589bee192e78cea7e6ac8c1842",
+    "src/fastbus-diagnostics-v5.js": "0950c9f90cc42b62fd43294bd980a97b13018d9fd4d16a5e71f02f3f1e6f10bd",
     "tools/fastbus-loss-diagnostics-v5.js": "c66fdc7034b759153c91d7877eb8f34f456fd8d4af8a92bee61f69d8c6632146",
     ".github/workflows/aud22-fastbus-loss.yml": "ac65e454cd796cdb36d24730bd69d32d74cac3a2e41869d0795104fbb56e27a9",
     "tests/aud22-fastbus-loss-v5.test.js": "744f1843503ee9a7afe44143f52a7bfec54050a511d5993500659719bfd85bb3",
@@ -5486,7 +5496,12 @@
     "tests/p1-capital-continuity.test.js": "b197a597d888263658161edbdc70eef1ec1dbc6999de7febef4b7feca5ce0105",
     "deployment/preflight-440.js": "1b138b7117d70fa74dc0f8bcb4dea423e70f4cdfa2aa073451aa744b093e6303",
     "evidence/audit-v5/pr87-88-and-finance-closure.json": "db13f16a77a845b04eec9fd8d79d869496b0b5d11e00bd73d9de3971a3fa6019",
-    "docs/V5-bounded-transaction-finance-closure.md": "e01208016741075d894dca4b01f0ab3c24314d48c6658d3d96ce37aca991c4be"
+    "docs/V5-bounded-transaction-finance-closure.md": "e01208016741075d894dca4b01f0ab3c24314d48c6658d3d96ce37aca991c4be",
+    "src/external-choice-split-v5.js": "733621792606a90216258f281d8e3c76f79ddabcdd6e9790ba9273fbc8f86560",
+    "tests/external-choice-split-v5.test.js": "67c8405d9902223df6af2b3b67b303c9538ea49c6507294d73402a60e138b742",
+    "tests/aud22-fastbus-integrity.test.js": "18167010afd4b1541aa849f9f40b04916bb6cb44178c52b9ac91b44427d779c3",
+    "tests/aud16-delegation-boundaries.test.js": "5d34f2603e52336bba0f79970af023924337942cfc9a0af447965cd626715f18",
+    "evidence/audit-v5/parallel-market-fastbus-governance-local-verification.json": "0f2a7c0625255df018687ac2bfa755fc1d05586f5edddca42cadefd9a1cd72e4"
   },
   "counts": {
     "requirements": {
