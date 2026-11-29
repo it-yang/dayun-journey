@@ -1548,8 +1548,8 @@
       "historicalAcceptance": "每笔交易显示发起、报价、还价、决议、审批、履约、结算、冲正/拒绝时间线；展示责任人及凭证引用",
       "packet": "PK-03",
       "status": "partial",
-      "evidenceSummary": "已有交易台账与状态追踪；第一批合同/决议时间轴、精确主账凭证引用、角色隔离与状态风险提示候选待CI。；首次浏览器三批因全页编号定位多匹配失败，已追加语义区定位与独立时间轴断言，待重跑。",
-      "remaining": "第一批合同与股东决议时间轴待CI；资本/危机结算关联、HTTP拒绝审计、冲正及完整风险规则仍待。",
+      "evidenceSummary": "已有交易台账与状态追踪；第一批合同/决议时间轴、精确主账凭证引用、角色隔离与状态风险提示候选待CI。；首次浏览器三批因全页编号定位多匹配失败，已追加语义区定位与独立时间轴断言，待重跑。；PR57最终92063ec七条CI全绿、1053/1053、16/16原生交易，合并fdb0287。第二批资本及危机逐笔实际主账引用、状态及决议提示候选待CI。",
+      "remaining": "合同/决议第一批验收通过；资本及危机结算关联与有限风险提示候选待CI，拒绝请求审计、冲正及完整风险规则仍待。",
       "evidence": [
         "src/quarterly-transactions.js",
         "src/workspace.js",
@@ -1559,7 +1559,8 @@
         "public/workspace.js",
         "tools/browser-aud07-native-contracts.py",
         "tools/browser-aud07-native-capital.py",
-        "tools/browser-aud07-native-capital-extra.py"
+        "tools/browser-aud07-native-capital-extra.py",
+        "docs/AUD09-capital-crisis-timeline-stage2.md"
       ],
       "scope": "open",
       "closure": null
@@ -4261,7 +4262,7 @@
     "src/league.js": "4cceba1a90cb561bc747c2cecae3fcc49a8067f57dd8f37a17c6a16acb5f4cb8",
     "src/model-provider.js": "76a15a28f87061fe8d4e84218d93ccc9725fb36b63281001b4f270f0168cb628",
     "src/quarter-energy-ledger.js": "13eca44002585829eba8af70cfbb53423a18362710721f85e362b3bd800d434e",
-    "src/quarterly-transactions.js": "201329e3874f47f7d3100211c7aa43f44d933c2e1b3b4e08d4a75d81acc9f96b",
+    "src/quarterly-transactions.js": "2fe2c3fc79d056682ea950c863145b45917a60ea2b69333c4edae19a573748b4",
     "src/teaching.js": "1a99c10eb072f53b31ce59d649198d40595f0812d6aa3a55c314642d251c414d",
     "src/vehicle-ledger-adapter.js": "b1fa008b4d34bf6c9af8d45b01f536e1e1c70adaa1b5cc3e28397fea8baf2314",
     "src/workspace.js": "41b847e5cac05c950c0863a9f1f6f2c667991fc3533c150effbc486d643a1318",
@@ -4969,8 +4970,8 @@
     "docs/AUD07-settlement-rollback-stage2.md": "b1e3fafcc9e4957d7bfe9f299ca76e96fe751ef139e1cfd488cced1db82215a0",
     "tools/aud07_persisted_evidence.py": "e6f7837b6c9fbd0d189eca5613281d016bb01e2d96983005f0568321113cd48d",
     "tools/browser-aud07-native-contracts.py": "b048189f69fd5705fe45c68421e2d355f4248691bb89242697b4634f67c82e76",
-    "tools/browser-aud07-native-capital.py": "bf3dbf0d4f1dd310a8dc72e266e6c00641f326c95fc981b7937b23d089ced50e",
-    "tools/browser-aud07-native-capital-extra.py": "0cd8df0ca61cb245184432cfd23f3773e8b6e1edd1fae01dde16f87711636ffa",
+    "tools/browser-aud07-native-capital.py": "27d806699ca40d8fab1ca1d922090d8fbedb394eb5a8f497c3b21fd8baef5bb2",
+    "tools/browser-aud07-native-capital-extra.py": "c31d8b14e7867bc15952e4c4ad8985fcffc7f6bea415665c52267768e6f69e93",
     "docs/AUD07-native-ledger-detail-stage3.md": "78fdf81d9448f896cff08abaa92fdb47e508b758e40f6afd66b4c704abab068d",
     "evidence/audit-v5/aud07-native-stage3-verification.json": "9a422a043d2c9646ad213d6e4e93e6b37e6123eaf01b5b345b9ab6e50a9af628",
     "docs/AUD07-software-closure.md": "c5b1a6713308dc4e31bb3bee4744d0a8e93df25a08de784f02d1f1004d87ca06",
@@ -4978,9 +4979,10 @@
     "docs/AUD06-runtime-sensitivity-stage3.md": "a5d8247e7155fde2c1a1c832298e24b0a0fe28359b4a2f2b8c38f80abc586748",
     "tests/aud06-cross-field-review.test.js": "a7e5b83db76ca6ad98cc5d36ec65ad3661f5f5fb02e7d53fb4627957e12cce4e",
     "docs/AUD06-cross-field-review-stage4.md": "6244fef98e42d80615d98ecf1dd61381ade7408bdc31e61e1b05511b7d8b5b6a",
-    "src/transaction-timeline-v5.js": "7eaf1d2bd7cd84c2a6f1f1d321b5b1d209f3a500653f2353e81de891e03e435d",
-    "tests/aud09-transaction-timeline.test.js": "192f9e1567fc0169bfbce9f175d89732728bf78e358972f292bfe5322e877899",
-    "docs/AUD09-transaction-timeline-stage1.md": "3a3c78ad4917aabc56f101567ab2471c373f3ff797a4d65d51e5e17925c5ebaa"
+    "src/transaction-timeline-v5.js": "82001b20feb94d4485cdcb6e5c5823cc7caee0ed1d43edd8224662397b0e09c6",
+    "tests/aud09-transaction-timeline.test.js": "0cc68aafaabc894844d3d196e66a5cebd550c800c427ba5691bd6579fc72a506",
+    "docs/AUD09-transaction-timeline-stage1.md": "3a3c78ad4917aabc56f101567ab2471c373f3ff797a4d65d51e5e17925c5ebaa",
+    "docs/AUD09-capital-crisis-timeline-stage2.md": "94dbd085dead81f6e617a95f6a254740fc21c2e1f9f3f5c402e70e1e8ad0d7ff"
   },
   "counts": {
     "requirements": {

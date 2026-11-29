@@ -6,3 +6,26 @@ function submit(f){for(const team of f.c.teams){const ceo=team.members[0].token;
 test('AUD-09 contract timeline counteroffer, real settlement and journal reference',()=>{const f=fixture();lease(f);const id='TIMELINE-LEASE';let t=f.view(f.c.host).rows.find(r=>r.id===id);a.deepEqual(t.events.map(e=>e.action),['contractCreate','contractOffer','contractCounter','contractAccept','contractApprove','contractActivate','contractStageSettlement']);a.ok(t.events.every(e=>e.at&&e.actor&&Number.isInteger(e.seq)));a.ok(t.risks.some(x=>x.code==='STAGED_NOT_SETTLED'));a.equal(f.view(f.token(2)).rows.length,0);const h=L.hash(f.get());a.throws(()=>f.go(f.token(2),{action:'contractStageSettlement',contractId:id,input:{}}));a.equal(L.hash(f.get()),h);submit(f);t=f.view(f.token(0)).rows.find(r=>r.id===id);const close=t.events.find(e=>e.action==='contractSettled');a.ok(close.at&&close.actor==='HOST');a.ok(close.journalIds.length>=2);a.ok(close.journalIds.every(id=>f.get().transactions.ledger.journals.some(j=>j.id===id)));a.equal(f.view(f.token(2)).rows.length,0);a.ok(!t.risks.some(x=>x.code==='STAGED_NOT_SETTLED'));});
 test('AUD-09 resolution rejection and role isolation',()=>{const f=fixture();f.go(f.token(0),{action:'capitalResolutionPropose',id:'TIMELINE-RES',type:'capital_increase',companyId:'T1'});f.go(f.token(0),{action:'capitalResolutionVote',resolutionId:'TIMELINE-RES',vote:'no'});f.go(f.c.host,{action:'capitalResolutionClose',resolutionId:'TIMELINE-RES'});const t=f.view(f.token(0)).rows.find(x=>x.id==='TIMELINE-RES');a.equal(t.status,'rejected');a.equal(t.events.length,3);a.ok(t.events.every(e=>e.at&&e.actor));a.equal(t.risks[0].code,'RESOLUTION_REJECTED');a.equal(f.view(f.token(2)).rows.length,0);});
 test('AUD-09 old history has unknown timestamps; read-only and private capital staging',()=>{const f=fixture();lease(f);const copy=structuredClone(f.get());for(const a of copy.audit)delete a.transactionRef;const h=L.hash(copy),t=W.view(copy,f.token(0)).transactions.timeline.rows.find(r=>r.id==='TIMELINE-LEASE');a.ok(t.events.every(e=>e.at===null&&e.seq===null));a.equal(L.hash(copy),h);f.go(f.c.host,{action:'capitalStage',type:'capitalIncrease',input:{id:'PRIVATE-CAP',companyId:'T1',investorId:'T2',amount:10,preMoneyValuation:100,resolutionId:'R'}});a.ok(f.view(f.c.host).rows.some(r=>r.id==='PRIVATE-CAP'));a.ok(!f.view(f.token(0)).rows.some(r=>r.id==='PRIVATE-CAP'));});
+
+function capitalApproval(f,team,id){f.go(f.token(team),{action:'capitalResolutionPropose',id,type:'capital_increase',companyId:'T'+(team+1)});f.go(f.token(team),{action:'capitalResolutionVote',resolutionId:id,vote:'yes'});f.go(f.c.host,{action:'capitalResolutionClose',resolutionId:id});}
+test('AUD-09 mixed batch exact capital references even for overlapping operation ID prefixes',()=>{
+ const f=fixture();lease(f);capitalApproval(f,0,'CAP-R1');capitalApproval(f,2,'CAP-R2');
+ for(const [id,companyId,investorId,resolutionId] of [['OP','T1','T2','CAP-R1'],['OP:extra','T3','T4','CAP-R2']])f.go(f.c.host,{action:'capitalStage',type:'capitalIncrease',input:{id,companyId,investorId,resolutionId,amount:10,preMoneyValuation:1000}});
+ const pending=f.view(f.c.host).rows.filter(r=>r.kind==='capital');a.equal(pending.length,2);a.ok(pending.every(r=>r.status==='pending'&&r.risks.length===1&&r.risks[0].code==='STAGED_NOT_SETTLED'));
+ submit(f);const rows=f.view(f.c.host).rows.filter(r=>r.kind==='capital');
+ a.equal(rows.length,2);const batch=f.get().transactions.settlementHistory.at(-1);
+ for(const r of rows){a.equal(r.status,'settled');a.deepEqual(r.risks,[]);const close=r.events.at(-1);a.equal(close.action,'capitalSettled');a.equal(close.actor,'HOST');a.ok(close.at);a.deepEqual(close.journalIds,['CAP:'+r.id+':capital-increase']);a.deepEqual(batch.operationJournalRefs.find(x=>x.id===r.id).journalIds,close.journalIds);a.ok(close.journalIds.every(id=>f.get().transactions.ledger.journals.some(j=>j.id===id&&j.periodId==='Y1Q1')));}
+ a.equal(f.view(f.token(0)).rows.filter(r=>r.kind==='capital'||r.kind==='crisis').length,0);
+ const legacy=structuredClone(f.get());for(const a of legacy.audit)delete a.transactionRef;
+ const p=W.view(legacy,f.c.host).transactions.timeline.rows.filter(r=>r.kind==='capital');a.equal(p.length,2);a.ok(p.every(r=>r.events.length===1&&r.events[0].action==='capitalSettled'));
+});
+test('AUD-09 unapproved staged capital remains pending after failed official settlement without fake references',()=>{
+ const f=fixture();capitalApproval(f,0,'GOOD-R');
+ f.go(f.c.host,{action:'capitalStage',type:'capitalIncrease',input:{id:'GOOD',companyId:'T1',investorId:'T2',amount:10,preMoneyValuation:1000,resolutionId:'GOOD-R'}});
+ f.go(f.c.host,{action:'capitalStage',type:'capitalIncrease',input:{id:'BAD',companyId:'T3',investorId:'T4',amount:10,preMoneyValuation:1000,resolutionId:'MISSING'}});
+ a.ok(f.view(f.c.host).rows.find(r=>r.id==='BAD').risks.some(x=>x.code==='RESOLUTION_NOT_CONFIRMED'));
+ a.throws(()=>submit(f),/决议/);
+ const h=L.hash(f.get());a.throws(()=>f.go(f.c.host,{action:'settle',rev:f.get().rev}));a.equal(L.hash(f.get()),h);
+ a.equal(f.get().league.period,0);a.equal(f.get().transactions.settlementHistory.length,0);
+ for(const r of f.view(f.c.host).rows.filter(r=>r.kind==='capital')){a.equal(r.status,'pending');a.ok(r.events.every(e=>e.journalIds.length===0&&e.action!=='capitalSettled'));}
+});
