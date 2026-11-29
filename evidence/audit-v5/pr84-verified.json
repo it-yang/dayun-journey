@@ -1,0 +1,27 @@
+{
+  "pr84": {
+    "commit": "1d91e4421d400a960c8a4310eac24e8b17351d12",
+    "merged": "241661c294f6adc287e8b51d743f4b09af7ff260",
+    "regression": {
+      "runId": 46254479368,
+      "jobId": 141319872112,
+      "tests": 1104,
+      "pass": 1104,
+      "fail": 0,
+      "audit": 10
+    },
+    "workflowRuns": [
+      46254480028,
+      46254479368,
+      46254479369,
+      46254479375,
+      46254479379
+    ],
+    "terminal": {
+      "quarters": 20,
+      "teamQuarters": 160,
+      "archiveBytes": 4959891,
+      "stateHash": "914e600ddde133c8b71ee5a82fee35f031ed03d861df24096f109079c1fb9ef2"
+    }
+  }
+}
