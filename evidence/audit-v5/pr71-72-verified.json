@@ -1,0 +1,45 @@
+{
+  "pr71": {
+    "commit": "2e471a29d41bd95c7cb8251a97645582b8cdf5f1",
+    "merged": "45c9a044c41841ef694827d2e8b0edae9dbc32c7",
+    "regression": {
+      "runId": 46244537133,
+      "jobId": 141288587555,
+      "tests": 1078,
+      "pass": 1078,
+      "fail": 0
+    },
+    "browserRuns": [
+      46244537161,
+      46244537094
+    ]
+  },
+  "pr72": {
+    "commit": "940a343344b478c641ea7b5d192d65e2fbd6438b",
+    "merged": "84305302d5e61b4e2fd08912c3a16a0709d78954",
+    "regression": {
+      "runId": 46244732695,
+      "jobId": 141289189252,
+      "tests": 1080,
+      "pass": 1080,
+      "fail": 0
+    },
+    "browserRuns": [
+      46244732652,
+      46244732653,
+      46244732665,
+      46244732683,
+      46244732709,
+      46244732692,
+      46244732693,
+      46244732684,
+      46244732722
+    ],
+    "dispatchBrowser": {
+      "jobId": 141289189005,
+      "status": "PASS",
+      "pageErrors": 0,
+      "scope": "existing attach and official settlement, not archive history page"
+    }
+  }
+}
