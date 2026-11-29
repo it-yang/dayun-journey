@@ -13,8 +13,8 @@ function decode(bytes,seasonKey){
 function open(savePath,seasonKey){
  const file=savePath?savePath+'.transaction-rejections.json':null,scope=hash(seasonKey);
  let data={schema:1,scope,nextSeq:1,rows:[]},healthy=true;
- if(file&&fs.existsSync(file)){
-  try{const st=fs.lstatSync(file);if(!st.isFile()||st.size>1048576)throw Error('invalid sidecar');data=decode(fs.readFileSync(file),seasonKey);}catch{healthy=false;}
+ if(file){
+  try{const st=fs.lstatSync(file);if(!st.isFile()||st.isSymbolicLink()||(st.mode&0o077)!==0||st.size>1048576)throw Error('invalid sidecar');data=decode(fs.readFileSync(file),seasonKey);}catch(e){if(e.code!=='ENOENT')healthy=false;}
  }
  function persist(next){
   if(!file)return;
