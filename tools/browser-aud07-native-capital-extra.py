@@ -108,7 +108,8 @@ with tempfile.TemporaryDirectory() as d:
                 if any(x['input']['id']=='UI-FINAL' for x in v['transactions']['pending'][pending]):break
                 page.wait_for_timeout(100)
             else:raise AssertionError(page.locator('body').inner_text()[-3000:])
-            # Repeat the same valid structured transaction; reject without any persisted change.
+            # Wait for actual UI completion after asynchronous rerender.
+            expect(page.locator('#notice')).to_have_text('已提交。请刷新核对交易状态及审批结果。',timeout=60000)
             expect(page.locator('#refresh')).to_be_enabled(timeout=60000)
             before=request('/api/state',c['host']);saved=saved_bytes(d)
             summary=page.locator('summary').filter(has_text='暂存年度末危机动作' if crisis else '暂存资本交易')
