@@ -994,8 +994,8 @@
       "packets": [
         "PK-06"
       ],
-      "evidenceSummary": "主持人治理存在；AI自主主持未形成闭环；已有AI投资及本地顾问；新增本地只读四情景引擎推演，真实对手私有数据隔离。；PK06自适应AI读取本企业贡献和公开市场未满足需求，四种策略切换、六票审批八年专项通过。；RC14 情报采购、费用化、预算及使用观察已实现。",
-      "remaining": "开放式提案与沙盒预演",
+      "evidenceSummary": "主持人治理存在；AI自主主持未形成闭环；已有AI投资及本地顾问；新增本地只读四情景引擎推演，真实对手私有数据隔离。；PK06自适应AI读取本企业贡献和公开市场未满足需求，四种策略切换、六票审批八年专项通过。；RC14 情报采购、费用化、预算及使用观察已实现。；新增自由文本假设与结构化经营参数只读对照，待CI。",
+      "remaining": "受控开放式提案已提交待CI；自由新业务独立损益归AUD-03，外部模型生成归AUD-19；综合验收仍开放。",
       "evidence": [
         "src/advisors.js",
         "src/ai-investment.js",
@@ -1020,7 +1020,9 @@
         "public/governance.html",
         "tests/ai-intel-rc14.test.js",
         "evidence/rc14-intel/special.log",
-        "docs/V5-RC14 AI情报采购与经营资源报告.md"
+        "docs/V5-RC14 AI情报采购与经营资源报告.md",
+        "src/proposal-sandbox-v5.js",
+        "tests/proposal-sandbox-v5.test.js"
       ],
       "closure": null
     },
@@ -2165,8 +2167,8 @@
       "historicalAcceptance": "AI仅执行被授权的赛事推进动作；所有动作可预览、审计、撤销；人工随时接管",
       "packet": "PK-06",
       "status": "partial",
-      "evidenceSummary": "新增单步授权主持状态机、版本预览、暂停接管、审计及32季度专项；保留原未完成状态。；统一主工程RC1实际运行时融合及专项证据已补，保留原验收范围。；RC12已接入主持人限时当季自动授权、末组真实提交触发、审批/事件/撤权门禁、失败停机及WAL恢复。；RC15 联合教学发布及结算授权、主持人确认中断恢复、92季度专项与HTTP/WAL恢复通过。；复核云初始化 RC15 完整回归939/939。主持人可预览、审计和撤销当季未冻结事件，事件变更失效的自动授权不会因撤销恢复。 事件控制交付复跑专项12/12、全量941/941。；本轮提交可选教学事件剧本与本地规则建议、版本指纹确认及HTTP/WAL专项代码；尚待独立CI验证，不提前计为通过。",
-      "remaining": "本轮剧本与本地规则建议待CI；开放式提案沙盒、已执行动作不可撤销规则、真实模型（AUD-19）及正式验收仍开放。",
+      "evidenceSummary": "新增单步授权主持状态机、版本预览、暂停接管、审计及32季度专项；保留原未完成状态。；统一主工程RC1实际运行时融合及专项证据已补，保留原验收范围。；RC12已接入主持人限时当季自动授权、末组真实提交触发、审批/事件/撤权门禁、失败停机及WAL恢复。；RC15 联合教学发布及结算授权、主持人确认中断恢复、92季度专项与HTTP/WAL恢复通过。；复核云初始化 RC15 完整回归939/939。主持人可预览、审计和撤销当季未冻结事件，事件变更失效的自动授权不会因撤销恢复。 事件控制交付复跑专项12/12、全量941/941。；本轮提交可选教学事件剧本与本地规则建议、版本指纹确认及HTTP/WAL专项代码；尚待独立CI验证，不提前计为通过。；新增自由文本经营假设与明确经营参数受控只读沙盒，基线/方案/需求压力三个真实季度引擎情景，专项待CI。",
+      "remaining": "剧本及开放式受控提案沙盒已提交待独立CI；已执行动作不可撤销规则确认、自由业务创新（AUD-03）、真实模型（AUD-19）及正式验收仍开放。",
       "evidence": [
         "src/governance.js",
         "src/ai-host-v5.js",
@@ -2200,7 +2202,9 @@
         "evidence/phase2-aud20/event-control-focused.log",
         "evidence/phase2-aud20/event-control-check.log",
         "src/event-scenarios-v5.js",
-        "tests/event-scenarios-v5.test.js"
+        "tests/event-scenarios-v5.test.js",
+        "src/proposal-sandbox-v5.js",
+        "tests/proposal-sandbox-v5.test.js"
       ],
       "scope": "open",
       "closure": null
@@ -4052,7 +4056,7 @@
     "public/talent.html": "29d28ec0268f74a6794f0d656d8a7b7966b4bee28ee27fa883e20adcefec5f09",
     "docs/PK05-talent.md": "e4c33acef0f0a64a89748b037b4557b741d5017fb7570679117f547446f653f5",
     "src/talent-v5.js": "714b148ea20bf76a9f193d02604f99c650c858512def3ca5a240fd9be6393855",
-    "governance-server.js": "dc0b40961e5db88fb5415fde89b6058348a177b28cb074843b241fcaacdb58c9",
+    "governance-server.js": "f4257c9ac5fa30bf37ba7461621adcb4135dd6e899a58fb754a09a7212e1da10",
     "evidence/pk05-talent/special.log": "b83bb0ff00d80cb60ce44c77a5ad80018ea44d70c927c3e08e3256f3e4c3ee95",
     "tests/talent-v5.test.js": "3203a71b35f44faa7be8d4be8ef092cd0fd133dc09922aa34fea1e1260a911d3",
     "config/organization-policy.example.json": "b464b07c04c775187b76ea725bab506cdb0f261f3a53dbbfff1b348512bff7fa",
@@ -4106,7 +4110,7 @@
     "evidence/pk05-team/check.log": "7f0b2738592803cb2457002af368b3573e9cedcd7208cfe5abc6c18e34dfbbcc",
     "src/ai-diagnostics-v5.js": "905fecec921a0332f1f4616ddab31e032c2cf40844db8f0ce9e6614fb2433607",
     "tests/ai-diagnostics-v5.test.js": "5be10d1fed6463665a12f1dd78f32ddb017ce4d18803ce48c71f39a28875f788",
-    "public/ai.html": "5ca8885f434110a4bcf890521cb9f0f9b545d4bc1bd54216c213da1dbd69b5f2",
+    "public/ai.html": "3ac075ef354215dda2fad572492d0c23a6e67edda1a60ca2f3fddbdb524c1031",
     "evidence/pk06-advice/special.log": "133beac83614bb6e9b71ce3ab1bbdd009f4b6274bbef3df048da9f2cd4dfc4f4",
     "docs/PK06-diagnostics.md": "4087434cb740a264eb3c29a77ca4c0e556fb38c7f0a96e55b174c7ab8463d3e0",
     "tools/ai-diagnostic-season-v5.js": "b44e7b027c4ebe5aff3d7d1075fb11359a490512cf9a5e2856c76ae2b0b77196",
@@ -4393,7 +4397,9 @@
     "evidence/phase2-aud20/event-control-focused.log": "a6ce684e738992b92adc1b559eb070beabd211b66438cefb67a8f0caa15ac8f9",
     "evidence/phase2-aud20/event-control-check.log": "3fb87d8520bf1d8f9dd6f57023c26da8498b3006e84766232b3e7d789f385250",
     "src/event-scenarios-v5.js": "e48de44dc0b7b01ccef1cb6b3c9b22def15cb45f66617babae1c44a750d87c1e",
-    "tests/event-scenarios-v5.test.js": "9149e54b13db975d24ca6bd9588aa2d22c47a30e17592c89d8f786b49b1ac37d"
+    "tests/event-scenarios-v5.test.js": "9149e54b13db975d24ca6bd9588aa2d22c47a30e17592c89d8f786b49b1ac37d",
+    "src/proposal-sandbox-v5.js": "31d700cab2b49519c39c90aa739918c241e4304f9664dabf3f57a83bc831f6a7",
+    "tests/proposal-sandbox-v5.test.js": "377236a1ef2db00ca3b9bfe0acdd9e026fad11bcc041e59e1f5df9fa099b742b"
   },
   "counts": {
     "requirements": {
@@ -4472,6 +4478,7 @@
     "RC14：AUD-21 教学软件范围关闭，历史未关单32→31；新增5项、预算网关18项专项通过；RC14完整回归934/934通过（105个测试文件），证据 evidence/rc14-intel/full.log。",
     "RC15：AUD-20 教学发布与授权联动及WAL恢复专项通过，最终全量回归及原验收剩余边界尚未闭环，31项未关单不变。",
     "二期 AUD-20：RC15完整回归已复核；先完成当季手动事件审计及撤销，原验收范围保留，36项中5项软件关闭。",
-    "AUD-20 第二批：提交预设剧本及本地规则建议，复用原事件授权、冻结、撤销；新增3项专项待独立CI，不提前关单。"
+    "AUD-20 第二批：提交预设剧本及本地规则建议，复用原事件授权、冻结、撤销；新增3项专项待独立CI，不提前关单。",
+    "AUD-20 第三批：开放式经营假设与现有经营参数受控只读沙盒，复用岗位和经营校验，三场景不读取真实对手私有状态，3项新增专项待独立CI。"
   ]
 }
