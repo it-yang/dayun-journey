@@ -1474,7 +1474,7 @@
       "historicalAcceptance": "16类逐项完成真实浏览器HTTP操作、授权、审批/同意、统一结算、三表/总账/台账核对及失败回滚；当前仅2/16代表性路径通过",
       "packet": "PK-09",
       "status": "verify",
-      "evidenceSummary": "16类交易已有服务端HTTP及历史Chromium桥接代表性覆盖；历史原始验收中2/16为旧阶段数据，不代表当前覆盖。；三批16/16原生Chromium真实HTTP代表性路径已通过，六合同重复暂存拒绝及状态不变通过；完整负路径与真实设备仍开放。；新增16类HTTP暂存拒绝及1项正式结算原子回滚候选，待CI。；第二批16类正式引擎结算拒绝与混合批次纠正后的凭证及对账专项候选待CI。",
+      "evidenceSummary": "16类交易已有服务端HTTP及历史Chromium桥接代表性覆盖；历史原始验收中2/16为旧阶段数据，不代表当前覆盖。；三批16/16原生Chromium真实HTTP代表性路径已通过，六合同重复暂存拒绝及状态不变通过；完整负路径与真实设备仍开放。；新增16类HTTP暂存拒绝及1项正式结算原子回滚候选，待CI。；第二批16类正式引擎结算拒绝与混合批次纠正后的凭证及对账专项候选待CI。；PR51/52已合并，新增34项自动化全通过，综合1040/1040；第三批原生浏览器越权/过期和关键主账科目候选待CI。",
       "remaining": "逐类完整负路径/回滚矩阵、总账细项、真实设备；代表性原生浏览器16/16已通过，非真人验收。",
       "evidence": [
         "tests/transaction-http-coverage-r5.test.js",
@@ -1484,7 +1484,12 @@
         "tests/aud07-http-negative-matrix.test.js",
         "docs/AUD07-http-negative-matrix-stage1.md",
         "tests/aud07-settlement-rollback.test.js",
-        "docs/AUD07-settlement-rollback-stage2.md"
+        "docs/AUD07-settlement-rollback-stage2.md",
+        "tools/aud07_persisted_evidence.py",
+        "tools/browser-aud07-native-contracts.py",
+        "tools/browser-aud07-native-capital.py",
+        "tools/browser-aud07-native-capital-extra.py",
+        "docs/AUD07-native-ledger-detail-stage3.md"
       ],
       "scope": "open",
       "closure": null
@@ -3327,7 +3332,9 @@
         "tests/transaction-http-coverage-r5.test.js",
         "docs/AUD07-native-representative-evidence.md",
         "tests/aud07-http-negative-matrix.test.js",
-        "tests/aud07-settlement-rollback.test.js"
+        "tests/aud07-settlement-rollback.test.js",
+        "tools/aud07_persisted_evidence.py",
+        "docs/AUD07-native-ledger-detail-stage3.md"
       ],
       "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
       "closure": null,
@@ -3353,7 +3360,9 @@
         "tests/transaction-http-coverage-r5.test.js",
         "docs/AUD07-native-representative-evidence.md",
         "tests/aud07-http-negative-matrix.test.js",
-        "tests/aud07-settlement-rollback.test.js"
+        "tests/aud07-settlement-rollback.test.js",
+        "tools/aud07_persisted_evidence.py",
+        "docs/AUD07-native-ledger-detail-stage3.md"
       ],
       "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
       "closure": null,
@@ -3379,7 +3388,9 @@
         "tests/transaction-http-coverage-r5.test.js",
         "docs/AUD07-native-representative-evidence.md",
         "tests/aud07-http-negative-matrix.test.js",
-        "tests/aud07-settlement-rollback.test.js"
+        "tests/aud07-settlement-rollback.test.js",
+        "tools/aud07_persisted_evidence.py",
+        "docs/AUD07-native-ledger-detail-stage3.md"
       ],
       "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
       "closure": null,
@@ -3404,7 +3415,9 @@
         "tests/transaction-http-coverage-r5.test.js",
         "docs/AUD07-native-representative-evidence.md",
         "tests/aud07-http-negative-matrix.test.js",
-        "tests/aud07-settlement-rollback.test.js"
+        "tests/aud07-settlement-rollback.test.js",
+        "tools/aud07_persisted_evidence.py",
+        "docs/AUD07-native-ledger-detail-stage3.md"
       ],
       "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
       "closure": null,
@@ -3429,7 +3442,9 @@
         "tests/transaction-http-coverage-r5.test.js",
         "docs/AUD07-native-representative-evidence.md",
         "tests/aud07-http-negative-matrix.test.js",
-        "tests/aud07-settlement-rollback.test.js"
+        "tests/aud07-settlement-rollback.test.js",
+        "tools/aud07_persisted_evidence.py",
+        "docs/AUD07-native-ledger-detail-stage3.md"
       ],
       "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
       "closure": null,
@@ -3454,7 +3469,9 @@
         "tests/transaction-http-coverage-r5.test.js",
         "docs/AUD07-native-representative-evidence.md",
         "tests/aud07-http-negative-matrix.test.js",
-        "tests/aud07-settlement-rollback.test.js"
+        "tests/aud07-settlement-rollback.test.js",
+        "tools/aud07_persisted_evidence.py",
+        "docs/AUD07-native-ledger-detail-stage3.md"
       ],
       "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
       "closure": null,
@@ -3481,7 +3498,9 @@
         "tests/transaction-http-coverage-r5.test.js",
         "docs/AUD07-native-representative-evidence.md",
         "tests/aud07-http-negative-matrix.test.js",
-        "tests/aud07-settlement-rollback.test.js"
+        "tests/aud07-settlement-rollback.test.js",
+        "tools/aud07_persisted_evidence.py",
+        "docs/AUD07-native-ledger-detail-stage3.md"
       ],
       "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
       "closure": null,
@@ -3507,7 +3526,9 @@
         "tests/transaction-http-coverage-r5.test.js",
         "docs/AUD07-native-representative-evidence.md",
         "tests/aud07-http-negative-matrix.test.js",
-        "tests/aud07-settlement-rollback.test.js"
+        "tests/aud07-settlement-rollback.test.js",
+        "tools/aud07_persisted_evidence.py",
+        "docs/AUD07-native-ledger-detail-stage3.md"
       ],
       "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
       "closure": null,
@@ -3532,7 +3553,9 @@
         "tests/transaction-http-coverage-r5.test.js",
         "docs/AUD07-native-representative-evidence.md",
         "tests/aud07-http-negative-matrix.test.js",
-        "tests/aud07-settlement-rollback.test.js"
+        "tests/aud07-settlement-rollback.test.js",
+        "tools/aud07_persisted_evidence.py",
+        "docs/AUD07-native-ledger-detail-stage3.md"
       ],
       "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
       "closure": null,
@@ -3557,7 +3580,9 @@
         "tests/transaction-http-coverage-r5.test.js",
         "docs/AUD07-native-representative-evidence.md",
         "tests/aud07-http-negative-matrix.test.js",
-        "tests/aud07-settlement-rollback.test.js"
+        "tests/aud07-settlement-rollback.test.js",
+        "tools/aud07_persisted_evidence.py",
+        "docs/AUD07-native-ledger-detail-stage3.md"
       ],
       "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
       "closure": null,
@@ -3582,7 +3607,9 @@
         "tests/transaction-http-coverage-r5.test.js",
         "docs/AUD07-native-representative-evidence.md",
         "tests/aud07-http-negative-matrix.test.js",
-        "tests/aud07-settlement-rollback.test.js"
+        "tests/aud07-settlement-rollback.test.js",
+        "tools/aud07_persisted_evidence.py",
+        "docs/AUD07-native-ledger-detail-stage3.md"
       ],
       "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
       "closure": null,
@@ -3607,7 +3634,9 @@
         "tests/transaction-http-coverage-r5.test.js",
         "docs/AUD07-native-representative-evidence.md",
         "tests/aud07-http-negative-matrix.test.js",
-        "tests/aud07-settlement-rollback.test.js"
+        "tests/aud07-settlement-rollback.test.js",
+        "tools/aud07_persisted_evidence.py",
+        "docs/AUD07-native-ledger-detail-stage3.md"
       ],
       "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
       "closure": null,
@@ -3632,7 +3661,9 @@
         "tests/transaction-http-coverage-r5.test.js",
         "docs/AUD07-native-representative-evidence.md",
         "tests/aud07-http-negative-matrix.test.js",
-        "tests/aud07-settlement-rollback.test.js"
+        "tests/aud07-settlement-rollback.test.js",
+        "tools/aud07_persisted_evidence.py",
+        "docs/AUD07-native-ledger-detail-stage3.md"
       ],
       "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
       "closure": null,
@@ -3657,7 +3688,9 @@
         "tests/transaction-http-coverage-r5.test.js",
         "docs/AUD07-native-representative-evidence.md",
         "tests/aud07-http-negative-matrix.test.js",
-        "tests/aud07-settlement-rollback.test.js"
+        "tests/aud07-settlement-rollback.test.js",
+        "tools/aud07_persisted_evidence.py",
+        "docs/AUD07-native-ledger-detail-stage3.md"
       ],
       "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
       "closure": null,
@@ -3682,7 +3715,9 @@
         "tests/transaction-http-coverage-r5.test.js",
         "docs/AUD07-native-representative-evidence.md",
         "tests/aud07-http-negative-matrix.test.js",
-        "tests/aud07-settlement-rollback.test.js"
+        "tests/aud07-settlement-rollback.test.js",
+        "tools/aud07_persisted_evidence.py",
+        "docs/AUD07-native-ledger-detail-stage3.md"
       ],
       "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
       "closure": null,
@@ -3707,7 +3742,9 @@
         "tests/transaction-http-coverage-r5.test.js",
         "docs/AUD07-native-representative-evidence.md",
         "tests/aud07-http-negative-matrix.test.js",
-        "tests/aud07-settlement-rollback.test.js"
+        "tests/aud07-settlement-rollback.test.js",
+        "tools/aud07_persisted_evidence.py",
+        "docs/AUD07-native-ledger-detail-stage3.md"
       ],
       "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
       "closure": null,
@@ -4681,7 +4718,12 @@
     "tests/aud07-http-negative-matrix.test.js": "f118a07ea38d18734f0de6f7d2148506844d820164b99a0a2d907b176b921e80",
     "docs/AUD07-http-negative-matrix-stage1.md": "9f032c5bf51c2e346cc7f0c55c4be825120590363064c360f4e7eece34f0a16b",
     "tests/aud07-settlement-rollback.test.js": "c06174f8f5250602926b9a39164b1d78a29b49d249c3b0f7cd0cc81743125318",
-    "docs/AUD07-settlement-rollback-stage2.md": "b1e3fafcc9e4957d7bfe9f299ca76e96fe751ef139e1cfd488cced1db82215a0"
+    "docs/AUD07-settlement-rollback-stage2.md": "b1e3fafcc9e4957d7bfe9f299ca76e96fe751ef139e1cfd488cced1db82215a0",
+    "tools/aud07_persisted_evidence.py": "e6f7837b6c9fbd0d189eca5613281d016bb01e2d96983005f0568321113cd48d",
+    "tools/browser-aud07-native-contracts.py": "2362e1561691c80999dcb831066b2d81c6909d312816e860a1daf3540efcc34a",
+    "tools/browser-aud07-native-capital.py": "2aeb47e5ddc676f387335a2daed0a1f22232c858f34106c2eaf33816516f963a",
+    "tools/browser-aud07-native-capital-extra.py": "145297490eac0542590577c1877ef7183912ee28ac39ff2b027b438af83c9b83",
+    "docs/AUD07-native-ledger-detail-stage3.md": "78fdf81d9448f896cff08abaa92fdb47e508b758e40f6afd66b4c704abab068d"
   },
   "counts": {
     "requirements": {
