@@ -1,0 +1,24 @@
+{
+  "pr82": {
+    "commit": "f684879d6534d989f6f3ed54efeceb9c5804f73a",
+    "merged": "08b19a3e939d6b7dbc86d8d828d06b6b2e371b88",
+    "regression": {
+      "runId": 46252854734,
+      "jobId": 141314798335,
+      "tests": 1099,
+      "pass": 1099,
+      "fail": 0,
+      "audit": 10
+    },
+    "workflowRuns": [
+      46252854807,
+      46252854726,
+      46252854731,
+      46252854739,
+      46252854767,
+      46252854764,
+      46252854734
+    ],
+    "scope": "three new automated tests passed; new UI actions not separately native-verified"
+  }
+}
