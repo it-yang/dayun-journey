@@ -7,7 +7,7 @@ function createAdminServer({root,token}){
  if(typeof token!=='string'||!(/^[a-f0-9]{64}$/i.test(token)))throw Error('管理员凭证须为64位随机十六进制字符串');
  const secret=digest(token),m=manager(root),running=new Map();
  const html=fs.readFileSync(path.join(__dirname,'../public/season-admin-v5.html'),'utf8');
- let closing=false;
+ let closing=false,personalAttempts=[];
  function failure(status,message){return Object.assign(Error(message),{status});}
  function authorize(req){const v=req.headers.authorization||'';if(!/^Bearer [a-f0-9]{64}$/i.test(v)||!crypto.timingSafeEqual(digest(v.slice(7)),secret))throw failure(401,'管理员凭证无效');}
  function exact(b,keys){if(!b||typeof b!=='object'||Array.isArray(b)||Object.keys(b).some(k=>!keys.includes(k)))throw failure(400,'请求字段非法');}
@@ -48,13 +48,18 @@ function createAdminServer({root,token}){
    if(req.socket.remoteAddress!=='127.0.0.1'||req.headers.host!==host)throw failure(403,'仅支持本机管理入口');
    if(req.headers.origin&&req.headers.origin!=='http://'+host)throw failure(403,'跨来源请求禁止');
    if(req.method==='GET'&&req.url==='/')return send(200,html,'text/html; charset=utf-8');
-   if(req.url!=='/api/seasons')throw failure(404,'接口不存在');
-   authorize(req);
-   if(req.method==='GET')return send(200,{seasons:list()});
+   const personal=req.url==='/api/personal-compare';
+   if(req.url!=='/api/seasons'&&!personal)throw failure(404,'接口不存在');
+   if(!personal)authorize(req);
+   if(req.method==='GET'&&!personal)return send(200,{seasons:list()});
    if(req.method!=='POST')throw failure(405,'请求方法不支持');
    if(!/^application\/json(?:\s*;.*)?$/i.test(req.headers['content-type']||''))throw failure(415,'仅支持JSON请求');
    let chunks=[],size=0;for await(const chunk of req){size+=chunk.length;if(size>8192){return send(413,{error:'请求过大'});}chunks.push(chunk);}
    let body;try{body=JSON.parse(Buffer.concat(chunks).toString('utf8'));}catch{throw failure(400,'JSON格式非法');}
+   if(personal){
+    const now=Date.now();personalAttempts=personalAttempts.filter(t=>now-t<60000);if(personalAttempts.length>=12)throw failure(429,'对比请求过于频繁');personalAttempts.push(now);
+    exact(body,['entries','confirm']);try{return send(200,{result:m.personalCompare(body.entries,body.confirm)});}catch{throw failure(403,'对比不可用：检查每个赛季是否已停止、个人凭证和授权是否有效');}
+   }
    return send(200,{result:await action(body)});
   }catch(e){
    const status=e.status??(e.code==='EEXIST'?409:e.code?500:400);

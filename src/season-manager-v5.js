@@ -55,6 +55,13 @@ function manager(root){
   list:()=>withRoot(()=>Object.entries(dirs).flatMap(([status,dir])=>fs.readdirSync(dir).filter(id=>/^[a-z0-9][a-z0-9_-]{0,47}$/.test(id)).sort().map(id=>{const entry=locate(id);if(fs.existsSync(path.join(entry.dir,'server.lock')))return {id,status,busy:true};return withSeason(entry,()=>brief(entry,state(entry)));}))),
   inspect:id=>withRoot(()=>{const entry=locate(id);return withSeason(entry,()=>report(entry,state(entry)));}),
   compare:ids=>withRoot(()=>{check(Array.isArray(ids)&&ids.length>=2&&ids.length<=20&&new Set(ids).size===ids.length,'请选择2–20个不同赛季');const seasons=ids.map(id=>{const entry=locate(id);return withSeason(entry,()=>report(entry,state(entry)));});return {seasons,comparable:seasons.every(x=>x.years===seasons[0].years&&x.period===seasons[0].period&&x.parameterHash===seasons[0].parameterHash),warning:'仅汇总经营结果，不合并参赛者身份、学员档案或评分；不同周期/参数不宜直接排名。'};}),
+  personalCompare:(entries,confirm)=>withRoot(()=>{
+   check(confirm===true&&Array.isArray(entries)&&entries.length>=2&&entries.length<=10,'需明确同意并提供2–10个赛季凭证');
+   check(entries.every(x=>x&&typeof x==='object'&&Object.keys(x).every(k=>['id','key'].includes(k))&&typeof x.key==='string'&&/^[a-f0-9]{48}$/i.test(x.key)),'个人凭证格式无效');
+   check(new Set(entries.map(x=>x.id)).size===entries.length,'请选择不同赛季');
+   const seasons=entries.map(({id,key})=>{const e=locate(id);return withSeason(e,()=>{const s=state(e);const actor=G.authenticate(s,key);check(!actor.host,'仅学员本人凭证可用');const x=s.talent?.profiles?.[actor.id];check(x?.crossSeasonEnabled===true,'该赛季未开启本人跨赛季授权');const ratings=p=>p?.ratings?Object.fromEntries(G.dims.map(k=>[k,p.ratings[k]])):null;return {id:e.id,label:meta(e).label,years:s.league.config.years,period:s.league.period,role:actor.role,pre:ratings(x.pre),post:ratings(x.post),reviewCount:x.reviews?.length??0,followupCount:x.followups?.length??0};});});
+   return {seasons,readOnly:true,warning:'仅对照本人逐赛季授权的学习指标；不建立实名关联，不存储凭证或跨赛季身份，不比较能力排名。'};
+  }),
   open:id=>withRoot(()=>{const entry=locate(id);check(entry.status==='active','已归档赛季不可启动');const unlock=D.lock(entry.dir);let released=false;const release=()=>{if(!released){released=true;unlock();}};
    try{const app=require('../governance-server').createGovernanceServer({savePath:path.join(entry.dir,'season.json'),journalMode:true});app.server.once('close',release);app.server.once('error',release);return app;}
    catch(e){release();throw e;}

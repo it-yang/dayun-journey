@@ -1,0 +1,28 @@
+✔ 自动授权仅主持人明确确认、未全部提交、限定时效，不绕过审批 (201.496354ms)
+✔ 过期、事件变更、撤权和暂停均阻止自动结算，手工确认仍可用 (93.94451ms)
+RC12_HTTP {"firstQuarter":"automatic","secondQuarter":"awaiting-manual","teams":8,"walRestarts":2}
+RC12_SEASON {"years":5,"quarters":20,"autoSettlements":1,"fastbusRevenueWan":10616.64}
+RC12_SEASON {"years":8,"quarters":32,"autoSettlements":1,"fastbusRevenueWan":18385.600000000002}
+RC12_SEASON {"years":10,"quarters":40,"autoSettlements":1,"fastbusRevenueWan":24264.480000000007}
+✔ 真实HTTP末组提交自动结算、两次WAL重启不重复、未授权下季保持人工 (1178.521027ms)
+✔ 已全部提交但正式引擎拒绝结算时停在人工处理，不覆盖提交或账目 (72.169257ms)
+✔ 三种赛制最后季度自动授权执行一次且结束后不能再授权 (12396.739759ms)
+✔ 联合教学发布与授权原子提交一版，权限、过期预览、重复发布拦截 (84.554645ms)
+✔ 恢复已提交未结算状态需明确确认；正式结算一次、下季不自动授权 (155.397349ms)
+✔ 过期、撤销与暂停拒绝恢复，不覆盖原有教学记录 (71.254281ms)
+RC15_RECOVERY {"period":1,"teams":8,"recovered":1,"duplicate":0,"preSettlementWalEntries":82}
+RC15_SEASON {"years":5,"quarters":20,"teams":8,"tasks":11,"autoSettlements":20}
+RC15_SEASON {"years":8,"quarters":32,"teams":8,"tasks":11,"autoSettlements":32}
+RC15_SEASON {"years":10,"quarters":40,"teams":8,"tasks":11,"autoSettlements":40}
+✔ 真实HTTP联合发布与WAL中断点：恢复后确认结算、重启后不重放 (863.13641ms)
+✔ 三赛制联合教学发布与自动结算每季度执行一次，覆盖六大核心及11类业务 (12877.20113ms)
+✔ 主持人可审计和撤销本季最后一次事件发布，旧版本及学员操作受限 (29.222834ms)
+✔ 事件撤销仍受提案冻结约束，恢复旧倍率不会重新激活旧结算授权 (38.7183ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14186.470689
