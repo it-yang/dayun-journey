@@ -9,14 +9,18 @@ function buildOperatingJournals(opening,row,periodId){
  const energy=cents((row.energyLedger?.energyCostYuan??0)/10000),direct=cents(i.directCost);
  if(energy<0||energy>direct||(!row.exited&&!row.energyLedger))throw Error('operating energy mismatch');
  post('revenue','AccountsReceivable','OperatingRevenue',cents(i.revenue));
- post('collections','Cash','AccountsReceivable',cents(i.revenue)-delta('accountsReceivable'));
+ const claimTiming=row.lifecycleSummary?.insurance?.timing;
+ const accruedRecovery=cents(claimTiming?.recognizedRecoveryWan??0),collectedRecovery=cents(claimTiming?.cashCollectedWan??0);
+ if(claimTiming&&(cents(claimTiming.openingClaimReceivableWan)!==collectedRecovery||cents(claimTiming.closingClaimReceivableWan)!==accruedRecovery||accruedRecovery!==cents(row.lifecycleSummary.insurance.recoveryWan)||collectedRecovery>cents(opening.accountsReceivable)))throw Error('insurance receivable timing mismatch');
+ post('collections','Cash','AccountsReceivable',cents(i.revenue)-delta('accountsReceivable')+accruedRecovery-collectedRecovery);
  post('energy','EnergyExpense','AccountsPayable',energy);
  post('other-direct','OtherDirectCost','AccountsPayable',direct-energy);
  post('supplier-payment','AccountsPayable','Cash',direct+delta('accountsPayable')*-1);
  for(const [key,account] of [['operatingExpenses','OperatingExpense'],['interestExpense','InterestExpense'],['incomeTax','IncomeTaxExpense']])post(key,account,'Cash',cents(i[key]));
  const ba=row.batteryAsset||{};
  post('accident-loss','AccidentLoss','Cash',cents(i.nonOperatingExpense??0)-cents(ba.loss??0));
- post('insurance-recovery','Cash','InsuranceRecovery',cents(i.nonOperatingIncome??0)-cents(ba.gain??0));
+ if(claimTiming){if(accruedRecovery!==cents(i.nonOperatingIncome??0)-cents(ba.gain??0))throw Error('insurance accrual mismatch');post('insurance-recovery','AccountsReceivable','InsuranceRecovery',accruedRecovery);post('insurance-collection','Cash','AccountsReceivable',collectedRecovery);}
+ else post('insurance-recovery','Cash','InsuranceRecovery',cents(i.nonOperatingIncome??0)-cents(ba.gain??0));
  const proceeds=cents(ba.proceeds??0),book=cents(ba.bookDisposed??0),disposedDep=cents(ba.depDisposed??0),gain=cents(ba.gain??0),loss=cents(ba.loss??0);
  post('battery-disposed-dep','AccumulatedDepreciation','FixedAssets',disposedDep);
  post('battery-disposed-loss','AssetDisposalLoss','FixedAssets',loss);
