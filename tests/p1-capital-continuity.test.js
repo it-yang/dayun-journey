@@ -1,0 +1,14 @@
+'use strict';
+const test=require('node:test'),a=require('node:assert/strict'),L=require('../src/league'),Q=require('../src/quarterly-transactions'),C=require('../src/capital'),Book=require('../src/cumulative-ledger');
+test('AUD-10 three-quarter actual investor entry and full transfer reconcile legal books, target ownership and cumulative source ledger',()=>{
+ const cfg=structuredClone(require('../config/league.json'));cfg.gates.fastbus=1;let l=L.initial(cfg),tx=Q.create(l);
+ function approve(id,companyId,type,holder){let x=C.proposeResolution(tx.capitalState,{id,companyId,type,proposedBy:holder});x=C.castVote(x,{resolutionId:id,holderId:holder,vote:'yes'});tx.capitalState=C.closeResolution(x,id);}
+ function step(){({league:l,transactions:tx}=Q.settle(tx,l,L.plans(l,l.period+1,'equal'),{}));for(const t of l.teams){Book.verify(tx.cumulativeBook.ledger,t.id,t.balance);const r=l.history.at(-1).rows.find(r=>r.teamId===t.id);a.equal(r.financialCloseAudit.status,'reconciled');a.equal(r.byBusiness.filter(b=>b.id==='fastbus').length,1);}const cap=tx.capitalState.capTables.T1,contract=tx.capTables.T1;a.deepEqual(cap.holders.map(h=>({teamId:h.holderId,sharesPct:h.sharesPct})),contract.holders);a.equal(Math.round(cap.holders.reduce((n,h)=>n+h.sharesPct,0)*100),10000);a.equal(cap.revision,contract.revision);}
+ approve('ENTRY-R','T1','capital_increase','T1');Q.stageCapitalAction(tx,'capitalIncrease',{id:'ENTRY',companyId:'T1',investorId:'T2',amount:2000,preMoneyValuation:1000,resolutionId:'ENTRY-R'},'Y1Q1');step();
+ a.equal(tx.capitalState.companies.T2.investmentsIn.T1,2000);a.equal(l.teams[1].balance.investments,2000);a.equal(tx.capitalState.capTables.T1.holders.find(h=>h.holderId==='T2').sharesPct,66.67);
+ approve('TRANSFER-R','T1','share_acquisition','T2');Q.stageCapitalAction(tx,'acquireShares',{id:'TRANSFER',targetCompanyId:'T1',sellerId:'T2',buyerId:'T3',sharesPct:66.67,price:2100,carryingValue:2000,resolutionId:'TRANSFER-R',sellerConsent:true,buyerConsent:true,hostApproved:true},'Y1Q2');step();
+ a.equal(tx.capitalState.companies.T2.investmentsIn.T1,0);a.equal(tx.capitalState.companies.T3.investmentsIn.T1,2100);a.equal(l.teams[1].balance.investments,0);a.equal(l.teams[2].balance.investments,2100);a.ok(!tx.capTables.T1.holders.some(h=>h.teamId==='T2'));a.equal(tx.capTables.T1.holders.find(h=>h.teamId==='T3').sharesPct,66.67);
+ const js=tx.ledger.journals.filter(j=>j.periodId==='Y1Q2'),signed=(team,account,side)=>Math.round(js.flatMap(j=>j.entries).filter(e=>e.teamId===team&&e.account===account).reduce((n,e)=>n+(e.side===side?1:-1)*e.amount,0)*100)/100;
+ a.equal(signed('T2','EquityInvestment','credit'),2000);a.equal(signed('T3','EquityInvestment','debit'),2100);a.equal(signed('T2','InvestmentDisposalGain','credit'),100);
+ const before=JSON.stringify(tx.capTables.T1);step();a.equal(JSON.stringify(tx.capTables.T1),before);a.equal(l.teams[2].balance.investments,2100);a.equal(l.period,3);
+});
