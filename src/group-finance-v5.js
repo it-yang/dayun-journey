@@ -77,10 +77,22 @@ function close(tx,league,periodId){
    }catch(e){report.periodStatementStatus='review_required';report.periodStatementReason=e.code||e.message;}
   }
   if(report.status==='teaching_three_statements'){try{report.equityMovement=EQ.derive({tx,rows,prev,report,periodId});}catch(e){report.equityMovement={status:'review_required',reason:e.code||e.message};}}
+  report.capitalCashReturn=capitalCashReturn(prev,report);
   latest.push(report);
  }
  // Do not recycle an acquisition basis after control is lost and later regained.
  for(const [sub,b] of Object.entries(g.basis))if(!edges.some(e=>e.companyId===sub&&e.parentId===b.parentId))delete g.basis[sub];
  g.latest=latest;g.history.push({periodId,groups:structuredClone(latest)});
 }
-module.exports={capture,close,controls};
+// Consolidated group cash return, only when scope and opening/closing books are verified.
+function capitalCashReturn(prev,report){
+ const unavailable=reason=>({status:'unavailable',reason,quarterCashReturnPct:null});
+ if(!prev?.balanceSheet||report.status!=='teaching_three_statements'||report.periodStatementStatus!=='stable_scope_full_quarter'||report.equityMovement?.status!=='reconciled')return unavailable('SCOPE_OR_CLOSE_NOT_VERIFIED');
+ const scope=x=>JSON.stringify(x.subsidiaries.map(e=>[e.companyId,e.ownershipPct,e.acquisition?.operationId]));
+ if(prev.parentId!==report.parentId||scope(prev)!==scope(report))return unavailable('SCOPE_CHANGED');
+ const o=prev.balanceSheet,c=report.balanceSheet,f=report.cashFlow;
+ if(![o.totalEquity,o.debt,o.cash,c.totalEquity,c.debt,c.cash,f?.operatingCashFlow,f?.openingCash,f?.closingCash,f?.netCashChange,f?.cashBalanceDifference,f?.cashFlowReconciliationDifference].every(Number.isFinite)||round(f.openingCash-o.cash)!==0||round(f.closingCash-c.cash)!==0||round(f.closingCash-f.openingCash-f.netCashChange)!==0||Math.abs(f.cashBalanceDifference)>.01||Math.abs(f.cashFlowReconciliationDifference)>.01)return unavailable('CASH_FLOW_NOT_VERIFIED');
+ const opening=round(o.totalEquity+o.debt-o.cash),closing=round(c.totalEquity+c.debt-c.cash),avg=round((opening+closing)/2);
+ return {status:avg>0?'calculated':'unavailable',reason:avg>0?null:'NONPOSITIVE_AVERAGE_CAPITAL',openingInvestedCapitalWan:opening,closingInvestedCapitalWan:closing,averageInvestedCapitalWan:avg,operatingCashFlowWan:f.operatingCashFlow,quarterCashReturnPct:avg>0?round(f.operatingCashFlow/avg*100):null,basis:'集团经营现金流/期初期末平均投入资本（权益含少数股东+有息债务-现金），季度教学估算，非年化、不分业务'};
+}
+module.exports={capture,close,controls,capitalCashReturn};
