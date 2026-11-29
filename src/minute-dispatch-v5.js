@@ -24,7 +24,7 @@ function context(s,key){
  return {actor,l,c,p,team,policy,vehicleRows,drivers,routes,contextFingerprint,resourceFingerprint};
 }
 function options(s,key){
- const x=context(s,key);return {readOnly:true,teamId:x.actor.teamId,period:x.p,revision:x.team.revision,parameterHash:x.l.parameterHash,contextFingerprint:x.contextFingerprint,vehicles:x.vehicleRows,drivers:x.drivers,routes:x.routes,policy:structuredClone(x.policy),capacityConstraint:x.team.draft.dispatchCap??null,canAttach:['CEO','COO'].includes(x.actor.role),ticketBusinesses:[...new Set(x.routes.filter(r=>E.CATALOG.businesses.some(b=>b.id===r.businessId&&b.revenuePolicy==='ticket_gross'&&b.unit==='人次')).map(r=>r.businessId))],limits:{maxActivities:3000,maxServiceDay:92},warning:'教学模拟司机编号和季度内相对日期，不是实际驾驶员身份、法定工时或真实调度记录。'};
+ const x=context(s,key);return {readOnly:true,teamId:x.actor.teamId,period:x.p,revision:x.team.revision,parameterHash:x.l.parameterHash,contextFingerprint:x.contextFingerprint,vehicles:x.vehicleRows,drivers:x.drivers,routes:x.routes,policy:structuredClone(x.policy),capacityConstraint:x.team.draft.dispatchCap??null,rosterArchiveEnabled:x.c.dispatchRosterArchive===true,canAttach:['CEO','COO'].includes(x.actor.role),ticketBusinesses:[...new Set(x.routes.filter(r=>E.CATALOG.businesses.some(b=>b.id===r.businessId&&b.revenuePolicy==='ticket_gross'&&b.unit==='人次')).map(r=>r.businessId))],limits:{maxActivities:3000,maxServiceDay:92},warning:'教学模拟司机编号和季度内相对日期，不是实际驾驶员身份、法定工时或真实调度记录。'};
 }
 function evaluate(s,key,b){
  const x=context(s,key),{actor,l,c,p,team,policy,vehicleRows,drivers,routes}=x;
@@ -105,10 +105,27 @@ function makeCap(s,key,request,businessId){
  }
  fail(rows.size>0,'所选业务没有有效营运班次');
  const proof={source:'approved-roster-cap-v1',teamId:x.actor.teamId,period:x.p,parameterHash:x.l.parameterHash,eventHash:L.hash(s.event),resourceFingerprint:x.resourceFingerprint,sourceRevision:x.team.revision,businessId,rows:[...rows.values()].sort((a,b)=>a.type.localeCompare(b.type)||a.routeId.localeCompare(b.routeId)),rosterHash:L.hash({activities:request.activities,initialSocKwh:request.initialSocKwh??{}}),seatTrips:result.businesses.find(b=>b.businessId===businessId).seatTrips};
+ if(x.c.dispatchRosterArchive===true){
+  const roster={activities:structuredClone(request.activities),initialSocKwh:structuredClone(request.initialSocKwh??{})};
+  fail(roster.activities.length<=300&&Buffer.byteLength(JSON.stringify(roster),'utf8')<=65536,'教学排班留存最多300项及64KiB；请缩减记录');
+  proof.rosterArchive=roster;
+ }
  return {...proof,proofHash:L.hash(proof)};
 }
 function assertCurrentCap(s,key,cap){
  const x=context(s,key);
  fail(cap.resourceFingerprint===x.resourceFingerprint&&cap.period===x.p&&cap.sourceRevision+1===x.team.revision,'排班约束过期，请重新校验并附加','CONFLICT');
 }
-module.exports={options,evaluate,makeCap,assertCurrentCap};
+// Approved, settled roster only. Never reconstruct missing raw activities from a compact legacy proof.
+function history(s,key,period){
+ const a=G.authenticate(s,key);fail(!a.host,'仅本组学员','FORBIDDEN');
+ fail(Number.isSafeInteger(period)&&period>=1&&period<=s.league.period,'仅可读取已结算季度');
+ const d=s.reviews.find(r=>r.period===period)?.decisions.find(r=>r.teamId===a.teamId),cap=d?.plan?.dispatchCap;
+ const base={teamId:a.teamId,period,readOnly:true,accountingBasis:'representative-day-costs-unchanged',warning:'教学班次留存，不代表真实出勤、客流、充电流水或财务实绩；未留存原件不得重建'};
+ if(!cap)return {...base,status:'not_attached'};
+ const {proofHash,...proof}=cap;fail(cap.teamId===a.teamId&&cap.period===period&&proofHash===L.hash(proof),'历史排班证明损坏');
+ const row=s.league.history[period-1]?.rows.find(r=>r.teamId===a.teamId);fail(row?.dispatchCapacityLimit?.proofHash===proofHash,'历史排班与结算不一致');
+ if(cap.rosterArchive){fail(L.hash(cap.rosterArchive)===cap.rosterHash,'历史排班原件指纹不一致');}
+ return {...base,status:cap.rosterArchive?'archived':'summary_only',businessId:cap.businessId,seatTrips:cap.seatTrips,proofHash,rosterHash:cap.rosterHash,roster:cap.rosterArchive?structuredClone(cap.rosterArchive):null,settlement:structuredClone(row.dispatchCapacityLimit)};
+}
+module.exports={options,evaluate,makeCap,assertCurrentCap,history};
