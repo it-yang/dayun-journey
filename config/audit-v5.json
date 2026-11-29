@@ -1323,8 +1323,8 @@
       "historicalAcceptance": "11业务、8市场池、车辆/合同/总账只有一个权威分配与记账路径；旧开关关闭时金样本不变",
       "packet": "PK-09",
       "status": "partial",
-      "evidenceSummary": "11业务、8市场池及季度主账已联算；六关键版本路径核验与原年度金样本恢复，旧网络投资与客户竞标尚未等价迁移。；RC3恢复40/30/30网络投资、资源衰减维护、下一季度供给/吸引力，八组32季度审批联算专项通过。；95文件887/887统一回归、5/10年网络专项、HTTP与WAL复验通过。；RC4具名企业通勤客户竞标迁移：真实季度市场共享需求和容量、锁价履约、违约费用及团队审批专项通过；其他业务具名竞标、真实留存、行业参数及发布验收仍开放。",
-      "remaining": "旧网络投资、通勤具名竞标已按季度教学口径迁移；其他业务具名客户、历史全业务语义对照、真实校准及发布验收仍开放。；Q28自由新业务提案、审批及独立损益的运行闭环仍未验收",
+      "evidenceSummary": "11业务、8市场池及季度主账已联算；六关键版本路径核验与原年度金样本恢复，旧网络投资与客户竞标尚未等价迁移。；RC3恢复40/30/30网络投资、资源衰减维护、下一季度供给/吸引力，八组32季度审批联算专项通过。；95文件887/887统一回归、5/10年网络专项、HTTP与WAL复验通过。；RC4具名企业通勤客户竞标迁移：真实季度市场共享需求和容量、锁价履约、违约费用及团队审批专项通过；其他业务具名竞标、真实留存、行业参数及发布验收仍开放。；首批独立创新市场试算CI 46220050300实测981/981；第二批候选源码接入CEO草稿、原审批、真实季度共享需求及统一三表、独立贡献，4项新增专项待CI。",
+      "remaining": "旧网络投资、通勤具名竞标已按季度教学口径迁移；其他业务具名客户、历史全业务语义对照、真实校准及发布验收仍开放。；Q28自由新业务提案、审批及独立损益的运行闭环仍未验收；创新正式结算候选待综合CI、操作界面及跨期资源验收。",
       "evidence": [
         "tests/season-integration-430.test.js",
         "tests/full-business.test.js",
@@ -1350,7 +1350,15 @@
         "tools/tender-http-smoke-v5.js",
         "evidence/rc4-tender/http.log",
         "evidence/rc4-tender/full.log",
-        "docs/V5-RC4具名客户竞标融合报告.md"
+        "docs/V5-RC4具名客户竞标融合报告.md",
+        "src/innovation-pilot-v5.js",
+        "src/league.js",
+        "src/governance.js",
+        "tests/innovation-official-v5.test.js",
+        "docs/AUD03-innovation-pilot-stage2.md",
+        "config/innovation-pilot-policy.example.json",
+        "tests/innovation-pilot-v5.test.js",
+        "docs/AUD03-innovation-pilot-stage1.md"
       ],
       "scope": "open",
       "closure": null
@@ -3798,8 +3806,8 @@
     "src/championship.js": "f87097cb65c00d5e3eaf32f2b4ea8eb46249a1f32ddb0f7fde73a06e6e288e29",
     "src/durable-store.js": "2f2f388b6afa0ba3c6ac60fa339ed86972a1223a7941df4be0558db30adaca90",
     "src/finance.js": "9685f88d2e9f8cad543de1e38e3b305e2e91ea8e806e9cba6a377f06754991bc",
-    "src/governance.js": "41370af705f3a2e8aa0fc8f40e85dc4ca41f9e60511c604df1fc079c2dbdd81d",
-    "src/league.js": "a6701e18a7b2dd2c9de4ec60c963ddb40ccdc80d747abeb7362495721c6c730a",
+    "src/governance.js": "dd93d354c6f84a89a59f39838e8ac05fd85b78c0bd14b2567b24b2e4dca7535b",
+    "src/league.js": "4cceba1a90cb561bc747c2cecae3fcc49a8067f57dd8f37a17c6a16acb5f4cb8",
     "src/model-provider.js": "76a15a28f87061fe8d4e84218d93ccc9725fb36b63281001b4f270f0168cb628",
     "src/quarter-energy-ledger.js": "13eca44002585829eba8af70cfbb53423a18362710721f85e362b3bd800d434e",
     "src/quarterly-transactions.js": "7360faf855901367d838cb6f367b703d50a585c8da5dbde1a1ec91ee3a5f686b",
@@ -4471,7 +4479,13 @@
     "public/minute-dispatch-v5.html": "94242e62f73cee06d10616671c8929841ef80e1c45ee09f52ee3b7e9c2add078",
     "tests/minute-dispatch-http-v5.test.js": "6e725423ae8381d9429c2f95d28c5adfcc321f5300f0c6e7d75688b2905b3521",
     "src/dispatch-cap-v5.js": "dfdf16e04292ef5b01613287d5dcd65576877182cc66d46bd319575d83184cea",
-    "tests/dispatch-cap-v5.test.js": "6b7140c31e920b220aee8d0ee9aa2cfc3b0000457f51017e16729d334fe89e3b"
+    "tests/dispatch-cap-v5.test.js": "6b7140c31e920b220aee8d0ee9aa2cfc3b0000457f51017e16729d334fe89e3b",
+    "src/innovation-pilot-v5.js": "9b90c99b70176b484b6ab795d06ff055396cdddab876e5c7e4f1b96697949a95",
+    "tests/innovation-official-v5.test.js": "f1c02c2933da2d7a4d93b88da4bce6085d3620576fa14a49bb75258ed75c352a",
+    "docs/AUD03-innovation-pilot-stage2.md": "f262a3980f55fb7a5a74a81dc0edabeea54fec0afb1246fc14b5d49f716fc41d",
+    "config/innovation-pilot-policy.example.json": "e7d3d474cb4651db8a8c1e68b57b1aa124651febefd8ef95ed0dc052e95ebcc1",
+    "tests/innovation-pilot-v5.test.js": "ac6e3a14c88ef1bbd27349f0a74287231346359bc5433b79ba3d5a8215f3ff66",
+    "docs/AUD03-innovation-pilot-stage1.md": "d6212c4478435457047441054c83df5703efdfbe68d6287821cb8f3fd78b81f9"
   },
   "counts": {
     "requirements": {
@@ -4558,6 +4572,7 @@
     "V5.0-INT-01：基线 dfb0752，保留 AUD-20/23/26 原验收与状态；更新4项变更源码指纹，登记专项测试及融合说明；首次CI 46217143332 全量未运行，待复验。",
     "AUD-33首批958/958（旧954项基线），第二批继承main 962项基线并新增3项HTTP专项，待综合CI；未提前关单。",
     "AUD-33第三批：可选票务业务供给上限，正式治理审批绑定，原代表日成本不重复计入；4项新增专项待CI，未提前关单。",
-    "INT-01已合并main b0cef757：CI 46217733361实测965/965，失败/跳过/取消0；浏览器CI 46217733228真实Chromium/HTTP 9/9、页面错误0。AUD-33在原候选78cacc9基础融合该main，保留双方源码与台账，重新计算两个共享源码指纹；待融合后CI，不关单。"
+    "INT-01已合并main b0cef757：CI 46217733361实测965/965，失败/跳过/取消0；浏览器CI 46217733228真实Chromium/HTTP 9/9、页面错误0。AUD-33在原候选78cacc9基础融合该main，保留双方源码与台账，重新计算两个共享源码指纹；待融合后CI，不关单。",
+    "AUD-03首批981/981通过；第二批可选正式非票务创新市场治理及主账联动，未实际验收、不关单；原11类及快巴独立核算不变。"
   ]
 }
