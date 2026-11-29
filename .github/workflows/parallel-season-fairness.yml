@@ -1,0 +1,54 @@
+name: AUD-04 and AUD-22 parallel verification
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/aud04-governance-season.js'
+      - 'tools/aud22-fairness-rotation.js'
+      - '.github/workflows/parallel-season-fairness.yml'
+  workflow_dispatch:
+jobs:
+  verification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - lane: season
+            profile: '5'
+          - lane: season
+            profile: '8'
+          - lane: season
+            profile: '10'
+          - lane: fairness
+            profile: margin-aware
+          - lane: fairness
+            profile: demand-expansion
+          - lane: fairness
+            profile: prolonged-contraction
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Execute actual governance or fairness replay
+        shell: bash
+        env:
+          LANE: ${{ matrix.lane }}
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          set -o pipefail
+          mkdir -p evidence-parallel
+          if [ "$LANE" = season ]; then
+            node tools/aud04-governance-season.js "$PROFILE" evidence-parallel/result.json 2>&1 | tee evidence-parallel/run.log
+          else
+            node tools/aud22-fairness-rotation.js "$PROFILE" evidence-parallel/result.json 2>&1 | tee evidence-parallel/run.log
+          fi
+      - name: Retain actual evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.lane }}-${{ matrix.profile }}-evidence
+          path: evidence-parallel/
