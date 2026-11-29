@@ -1,0 +1,32 @@
+{
+  "scope": "local_season_management_and_opt_in_comparison",
+  "sourceHead": "6397f1f725235c702d57f04db3851278c0ff9eb9",
+  "mergedCommit": "88b4da71b17a329ae2bb394c38f7df31fad7640b",
+  "sourceRunId": 46239813299,
+  "sourceJobId": 141273828937,
+  "sourceConclusion": "success",
+  "tests": 1066,
+  "passed": 1066,
+  "failed": 0,
+  "skipped": 0,
+  "cancelled": 0,
+  "auditPassed": 8,
+  "browserRunId": 46239813275,
+  "browserJobId": 141273828556,
+  "browser": {
+    "status": "PASS",
+    "nativeBrowser": true,
+    "createdSeasons": 3,
+    "cloneFrozenParameters": true,
+    "comparisonGuard": true,
+    "independentPorts": true,
+    "crossSeasonCredentialRejected": true,
+    "archiveRestore": true,
+    "learnerConsentAndAssessment": true,
+    "consentWithdrawalRejected": true,
+    "credentialInputsCleared": true,
+    "pageErrors": 0
+  },
+  "realIdentityLinkageVerified": false,
+  "liveWorkshopVerified": false
+}
