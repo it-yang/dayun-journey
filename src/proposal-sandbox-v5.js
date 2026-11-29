@@ -30,7 +30,7 @@ function compare(s,key,request){
    const h=L.runQuarter(structuredClone(sandbox),opponents.map(p=>structuredClone(p.teamId===a.teamId?plan:p)),event).history.at(-1);
    const r=h.rows.find(r=>r.teamId===a.teamId),f=r.statements;
    const businesses=r.byBusiness.map(b=>({id:b.id,active:b.active,servedUnits:b.servedUnits,revenueWan:b.revenueWan,costWan:b.costWan,depreciationWan:b.depreciationWan,contributionWan:round(b.revenueWan-b.costWan-b.depreciationWan)}));
-   return {id,label,status:'simulated',netProfitWan:f.incomeStatement.netProfit,revenueWan:f.incomeStatement.revenue,operatingCashFlowWan:f.cashFlow.operatingCashFlow,closingCashWan:f.balanceSheet.cash,closingDebtWan:f.balanceSheet.debt,balanceDifferenceWan:f.balanceSheet.balanceDifference,businesses,fastbus:businesses.find(b=>b.id==='fastbus')};
+   return {id,label,status:'simulated',netProfitWan:f.incomeStatement.netProfit,revenueWan:f.incomeStatement.revenue,operatingCashFlowWan:f.cashFlow.operatingCashFlow,closingCashWan:f.balanceSheet.cash,closingDebtWan:f.balanceSheet.debt,balanceDifferenceWan:Object.is(f.balanceSheet.balanceDifference,-0)?0:f.balanceSheet.balanceDifference,businesses,fastbus:businesses.find(b=>b.id==='fastbus')};
   }catch(e){return {id,label,status:'unavailable',reason:'经营引擎未能完成该假设下的结算，不得作为可执行结论'};}
  }
  const event=structuredClone(s.event),stress={...event,demand:(event.demand??1)*.8};
