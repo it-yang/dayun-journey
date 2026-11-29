@@ -3080,7 +3080,7 @@
       "historicalAcceptance": "分业务及企业层面计算投入资本、税后经营利润、ROIC、ROA、ROE、资产周转和现金回报；分母/口径透明且可追溯",
       "packet": "PK-03",
       "status": "partial",
-      "evidenceSummary": "企业级ROIC及交易前分业务期末经营资本回报已融合；32季度11类业务勾稽通过；PK03新增车辆全额提前清偿、首次外部股权收购及商誉情景减值、分业务平均经营资本回报专项7项通过（详见PK03-close.md）。；正式交易结算后新增法人级资本和EBIT/收入桥接，未归属交易变动单列，不改变分业务ROIC。；新增客户服务合同收入/应收/赔付明确业务归属补充，基于已过账凭证，不重写票务及分业务ROIC；其他调整保留剩余未归属。",
+      "evidenceSummary": "企业级ROIC及交易前分业务期末经营资本回报已融合；32季度11类业务勾稽通过；PK03新增车辆全额提前清偿、首次外部股权收购及商誉情景减值、分业务平均经营资本回报专项7项通过（详见PK03-close.md）。；正式交易结算后新增法人级资本和EBIT/收入桥接，未归属交易变动单列，不改变分业务ROIC。；新增客户服务合同收入/应收/赔付明确业务归属补充，基于已过账凭证，不重写票务及分业务ROIC；其他调整保留剩余未归属。；PR76首次1086/1087，旧企业通勤市场池编号触发待核验；修正正向夹具并新增旧编号负向专项，过滤未实际过账零金额凭证引用，待复验。",
       "remaining": "交易后分业务资本归属、首期与旧存档期初分账、集团层面分业务及现金回报待融合；逐项交易分业务归属及集团层面仍待。；首期期初、联营及资产交易归属、集团分业务仍待。",
       "evidence": [
         "tests/finance-kpi-audit.test.js",
@@ -4457,7 +4457,7 @@
     "src/league.js": "b28ad851af56ffa954fd7e0f5ba37fa291ab862d64bac1f3a4afdbc97ab38f79",
     "src/model-provider.js": "76a15a28f87061fe8d4e84218d93ccc9725fb36b63281001b4f270f0168cb628",
     "src/quarter-energy-ledger.js": "13eca44002585829eba8af70cfbb53423a18362710721f85e362b3bd800d434e",
-    "src/quarterly-transactions.js": "3c90b296da8d3cf409af982caffe2c6836aa3d5710b891dc297c4654f5a89acd",
+    "src/quarterly-transactions.js": "9df49c5d72db618c19171df20c72b1a280f66ff5921d4a3fb130eed8f061aa45",
     "src/teaching.js": "1a99c10eb072f53b31ce59d649198d40595f0812d6aa3a55c314642d251c414d",
     "src/vehicle-ledger-adapter.js": "b1fa008b4d34bf6c9af8d45b01f536e1e1c70adaa1b5cc3e28397fea8baf2314",
     "src/workspace.js": "41b847e5cac05c950c0863a9f1f6f2c667991fc3533c150effbc486d643a1318",
@@ -5214,7 +5214,7 @@
     "tests/aud28-action-review.test.js": "2a6ffde3ab2e9596cff288cdb4514523d3dd5b3516161caf6099bdffa5376814",
     "tests/aud16-33-history-credential.test.js": "c7042e519374ebcd0cc0ad2c01a4775105e569de1fe70debc03962f2dd6e8a53",
     "evidence/audit-v5/pr74-verified.json": "964248fcbf9fc566721f8cf7cb95dfeb35b01bb0427074d6be3aad3b23f37dc1",
-    "tests/aud35-36-contract-cash-return.test.js": "b91253f841e7b093e4baa38e3c549eac5d17377eea63b628aea5be1f7610910a",
+    "tests/aud35-36-contract-cash-return.test.js": "d324e33b0f959925f0d570ce4bf7047a0ada67d06dcd0c49c9d4f84014b4a8d7",
     "evidence/audit-v5/pr75-verified.json": "8cc62d358096a6e4d5f1f2b825761106097f2480f4bb1fd9f074b3c1cba54a3b"
   },
   "counts": {
