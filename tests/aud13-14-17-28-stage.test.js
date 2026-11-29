@@ -12,7 +12,7 @@ test('AUD-13/14 cohort external diversion conserves shared capacity and downstre
 });
 test('AUD-13/14 real quarterly engine opt-in preserves line/pool conservation and independent fastbus',()=>{
  const cfg=R.config();for(const line of cfg.lineMarketPolicy.pools.short_trip_shared)line.externalCompetition.cohortChoice=true;
- const s=L.initial(cfg),next=L.runQuarter(s,L.plans(s,1,'equal')),h=next.history[0],p=h.pools.find(x=>x.poolId==='short_trip_shared');
+ const s=L.initial(cfg),next=require('../src/quarterly-transactions').settle(require('../src/quarterly-transactions').create(s),s,L.plans(s,1,'equal'),{}).league,h=next.history[0],p=h.pools.find(x=>x.poolId==='short_trip_shared');
  a.ok(p.lines.every(l=>l.cohortAvailable&&l.customerResults));for(const l of p.lines){a.equal(l.gross,l.external+l.served+l.unmet);a.equal(l.cohortAvailable.reduce((n,x)=>n+x.external,0),l.external);a.equal(l.customerResults.reduce((n,x)=>n+x.available,0),l.available);for(const x of l.customerResults)a.equal(x.available,x.served+x.unmet);}
  a.equal(p.gross,p.external+p.served+p.unmet);for(const r of h.rows){a.equal(r.byBusiness.filter(b=>b.id==='fastbus').length,1);a.equal(r.financialCloseAudit.status,'reconciled');}
 });
