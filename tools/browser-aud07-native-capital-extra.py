@@ -1,7 +1,7 @@
 """Native Chromium only: target-quarter resolutions, transactions, votes and settlement via real pages. Crisis setup quarters use HTTP fixtures. No bridge or mocked fetch."""
 import os,json,pathlib,tempfile,subprocess,time,urllib.request,urllib.error
 from playwright.sync_api import sync_playwright, expect
-from aud07_persisted_evidence import saved_bytes, verify_ledger
+from aud07_persisted_evidence import saved_bytes, verify_ledger, reject_native, verify_detail
 root=pathlib.Path(__file__).resolve().parents[1]
 kind=os.environ['DAYUN_SCENARIO']; years=8
 assert kind in ('capitalIncrease','acquireAsset','debtRestructure')
@@ -128,8 +128,12 @@ with tempfile.TemporaryDirectory() as d:
             after=request('/api/state',c['host'])
             assert before['rev']==after['rev'] and before['transactions']['pending']==after['transactions']['pending']
             assert saved_bytes(d)==saved,'duplicate operation changed persisted state'
+            payload={'action':'crisisStage' if crisis else 'capitalStage','type':kind,'input':terms}
+            if crisis:payload['teamId']='T1'
+            negative=reject_native(page,d,c['teams'][0]['members'][0]['token'],c['host'],payload)
             settle_native();v=request('/api/workspace',c['host']);tx=v['transactions']
             evidence=verify_ledger(d,'CAP:UI-FINAL', 'Y1Q4' if crisis else 'Y1Q1')
+            evidence.update(verify_detail(d,'CAP:UI-FINAL','Y1Q4' if crisis else 'Y1Q1',kind));evidence['browserNegative']=negative
             if crisis:
                 a=next(a for a in tx['crisis']['T1']['audit'] if a['id']=='UI-FINAL:crisis');assert a['type']==kind and a['detail']['amount']==terms['amount'],a
                 amount=terms['amount'];expected={'repay':(-amount,-amount),'rescue':(amount,0),'convert':(0,-amount),'haircut':(0,-amount)}[kind]

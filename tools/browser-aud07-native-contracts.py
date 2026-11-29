@@ -1,7 +1,7 @@
 """Native Chromium contract acceptance. Only read-only API evidence; initial equity fixture is synthetic."""
 import os,json,pathlib,tempfile,subprocess,time,urllib.request,urllib.error
 from playwright.sync_api import sync_playwright, expect
-from aud07_persisted_evidence import saved_bytes, verify_ledger
+from aud07_persisted_evidence import saved_bytes, verify_ledger, reject_native, verify_detail
 root=pathlib.Path(__file__).resolve().parents[1]
 kind=os.environ['DAYUN_SCENARIO']; years=8
 assert kind in ('customer_service','vehicle_lease','vehicle_sale','route_right_transfer','joint_operation','equity_transfer')
@@ -134,8 +134,10 @@ with tempfile.TemporaryDirectory() as d:
             after=request('/api/state',host)
             assert before['rev']==after['rev'] and before['transactions']['pending']==after['transactions']['pending']
             assert saved_bytes(d)==saved,'duplicate contract stage changed persisted state'
+            negative=reject_native(page,d,t1,host,{'action':'contractStageSettlement','contractId':id,'input':{}})
             settle_native()
             evidence=verify_ledger(d,id+':','Y1Q1')
+            evidence.update(verify_detail(d,id+':','Y1Q1',kind));evidence['browserNegative']=negative
             tx=request('/api/workspace',host)['transactions']
             contract=next(x for x in tx['contracts'] if x['id']==id)
             assert contract['settledPeriods']==['Y1Q1'],contract
