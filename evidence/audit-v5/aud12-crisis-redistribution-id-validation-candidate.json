@@ -1,0 +1,23 @@
+{
+  "task": "AUD-12",
+  "baseCommit": "5c7327ca16c762d6e98b42c9231163343eec4cfe",
+  "defect": "Crisis demand redistribution accepted an offer with an absent/blank/non-string enterprise ID and could return an allocation award whose id was undefined or invalid.",
+  "fix": "Reject null offers and require a non-empty string enterprise ID before duplicate detection or allocation. Existing duplicate detection and protected/exited phase exclusion remain unchanged.",
+  "validation": {
+    "isolatedV8ExactRegressionTests": "3/3",
+    "normalCapacityAllocation": "T1=4,T2=7 from demand 11; protected/exited offers excluded",
+    "invalidIds": [
+      "undefined",
+      "empty",
+      "whitespace",
+      "null",
+      "number",
+      "null offer"
+    ],
+    "duplicateId": "rejected",
+    "nativeNode22Execution": false,
+    "fullProjectRegression": false,
+    "githubActionsTriggered": false
+  },
+  "limitations": "Regression cases were executed in isolated V8 with a minimal node:test/assert adapter, not native Node 22; no real workshop or operational demand data was used."
+}

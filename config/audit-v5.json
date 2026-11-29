@@ -1765,8 +1765,8 @@
       "historicalAcceptance": "保护期限制、救助条件、债权人排序、持续合同、恢复条件、退出后顾问身份和资产释放均有端到端测试",
       "packet": "PK-03",
       "status": "partial",
-      "evidenceSummary": "危机交易与清算已融合；PK03新增车辆全额提前清偿、首次外部股权收购及商誉情景减值、分业务平均经营资本回报专项7项通过（详见PK03-close.md）。 企业间借款、独立本金、现金利息、部分及全额还本、单层收购后借款抵销及未清偿退出保护通过专项4项。 欠息非现金确认、恢复支付、合并抵销、旧底稿兼容及车辆融资部分提前还款专项通过。 双方决议批准的内部借款本金减免及后续利息、集团权益勾稽、32季度专项通过。；新增自然亏损触发保护、禁止新增采购、次年批准救助后恢复经营及正式账务专项候选。；PR85/86实际全量1106/1112全部通过，新增专项已验收并融合；不代表真实参数或公平性通过。；资本源模块隔离执行修复前2/6、修复后6/6，股权版本失效及清算股东剩余金额精确分配；Node全量与季度集成仍待。；main #173（46268695177）实际源码1147/1147、审计13/13通过，既有融合候选软件证据已集成；不替代真人、真实数据及新增候选验收。",
-      "remaining": "自然危机触发、保护、重整后恢复经营全过程；内部借款欠息减免、债转股、实际清算债权分配仍开放（车辆融资部分提前还款已通过）。；授信耗尽拒绝、自然清算和内部欠息重整仍待。",
+      "evidenceSummary": "危机交易与清算已融合；PK03新增车辆全额提前清偿、首次外部股权收购及商誉情景减值、分业务平均经营资本回报专项7项通过（详见PK03-close.md）。 企业间借款、独立本金、现金利息、部分及全额还本、单层收购后借款抵销及未清偿退出保护通过专项4项。 欠息非现金确认、恢复支付、合并抵销、旧底稿兼容及车辆融资部分提前还款专项通过。 双方决议批准的内部借款本金减免及后续利息、集团权益勾稽、32季度专项通过。；新增自然亏损触发保护、禁止新增采购、次年批准救助后恢复经营及正式账务专项候选。；PR85/86实际全量1106/1112全部通过，新增专项已验收并融合；不代表真实参数或公平性通过。；资本源模块隔离执行修复前2/6、修复后6/6，股权版本失效及清算股东剩余金额精确分配；Node全量与季度集成仍待。；main #173（46268695177）实际源码1147/1147、审计13/13通过，既有融合候选软件证据已集成；不替代真人、真实数据及新增候选验收。；新增危机市场需求再分配的企业身份强校验，缺失/空白/非字符串及空offer拒绝，保护/退出企业仍不参与分配；隔离V8专项3/3，Node22原生与季度端到端回归待验。",
+      "remaining": "自然危机触发、保护、重整后恢复经营全过程；内部借款欠息减免、债转股、实际清算债权分配仍开放（车辆融资部分提前还款已通过）。；授信耗尽拒绝、自然清算和内部欠息重整仍待。；危机需求再分配企业标识校验候选已提交，原生Node22及真实业务参数校准仍待。",
       "evidence": [
         "tests/crisis-bridge.test.js",
         "tests/quarterly-transaction-integration.test.js",
@@ -1837,7 +1837,9 @@
         "evidence/audit-v5/pr85-86-verified.json",
         "tests/aud10-12-capital-resolution-liquidation.test.js",
         "evidence/audit-v5/aud10-12-capital-isolated-verification.json",
-        "evidence/audit-v5/main173-and-aud22-history-candidate.json"
+        "evidence/audit-v5/main173-and-aud22-history-candidate.json",
+        "tests/crisis-redistribution.test.js",
+        "evidence/audit-v5/aud12-crisis-redistribution-id-validation-candidate.json"
       ],
       "scope": "open",
       "closure": null
@@ -5626,7 +5628,10 @@
     "evidence/audit-v5/aud26-migration-dangling-symlink-candidate.json": "586b437414d5fd7c55182126a7fa449b353c49963f971d49746e14d6510c15b5",
     "evidence/audit-v5/aud17-empty-training-period-candidate.json": "e5cde37299eb55b096e1cda89e6e4803490605556d99a4fc5c6cd790891987f8",
     "tests/group-loan-v5.test.js": "5f064400e9e15b027e902e9cca443ddab78b07dcba167bffec4a5d4fec9e291a",
-    "evidence/audit-v5/aud10-group-loan-per-entity-acquisition-candidate.json": "28ca2f32eee274875196a33821524f5f30b61a1f02d15c7a96d7d2d26e75cad8"
+    "evidence/audit-v5/aud10-group-loan-per-entity-acquisition-candidate.json": "28ca2f32eee274875196a33821524f5f30b61a1f02d15c7a96d7d2d26e75cad8",
+    "src/crisis-engine.js": "8cba4fde41d338dc127f32089a2af4502f400703713767eb41fe1b3d8bf3a07c",
+    "tests/crisis-redistribution.test.js": "f434acd3f72eecc86d5e3323d4563ed98f0d0c2a0f00a2de8a1b6518f82ca7a4",
+    "evidence/audit-v5/aud12-crisis-redistribution-id-validation-candidate.json": "b6c4c87ea4eda91b6fa23ac797741a5a9a0037144368fdf336bc76684d6093a9"
   },
   "counts": {
     "requirements": {
