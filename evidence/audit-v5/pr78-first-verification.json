@@ -1,0 +1,20 @@
+{
+  "pr78": {
+    "commit": "9a481059192ac4f80ce78570ede5bceb70a3aa5e",
+    "runId": 46249721130,
+    "jobId": 141304960145,
+    "tests": 1091,
+    "pass": 1090,
+    "fail": 1,
+    "failedCode": "LIQUIDATION_FINANCIAL_ASSETS_UNRESOLVED",
+    "browserRuns": [
+      46249721144,
+      46249721132,
+      46249721127,
+      46249721153,
+      46249721205
+    ],
+    "browserStatus": "success",
+    "fixCommit": "683cf9a548c4cc41f93f114a8f1fed5db0a7d35a"
+  }
+}
