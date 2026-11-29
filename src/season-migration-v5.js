@@ -67,4 +67,25 @@ function replay(dir,period){
   return {readOnly:true,continuable:false,sourceSha256:m.sourceSha256,record:rows[period-1],fastbusRevenueWan:null,warning:'原回放仅提供利润和现金；非重新结算，不补造快巴或其他业务结果'};
  });
 }
-module.exports={preview,transfer,replay};
+// Offline archive verification, not a repair or a conversion of unknown annual schemas.
+function verifyArchive(dir){
+ dir=privateDir(path.resolve(dir));return locked(dir,()=>{
+  const m=JSON.parse(read(path.join(dir,'migration.json')).toString('utf8')),bytes=read(path.join(dir,'original.json'));
+  check(m.format==='dayun-migration-v1'&&m.credentialsIncluded===false&&hash(bytes)===m.sourceSha256,'迁移原件或清单指纹校验失败');
+  const data=JSON.parse(bytes.toString('utf8')),season=path.join(dir,'season.json');
+  if(m.kind==='compatible-quarterly'){
+   check(m.continuable===true&&data?.state?.schema===1&&data.checksum===L.hash(data.state),'原季度存档校验失败');D.validate(data.state);
+   check(fs.existsSync(season),'目标季度存档缺失');read(season);
+   const state=W.recover(season).state;D.validate(state);
+   check(state.league.parameterHash===m.parameterHash&&state.rev>=m.revision&&state.league.period>=m.period,'目标状态早于迁移或参数不一致');
+   const same=L.hash(state)===m.stateHash;
+   check(state.rev!==m.revision||same,'同版本状态指纹不一致');
+   return {status:same?'snapshot_matches':'advanced_state_requires_review',kind:m.kind,sourceSha256:m.sourceSha256,continuable:true,revision:state.rev,period:state.league.period,originalEnvelopeMatchesMigratedState:L.hash(data.state)===m.stateHash,notice:'原件与当前存档可读性复核；原WAL可能已使迁移状态晚于原快照。继续经营后仅报告变化，不自动认定篡改或完整历史等价。'};
+  }
+  check(m.continuable===false&&!fs.existsSync(season),'只读档案不得包含可运行赛局');
+  if(m.kind==='historical-quarter-replay'){const rows=replayRows(data);check(rows&&rows.length===m.records,'历史回放结构变化');return {status:'archive_verified',kind:m.kind,records:rows.length,continuable:false,sourceSha256:m.sourceSha256,fastbusRevenueWan:null};}
+  check(m.kind==='unrecognized-json'&&!replayRows(data)&&!(data&&typeof data==='object'&&(Object.hasOwn(data,'checksum')||Object.hasOwn(data,'state'))),'未知档案类型不匹配');
+  return {status:'original_only_verified',kind:m.kind,continuable:false,sourceSha256:m.sourceSha256,fastbusRevenueWan:null,notice:'旧年度或未知结构只验证原件；未转换季度或身份。'};
+ });
+}
+module.exports={preview,transfer,replay,verifyArchive};
