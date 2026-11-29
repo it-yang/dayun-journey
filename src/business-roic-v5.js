@@ -78,4 +78,21 @@ function jointAttribution({row,periodId,contracts,results,refs,journals,settledR
  const customer=row.managementMetrics.businessContractAttribution?.rows??[],rev=sum(customer,r=>cents(r.revenueWan))+sum(out.rows,r=>cents(r.revenueDeltaWan)),ebit=sum(customer,r=>cents(r.ebitDeltaWan))+sum(out.rows,r=>cents(r.ebitDeltaWan));
  out.remainingUnattributed={revenueWan:money(cents(bridge.unattributedDelta.revenue)-rev),ebitWan:money(cents(bridge.unattributedDelta.ebit)-ebit)};return out;
 }
-module.exports={derive,split,postTransactionBridge,contractAttribution,jointAttribution};
+// Quarter-end vehicle sales: verify ledger amounts and original operating assignment.
+// A buyer has no new settled operating assignment until a later quarter.
+function vehicleSaleAttribution({row,periodId,results,refs,journals,assignments}){
+ const bridge=row.managementMetrics?.businessCapitalBridge,seg=row.managementMetrics?.businessCapitalReturn;
+ const out={status:'source_verified',rows:[],issues:[],notice:'仅归属已过账车辆出售净值变化；受让车辆列入待分配资产，不改变本季票务、折旧、经营贡献或ROIC。'};
+ if(!bridge||row.financialCloseAudit?.status!=='reconciled')return {...out,status:'review_required'};
+ const sales=results.filter(x=>x.kind==='contract'&&x.settlement?.type==='vehicle_sale');
+ for(const x of sales){const v=x.settlement,b=v.groupAssetBasis,seller=v.sellerTeamId===row.teamId,buyer=v.buyerTeamId===row.teamId;if(!seller&&!buyer)continue;
+  const ref=refs.find(r=>r.contractId===x.contractId),a=assignments.filter(a=>a.vehicleId===v.assetId&&a.teamId===v.sellerTeamId),idle=row.energyLedger?.fleetCostAudit?.idleRows?.some(a=>a.vehicleId===v.assetId);
+  if(v.periodId!==periodId||!b||![b.gross,b.dep,v.bookValue,v.price].every(n=>Number.isFinite(n)&&n>=0)||cents(b.gross)-cents(b.dep)!==cents(v.bookValue)||!ref||sales.filter(y=>y.settlement.assetId===v.assetId).length!==1||seller&&(a.length>1||(!a.length&&!idle)||a.length===1&&!seg.rows.some(r=>r.id===a[0].businessId))){out.issues.push(x.contractId);continue;}
+  const src=journals.filter(j=>ref.journalIds.includes(j.id)&&j.periodId===periodId),entries=src.flatMap(j=>j.entries),signed=(account,positive)=>sum(entries.filter(e=>e.teamId===row.teamId&&e.account===account),e=>(e.side===positive?1:-1)*cents(e.amount));
+  const gross=seller?-cents(b.gross):cents(v.price),dep=seller?-cents(b.dep):0,cash=seller?cents(v.price):-cents(v.price);
+  if(new Set(ref.journalIds).size!==ref.journalIds.length||src.length!==ref.journalIds.length||signed('FixedAssets','debit')!==gross||signed('AccumulatedDepreciation','credit')!==dep||signed('Cash','debit')!==cash){out.issues.push(x.contractId);continue;}
+  out.rows.push({contractId:x.contractId,vehicleId:v.assetId,side:seller?'seller':'buyer',businessId:seller?(a[0]?.businessId??'shared_idle'):'unassigned_acquired',grossDeltaWan:money(gross),accumulatedDepreciationDeltaWan:money(dep),fixedNetDeltaWan:money(gross-dep),cashDeltaWan:money(cash),journalIds:[...ref.journalIds]});
+ }
+ out.status=out.issues.length?'review_required':'source_verified';out.remainingUnattributedFixedNetWan=money(cents(bridge.unattributedDelta.fixedNet)-sum(out.rows,r=>cents(r.fixedNetDeltaWan)));return out;
+}
+module.exports={derive,split,postTransactionBridge,contractAttribution,jointAttribution,vehicleSaleAttribution};
