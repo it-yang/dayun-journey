@@ -1,0 +1,48 @@
+name: AUD-15 native line network acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/browser-aud15-line-network.py'
+      - 'tools/browser-aud15-line-fixture.js'
+      - 'public/line-config-editor-v5.html'
+      - 'tools/line-config-editor-v5.js'
+      - 'src/line-config-v5.js'
+      - 'src/line-market-v5.js'
+      - 'src/line-portfolio-v5.js'
+      - 'public/governance.html'
+      - 'governance-server.js'
+      - 'src/league.js'
+      - 'src/governance.js'
+      - '.github/workflows/aud15-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium
+      - name: Native editor and approved quarter settlement
+        shell: bash
+        run: |
+          set -o pipefail
+          python tools/browser-aud15-line-network.py 2>&1 | tee "${RUNNER_TEMP}/aud15-browser.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aud15-browser-evidence
+          path: ${{ runner.temp }}/aud15-browser.log
+          if-no-files-found: warn

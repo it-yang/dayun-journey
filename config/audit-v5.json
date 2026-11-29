@@ -1963,8 +1963,8 @@
       "historicalAcceptance": "可配置区域节点、走廊、里程、站点、班次、容量和地图快照；地图与市场池/运力一致",
       "packet": "PK-04",
       "status": "partial",
-      "evidenceSummary": "未发现省域线路编辑闭环 PK04四条教学线路独立容量分配及CEO/COO线路权重，真实审批结算和快巴专项通过。 PK04单线票价、实际收入及容量分摊成本、权限隔离专项通过。；九市州九线路组合32季度专项通过（教学配置）；RC6自定义10线92季度联算、审批停开线及成本保留专项通过。",
-      "remaining": "赛前自定义线路编辑及正式引擎校验、赛中审批开停线、线路经营对账已接入；真实区域参数、完整省域网络、实际里程及班次成本、原生浏览器及现场性能验收仍开放。",
+      "evidenceSummary": "未发现省域线路编辑闭环 PK04四条教学线路独立容量分配及CEO/COO线路权重，真实审批结算和快巴专项通过。 PK04单线票价、实际收入及容量分摊成本、权限隔离专项通过。；九市州九线路组合32季度专项通过（教学配置）；RC6自定义10线92季度联算、审批停开线及成本保留专项通过。；新增正式HTTP线路编辑器入口及九线到十线导出、新赛季导入、八组两季度原生审批停开线和账务/需求守恒专项候选待CI。",
+      "remaining": "原有编辑/引擎联算已接入；原生浏览器新专项待CI；真实区域参数、完整省域站点网络和现场性能仍待。",
       "evidence": [
         "public/workspace.js",
         "src/league.js",
@@ -2036,7 +2036,12 @@
         "evidence/rc6-lines/editor-ui.log",
         "docs/V5-RC6线路网络经营融合报告.md",
         "evidence/rc6-lines/full.log",
-        "evidence/rc6-lines/check.log"
+        "evidence/rc6-lines/check.log",
+        "governance-server.js",
+        "tools/browser-aud15-line-fixture.js",
+        "tools/browser-aud15-line-network.py",
+        ".github/workflows/aud15-browser.yml",
+        "docs/AUD15-native-line-network-stage1.md"
       ],
       "scope": "open",
       "closure": null
@@ -4256,7 +4261,7 @@
     "evidence/audit-v5/rc440-structured-transfer.log": "0b21e15d1a41c4fa64f60e37ae8c1e465eb714a0d541d5eb797a3d879aa4e1fe",
     "evidence/audit-v5/rc440-structured-transferShares.log": "0b21e15d1a41c4fa64f60e37ae8c1e465eb714a0d541d5eb797a3d879aa4e1fe",
     "evidence/audit-v5/workshop-rehearsal-440.json": "6d047b8ccea573900066370a7f9195659e329e008ab1856cf3ab64e532c95ff4",
-    "public/workspace.js": "f9ec0df06344cfa6acc0d51f04a5ac22a922b3f8be1ccc88a69a5e121733dc8b",
+    "public/workspace.js": "5cf7860eb97177bf207e616d958abe111dce41743347d04a929c56c735b805b0",
     "src/advisors.js": "c53ec29c930a5bd6151d7bc9d40b96fcbe0aced8c17db477b8685aef0c253b45",
     "src/ai-investment.js": "9df7662f006ca18d6cdb91c489b68209e41c833b7e6529b04d7c12f4499efb8f",
     "src/assets.js": "79a4c6952f58e2a5df736519e825bc1cabe83e3c7ab813cc0e77a6580ce665c3",
@@ -4567,7 +4572,7 @@
     "public/talent.html": "a31ef0e13b1a723a49d3a98fdf364dbe77000f542196514caa805ea9b73ab59b",
     "docs/PK05-talent.md": "e4c33acef0f0a64a89748b037b4557b741d5017fb7570679117f547446f653f5",
     "src/talent-v5.js": "8bbc303b3ecac8d495235935e7712332fdbc647f98da306c3fe1b5fe8c996432",
-    "governance-server.js": "53ec2dcb8879339be68757b8e4f4179e9471cf54dcd8b50cce92683a40fbc145",
+    "governance-server.js": "4ce83bfaeda90c7112a6607677d6d15b69bffb271cfdd4f323ab0178dfb0f2c2",
     "evidence/pk05-talent/special.log": "b83bb0ff00d80cb60ce44c77a5ad80018ea44d70c927c3e08e3256f3e4c3ee95",
     "tests/talent-v5.test.js": "3203a71b35f44faa7be8d4be8ef092cd0fd133dc09922aa34fea1e1260a911d3",
     "config/organization-policy.example.json": "b464b07c04c775187b76ea725bab506cdb0f261f3a53dbbfff1b348512bff7fa",
@@ -4992,7 +4997,11 @@
     "src/transaction-rejection-v5.js": "ef588a25477b0abeae976788577f06d63a296d5e7ba6060ca08f9329e38698a2",
     "tests/aud09-rejection-audit.test.js": "dc0fcdd75f9a2c3a9735110abb68c5de8bea663c88f93dd71f250297f775c165",
     "docs/AUD09-rejection-audit-stage3.md": "a40cc2c92d22ef9421dd15a8efe231de81be64a5968856b210c0cb3ef23b3fd6",
-    "docs/AUD09-pending-correction-stage4.md": "b6edcb19aa0d72008e4de4519fadf4444a9a353573a724bd0fd004a1e105c974"
+    "docs/AUD09-pending-correction-stage4.md": "b6edcb19aa0d72008e4de4519fadf4444a9a353573a724bd0fd004a1e105c974",
+    "tools/browser-aud15-line-fixture.js": "ae2f637b50ed668b98f87f356fdff7a636bd733a615d5b10cee9aa2784a7e408",
+    "tools/browser-aud15-line-network.py": "52cfe813798278bea94fb04b02e6397857a4ed85912de890ac1abd5b49c9492c",
+    ".github/workflows/aud15-browser.yml": "967b7979ceedd3e22d09d7a06d7cc468e48d71fea82cd0ba440a7ae3fcef2c0c",
+    "docs/AUD15-native-line-network-stage1.md": "6cea632671507906b8702956f9c5c737186d5cb0534f9d417944cc4e581e14dd"
   },
   "counts": {
     "requirements": {
