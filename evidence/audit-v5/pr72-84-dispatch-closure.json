@@ -1,0 +1,36 @@
+{
+  "head": "940a343344b478c641ea7b5d192d65e2fbd6438b",
+  "merged": "84305302d5e61b4e2fd08912c3a16a0709d78954",
+  "browserRunId": 46244732693,
+  "browserJobId": 141289189005,
+  "browser": {
+    "status": "PASS",
+    "browser": "native Chromium",
+    "backend": "real disposable HTTP server",
+    "checks": [
+      "login",
+      "add/edit/delete",
+      "overlap rejected",
+      "read-only fastbus supply",
+      "attach/clear/reattach",
+      "cross-team isolation",
+      "unapproved settlement rejected",
+      "eight-team approval and settlement",
+      "fastbus cap and financial reconciliation",
+      "next-quarter refresh"
+    ],
+    "pageErrors": 0
+  },
+  "terminal": {
+    "head": "1d91e4421d400a960c8a4310eac24e8b17351d12",
+    "runId": 46254479368,
+    "jobId": 141319872112,
+    "tests": 1104,
+    "passed": 1104,
+    "quarters": 20,
+    "teamQuarters": 160,
+    "archiveBytes": 4959891
+  },
+  "actualTripCostVerified": false,
+  "liveWorkshopVerified": false
+}
