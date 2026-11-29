@@ -2469,8 +2469,8 @@
       "historicalAcceptance": "权重赛前锁定；经营榜/团队榜/综合榜/专项荣誉；同分规则；策略公平性回放",
       "packet": "PK-07",
       "status": "partial",
-      "evidenceSummary": "综合冠军与权重已有；统一主工程RC1实际运行时融合及专项证据已补，保留原验收范围。；RC7真实治理引擎五年20季度、需求/柴油冲击单场景八座次轮换8/8，原冠军经营分、逐季舍入对账及11业务记录；同策略座次分差0，服务差异化8/8胜，触发WIN_CONCENTRATION及NO_OBSERVED_WIN_PATH。；RC8五/八/十年代表场景均为服务差异化领先；可选成本领先贡献导向使同场景经营分0→21.43，未解决胜率集中。 RC8纠偏后完整八座次轮换8/8，评分差0但服务差异化仍8胜。；新增5/8/10年三情景24场完整八座次回放工具及失败/缺失门禁测试，待CI及实际回放。；PR68实际24/24完整回放，三情景服务差异化均8/8胜，所有策略快巴平均累计贡献为负，REVIEW_REQUIRED。新增5年2×2教学对照32场计划，待实测。；PR69 32/32对照实验完成，服务差异化32胜，成本领先组合快巴累计贡献-673.77万（基准-1271.67），集中度仍不通过。；新增最新引擎5/8/10年同情景基准/组合配对48场、1472联盟季度计划；6个独立CI作业，保留公平性待核验信号，执行结果尚待。",
-      "remaining": "真实单场景轮换完成；策略集中度未达标，完整360场原计划未运行；种子仅为标识，未接入随机引擎。需要多场景与赛制检验及独立参数校准，不人为更改评分或强制不同冠军。 RC8仍需完整轮换、多情景及实际参数校准。；24场计划尚未执行，不计为公平性通过。；集中度未解决，真实行业校准及全360场计划仍开放；短途线路配置为组合因素，不等于纯里程因果。；后续机制校准与真实参数仍待。；48场不得提前算作完成；真实行业参数及360场原计划仍待。",
+      "evidenceSummary": "综合冠军与权重已有；统一主工程RC1实际运行时融合及专项证据已补，保留原验收范围。；RC7真实治理引擎五年20季度、需求/柴油冲击单场景八座次轮换8/8，原冠军经营分、逐季舍入对账及11业务记录；同策略座次分差0，服务差异化8/8胜，触发WIN_CONCENTRATION及NO_OBSERVED_WIN_PATH。；RC8五/八/十年代表场景均为服务差异化领先；可选成本领先贡献导向使同场景经营分0→21.43，未解决胜率集中。 RC8纠偏后完整八座次轮换8/8，评分差0但服务差异化仍8胜。；新增5/8/10年三情景24场完整八座次回放工具及失败/缺失门禁测试，待CI及实际回放。；PR68实际24/24完整回放，三情景服务差异化均8/8胜，所有策略快巴平均累计贡献为负，REVIEW_REQUIRED。新增5年2×2教学对照32场计划，待实测。；PR69 32/32对照实验完成，服务差异化32胜，成本领先组合快巴累计贡献-673.77万（基准-1271.67），集中度仍不通过。；新增最新引擎5/8/10年同情景基准/组合配对48场、1472联盟季度计划；6个独立CI作业，保留公平性待核验信号，执行结果尚待。；PR79实际48/48、1472联盟季度、11776企业季度，成本领先减亏597.90/992.21/1170.11万元；全部快巴策略均值负，服务差异化48胜，REVIEW_REQUIRED。新增按真实结算拆分收入、直接成本、能源、折旧、可售运力利用和缺口诊断，6场代表回放待CI。",
+      "remaining": "真实单场景轮换完成；策略集中度未达标，完整360场原计划未运行；种子仅为标识，未接入随机引擎。需要多场景与赛制检验及独立参数校准，不人为更改评分或强制不同冠军。 RC8仍需完整轮换、多情景及实际参数校准。；24场计划尚未执行，不计为公平性通过。；集中度未解决，真实行业校准及全360场计划仍开放；短途线路配置为组合因素，不等于纯里程因果。；后续机制校准与真实参数仍待。；48场不得提前算作完成；真实行业参数及360场原计划仍待。；真实校准、策略胜率集中及原360场未关闭。",
       "evidence": [
         "src/championship.js",
         "tests/natural-season-430.test.js",
@@ -2513,7 +2513,12 @@
         "evidence/audit-v5/pr69-verified-factorial.json",
         "tools/fastbus-cross-season-v5.js",
         ".github/workflows/aud22-fastbus-cross-season.yml",
-        "tests/aud22-cross-season-v5.test.js"
+        "tests/aud22-cross-season-v5.test.js",
+        "src/fastbus-diagnostics-v5.js",
+        "tools/fastbus-loss-diagnostics-v5.js",
+        ".github/workflows/aud22-fastbus-loss.yml",
+        "tests/aud22-fastbus-loss-v5.test.js",
+        "evidence/audit-v5/pr78-79-verified.json"
       ],
       "scope": "open",
       "closure": null
@@ -2880,8 +2885,8 @@
       "historicalAcceptance": "保险期限、事故停运、维修工单、融资租赁负债、电池租赁/更换/回收残值进入资产与财务台账",
       "packet": "PK-02",
       "status": "partial",
-      "evidenceSummary": "维护保险成本和基础租赁已存在；主季度新增逐车教学成本、闲置成本及固定资产折旧勾稽（PK-02第一批）；第三批里程触发整季度保养停运、电池健康度与费用化更换服务，已实际接入季度引擎，车辆出售保留生命周期信息；启用策略的32季度专项通过。；第四批可选里程风险、四季度自动续保、事故停运、总额理赔与损失正式入账；32季度专项通过。等本金融资报价工具仅用于决策比较，未入账。；重建分期购车主工程，独立债权人、按季还本付息、混合全款与融资选择、CFO授权和原32季度联算已复验。；期满产权转移教学租赁非现金初始确认及子账、独立电池组件折旧/更换/回收和三种32季度专项通过。；PK02本地64身份末段压力测试通过；三种采购方式同季财务及岗位权限专项通过。；三方式独立32季度直接引擎联算通过，资产负债及累计账全部勾稽。；PK03新增车辆全额提前清偿、首次外部股权收购及商誉情景减值、分业务平均经营资本回报专项7项通过（详见PK03-close.md）。；新增本组已结算季度维修、保险原始模型证据查询，非新工单或实际赔付。；新增可选一季度理赔到账滞后：原事故公司当期确认保险收入及应收，次季独立收款凭证，原票务及损失不变；三个实际季度及异常证据专项候选，待CI。；PR77实际1089/1089、跨期理赔专项通过；新增管理端白名单冻结预设、学员本组历史披露及清算整体处置不虚构赔付，待CI。；PR78首次1090/1091，原清算引擎拒绝未结清应收；保留规则，新增原子拒绝、次季收款后清算及不重复收款专项，待复验。",
-      "remaining": "真实理赔与跨期结算、日期级停运与维修工单、通用租赁合同/部分还款、展期及清算、电池独立租赁、正式会计科目与参数界面、浏览器及末段性能复验；跨期理赔、日期工单、真实成本仍待。；真实索赔流程、核损拒赔、逾期与退出清算特殊索赔处置、参数界面及现场仍待；当前只支持固定一期教学滞后。；实际核损、拒赔、逾期、日期维修工单及原生浏览器专项仍待。",
+      "evidenceSummary": "维护保险成本和基础租赁已存在；主季度新增逐车教学成本、闲置成本及固定资产折旧勾稽（PK-02第一批）；第三批里程触发整季度保养停运、电池健康度与费用化更换服务，已实际接入季度引擎，车辆出售保留生命周期信息；启用策略的32季度专项通过。；第四批可选里程风险、四季度自动续保、事故停运、总额理赔与损失正式入账；32季度专项通过。等本金融资报价工具仅用于决策比较，未入账。；重建分期购车主工程，独立债权人、按季还本付息、混合全款与融资选择、CFO授权和原32季度联算已复验。；期满产权转移教学租赁非现金初始确认及子账、独立电池组件折旧/更换/回收和三种32季度专项通过。；PK02本地64身份末段压力测试通过；三种采购方式同季财务及岗位权限专项通过。；三方式独立32季度直接引擎联算通过，资产负债及累计账全部勾稽。；PK03新增车辆全额提前清偿、首次外部股权收购及商誉情景减值、分业务平均经营资本回报专项7项通过（详见PK03-close.md）。；新增本组已结算季度维修、保险原始模型证据查询，非新工单或实际赔付。；新增可选一季度理赔到账滞后：原事故公司当期确认保险收入及应收，次季独立收款凭证，原票务及损失不变；三个实际季度及异常证据专项候选，待CI。；PR77实际1089/1089、跨期理赔专项通过；新增管理端白名单冻结预设、学员本组历史披露及清算整体处置不虚构赔付，待CI。；PR78首次1090/1091，原清算引擎拒绝未结清应收；保留规则，新增原子拒绝、次季收款后清算及不重复收款专项，待复验。；PR78实际1091/1091，未收应收拒绝清算、次季收款后退出专项通过，已合并。",
+      "remaining": "真实理赔与跨期结算、日期级停运与维修工单、通用租赁合同/部分还款、展期及清算、电池独立租赁、正式会计科目与参数界面、浏览器及末段性能复验；跨期理赔、日期工单、真实成本仍待。；真实索赔流程、核损拒赔、逾期与退出清算特殊索赔处置、参数界面及现场仍待；当前只支持固定一期教学滞后。；实际核损、拒赔、逾期、日期维修工单及原生浏览器专项仍待。；真实赔付及日期维修仍待。",
       "evidence": [
         "src/assets.js",
         "tests/assets.test.js",
@@ -2947,7 +2952,8 @@
         "src/workspace.js",
         "tests/aud34-insurance-admin-disclosure.test.js",
         "evidence/audit-v5/pr76-77-verified.json",
-        "evidence/audit-v5/pr78-first-verification.json"
+        "evidence/audit-v5/pr78-first-verification.json",
+        "evidence/audit-v5/pr78-79-verified.json"
       ],
       "scope": "open",
       "closure": null
@@ -4748,7 +4754,7 @@
     "evidence/pk04-customers/customer-choice.json": "f15bfd123f62696dc467a1bc2724af37c304ac7d571e209f91401ba3eb61f4ea",
     "evidence/pk04-customers/customer-season.json": "6f6bcb1136501706e922d295cf271eeb3da65530b3ba43863ad6094086a4afde",
     "src/quarter-ai.js": "c99dd7a6ac65553cd2aec7b23a2a919e01d5bc4f7baca5db5e288d692c9e4f5a",
-    "src/strategy-league.js": "17143913db196f1a5b761b33cdd29f4c9575f0e76a75fcb67d6152edfffb080f",
+    "src/strategy-league.js": "b48bfe2a8e6982ea2ea4daceab401bdd6e73bef1c82d3e9b08877999ea673216",
     "config/customer-commercial-policy.example.json": "7ee54745f982432165aa256777b305882b3484f252d41547ed39b3cf4aa52070",
     "tests/customer-commercial-v5.test.js": "88202e44c862e219e9017087ebfb22570b31a4d787bad515e5eb7a8dcbe34307",
     "docs/PK04-growth.md": "c8c6916fa57198c34a8c58affc13ef97d81c6788c2312e161cd6061a6facb316",
@@ -5237,7 +5243,12 @@
     "tools/fastbus-cross-season-v5.js": "634a86e185df927ae9f47d7d8fb39543905a7ef932bafab6d2d8b892270ddcd8",
     ".github/workflows/aud22-fastbus-cross-season.yml": "63d025c77a6e8a9a8f5c9c76d0f735644ffd690250ee454e7d85c633c72dbabb",
     "tests/aud22-cross-season-v5.test.js": "df433cd0a45521e218d69011a56260756dc75b18a6b141f46d2f6923c04b7ac5",
-    "evidence/audit-v5/pr78-first-verification.json": "60ff4eab26bce596a948e8dffed4be45d4ff35869b80cf7d10e34ea84b0ef96a"
+    "evidence/audit-v5/pr78-first-verification.json": "60ff4eab26bce596a948e8dffed4be45d4ff35869b80cf7d10e34ea84b0ef96a",
+    "src/fastbus-diagnostics-v5.js": "97ad5a01eb5abbf40a9eddca8e609a5479ba1f720baaf4c122c9f9881902610c",
+    "tools/fastbus-loss-diagnostics-v5.js": "c66fdc7034b759153c91d7877eb8f34f456fd8d4af8a92bee61f69d8c6632146",
+    ".github/workflows/aud22-fastbus-loss.yml": "ac65e454cd796cdb36d24730bd69d32d74cac3a2e41869d0795104fbb56e27a9",
+    "tests/aud22-fastbus-loss-v5.test.js": "744f1843503ee9a7afe44143f52a7bfec54050a511d5993500659719bfd85bb3",
+    "evidence/audit-v5/pr78-79-verified.json": "cd3bb20c13b25288d532aefd026ae6016c3428c43f5acffd357dc853d1ee888f"
   },
   "counts": {
     "requirements": {
