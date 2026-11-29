@@ -47,6 +47,12 @@ function validate(d,{checkFiles=true}={}){
   require(id==='AUD-15'?v?.realRegionalVerified===false&&b?.exportedLines===10&&b?.quarters===2&&b?.eightTeamsApproved===true&&b?.marketConservation===true&&b?.financialReconciliation===true&&b?.closed==='closed'&&b?.reopened==='operating':v?.realHistoricalDataVerified===false&&v?.liveWorkshopVerified===false&&b?.nativeTakeoverReview===true&&b?.actualQuarterSettled===1,id+' scoped evidence incomplete');
   require(qs.every(q=>d.requirements.find(x=>x.id===q)?.status==='partial')&&d.tasks.find(t=>t.id==='AUD-29')?.status==='external',id+' unresolved scope must remain open');
  }
+ for(const [id,q,runId,jobId] of [['AUD-09','Q42',46234708288,141258061173],['AUD-11','Q46',46255406516,141322765421]]){
+ const t=d.tasks.find(x=>x.id===id);if(t?.status!=='closed_software')continue;const v=t.closure?.verification;
+ require(t.scope==='software_only'&&t.closure?.evidence?.includes('evidence/audit-v5/pr87-88-and-finance-closure.json')&&t.closure?.evidence?.includes('docs/V5-bounded-transaction-finance-closure.md')&&v?.runId===runId&&v?.jobId===jobId&&v?.tests===v?.passed,id+' scoped verification missing');
+ require(id==='AUD-09'?v?.timeline===true&&v?.pendingCancellationRetry===true&&v?.rejectionAudit===true&&v?.backup?.rejectionSidecarBackup===true&&v?.postedReversalVerified===false&&v?.permanentComplianceLogVerified===false:v?.settledCashTax===true&&v?.actualTaxRulesVerified===false&&v?.actualAgingVerified===false,id+' scoped boundaries incomplete');
+ require(d.requirements.find(x=>x.id===q)?.status==='partial'&&d.tasks.find(t=>t.id==='AUD-29')?.status==='external',id+' unresolved scope must remain open');
+ }
  require(d.releaseStatus==='candidate_only','candidate audit cannot authorize formal release');
  require(same((d.releaseGates||[]).map(g=>g.id),['G-01','G-02','G-03'])&&d.releaseGates.every(g=>g.status==='pending'),'external gates cannot be closed by this audit');
  const hist=['config/requirements-audit-17e.json','config/release-backlog-17e.json','config/fastbus-regression-matrix.json','config/transaction-coverage-17e.json','config/transaction-coverage-17j.json','docs/17J-融合验收状态.json'];
