@@ -1591,7 +1591,7 @@
       "historicalAcceptance": "增资、转让、收购、债转股、清算后权益变动表与资产负债表/总账一致",
       "packet": "PK-03",
       "status": "partial",
-      "evidenceSummary": "资本交易和累计账已对账；稳定控股范围集团权益变动表由当期来源凭证驱动，八年及外部增资、内部车辆折旧场景对账通过；PK03新增车辆全额提前清偿、首次外部股权收购及商誉情景减值、分业务平均经营资本回报专项7项通过（详见PK03-close.md）。 企业间借款、独立本金、现金利息、部分及全额还本、单层收购后借款抵销及未清偿退出保护通过专项4项。 欠息非现金确认、恢复支付、合并抵销、旧底稿兼容及车辆融资部分提前还款专项通过。",
+      "evidenceSummary": "资本交易和累计账已对账；稳定控股范围集团权益变动表由当期来源凭证驱动，八年及外部增资、内部车辆折旧场景对账通过；PK03新增车辆全额提前清偿、首次外部股权收购及商誉情景减值、分业务平均经营资本回报专项7项通过（详见PK03-close.md）。 企业间借款、独立本金、现金利息、部分及全额还本、单层收购后借款抵销及未清偿退出保护通过专项4项。 欠息非现金确认、恢复支付、合并抵销、旧底稿兼容及车辆融资部分提前还款专项通过。；新增真实增资控股→跨季度全额转让→第三季度权益延续及双方主账、累积账对账，待CI。",
       "remaining": "控制范围变更、债转股、清算、股利及双方股权/投资双账完整跨期核验；稳定范围集团权益变动已融合",
       "evidence": [
         "tests/cumulative-ledger.test.js",
@@ -1656,7 +1656,8 @@
         "evidence/pk03-arrears/batch-3.log",
         "evidence/pk03-arrears/check.exit",
         "evidence/pk03-arrears/check.log",
-        "evidence/pk03-arrears/report.md"
+        "evidence/pk03-arrears/report.md",
+        "tests/p1-capital-continuity.test.js"
       ],
       "scope": "open",
       "closure": null
@@ -1998,9 +1999,9 @@
       "historicalDependency": "AUD-03、AUD-13",
       "historicalAcceptance": "可配置区域节点、走廊、里程、站点、班次、容量和地图快照；地图与市场池/运力一致",
       "packet": "PK-04",
-      "status": "partial",
-      "evidenceSummary": "未发现省域线路编辑闭环 PK04四条教学线路独立容量分配及CEO/COO线路权重，真实审批结算和快巴专项通过。 PK04单线票价、实际收入及容量分摊成本、权限隔离专项通过。；九市州九线路组合32季度专项通过（教学配置）；RC6自定义10线92季度联算、审批停开线及成本保留专项通过。；新增正式HTTP线路编辑器入口及九线到十线导出、新赛季导入、八组两季度原生审批停开线和账务/需求守恒专项候选待CI。；首轮原生线路专项实际PASS（46235486143），历史清算启动凭证JSON竞态失败，三批交易脚本修复及PR61融合后待重验。；PR62融合fa2c6c9九条CI全绿，1063/1063、审计8/8，原生线路10条、2季度、8组、需求守恒、快巴停开、财务对账、原赛局不变、页面错误0，合并cb5e4a3。",
-      "remaining": "线路编辑、正式引擎校验、新赛季导入、原生浏览器审批停开线及财务对账已验收；真实区域参数、完整省域站点网络及现场性能仍待。",
+      "status": "closed_software",
+      "evidenceSummary": "未发现省域线路编辑闭环 PK04四条教学线路独立容量分配及CEO/COO线路权重，真实审批结算和快巴专项通过。 PK04单线票价、实际收入及容量分摊成本、权限隔离专项通过。；九市州九线路组合32季度专项通过（教学配置）；RC6自定义10线92季度联算、审批停开线及成本保留专项通过。；新增正式HTTP线路编辑器入口及九线到十线导出、新赛季导入、八组两季度原生审批停开线和账务/需求守恒专项候选待CI。；首轮原生线路专项实际PASS（46235486143），历史清算启动凭证JSON竞态失败，三批交易脚本修复及PR61融合后待重验。；PR62融合fa2c6c9九条CI全绿，1063/1063、审计8/8，原生线路10条、2季度、8组、需求守恒、快巴停开、财务对账、原赛局不变、页面错误0，合并cb5e4a3。；已重新核对原生CI实际PASS，限定软件范围关单候选，待本PR验收；不改变外部和原需求。",
+      "remaining": "真实区域、完整地理站点网络、实际里程与现场性能仍开放；Q39/Q40、真实参数和目标部署门禁不变。",
       "evidence": [
         "public/workspace.js",
         "src/league.js",
@@ -2080,10 +2081,52 @@
         "docs/AUD15-native-line-network-stage1.md",
         "tools/browser-aud07-native-capital.py",
         "tools/browser-aud07-native-capital-extra.py",
-        "tools/browser-aud07-native-contracts.py"
+        "tools/browser-aud07-native-contracts.py",
+        "evidence/audit-v5/p1-line-takeover-scope.json",
+        "docs/V5-bounded-line-takeover-closure.md"
       ],
-      "scope": "open",
-      "closure": null
+      "scope": "software_only",
+      "closure": {
+        "decision": "限定教学软件范围关闭（候选，须CI后融合）",
+        "scope": "代表性教学线路编辑、导入、开停及经营对账",
+        "review": "实际原生浏览器验收记录已核对；原始需求与外部门禁保留；依赖PR87及本候选独立CI均须通过。",
+        "evidence": [
+          "evidence/audit-v5/p1-line-takeover-scope.json",
+          "docs/V5-bounded-line-takeover-closure.md",
+          "tests/line-portfolio-v5.test.js",
+          "tools/browser-aud15-line-network.py"
+        ],
+        "verification": {
+          "head": "fa2c6c9d7d175aff1b490f634a00e200e8b1bba0",
+          "merged": "cb5e4a3e946174f817b6acf98f9107d1ccdfd577",
+          "sourceRunId": 46237362713,
+          "sourceJobId": 141266246182,
+          "tests": 1063,
+          "passed": 1063,
+          "failed": 0,
+          "skipped": 0,
+          "cancelled": 0,
+          "auditPassed": 8,
+          "browserRunId": 46237362740,
+          "browserJobId": 141266246111,
+          "browser": {
+            "status": "PASS",
+            "transport": "native Chromium loopback",
+            "seedUnchanged": true,
+            "exportedLines": 10,
+            "fixtureFastbusGate": 1,
+            "quarters": 2,
+            "eightTeamsApproved": true,
+            "closed": "closed",
+            "reopened": "operating",
+            "marketConservation": true,
+            "ownPortfolioIsolation": true,
+            "financialReconciliation": true,
+            "pageErrors": 0
+          },
+          "realRegionalVerified": false
+        }
+      }
     },
     {
       "id": "AUD-16",
@@ -2094,8 +2137,8 @@
       "historicalAcceptance": "可配置岗位、职责、可操作字段、审批门槛、轮岗、回避和权限审计",
       "packet": "PK-05",
       "status": "partial",
-      "evidenceSummary": "既有岗位权限；可选赛季冻结权限收缩模板与严格多数以上审批门槛，八年轮岗专项通过；HR/CEO季度培训预算、审批及组织能力管理费用联动已融合；689项全量回归通过 RC9新增可选现有岗位必签及非CEO当季表决回避，原多数门槛保持；真实HTTP、WAL、年度轮岗必签转移专项通过。 统一完整回归915/915通过，101测试文件，原生浏览器与真人验收尚未完成。 RC10增加固定岗位名称映射、原始字段限域代理、即时撤销、当季失效及审计；专项5/5（含HTTP及WAL）通过。 RC10统一全量920/920通过，0失败0跳过。 RC11复核原有凭证重置及旧凭证即时失效真实HTTP验收。；新增主持人确认单独停用成员凭证，冻结提案时拒绝，不降低全员审批门槛，相关代理撤销；原凭证恢复须重新签发；真实HTTP与持久化候选。；PR75实际1085/1085，凭证停用及重启重签测试通过，已合并c99a61a。；新增主持人原生凭证停用及API重签隔离专项候选。",
-      "remaining": "任意岗位库及组织层级继承、CEO代理/必签代签规则尚未授权、凭证停用原生浏览器与真人验收仍待；独立停用与重新签发自动化已通过。",
+      "evidenceSummary": "既有岗位权限；可选赛季冻结权限收缩模板与严格多数以上审批门槛，八年轮岗专项通过；HR/CEO季度培训预算、审批及组织能力管理费用联动已融合；689项全量回归通过 RC9新增可选现有岗位必签及非CEO当季表决回避，原多数门槛保持；真实HTTP、WAL、年度轮岗必签转移专项通过。 统一完整回归915/915通过，101测试文件，原生浏览器与真人验收尚未完成。 RC10增加固定岗位名称映射、原始字段限域代理、即时撤销、当季失效及审计；专项5/5（含HTTP及WAL）通过。 RC10统一全量920/920通过，0失败0跳过。 RC11复核原有凭证重置及旧凭证即时失效真实HTTP验收。；新增主持人确认单独停用成员凭证，冻结提案时拒绝，不降低全员审批门槛，相关代理撤销；原凭证恢复须重新签发；真实HTTP与持久化候选。；PR75实际1085/1085，凭证停用及重启重签测试通过，已合并c99a61a。；新增主持人原生凭证停用及API重签隔离专项候选。；PR87组织教学原生验收实际PASS（全量及融合待核验）。",
+      "remaining": "凭证停用、重签及组织隔离原生验收已通过；任意层级与CEO代签规则及真人验收仍待。",
       "evidence": [
         "tests/governance.test.js",
         "src/talent-v5.js",
@@ -2158,7 +2201,8 @@
         "evidence/audit-v5/pr75-verified.json",
         "tools/browser-p0-teaching-fixture.js",
         "tools/browser-p0-teaching.py",
-        ".github/workflows/p0-native-teaching.yml"
+        ".github/workflows/p0-native-teaching.yml",
+        "evidence/audit-v5/p1-line-takeover-scope.json"
       ],
       "scope": "open",
       "closure": null
@@ -2172,8 +2216,8 @@
       "historicalAcceptance": "自愿授权；前测后测、岗位行为证据和讲师观察分开；个人数据按最小权限访问",
       "packet": "PK-05",
       "status": "partial",
-      "evidenceSummary": "自愿独立档案、前后自评、历史岗位行为证据、授权讲师观察、HTTP持久化及隔离通过；组织培养投入及经营效率代理指标独立于个人自评；689项全量回归通过；新增固定六维案例前后测、实际季度证据复盘、服务端判分及隐私隔离专项。 692项全量回归通过。 新增独立双向授权互评与CEO团队证据复盘、聚合行为指标。 694项全量回归通过（退出码0）。 RC9团队复盘全文与经营证据指纹共同确认，严格多数、异议、重复/跨组隔离及WAL通过。 统一完整回归915/915通过，101测试文件，原生浏览器与真人验收尚未完成。 RC11新增证据化个人行动跟踪、非计分里程碑、培训效能结算汇总及可选互评唯一通道；新增专项4/4，含真实HTTP与WAL。 RC11统一主工程全量924/924，失败0跳过0；静态检查通过。；新增本人前测自评岗位建议候选，不读案例正确答案、不改变岗位。；新增学员私有岗位建议页面和原生浏览器隔离候选，待CI。；PR70修复后1077/1077通过，已合并95a4647。PR71两浏览器通过，1077/1078，旧创新页面测试夹具缺开局字段，已补齐并增加接管确认拒绝/接受断言，待复验。；新增独立全员自愿组队参考授权、主持人只读蛇形均衡建议；撤回或缺少前测则不生成。；PR81组队预览实际通过；新增主持人自由/均衡名单明确确认保存、全员授权、唯一成员与等人数校验，撤回清除当前方案，候选。；PR82组队方案保存专项实际通过。；修复自由名单输入分隔符双重转义，新增48个合成学员授权（47 API、1原生）及主持人均衡/自由保存、撤回原生专项候选。",
-      "remaining": "正式组队身份配置、客观测评校准、旧档案互评迁移、实际人才激励晋升流失、Q31录音授权/保存期限、真人组队与现场验收仍待。组队参考和自由/均衡名单保存已通过自动化，未重新分配凭证。",
+      "evidenceSummary": "自愿独立档案、前后自评、历史岗位行为证据、授权讲师观察、HTTP持久化及隔离通过；组织培养投入及经营效率代理指标独立于个人自评；689项全量回归通过；新增固定六维案例前后测、实际季度证据复盘、服务端判分及隐私隔离专项。 692项全量回归通过。 新增独立双向授权互评与CEO团队证据复盘、聚合行为指标。 694项全量回归通过（退出码0）。 RC9团队复盘全文与经营证据指纹共同确认，严格多数、异议、重复/跨组隔离及WAL通过。 统一完整回归915/915通过，101测试文件，原生浏览器与真人验收尚未完成。 RC11新增证据化个人行动跟踪、非计分里程碑、培训效能结算汇总及可选互评唯一通道；新增专项4/4，含真实HTTP与WAL。 RC11统一主工程全量924/924，失败0跳过0；静态检查通过。；新增本人前测自评岗位建议候选，不读案例正确答案、不改变岗位。；新增学员私有岗位建议页面和原生浏览器隔离候选，待CI。；PR70修复后1077/1077通过，已合并95a4647。PR71两浏览器通过，1077/1078，旧创新页面测试夹具缺开局字段，已补齐并增加接管确认拒绝/接受断言，待复验。；新增独立全员自愿组队参考授权、主持人只读蛇形均衡建议；撤回或缺少前测则不生成。；PR81组队预览实际通过；新增主持人自由/均衡名单明确确认保存、全员授权、唯一成员与等人数校验，撤回清除当前方案，候选。；PR82组队方案保存专项实际通过。；修复自由名单输入分隔符双重转义，新增48个合成学员授权（47 API、1原生）及主持人均衡/自由保存、撤回原生专项候选。；PR87组织教学原生验收实际PASS（全量及融合待核验）。",
+      "remaining": "48合成席位自由/均衡保存及撤回原生通过；正式身份配置、客观测评及真人组队、录音隐私规则仍待。",
       "evidence": [
         "tests/teaching.test.js",
         "tests/teaching-eight-team.test.js",
@@ -2269,7 +2313,8 @@
         "evidence/audit-v5/pr82-verified.json",
         "tools/browser-p0-teaching-fixture.js",
         "tools/browser-p0-teaching.py",
-        ".github/workflows/p0-native-teaching.yml"
+        ".github/workflows/p0-native-teaching.yml",
+        "evidence/audit-v5/p1-line-takeover-scope.json"
       ],
       "scope": "open",
       "closure": null
@@ -2742,9 +2787,9 @@
       "historicalDependency": "AUD-03、AUD-11",
       "historicalAcceptance": "开局混合经营状态、财务/线路/车辆问题清单、接管方案、董事会/团队确认",
       "packet": "PK-07",
-      "status": "partial",
-      "evidenceSummary": "RC1真实治理融合：体检读取原财务/车队/11类业务，CEO接管计划、两岗位评审、权限隔离已测试。；新增已审批接管计划逐季只读实际经营证据、到期复盘标记及快巴独立指标，待CI。；PR68接管行动证据专项通过；新增接管界面表格和到期复盘状态渲染候选，待CI。；PR69接管表格渲染专项通过；新增同条件问题企业开局配置及真实引擎体检候选。；新增管理台白名单问题企业开局选择、确认提示、冻结克隆、真实HTTP及原生浏览器候选。；PR70修复后1077/1077通过，已合并95a4647。PR71两浏览器通过，1077/1078，旧创新页面测试夹具缺开局字段，已补齐并增加接管确认拒绝/接受断言，待复验。；新增首年到期行动责任岗位执行记录及独立经营岗位确认/保留分歧，绑定计划与季度证据指纹；页面与专项候选。；PR74全量1083/1083及8条CI通过，行动复盘实际结算专项通过，已合并14a980f。；新增混合开局真实季度结算、接管原生起草/评审/提交/独立复盘确认专项候选。",
-      "remaining": "开局混合经营问题预设、接管计划、到期行动责任记录及独立确认已实现并通过自动化；真实开局历史财务与线路实绩、原生接管专项和真人教学仍待。",
+      "status": "closed_software",
+      "evidenceSummary": "RC1真实治理融合：体检读取原财务/车队/11类业务，CEO接管计划、两岗位评审、权限隔离已测试。；新增已审批接管计划逐季只读实际经营证据、到期复盘标记及快巴独立指标，待CI。；PR68接管行动证据专项通过；新增接管界面表格和到期复盘状态渲染候选，待CI。；PR69接管表格渲染专项通过；新增同条件问题企业开局配置及真实引擎体检候选。；新增管理台白名单问题企业开局选择、确认提示、冻结克隆、真实HTTP及原生浏览器候选。；PR70修复后1077/1077通过，已合并95a4647。PR71两浏览器通过，1077/1078，旧创新页面测试夹具缺开局字段，已补齐并增加接管确认拒绝/接受断言，待复验。；新增首年到期行动责任岗位执行记录及独立经营岗位确认/保留分歧，绑定计划与季度证据指纹；页面与专项候选。；PR74全量1083/1083及8条CI通过，行动复盘实际结算专项通过，已合并14a980f。；新增混合开局真实季度结算、接管原生起草/评审/提交/独立复盘确认专项候选。；已重新核对原生CI实际PASS，限定软件范围关单候选，待本PR验收；不改变外部和原需求。",
+      "remaining": "真实开局历史财务与线路实绩、完整赛制接管复盘及真人教学仍开放；Q45和AUD-29不变。",
       "evidence": [
         "src/workspace.js",
         "docs/V5-统一主工程融合报告.md",
@@ -2772,10 +2817,50 @@
         "public/talent.html",
         "tools/browser-p0-teaching-fixture.js",
         "tools/browser-p0-teaching.py",
-        ".github/workflows/p0-native-teaching.yml"
+        ".github/workflows/p0-native-teaching.yml",
+        "evidence/audit-v5/p1-line-takeover-scope.json",
+        "docs/V5-bounded-line-takeover-closure.md"
       ],
-      "scope": "open",
-      "closure": null
+      "scope": "software_only",
+      "closure": {
+        "decision": "限定教学软件范围关闭（候选，须CI后融合）",
+        "scope": "合成混合开局、企业体检、接管计划、两岗位评审与实际季度独立复盘",
+        "review": "实际原生浏览器验收记录已核对；原始需求与外部门禁保留；依赖PR87及本候选独立CI均须通过。",
+        "evidence": [
+          "evidence/audit-v5/p1-line-takeover-scope.json",
+          "docs/V5-bounded-line-takeover-closure.md",
+          "tests/aud28-opening-admin.test.js",
+          "tests/aud28-action-review.test.js",
+          "tools/browser-p0-teaching.py"
+        ],
+        "verification": {
+          "head": "e779536983f146a4fb991a6d3f192d28966d6e87",
+          "browserRunId": 46256821806,
+          "browserJobId": 141327198220,
+          "browser": {
+            "status": "PASS",
+            "nativeBrowser": true,
+            "consentingFixtureMembers": 48,
+            "nativeGroupSave": true,
+            "nativeGroupWithdrawal": true,
+            "actualQuarterSettled": 1,
+            "nativeTakeoverReview": true,
+            "nativeCredentialStop": true,
+            "reissueAPI": true,
+            "pageErrors": 0
+          },
+          "latestPriorRegression": {
+            "head": "905429ee1f73a4d5b1fd1d1bca92b163218b13d3",
+            "runId": 46255997503,
+            "jobId": 141324608095,
+            "tests": 1112,
+            "passed": 1112
+          },
+          "realHistoricalDataVerified": false,
+          "liveWorkshopVerified": false,
+          "notice": "PR87 browser verified; PR87 full regression and integration not yet verified at authoring time. Closure candidate must not merge before both dependencies and own CI pass."
+        }
+      }
     },
     {
       "id": "AUD-29",
@@ -3154,7 +3239,7 @@
       "packet": "PK-03",
       "status": "partial",
       "evidenceSummary": "企业级ROIC及交易前分业务期末经营资本回报已融合；32季度11类业务勾稽通过；PK03新增车辆全额提前清偿、首次外部股权收购及商誉情景减值、分业务平均经营资本回报专项7项通过（详见PK03-close.md）。；正式交易结算后新增法人级资本和EBIT/收入桥接，未归属交易变动单列，不改变分业务ROIC。；新增客户服务合同收入/应收/赔付明确业务归属补充，基于已过账凭证，不重写票务及分业务ROIC；其他调整保留剩余未归属。；PR76首次1086/1087，旧企业通勤市场池编号触发待核验；修正正向夹具并新增旧编号负向专项，过滤未实际过账零金额凭证引用，待复验。；PR76正负合同归属专项修复后实际通过，保留快巴独立票务。；新增真实联营收入成本双向重分配凭证归属补充及本组财务展示，原票务不重计，待CI。；PR81联营归属实际通过；新增车辆出售原业务/闲置归属及受让待分配资产凭证核对，候选。；PR82车辆资产归属专项通过；新增首期法人未分配经营资本披露，不虚构业务期初或平均资本回报。；PR83实际1102/1102，首期未分配资本通过；新增集团分业务桥接候选。；PR84稳定集团无内部抵销分业务资本桥接已通过。",
-      "remaining": "合同、联营、车辆出售交易归属与首期未分配资本已通过自动化；首期真实业务分账、重复资产转让及其他交易归属、集团存在内部抵销时的分业务资本与现金回报仍待；新增无抵销集团经营资本桥接待CI。；集团复杂内部抵销分业务归属仍待。",
+      "remaining": "合同、联营、车辆出售、首期未分配资本及稳定集团无抵销桥接已通过自动化；真实业务分账、其他资产与复杂集团抵销归属仍待。",
       "evidence": [
         "tests/finance-kpi-audit.test.js",
         "src/finance.js",
@@ -5227,8 +5312,8 @@
     "docs/AUD03-innovation-retention-stage4.md": "72b83876c1e9e621a38f3efd4ab7b25220f0453a318ae103363302dc4bb25186",
     "tests/innovation-retention-ui-v5.test.js": "569974c93bbffd3b6dc208c649ce8a3839d36e44bba82533f89aaaa49e5564d2",
     "docs/AUD07-native-representative-evidence.md": "92b7f48e33cfea92ff158ae27b55a97d844dd9f09806d32f073efc44e9b859b5",
-    "src/audit-v5.js": "6503fcbda3ccb6a30c068c1177853a8a193bcc55f1d10be65b88a3fb0ece8c5c",
-    "tests/audit-v5.test.js": "2c160d4cb9295993c8ec338b897fe1a07e817b42d5fe483b39d88015aba2c575",
+    "src/audit-v5.js": "c25078a0ab2ada940ce1fd05ca730cf56c41fee37ef7fb43d19e6d868f653e9e",
+    "tests/audit-v5.test.js": "5a0b8aa99f41895fd95f963391f3ebca751799ca9987da141274be66f5f7b754",
     "src/classroom-clock-v5.js": "76ba34da6f675def7124d4563bcf83847ce2479e1dbf38009da306f90d3875b5",
     "tests/classroom-clock-v5.test.js": "65788a317d188e6698e889ad3ff3a90df30a7f3ce654d2f44ddb05be8be1cea0",
     "docs/AUD04-classroom-clock.md": "4031830ac43a7503f450e313e7d26c5e6b294c9dc89e345e6d57a3c22fb958ad",
@@ -5327,7 +5412,10 @@
     "tools/browser-p0-teaching-fixture.js": "b4038b6dd89f6ebebf4cde94a1100854e0660966fed05feeb8a3a7cdcc509db0",
     "tools/browser-p0-teaching.py": "f6b6d91bcc3f82f8598fb9f60bad6c981e92466c25c49aa1e7b8703345374b94",
     ".github/workflows/p0-native-teaching.yml": "2c62cd526eb30f4acc44bfaadfe141a570cffa306e13886460ae3fc3735bcdb9",
-    "evidence/audit-v5/pr85-86-verified.json": "d5402a4bac293df1085a6902832dabf20cf4b8429383fc1a4e92b8179ca00f13"
+    "evidence/audit-v5/pr85-86-verified.json": "d5402a4bac293df1085a6902832dabf20cf4b8429383fc1a4e92b8179ca00f13",
+    "evidence/audit-v5/p1-line-takeover-scope.json": "e1c9024e6fa0e39c5a0f12ad4ca31816777f05cea37bd39d8be750aad2dff04d",
+    "docs/V5-bounded-line-takeover-closure.md": "c14b11ee89212728fb26fbb41f5546c6e62b72785ca9c5ebaa7cc412a5676af9",
+    "tests/p1-capital-continuity.test.js": "b197a597d888263658161edbdc70eef1ec1dbc6999de7febef4b7feca5ce0105"
   },
   "counts": {
     "requirements": {
@@ -5335,8 +5423,8 @@
       "confirm": 1
     },
     "tasks": {
-      "closed_software": 9,
-      "partial": 19,
+      "closed_software": 11,
+      "partial": 17,
       "external": 5,
       "confirm": 3
     },
