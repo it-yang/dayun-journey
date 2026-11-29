@@ -28,3 +28,8 @@ test('AUD-09 bounded audit, corrupt sidecar fails visibly without overwriting or
   const file=path.join(dir,'season.json'),side=file+'.transaction-rejections.json';fs.writeFileSync(side,'corrupt');const bad=R.open(file,'test');a.equal(bad.view().status,'unavailable');bad.record(state,actor,body,err);a.equal(fs.readFileSync(side,'utf8'),'corrupt');a.equal(state.rev,1);
  }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
+
+test('AUD-09 insecure rejection sidecar is never read as available or replaced',()=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'dayun-reject-mode-')),file=path.join(dir,'season.json'),side=file+'.transaction-rejections.json',state={rev:1,league:{period:0}},actor={id:'HOST',host:true},body={action:'settle'},err=Object.assign(Error('private'),{code:'CONFLICT'});
+ try{R.open(file,'test').record(state,actor,body,err);const bytes=fs.readFileSync(side);fs.chmodSync(side,0o644);let x=R.open(file,'test');a.equal(x.view().status,'unavailable');a.equal(x.view().rows.length,0);x.record(state,actor,body,err);a.deepEqual(fs.readFileSync(side),bytes);fs.chmodSync(side,0o600);const target=side+'.saved';fs.renameSync(side,target);fs.symlinkSync(target,side);x=R.open(file,'test');a.equal(x.view().status,'unavailable');x.record(state,actor,body,err);a.ok(fs.lstatSync(side).isSymbolicLink());a.deepEqual(fs.readFileSync(target),bytes);fs.unlinkSync(side);fs.symlinkSync(target+'.missing',side);x=R.open(file,'test');a.equal(x.view().status,'unavailable');x.record(state,actor,body,err);a.ok(fs.lstatSync(side).isSymbolicLink());}finally{fs.rmSync(dir,{recursive:true,force:true});}
+});
