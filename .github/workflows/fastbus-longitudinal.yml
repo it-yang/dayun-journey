@@ -1,0 +1,39 @@
+name: Fastbus eight-year competitive sensitivity
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/fastbus-longitudinal-v5.js'
+      - '.github/workflows/fastbus-longitudinal.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  longitudinal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        scenario: [reference-default, reference-target, local-default, local-target, local-all-target]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Execute real eight-year governance
+        shell: bash
+        env:
+          CASE: ${{ matrix.scenario }}
+        run: |
+          set -o pipefail
+          mkdir -p evidence-longitudinal
+          node tools/fastbus-longitudinal-v5.js "$CASE" evidence-longitudinal/result.json 2>&1 | tee evidence-longitudinal/run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fastbus-${{ matrix.scenario }}
+          path: evidence-longitudinal/
