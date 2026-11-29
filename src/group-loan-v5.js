@@ -3,11 +3,13 @@ const r=n=>Math.round((n+Number.EPSILON)*100)/100;
 const num=p=>{const m=/^Y(\d+)Q([1-4])$/.exec(p||'');return m?(+m[1]-1)*4+(+m[2]):NaN;};
 function derive(tx,members,basis,periodId,rows){
  const reasons=[],entries=[],verifiedOps=new Set(),byBorrower={},byLender={},byArrears={};let principal=0,interest=0,arrears=0,haircut=0;
- const start=Math.max(...basis.map(b=>num(b?.periodId)||Infinity)),end=num(periodId),ops=tx.capitalState.operations||[];
+ // A later unrelated subsidiary acquisition must not move the consolidation start of an earlier borrower/lender pair.
+ const acquisitionPeriods=new Map(basis.filter(Boolean).map(b=>[b.companyId,num(b.periodId)])),end=num(periodId),ops=tx.capitalState.operations||[];
+ const acquisitionStart=id=>{if(!members.has(id))return Infinity;if(!acquisitionPeriods.has(id))return 0;const p=acquisitionPeriods.get(id);return Number.isFinite(p)?p:Infinity;};
  for(const d of Object.values(tx.capitalState.debts||{})){
   if(!members.has(d.debtorId)||!members.has(d.creditorId))continue;
   if(d.debtKind!=='intercompany-demand'){if(d.principal>0)reasons.push('INTERNAL_DEBT_REQUIRES_ELIMINATION');continue;}
-  const origin=ops.find(o=>o.id===d.id&&o.type==='intercompany_loan'),o=origin?.detail,begin=num(d.originPeriod);
+  const origin=ops.find(o=>o.id===d.id&&o.type==='intercompany_loan'),o=origin?.detail,begin=num(d.originPeriod),start=Math.max(acquisitionStart(d.debtorId),acquisitionStart(d.creditorId));
   if(!o||!(begin>start&&begin<=end)||o.periodId!==d.originPeriod||o.debtorId!==d.debtorId||o.creditorId!==d.creditorId||o.principal!==d.originalPrincipal||o.rate!==d.rate){reasons.push('INTERNAL_LOAN_BASIS_UNVERIFIED');continue;}
   let balance=o.principal,valid=Number.isFinite(balance)&&balance>0,cur=0,unpaid=0,cutThisPeriod=0;const seen=[];
   for(let q=begin;q<=end;q++){

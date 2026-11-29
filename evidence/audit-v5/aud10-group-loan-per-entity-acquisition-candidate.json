@@ -1,0 +1,61 @@
+{
+  "task": "AUD-10",
+  "baseCommit": "a3c08ddb9274c8a21f941d20dd0cf625722807ad",
+  "defect": "GroupLoan.derive used the latest acquisition period across every subsidiary as one global start. A later unrelated acquisition therefore made an earlier post-acquisition loan between an already-consolidated parent/subsidiary pair appear unverified.",
+  "fix": "Calculate the start separately for each loan from the acquisition periods of its own debtor and creditor. A pre-acquisition loan remains explicitly unverified; invalid recorded acquisition periods fail closed.",
+  "fixture": {
+    "period": "Y2Q2",
+    "members": [
+      "T1",
+      "T2",
+      "T3"
+    ],
+    "acquisitions": [
+      {
+        "companyId": "T2",
+        "periodId": "Y1Q2"
+      },
+      {
+        "companyId": "T3",
+        "periodId": "Y2Q1"
+      }
+    ],
+    "loans": [
+      {
+        "id": "D12",
+        "debtor": "T1",
+        "creditor": "T2",
+        "origin": "Y1Q3",
+        "principal": 100,
+        "interestAtY2Q2": 2,
+        "expected": "eliminate"
+      },
+      {
+        "id": "D13",
+        "debtor": "T1",
+        "creditor": "T3",
+        "origin": "Y1Q3",
+        "principal": 50,
+        "expected": "remain review_required because it predates T3 acquisition"
+      }
+    ]
+  },
+  "validation": {
+    "before": {
+      "D12PrincipalEliminated": 0,
+      "reasons": 2
+    },
+    "after": {
+      "D12PrincipalEliminated": 100,
+      "D12InterestEliminated": 2,
+      "D12Verified": true,
+      "D13Verified": false,
+      "preAcquisitionReviewRetained": true
+    },
+    "isolatedV8ExactRegressionTests": "2/2",
+    "nativeNode22Execution": false,
+    "fullProjectRegression": false,
+    "githubActionsTriggered": false
+  },
+  "limitations": "The new test source was executed in an isolated V8 harness with a minimal node:test/assert adapter, not native Node 22. Full group-finance quarter-end integration and the complete project suite remain pending."
+}

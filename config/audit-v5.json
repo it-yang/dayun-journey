@@ -1631,8 +1631,8 @@
       "historicalAcceptance": "增资、转让、收购、债转股、清算后权益变动表与资产负债表/总账一致",
       "packet": "PK-03",
       "status": "partial",
-      "evidenceSummary": "资本交易和累计账已对账；稳定控股范围集团权益变动表由当期来源凭证驱动，八年及外部增资、内部车辆折旧场景对账通过；PK03新增车辆全额提前清偿、首次外部股权收购及商誉情景减值、分业务平均经营资本回报专项7项通过（详见PK03-close.md）。 企业间借款、独立本金、现金利息、部分及全额还本、单层收购后借款抵销及未清偿退出保护通过专项4项。 欠息非现金确认、恢复支付、合并抵销、旧底稿兼容及车辆融资部分提前还款专项通过。；新增真实增资控股→跨季度全额转让→第三季度权益延续及双方主账、累积账对账，待CI。；PR88实际1114/1114及审计11/11已融合744546e。；资本源模块隔离执行修复前2/6、修复后6/6，股权版本失效及清算股东剩余金额精确分配；Node全量与季度集成仍待。；main #173（46268695177）实际源码1147/1147、审计13/13通过，既有融合候选软件证据已集成；不替代真人、真实数据及新增候选验收。",
-      "remaining": "实际增资、取得控股、跨季度全额股权转让、第三季度权益延续和双账累计核对已通过；其他债转股、清算、股利及复杂控制范围仍待。",
+      "evidenceSummary": "资本交易和累计账已对账；稳定控股范围集团权益变动表由当期来源凭证驱动，八年及外部增资、内部车辆折旧场景对账通过；PK03新增车辆全额提前清偿、首次外部股权收购及商誉情景减值、分业务平均经营资本回报专项7项通过（详见PK03-close.md）。 企业间借款、独立本金、现金利息、部分及全额还本、单层收购后借款抵销及未清偿退出保护通过专项4项。 欠息非现金确认、恢复支付、合并抵销、旧底稿兼容及车辆融资部分提前还款专项通过。；新增真实增资控股→跨季度全额转让→第三季度权益延续及双方主账、累积账对账，待CI。；PR88实际1114/1114及审计11/11已融合744546e。；资本源模块隔离执行修复前2/6、修复后6/6，股权版本失效及清算股东剩余金额精确分配；Node全量与季度集成仍待。；main #173（46268695177）实际源码1147/1147、审计13/13通过，既有融合候选软件证据已集成；不替代真人、真实数据及新增候选验收。；新增多子公司分批取得控制时，内部借款抵销起点按借贷双方各自收购期间计算；较晚无关子公司不再错误阻断早期已在集团范围内的借款抵销，收购前形成的借款继续拒绝自动认证。隔离V8新增专项2/2，原生Node22及完整季度融合待验。",
+      "remaining": "实际增资、取得控股、跨季度全额股权转让、第三季度权益延续和双账累计核对已通过；其他债转股、清算、股利及复杂控制范围仍待。；分批收购下内部借款抵销修复候选已提交，原生Node22及多收购季度端到端回归待验。",
       "evidence": [
         "tests/cumulative-ledger.test.js",
         "tests/quarterly-transaction-integration.test.js",
@@ -1701,7 +1701,10 @@
         "evidence/audit-v5/pr87-88-and-finance-closure.json",
         "tests/aud10-12-capital-resolution-liquidation.test.js",
         "evidence/audit-v5/aud10-12-capital-isolated-verification.json",
-        "evidence/audit-v5/main173-and-aud22-history-candidate.json"
+        "evidence/audit-v5/main173-and-aud22-history-candidate.json",
+        "tests/group-loan-v5.test.js",
+        "docs/PK03-group-finance.md",
+        "evidence/audit-v5/aud10-group-loan-per-entity-acquisition-candidate.json"
       ],
       "scope": "open",
       "closure": null
@@ -4880,7 +4883,7 @@
     "evidence/pk02-perf/mixed-season.log": "ccf2dc6e9f28b45c4dc4c3f98aa91dd11a1e1267fe1a9e417b9c44518e509bc2",
     "src/group-finance-v5.js": "afcca0c19e95b55c2143f88813bc1617cab3992d247fd1f03844ffec443be202",
     "tests/group-finance-v5.test.js": "d08bd17f5e1accbd6a472a2545d4bd13cd425ac3a4cc0bedab0ff57975e386a4",
-    "docs/PK03-group-finance.md": "7dd29dae5cf9c5b6494b14b51b2164dd895ce0c72cadbe590d4a6b0fa91963ea",
+    "docs/PK03-group-finance.md": "d7491d82f97b6766f6452dc685d86c5f4adffcbb30c0eeee6807a64bbc930ab0",
     "evidence/pk03/group-special.log": "41778fe1639b44434907ce7ba8ed66fda80bf3a7e4bb588272ee70c36f80be39",
     "evidence/pk03/full.log": "87e7b9ceffe3de7613821f1c8b7d8e3ac8306a091004ac7276a46496df820fb7",
     "evidence/pk03/full.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
@@ -4937,7 +4940,7 @@
     "config/group-goodwill-assessments.example.json": "f5146286db6de0a9653dcb9ac448c131f50bd9a860de85041cad9f0363d8616d",
     "tests/pk03-close-v5.test.js": "3a140a6fce1933d36120b8697879b0b77c70073d4a48fe4224655b9f3f515c1e",
     "evidence/pk03-loans/special.log": "7ada09bcb58503abef4aece6dc41eb74eda23b2d382fb1e4667ce5d278c4f952",
-    "src/group-loan-v5.js": "3fcf2f58ed73803366e442a796d89130de9c475dd37a4c449785702123e15106",
+    "src/group-loan-v5.js": "cc6055dc6f74f13c351f3baee5abc943a239d7a76e3d5e3017119c2529611be5",
     "docs/PK03-loans.md": "28e13ad380461539ed671ca46d3dec8ceb957dd9a5e64695135ebc5d93e08275",
     "src/capital.js": "1a073f057cf1574b0018aa352d680e071d5e166d2942837e017174be822be9f9",
     "tests/intercompany-loan-v5.test.js": "7c9d9c75aac184c7ccaab4e8dfe71300040b95f26ea0f29e1dbbe8b5a4dfb96b",
@@ -5621,7 +5624,9 @@
     "tests/market-release-status-integrity-v5.test.js": "5e83fefbf79816fb80bf40bede46813b66b2bc40cfad3af593461434d751e088",
     "evidence/audit-v5/post-main173-market-diagnostic-status-candidate.json": "c517f5e3d095e12cf2045c4d206c4ae3a7d81a86a877c988abb4ee89eb55eadb",
     "evidence/audit-v5/aud26-migration-dangling-symlink-candidate.json": "586b437414d5fd7c55182126a7fa449b353c49963f971d49746e14d6510c15b5",
-    "evidence/audit-v5/aud17-empty-training-period-candidate.json": "e5cde37299eb55b096e1cda89e6e4803490605556d99a4fc5c6cd790891987f8"
+    "evidence/audit-v5/aud17-empty-training-period-candidate.json": "e5cde37299eb55b096e1cda89e6e4803490605556d99a4fc5c6cd790891987f8",
+    "tests/group-loan-v5.test.js": "5f064400e9e15b027e902e9cca443ddab78b07dcba167bffec4a5d4fec9e291a",
+    "evidence/audit-v5/aud10-group-loan-per-entity-acquisition-candidate.json": "28ca2f32eee274875196a33821524f5f30b61a1f02d15c7a96d7d2d26e75cad8"
   },
   "counts": {
     "requirements": {
