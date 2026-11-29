@@ -79,7 +79,9 @@ with tempfile.TemporaryDirectory() as d:
             equity=kind in ('transferShares','acquireShares')
             typ={'transferShares':'share_transfer','acquireShares':'share_acquisition','liquidateCompany':'liquidation','rescue':'capital_increase'}.get(kind,'debt_restructure')
             login(c['teams'][2 if equity else 0]['members'][0]['token'])
-            page.locator('summary').filter(has_text='发起股东决议').click();f=page.locator('[data-tx-form="resolutionPropose"]');f.locator('[name="resolutionId"]').fill('RES-FINAL');f.locator('[name="resolutionType"]').select_option(typ);f.locator('button[type="submit"]').click();page.get_by_text('RES-FINAL',exact=True).wait_for()
+            page.locator('summary').filter(has_text='发起股东决议').click();f=page.locator('[data-tx-form="resolutionPropose"]');f.locator('[name="resolutionId"]').fill('RES-FINAL');f.locator('[name="resolutionType"]').select_option(typ);f.locator('button[type="submit"]').click();page.locator('.tx-head').get_by_text('RES-FINAL',exact=True).wait_for()
+            expect(page.locator('.tx-timeline')).to_contain_text('RES-FINAL')
+            expect(page.locator('.tx-timeline')).to_contain_text('capitalResolutionPropose')
             if equity:login(c['teams'][0]['members'][0]['token'])
             vote=page.locator('[data-tx-vote="yes"][data-resolution="RES-FINAL"]');vote.click();vote.wait_for(state='detached')
             login(c['host']);close=page.locator('[data-tx-action="capitalResolutionClose"][data-resolution="RES-FINAL"]');close.click();close.wait_for(state='detached')
@@ -141,7 +143,7 @@ with tempfile.TemporaryDirectory() as d:
             for t in c['teams']:
                 own=request('/api/state',t['members'][0]['token'])['team']['history'][-1]['row'];assert own['statements']['reconciliation']['ok'] and own['financialCloseAudit']['status']=='reconciled',t['teamId']
             page.locator('#refresh').click();page.locator('#refresh').wait_for(state='visible');expect(page.locator('#refresh')).to_be_enabled(timeout=60000);
-            if not crisis:page.get_by_text('UI-FINAL',exact=True).wait_for()
+            if not crisis:page.locator('section.panel').filter(has=page.get_by_role('heading',name='资本交易暂存',exact=True)).get_by_text('UI-FINAL',exact=True).wait_for()
             else:page.get_by_text('最近季度交易批次',exact=True).wait_for();assert tx['settlementHistory'][-1]['crisisOperationCount']==1
             assert not errors,errors
             browser.close();print(json.dumps({'status':'PASS','scenario':kind,'transport':'native Chromium direct HTTP','checks':['shareholder resolution/vote/close','structured transaction stage','duplicate stage rejected with byte-identical persisted state','premature settlement rejected and persisted state unchanged','eight teams browser propose/vote/submit','host browser settle','transaction result and financial reconciliation'],'fixturePreparationQuarters':3 if crisis else 0,'pageErrors':len(errors),'ledgerEvidence':evidence},ensure_ascii=False),flush=True)

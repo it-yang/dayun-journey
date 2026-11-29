@@ -447,7 +447,7 @@ function settle(sInput, leagueInput, decisions, event) {
   for(const t of leagueInput.teams)if(round(t.internalLoanPrincipalWan||0)!==internalPrincipal(s.capitalState,t.id))fail('INTERNAL_LOAN_OPENING_MISMATCH','企业间借款期初底稿不符');
   const league=LRun(leagueInput,decisions,event);
   const stagedContracts=clone(s.pending.contractSettlements), stagedCapital=clone(s.pending.capitalActions), stagedCrisis=clone(s.pending.crisisActions);
-  const journals=[],results=[];
+  const journals=[],results=[],contractJournalRefs=[];
   const operatingJournals=[];
   for(const row of league.history.at(-1).rows){
     const opening=balanceTeam(leagueInput,row.teamId).balance;
@@ -527,7 +527,7 @@ function settle(sInput, leagueInput, decisions, event) {
       }
       return {...j,entries};
     });
-    journals.push(...normalizedJournals); s.contracts[staged.contractId]=r.contract;
+    journals.push(...normalizedJournals); contractJournalRefs.push({contractId:staged.contractId,journalIds:normalizedJournals.map(j=>j.id)}); s.contracts[staged.contractId]=r.contract;
     results.push({kind:'contract',contractId:staged.contractId,settlement:r.settlement});
   }
   for(const a of Object.values(s.capitalState.assets)){if(a.kind==='vehicle'){a.activeContractIds=Object.values(s.contracts).filter(c=>c.type==='vehicle_lease'&&c.status==='active'&&c.terms.vehicleId===a.id.split(':').slice(2).join(':')).map(c=>c.id);}}
@@ -602,7 +602,7 @@ function settle(sInput, leagueInput, decisions, event) {
   s.cumulativeBook=require('./cumulative-ledger').append(s.cumulativeBook,leagueInput,league,s.ledger,periodId,financialCloseAudit);
   GroupFinance.close(s,league,periodId);
   s.pending={periodId:null,contractSettlements:[],capitalActions:[],crisisActions:[]};
-  s.settlementHistory.push({periodId,results:clone(results),journalCount:journals.length,operatingJournalCount:operatingJournals.length,capitalOperationCount:stagedCapital.length,crisisOperationCount:stagedCrisis.length});
+  s.settlementHistory.push({periodId,contractJournalRefs,results:clone(results),journalCount:journals.length,operatingJournalCount:operatingJournals.length,capitalOperationCount:stagedCapital.length,crisisOperationCount:stagedCrisis.length});
   s.audit.push({periodId,contractIds:stagedContracts.map(x=>x.contractId),capitalIds:stagedCapital.map(x=>x.input.id),crisisIds:stagedCrisis.map(x=>x.input.id)});
   return {league,transactions:s,results};
 }
