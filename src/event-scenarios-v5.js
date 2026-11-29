@@ -6,7 +6,8 @@ const presets = [
  {id:'diesel-up', label:'柴油成本冲击', event:{diesel:1.25}, rationale:'检验柴油车辆成本、票价及替代动力'},
  {id:'mixed-energy', label:'能源成本分化', event:{diesel:1.15,gasoline:1.1,electric:0.9}, rationale:'比较柴油、汽油及纯电车型'},
  {id:'demand-up', label:'需求增长', event:{demand:1.2}, rationale:'检验运力约束及竞争分配'},
- {id:'operating-up', label:'非能源成本上涨', event:{operatingCost:1.15}, rationale:'检验费用控制与业务组合'}
+ {id:'operating-up', label:'非能源成本上涨', event:{operatingCost:1.15}, rationale:'检验费用控制与业务组合'},
+ {id:'resilience', label:'综合经营韧性', event:{demand:0.85,diesel:1.15,gasoline:1.1,electric:1.05,operatingCost:1.1}, rationale:'同时检验需求收缩、能源及运营成本上涨下的现金安全与业务组合'}
 ];
 function available(s) {
  const p=s.league.period+1;
@@ -35,4 +36,19 @@ function preview(s) {
   return {...x,event,period:p,rev:s.rev,fingerprint};
  });
 }
-module.exports={preview,available};
+// Custom preview is read-only. Callers must authenticate the host before exposing it.
+function previewCustom(s,raw){
+ const fail=(ok,message,code='INVALID')=>{if(!ok)throw Object.assign(Error(message),{code});};
+ fail(raw&&typeof raw==='object'&&!Array.isArray(raw),'事件无效');
+ for(const [field,value] of Object.entries(raw)){
+  fail(['demand','diesel','gasoline','electric','operatingCost'].includes(field)&&Number.isFinite(value)&&value>=(field==='demand'?0:.01)&&value<=5,'事件倍率无效');
+ }
+ fail(available(s),'本季度事件已冻结或赛季已结束','CONFLICT');
+ const event=Object.fromEntries(Object.entries(raw).sort(([a],[b])=>a.localeCompare(b)));
+ const period=s.league.period+1,rev=s.rev,id='custom';
+ const fingerprint=crypto.createHash('sha256').update(JSON.stringify({
+  rev,period,parameterHash:s.league.parameterHash,current:s.event,id,event
+ })).digest('hex');
+ return {id,label:'自定义经营事件',source:'host-custom',event,previous:structuredClone(s.event),period,rev,fingerprint,rationale:'教学假设；必须由主持人确认，不自动发布'};
+}
+module.exports={preview,available,previewCustom};
