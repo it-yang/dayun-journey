@@ -1,0 +1,60 @@
+{
+  "scope": "verified PR68 candidate logs, not final release",
+  "commit": "223c8079e408a13e6f89268c50c3c6155497fc00",
+  "merged": "25475a8072645cdf0cb0d152725f63837c323b3b",
+  "regression": {
+    "runId": 46242068289,
+    "jobId": 141280894397,
+    "tests": 1071,
+    "pass": 1071,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "audit": 10
+  },
+  "matrix": {
+    "runId": 46242068348,
+    "completed": 24,
+    "balanced": 24,
+    "quarters": 736,
+    "issues": [
+      "WIN_CONCENTRATION",
+      "NO_OBSERVED_WIN_PATH"
+    ],
+    "profiles": [
+      {
+        "id": "cost-pressure",
+        "years": 5,
+        "jobId": 141280894790,
+        "artifactId": 15302153194,
+        "fastbusContributionRangeWan": [
+          -1352.42,
+          -570.4
+        ]
+      },
+      {
+        "id": "demand-expansion",
+        "years": 8,
+        "jobId": 141280894825,
+        "artifactId": 15302352406,
+        "fastbusContributionRangeWan": [
+          -2135.5,
+          -871.86
+        ]
+      },
+      {
+        "id": "prolonged-contraction",
+        "years": 10,
+        "jobId": 141280894575,
+        "artifactId": 15301459660,
+        "fastbusContributionRangeWan": [
+          -2703.4,
+          -1164.65
+        ]
+      }
+    ],
+    "serviceDifferentiationWins": 24,
+    "otherWins": 0,
+    "status": "REVIEW_REQUIRED"
+  }
+}
