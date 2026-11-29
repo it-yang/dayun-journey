@@ -1,0 +1,141 @@
+{
+  "pr78": {
+    "commit": "683cf9a548c4cc41f93f114a8f1fed5db0a7d35a",
+    "merged": "ebd427f56aa7cf25e5275f40963a9a969627836e",
+    "runId": 46250149848,
+    "jobId": 141306339895,
+    "tests": 1091,
+    "pass": 1091
+  },
+  "pr79": {
+    "commit": "885a7f8854e7ca7001ecc7117a847ebd18ebec3b",
+    "merged": "4dc8d2db8a13072b2de6beb2836cf9e9dd5f3964",
+    "runId": 46250290760,
+    "jobId": 141306749220,
+    "tests": 1092,
+    "pass": 1092,
+    "matrix": {
+      "runId": 46250290928,
+      "completed": 48,
+      "leagueQuarters": 1472,
+      "companyQuarters": 11776,
+      "serviceWins": 48,
+      "groups": [
+        {
+          "profile": "cost-pressure",
+          "variant": "baseline",
+          "jobId": 141306749906,
+          "leagueQuarters": 160,
+          "completed": 8,
+          "status": "REVIEW_REQUIRED",
+          "issues": [
+            "WIN_CONCENTRATION",
+            "NO_OBSERVED_WIN_PATH"
+          ],
+          "allStrategiesNegativeFastbus": true,
+          "seatGap": 0,
+          "costLeadership": {
+            "score": 0,
+            "profitWan": 15299.26,
+            "fastbusContributionWan": -1271.67
+          }
+        },
+        {
+          "profile": "cost-pressure",
+          "variant": "combined",
+          "jobId": 141306749983,
+          "leagueQuarters": 160,
+          "completed": 8,
+          "status": "REVIEW_REQUIRED",
+          "issues": [
+            "WIN_CONCENTRATION",
+            "NO_OBSERVED_WIN_PATH"
+          ],
+          "allStrategiesNegativeFastbus": true,
+          "seatGap": 0,
+          "costLeadership": {
+            "score": 20.72,
+            "profitWan": 18833.91,
+            "fastbusContributionWan": -673.77
+          }
+        },
+        {
+          "profile": "demand-expansion",
+          "variant": "baseline",
+          "jobId": 141306749925,
+          "leagueQuarters": 256,
+          "completed": 8,
+          "status": "REVIEW_REQUIRED",
+          "issues": [
+            "WIN_CONCENTRATION",
+            "NO_OBSERVED_WIN_PATH"
+          ],
+          "allStrategiesNegativeFastbus": true,
+          "seatGap": 0,
+          "costLeadership": {
+            "score": 0,
+            "profitWan": 24127.94,
+            "fastbusContributionWan": -2013.2
+          }
+        },
+        {
+          "profile": "demand-expansion",
+          "variant": "combined",
+          "jobId": 141306749624,
+          "leagueQuarters": 256,
+          "completed": 8,
+          "status": "REVIEW_REQUIRED",
+          "issues": [
+            "WIN_CONCENTRATION",
+            "NO_OBSERVED_WIN_PATH"
+          ],
+          "allStrategiesNegativeFastbus": true,
+          "seatGap": 0,
+          "costLeadership": {
+            "score": 22.86,
+            "profitWan": 30163.72,
+            "fastbusContributionWan": -1020.99
+          }
+        },
+        {
+          "profile": "prolonged-contraction",
+          "variant": "baseline",
+          "jobId": 141306749903,
+          "leagueQuarters": 320,
+          "completed": 8,
+          "status": "REVIEW_REQUIRED",
+          "issues": [
+            "WIN_CONCENTRATION",
+            "NO_OBSERVED_WIN_PATH"
+          ],
+          "allStrategiesNegativeFastbus": true,
+          "seatGap": 0,
+          "costLeadership": {
+            "score": 0,
+            "profitWan": 31512.5,
+            "fastbusContributionWan": -2543.92
+          }
+        },
+        {
+          "profile": "prolonged-contraction",
+          "variant": "combined",
+          "jobId": 141306749878,
+          "leagueQuarters": 320,
+          "completed": 8,
+          "status": "REVIEW_REQUIRED",
+          "issues": [
+            "WIN_CONCENTRATION",
+            "NO_OBSERVED_WIN_PATH"
+          ],
+          "allStrategiesNegativeFastbus": true,
+          "seatGap": 0,
+          "costLeadership": {
+            "score": 20,
+            "profitWan": 38255.23,
+            "fastbusContributionWan": -1373.81
+          }
+        }
+      ]
+    }
+  }
+}
