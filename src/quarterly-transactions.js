@@ -541,7 +541,7 @@ function settle(sInput, leagueInput, decisions, event) {
       }
       return {...j,entries};
     });
-    journals.push(...normalizedJournals); contractJournalRefs.push({contractId:staged.contractId,journalIds:normalizedJournals.map(j=>j.id)}); s.contracts[staged.contractId]=r.contract;
+    journals.push(...normalizedJournals); contractJournalRefs.push({contractId:staged.contractId,journalIds:normalizedJournals.filter(j=>j.entries.filter(e=>e.amount>0).length>=2).map(j=>j.id)}); s.contracts[staged.contractId]=r.contract;
     results.push({kind:'contract',contractId:staged.contractId,settlement:r.settlement});
   }
   for(const a of Object.values(s.capitalState.assets)){if(a.kind==='vehicle'){a.activeContractIds=Object.values(s.contracts).filter(c=>c.type==='vehicle_lease'&&c.status==='active'&&c.terms.vehicleId===a.id.split(':').slice(2).join(':')).map(c=>c.id);}}
