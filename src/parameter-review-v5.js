@@ -37,12 +37,28 @@ const runtimeFixtures=Object.freeze({
  '/snapshot/businesses/fastbus/price/basePrice':'便民快巴解锁后独立票务收入',
  '/snapshot/marketPools/short_trip_shared/annualDemand':'短途共享市场池需求守恒及快巴独立确认收入'
 });
+// Additional evidence is tied to the exact verified source head and test fixture.
+const additionalRuntimeFixtures=Object.freeze({
+ '/league/receivableRatio':{fixture:'应收比例单变量季度结算',source:'tests/p0-market-coverage-sensitivity.test.js',testId:829},
+ '/league/payableRatio':{fixture:'应付比例单变量季度结算',source:'tests/p0-market-coverage-sensitivity.test.js',testId:830},
+ '/league/annualInterestRate':{fixture:'年利率单变量季度结算',source:'tests/p0-market-coverage-sensitivity.test.js',testId:831},
+ '/league/taxRate':{fixture:'所得税率单变量季度结算',source:'tests/p0-market-coverage-sensitivity.test.js',testId:832},
+ '/snapshot/marketPools/airport_custom_shared/annualDemand':{fixture:'航旅定制共享需求池单变量回归（测试提前解锁）',source:'tests/aud06-core-pool-regression.test.js',testId:96},
+ '/snapshot/marketPools/enterprise_commute/annualDemand':{fixture:'企业通勤需求池单变量回归（测试提前解锁）',source:'tests/aud06-core-pool-regression.test.js',testId:96},
+ '/snapshot/marketPools/charter_service/annualDemand':{fixture:'旅游包车需求池单变量回归（测试提前解锁）',source:'tests/aud06-core-pool-regression.test.js',testId:96},
+ '/snapshot/marketPools/study_product/annualDemand':{fixture:'研学文旅需求池单变量回归（测试提前解锁）',source:'tests/aud06-core-pool-regression.test.js',testId:96}
+});
+function runtimeEvidenceFor(path){
+ if(Object.hasOwn(runtimeFixtures,path))return {fixture:runtimeFixtures[path],source:'tests/aud06-runtime-sensitivity.test.js',verifiedCommit:'ab4faeae4850912e34893ffee7fa815a2f5dce82',workflowRunId:46231173276,scope:'controlled_teaching_fixture_only',currentFrozenValueVerified:false};
+ if(!Object.hasOwn(additionalRuntimeFixtures,path))return null;
+ return {...additionalRuntimeFixtures[path],verifiedCommit:'ae03d46cd2c8f7b6bf4b9823f907d2b3b7117e7e',workflowRunId:46259690142,workflowJobId:141336284046,scope:'controlled_teaching_fixture_only',currentFrozenValueVerified:false};
+}
 function runtimeReview(rows,core){
  const labels={controlled_fixture_pass:'已验证受控软件夹具',candidate_unverified:'候选字段，未登记独立运行时证据',not_current_quarter:'当前季度引擎不可直接校准',unclassified:'使用未核验',metadata:'元数据，不适用'};
  const mapped=rows.map(r=>{
-  const fixture=Object.hasOwn(runtimeFixtures,r.path)?runtimeFixtures[r.path]:null;
+  const fixture=runtimeEvidenceFor(r.path);
   const status=r.modelUsage==='metadata'?'metadata':r.modelUsage==='quarter_model_candidate'?(fixture?'controlled_fixture_pass':'candidate_unverified'):r.modelUsage==='not_yet_verified'?'unclassified':'not_current_quarter';
-  return {...r,runtimeEvidenceStatus:status,runtimeEvidenceLabel:labels[status],runtimeEvidence:status==='controlled_fixture_pass'?{fixture,source:'tests/aud06-runtime-sensitivity.test.js',verifiedCommit:'ab4faeae4850912e34893ffee7fa815a2f5dce82',workflowRunId:46231173276,scope:'controlled_teaching_fixture_only',currentFrozenValueVerified:false}:null};
+  return {...r,runtimeEvidenceStatus:status,runtimeEvidenceLabel:labels[status],runtimeEvidence:status==='controlled_fixture_pass'?fixture:null};
  });
  const counts=Object.fromEntries(Object.keys(labels).map(k=>[k,mapped.filter(r=>r.runtimeEvidenceStatus===k).length]));
  const businesses=Object.values(core).map(b=>{const prefix='/snapshot/businesses/'+b.businessId+'/',poolPrefix='/snapshot/marketPools/'+b.marketPoolId+'/';const own=mapped.filter(r=>r.path.startsWith(prefix)),pool=mapped.filter(r=>r.path.startsWith(poolPrefix));return {businessId:b.businessId,marketPoolId:b.marketPoolId,directFixtureCount:own.filter(r=>r.runtimeEvidenceStatus==='controlled_fixture_pass').length,directCandidateUnverified:own.filter(r=>r.runtimeEvidenceStatus==='candidate_unverified').length,sharedPoolFixtureCount:pool.filter(r=>r.runtimeEvidenceStatus==='controlled_fixture_pass').length,sharedPoolEvidenceNotAdditive:true};});

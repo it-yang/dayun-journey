@@ -8,7 +8,11 @@ function book(gross,dep,m,n){for(let i=0;i<n;i++)dep=round(dep+Math.max(0,Math.m
 function derive(tx,league,members,periodId,settlements){
  const reasons=[],entries=[],bySeller={};let ppe=0,other=0,gain=0,depAdjustment=0;
  const reject=()=>reasons.push('INTERNAL_ASSET_BASIS_OR_LIFECYCLE_UNSUPPORTED');
+ // Duplicate evidence must never be counted twice, even if both rows reference one contract.
+ const keys=new Map();
+ for(const s of settlements){if(!s)continue;const k=JSON.stringify([s.type,s.assetId]);keys.set(k,(keys.get(k)||0)+1);}
  for(const s of settlements){
+  if(!s||!['vehicle_sale','route_right_transfer'].includes(s.type)||typeof s.assetId!=='string'||!s.assetId.trim()||keys.get(JSON.stringify([s.type,s.assetId]))!==1){reject();continue;}
   const {sellerTeamId:seller,buyerTeamId:buyer,assetId:id,price,bookValue:original}=s,n=pnum(periodId)-pnum(s.periodId);
   if(seller===buyer||!members.has(seller)||!members.has(buyer)||!money(price)||!money(original)||price<original||!Number.isInteger(n)||n<0){reject();continue;}
   // An onward transfer or change of asset basis requires a disposal roll-forward, not a guessed release.
@@ -16,7 +20,7 @@ function derive(tx,league,members,periodId,settlements){
   let remaining=round(price-original),prior=remaining;
   if(s.type==='vehicle_sale'){
    const b=s.groupAssetBasis,v=league.teams.find(t=>t.id===buyer)?.vehicles.find(v=>v.id===id),m=league.config.models[b?.model];
-   if(!b||b.component||!v||v.batteryAsset||v.type!==b.model||!m||!money(b.gross)||!money(b.dep)||b.dep>b.gross||round(b.gross-b.dep)!==original||v.gross!==price||!Number.isFinite(m.residualRate)||!Number.isFinite(m.lifeYears)||m.lifeYears<=0){reject();continue;}
+   if(!b||b.component||!v||v.batteryAsset||v.type!==b.model||!m||!money(b.gross)||!money(b.dep)||b.dep>b.gross||round(b.gross-b.dep)!==original||v.gross!==price||!Number.isFinite(m.residualRate)||m.residualRate<0||m.residualRate>1||!Number.isFinite(m.lifeYears)||m.lifeYears<=0||!money(v.dep)||v.dep>v.gross){reject();continue;}
    const actual=book(price,0,m,n),reference=book(b.gross,b.dep,m,n);
    if(round(v.gross-v.dep)!==actual){reject();continue;}
    remaining=round(actual-reference);if(n>0)prior=round(book(price,0,m,n-1)-book(b.gross,b.dep,m,n-1));

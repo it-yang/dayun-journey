@@ -2,6 +2,7 @@
 // Offline, explicit backup and restore. Never overwrite the source or an existing destination.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const D=require('./durable-store'),W=require('./incremental-store'),L=require('./league');
+const {assertSourceFiles,readPrivate,pathEntryExists}=require('./backup-private-io-v5');
 const digest=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
 function check(ok,msg){if(!ok)throw Error(msg);}
 function idOf(id){check(typeof id==='string'&&/^[a-z0-9][a-z0-9_-]{0,63}$/.test(id),'备份ID格式非法');return id;}
@@ -9,7 +10,6 @@ function privateDir(p){const st=fs.lstatSync(p);check(st.isDirectory()&&!st.isSy
 function separate(a,b){return a!==b&&!a.startsWith(b+path.sep)&&!b.startsWith(a+path.sep);}
 function syncDir(dir){const fd=fs.openSync(dir,'r');try{fs.fsyncSync(fd);}finally{fs.closeSync(fd);}}
 function writePrivate(p,data){const fd=fs.openSync(p,'wx',0o600);try{fs.writeFileSync(fd,data);fs.fsyncSync(fd);}finally{fs.closeSync(fd);}}
-function readPrivate(p){const st=fs.lstatSync(p);check(st.isFile()&&!st.isSymbolicLink()&&(st.mode&0o077)===0,'备份文件须为私有普通文件（0600）');return fs.readFileSync(p);}
 function locked(dir,fn){const unlock=D.lock(dir);try{return fn();}finally{unlock();}}
 function manifestOf(s,bytes,id,mode){return {format:'dayun-season-backup-v1',id,mode,createdAt:new Date().toISOString(),schema:s.schema,revision:s.rev,period:s.league.period,years:s.league.config.years,parameterHash:s.league.parameterHash,seasonFingerprint:digest(s.hostHash),stateHash:L.hash(s),fileSha256:digest(bytes),bytes:bytes.length,credentialsIncluded:false};}
 const auditName='season.json.transaction-rejections.json';
@@ -43,7 +43,7 @@ function repository(root){
  check(typeof root==='string'&&root.length>0,'需要专用备份目录');
  root=path.resolve(root);fs.mkdirSync(root,{recursive:true,mode:0o700});root=privateDir(root);
  const folder=id=>path.join(root,idOf(id));
- function publish(target,writer){check(!fs.existsSync(target),'目标已存在，禁止覆盖');const parent=path.dirname(target),temp=fs.mkdtempSync(path.join(parent,'.pending-'));let moved=false;try{const result=writer(temp);syncDir(temp);check(!fs.existsSync(target),'目标已存在，禁止覆盖');fs.renameSync(temp,target);moved=true;syncDir(parent);return result;}finally{if(!moved)fs.rmSync(temp,{recursive:true,force:true});}}
+ function publish(target,writer){check(!pathEntryExists(target),'目标已存在，禁止覆盖');const parent=path.dirname(target),temp=fs.mkdtempSync(path.join(parent,'.pending-'));let moved=false;try{const result=writer(temp);syncDir(temp);check(!pathEntryExists(target),'目标已存在，禁止覆盖');fs.renameSync(temp,target);moved=true;syncDir(parent);return result;}finally{if(!moved)fs.rmSync(temp,{recursive:true,force:true});}}
  function capture(s,id,mode,source){
   D.validate(s);const target=folder(id),bytes=Buffer.from(JSON.stringify({checksum:L.hash(s),state:s})),m=manifestOf(s,bytes,id,mode),audit=auditCapture(source,s,mode);m.rejectionAudit=audit.manifest;
   return publish(target,temp=>{writePrivate(path.join(temp,'season.json'),bytes);if(audit.bytes)writePrivate(path.join(temp,auditName),audit.bytes);writePrivate(path.join(temp,'manifest.json'),JSON.stringify(m,null,2));check(L.hash(D.read(path.join(temp,'season.json')))===m.stateHash,'备份写入校验失败');return m;});
@@ -54,6 +54,7 @@ function repository(root){
   create(source,id,{mode='latest'}={}){
    const target=folder(id);source=privateDir(path.resolve(source));check(separate(source,root),'备份目录须与赛局目录独立');check(['latest','previous-checkpoint'].includes(mode),'备份模式非法');
    return locked(root,()=>locked(source,()=>{
+    assertSourceFiles(source,mode);
     const file=path.join(source,'season.json');
     const s=mode==='latest'?W.recover(file).state:D.read(file+'.previous');
     return capture(s,id,mode,source);

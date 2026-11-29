@@ -90,8 +90,14 @@ function proposeResolution(stateInput, input) {
   s.resolutions[id]={id,companyId,type:input.type,proposedBy:requiredString(input.proposedBy,'proposedBy'),details:clone(input.details||{}),quorumPct,approvalPct,status:'open',votes:{},createdRevision:table.revision,history:[{action:'proposed'}]};
   return s;
 }
+// An open resolution belongs to one shareholder register revision. Never mix voting weights across revisions.
+function requireCurrentResolution(state,r) {
+  const table=capTable(state,r.companyId);
+  if(r.createdRevision!==table.revision) fail('RESOLUTION_STALE','股权结构已变化，原股东决议失效，必须按最新股权结构重新表决',{resolutionId:r.id,createdRevision:r.createdRevision,currentRevision:table.revision});
+}
 function castVote(stateInput,{resolutionId,holderId,vote}) {
   const s=clone(stateInput),r=s.resolutions[resolutionId]; if(!r||r.status!=='open') fail('RESOLUTION_NOT_OPEN','决议不存在或已关闭',{resolutionId});
+  requireCurrentResolution(s,r);
   if(!['yes','no','abstain'].includes(vote)) fail('VOTE_INVALID','投票选项非法',{vote});
   const holder=capTable(s,r.companyId).holders.find(h=>h.holderId===holderId); if(!holder) fail('VOTER_NOT_SHAREHOLDER','投票人不是该企业股东',{holderId});
   if(r.votes[holderId]) fail('VOTE_DUPLICATE','同一股东不得重复投票',{holderId});
@@ -100,6 +106,7 @@ function castVote(stateInput,{resolutionId,holderId,vote}) {
 }
 function closeResolution(stateInput,resolutionId) {
   const s=clone(stateInput),r=s.resolutions[resolutionId]; if(!r||r.status!=='open') fail('RESOLUTION_NOT_OPEN','决议不存在或已关闭',{resolutionId});
+  requireCurrentResolution(s,r);
   const represented=round(Object.values(r.votes).reduce((a,v)=>a+v.sharesPct,0));
   const yes=round(Object.values(r.votes).filter(v=>v.vote==='yes').reduce((a,v)=>a+v.sharesPct,0));
   const no=round(Object.values(r.votes).filter(v=>v.vote==='no').reduce((a,v)=>a+v.sharesPct,0));
@@ -214,6 +221,28 @@ function allocateCents(claims,available) {
   let left=cents-rows.reduce((s,r)=>s+r.paidCents,0); rows.sort((a,b)=>b.remainder-a.remainder||a.id.localeCompare(b.id)); for(let i=0;i<left;i++)rows[i%rows.length].paidCents++;
   return rows.map(r=>({id:r.id,creditorId:r.creditorId,claimClass:r.claimClass,amount:r.amount,paid:round(r.paidCents/100),loss:round(r.amount-r.paidCents/100)}));
 }
+// Allocate integer cents proportionally to exact decimal representations of shareholder percentages.
+// The original holder order is retained; equal remainders are resolved by holder id.
+function allocateShareholderCents(remaining,holders) {
+  const cents=Math.round(remaining*100);
+  if(!Number.isSafeInteger(cents)||cents<0) fail('LIQUIDATION_DISTRIBUTION_INVALID','股东分配金额非法');
+  const parts=holders.map(h=>{
+    if(!Number.isFinite(h.sharesPct)||h.sharesPct<=0||h.sharesPct>100) fail('LIQUIDATION_DISTRIBUTION_INVALID','股权比例非法');
+    const [mantissa,exponent='0']=String(h.sharesPct).split('e');
+    const [whole,fraction='']=mantissa.split('.');
+    return {h,weight:BigInt(whole+fraction),scale:fraction.length-Number(exponent)};
+  });
+  if(!parts.length)return [];
+  const scale=Math.max(...parts.map(p=>p.scale));
+  const weights=parts.map(p=>p.weight*10n**BigInt(scale-p.scale)),total=weights.reduce((a,b)=>a+b,0n);
+  const rows=parts.map((p,i)=>{const numerator=BigInt(cents)*weights[i];return {i,id:p.h.holderId,cents:numerator/total,remainder:numerator%total};});
+  let left=BigInt(cents)-rows.reduce((sum,r)=>sum+r.cents,0n);
+  for(const row of [...rows].sort((a,b)=>a.remainder===b.remainder?(a.id<b.id?-1:a.id>b.id?1:a.i-b.i):a.remainder>b.remainder?-1:1)){
+    if(left===0n)break;row.cents++;left--;
+  }
+  if(left!==0n||rows.some(r=>r.cents<0n)||rows.reduce((sum,r)=>sum+r.cents,0n)!==BigInt(cents)) fail('LIQUIDATION_DISTRIBUTION_INVALID','股东分配金额不守恒');
+  return rows.map((r,i)=>({holderId:holders[i].holderId,sharesPct:holders[i].sharesPct,amount:Number(r.cents)/100}));
+}
 function liquidateCompany(stateInput,{id,companyId,assetProceeds=0,assetBookValue=0,administrationFees=0,claims,claimsReconciled,contractClaimsConfirmed,priorityOrder=DEFAULT_PRIORITY,periodId='Y1Q1',resolutionId,hostApproved}) {
   const s=clone(stateInput); assertNewOperation(s,id); const c=company(s,companyId); approvedResolution(s,resolutionId,companyId,'liquidation'); if(hostApproved!==true||claimsReconciled!==true||contractClaimsConfirmed!==true) fail('LIQUIDATION_GATE_FAILED','清算需要主持人审批、债权清册核对及合同索赔确认');
   if(s.liquidations.some(x=>x.companyId===companyId)) fail('LIQUIDATION_DUPLICATE','企业已完成清算');
@@ -231,8 +260,7 @@ function liquidateCompany(stateInput,{id,companyId,assetProceeds=0,assetBookValu
   let remaining=available; const allocations=[];
   for(const cls of priorityOrder){const group=normalized.filter(x=>x.claimClass===cls).sort((a,b)=>a.id.localeCompare(b.id)); if(!group.length)continue; const rows=allocateCents(group,remaining); allocations.push(...rows); remaining=round(remaining-rows.reduce((s,x)=>s+x.paid,0));}
   const totalPaid=round(allocations.reduce((s,x)=>s+x.paid,0)),totalLoss=round(allocations.reduce((s,x)=>s+x.loss,0));
-  const table=s.capTables[companyId]; const distributions=table?table.holders.map(h=>({holderId:h.holderId,sharesPct:h.sharesPct,amount:round(remaining*h.sharesPct/100)})):[];
-  if(distributions.length){const gap=round(remaining-distributions.reduce((s,x)=>s+x.amount,0));distributions.at(-1).amount=round(distributions.at(-1).amount+gap);}
+  const table=s.capTables[companyId]; const distributions=table?allocateShareholderCents(remaining,table.holders):[];
   const assetGain=round(proceeds-book); const entries=[];
   if(proceeds>0)entries.push(entry(companyId,'Cash','debit',proceeds)); if(book>0)entries.push(entry(companyId,'Asset','credit',book));
   if(assetGain>0)entries.push(entry(companyId,'AssetDisposalGain','credit',assetGain)); else if(assetGain<0)entries.push(entry(companyId,'AssetDisposalLoss','debit',-assetGain));

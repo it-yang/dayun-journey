@@ -1,0 +1,41 @@
+{
+  "scope": "isolated_node_unit_fixtures_only",
+  "sourceHead": "8c44515795f139f4402c57b442e4bf2b947c8685",
+  "node": "v22.16.0",
+  "command": "node --test tests/*.test.js (isolated directory containing exactly three targeted test files)",
+  "tests": 8,
+  "passed": 8,
+  "failed": 0,
+  "skipped": 0,
+  "cancelled": 0,
+  "durationMs": 66.231792,
+  "verifiedGitBlobs": {
+    "src/external-choice-split-v5.js": "6cc7d4c9aef5a58dc0478f08c1c722791e9c5627",
+    "tests/external-choice-split-v5.test.js": "d6086c96b59abb6c0c168af7ca52243fec7885cc",
+    "src/fastbus-diagnostics-v5.js": "596a1f345c82c35f745152370b4b366bb03676d2",
+    "tests/aud22-fastbus-integrity.test.js": "c99bd093916a7a91a1e3824c774b0e7c62e85ff9",
+    "tests/aud16-delegation-boundaries.test.js": "d75e090ef321f4f9a9325764b5efdc9138c117ff",
+    "src/role-delegation-v5.js": "0c857e83d9ce33c1af423f966c5859f1636aaca9"
+  },
+  "tasks": {
+    "AUD-13/14": {
+      "tests": 3,
+      "passed": 3,
+      "scope": "allocation helper; existing largest remainder maintained when conserved; integer fallback on overflow or conservation failure"
+    },
+    "AUD-22": {
+      "tests": 2,
+      "passed": 2,
+      "scope": "synthetic diagnostic source and tamper rejection, not real strategy fairness or profitability"
+    },
+    "AUD-16": {
+      "tests": 3,
+      "passed": 3,
+      "scope": "existing draft delegation policy; no authorization rules changed"
+    }
+  },
+  "externalCompetitionIntegrationExecuted": false,
+  "fullProjectRegressionExecuted": false,
+  "githubActionsUsedForTests": false,
+  "releaseGatesClosed": false
+}

@@ -1,0 +1,42 @@
+{
+  "scope": "isolated_module_tests_only",
+  "upstreamCommit": "89c929920a796a0514d4a3e156c40028f45e9895",
+  "node": "v22.16.0",
+  "upstreamGitBlobs": {
+    "src/vehicle-insurance-v5.js": "af20ef8c757f30533e19bb54067101eed18a39f3",
+    "src/group-asset-elimination-v5.js": "c27edc7fd15b5d018e8ae3e9e4b447cedd13bd57"
+  },
+  "candidateSha256": {
+    "src/vehicle-insurance-v5.js": "315913730b2f60dc67475a7717fdd3d787b0d60fe3e6bc6cb2db47f586b6d9fb",
+    "src/group-asset-elimination-v5.js": "010b6976b9c899f6eebd7743caa0bbf6aebbefbdf50fe254a39d219f00dd6628",
+    "tests/finance-source-boundaries.test.js": "47e15efe666b6af54b1ed726a868e5fc83a9f0b75c91995b78350e16775da0be"
+  },
+  "candidateGitBlobs": {
+    "src/vehicle-insurance-v5.js": "5493e1a35b6edb5e1475d284ef6e4bce67a7b04a",
+    "src/group-asset-elimination-v5.js": "f64246b973b7cca6c93ff0d4b34454a5e0e80d36",
+    "tests/finance-source-boundaries.test.js": "9b56f91a48e67ef61e26a9bfe65d1fd2b0353407"
+  },
+  "baselineWithNewTests": {
+    "tests": 6,
+    "pass": 2,
+    "fail": 4,
+    "exitCode": 1
+  },
+  "patched": {
+    "tests": 6,
+    "pass": 6,
+    "fail": 0,
+    "skipped": 0,
+    "durationMs": 61.716204
+  },
+  "commands": [
+    "node --check src/vehicle-insurance-v5.js",
+    "node --check src/group-asset-elimination-v5.js",
+    "node --test tests/finance-source-boundaries.test.js"
+  ],
+  "fullProjectRegressionExecuted": false,
+  "githubActionsTriggered": false,
+  "officialTaskClosure": false,
+  "auditLedgerRegistrationPending": true,
+  "notes": "Only synthetic module fixtures. The exact upstream blobs were retrieved and verified. Integrate and update shared audit hashes before npm run audit:v5; do not claim actual insurer or consolidated financial report validation."
+}

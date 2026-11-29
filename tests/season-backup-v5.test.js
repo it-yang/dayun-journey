@@ -62,3 +62,18 @@ test('AUD-26 latest backup carries bounded rejection audit; previous and legacy 
   fs.writeFileSync(side,'corrupt');a.throws(()=>f.r.create(f.source,'bad-source'));a.equal(fs.existsSync(path.join(f.backups,'bad-source')),false);
  }finally{f.cleanup();}
 });
+
+test('AUD-26 offline backup refuses unsafe snapshot, WAL and checkpoint before publication',()=>{
+ const f=setup();try{
+  const original=fs.readFileSync(f.file);fs.chmodSync(f.file,0o644);
+  a.throws(()=>f.r.create(f.source,'public-source'),/私有普通文件/);fs.chmodSync(f.file,0o600);
+  const wal=f.file+'.wal-0.head';fs.symlinkSync(f.file,wal);
+  a.throws(()=>f.r.create(f.source,'linked-wal'),/私有普通文件/);fs.unlinkSync(wal);
+  const previous=f.file+'.previous';fs.symlinkSync(f.file,previous);
+  a.throws(()=>f.r.create(f.source,'linked-previous',{mode:'previous-checkpoint'}),/私有普通文件/);fs.unlinkSync(previous);
+  const m=f.r.create(f.source,'good-private');const dest=path.join(f.restore,'dangling');
+  fs.symlinkSync(path.join(f.root,'absent'),dest);a.throws(()=>f.r.restore('good-private',dest,confirm(m)),/禁止覆盖/);
+  a.equal(fs.lstatSync(dest).isSymbolicLink(),true);a.deepEqual(fs.readFileSync(f.file),original);
+  a.deepEqual(f.r.list().map(x=>x.id),['good-private']);
+ }finally{f.cleanup();}
+});

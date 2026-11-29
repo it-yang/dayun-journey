@@ -1,0 +1,25 @@
+{
+  "task": "AUD-26",
+  "scope": "isolated_private_io_helper_only",
+  "sourceHead": "baaf37c2f6eac0f23e56b521a4a6b0fcf1cda7b7",
+  "node": "v22.16.0",
+  "commands": [
+    "node --check src/backup-private-io-v5.js",
+    "node --check tests/backup-private-io-v5.test.js",
+    "node --test tests/backup-private-io-v5.test.js"
+  ],
+  "blobs": {
+    "src/backup-private-io-v5.js": "295db07e7292cf683c48fa0a25a501ed19defc00",
+    "tests/backup-private-io-v5.test.js": "49c9ea8c2f50cbd45bb8801caaff9c6bcffc1b87"
+  },
+  "tests": 3,
+  "passed": 3,
+  "failed": 0,
+  "skipped": 0,
+  "cancelled": 0,
+  "durationMs": 77.802308,
+  "githubActionsUsedForLocalTest": false,
+  "integrationExecuted": false,
+  "fullProjectRegressionExecuted": false,
+  "notes": "仅隔离的合成文件系统测试；不代表实际断电、真实设备、部署或完整备份联调通过。源文件检查在协作写锁保护下执行，不宣称抵御同UID并发篡改；latest会拒绝任何不安全的规范命名WAL文件，包括历史WAL。"
+}

@@ -14,15 +14,18 @@ function close(vehicles,p,ledger,prepared){if(!p)return null;const byId=new Map(
 // Claim entitlement belongs to the company at the accident date, never to a transferred vehicle.
 function timing(insurance,policy,prior,openingReceivableWan,period){
  if(policy?.payoutLagQuarters!==1)return null;
- if(!insurance||!Number.isFinite(insurance.recoveryWan))throw Error('insurance timing source missing');
+ const validAmount=x=>Number.isFinite(x)&&x>=0&&Number.isSafeInteger(cents(x));
+ if(!Number.isSafeInteger(period)||period<1||period>=Number.MAX_SAFE_INTEGER)throw Error('insurance timing period invalid');
+ if(!insurance||!validAmount(insurance.recoveryWan)||!Array.isArray(insurance.claims)||insurance.claims.some(c=>!c||!validAmount(c.recoveryWan)||typeof c.vehicleId!=='string'||!c.vehicleId.trim()))throw Error('insurance timing source missing or invalid');
+ if(new Set(insurance.claims.map(c=>c.vehicleId)).size!==insurance.claims.length)throw Error('insurance duplicate claim');
  if(period>1&&!prior)throw Error('insurance timing prior quarter missing');
  const pending=prior?.closingClaimReceivableWan??0;
- if(!Number.isFinite(pending)||pending<0||cents(pending)>cents(openingReceivableWan)||prior&&prior.period!==period-1)throw Error('insurance timing opening receivable mismatch');
+ if(!validAmount(openingReceivableWan)||!validAmount(pending)||cents(pending)>cents(openingReceivableWan)||prior&&prior.period!==period-1)throw Error('insurance timing opening receivable mismatch');
  const recognized=cents(insurance.recoveryWan);
  if(recognized<0)throw Error('insurance recovery invalid');
  const claims=insurance.claims.filter(c=>c.recoveryWan>0).map(c=>({vehicleId:c.vehicleId,originPeriod:period,duePeriod:period+1,amountWan:c.recoveryWan}));
  if(claims.reduce((n,c)=>n+cents(c.amountWan),0)!==recognized)throw Error('insurance claim total mismatch');
- if(prior&&(!Array.isArray(prior.outstandingClaims)||prior.outstandingClaims.some(c=>c.duePeriod!==period||!Number.isFinite(c.amountWan)||c.amountWan<=0)||prior.outstandingClaims.reduce((n,c)=>n+cents(c.amountWan),0)!==cents(pending)))throw Error('insurance prior claim mismatch');
+ if(prior&&(!Array.isArray(prior.outstandingClaims)||prior.outstandingClaims.some(c=>!c||c.duePeriod!==period||c.originPeriod!==period-1||!validAmount(c.amountWan)||c.amountWan<=0||typeof c.vehicleId!=='string'||!c.vehicleId.trim())||new Set(prior.outstandingClaims.map(c=>c.vehicleId)).size!==prior.outstandingClaims.length||prior.outstandingClaims.reduce((n,c)=>n+cents(c.amountWan),0)!==cents(pending)))throw Error('insurance prior claim mismatch');
  return {period,openingClaimReceivableWan:pending,recognizedRecoveryWan:wan(recognized),cashCollectedWan:pending,closingClaimReceivableWan:wan(recognized),outstandingClaims:claims,collectedClaims:structuredClone(prior?.outstandingClaims??[]),postingPolicy:'one-quarter-lag; current accrual next-quarter cash; teaching only'};
 }
 // Read-only, company-scoped teaching disclosure. The current liquidation guard requires receivables to be collected first;
