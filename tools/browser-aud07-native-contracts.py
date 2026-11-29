@@ -83,8 +83,15 @@ with tempfile.TemporaryDirectory() as d:
                 page.locator('#credential').fill(key);page.locator('#enter').click();page.locator('#app').wait_for(state='visible');page.locator('nav [data-page="trade"]').click()
             t1=c['teams'][0]['members'][0]['token'];t2=c['teams'][1]['members'][0]['token'];host=c['host'];id='UI-CONTRACT'
             def click(selector,expected=200,scope=page):
-                with page.expect_response(lambda r:r.url==base+'/api/action' and r.request.method=='POST',timeout=60000) as res:
-                    scope.locator(selector).click()
+                expect(page.locator('#refresh')).to_be_enabled(timeout=60000)
+                if selector=='button[type="submit"]':
+                    invalid=scope.evaluate("(f)=>Array.from(f.querySelectorAll(':invalid')).map(e=>({name:e.name,term:e.dataset.termPath,message:e.validationMessage}))")
+                    assert not invalid,('invalid native form',kind,invalid)
+                try:
+                    with page.expect_response(lambda r:r.url==base+'/api/action' and r.request.method=='POST',timeout=60000) as res:
+                        scope.locator(selector).click()
+                except Exception as exc:
+                    raise AssertionError((kind,selector,'no POST response',page.locator('#message').text_content() if page.locator('#message').count() else 'no message',errors)) from exc
                 rr=res.value;assert rr.status==expected,(kind,selector,rr.status,rr.text()[:500])
                 expect(page.locator('#refresh')).to_be_enabled(timeout=60000)
                 return rr.json()
