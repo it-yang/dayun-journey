@@ -25,4 +25,21 @@ function timing(insurance,policy,prior,openingReceivableWan,period){
  if(prior&&(!Array.isArray(prior.outstandingClaims)||prior.outstandingClaims.some(c=>c.duePeriod!==period||!Number.isFinite(c.amountWan)||c.amountWan<=0)||prior.outstandingClaims.reduce((n,c)=>n+cents(c.amountWan),0)!==cents(pending)))throw Error('insurance prior claim mismatch');
  return {period,openingClaimReceivableWan:pending,recognizedRecoveryWan:wan(recognized),cashCollectedWan:pending,closingClaimReceivableWan:wan(recognized),outstandingClaims:claims,collectedClaims:structuredClone(prior?.outstandingClaims??[]),postingPolicy:'one-quarter-lag; current accrual next-quarter cash; teaching only'};
 }
-module.exports={validate,prepare,close,timing};
+// Read-only, company-scoped teaching disclosure. The current liquidation guard requires receivables to be collected first;
+// anomalous legacy exit evidence must never invent insurer cash collection.
+function disclosure(league,teamId){
+ const team=league.teams.find(t=>t.id===teamId);
+ if(!team||league.config.lifecyclePolicy?.insurance?.payoutLagQuarters!==1)return null;
+ const periods=[];
+ for(const [index,h] of league.history.entries()){
+  const row=h.rows.find(r=>r.teamId===teamId),v=row?.lifecycleSummary?.insurance?.timing;
+  if(!row||!v){if(row?.exited)continue;periods.push({periodId:h.periodId,status:'review_required'});continue;}
+  const verified=row.financialCloseAudit?.status==='reconciled'&&[v.openingClaimReceivableWan,v.recognizedRecoveryWan,v.cashCollectedWan,v.closingClaimReceivableWan].every(n=>Number.isFinite(n)&&n>=0)&&cents(v.openingClaimReceivableWan)+cents(v.recognizedRecoveryWan)-cents(v.cashCollectedWan)===cents(v.closingClaimReceivableWan)&&v.period===index+1;
+  if(!verified){periods.push({periodId:h.periodId,status:'review_required'});continue;}
+  const disposed=row.exited===true&&v.closingClaimReceivableWan>0;
+  const status=disposed?'aggregate_disposal_unverified':v.closingClaimReceivableWan>row.statements.balanceSheet.accountsReceivable?'review_required':v.closingClaimReceivableWan===0?'no_pending_claim':index+1===league.config.years*4?'pending_after_season':'awaiting_next_quarter';
+  periods.push({periodId:h.periodId,status,openingWan:v.openingClaimReceivableWan,recognizedWan:v.recognizedRecoveryWan,collectedWan:v.cashCollectedWan,preLiquidationClaimWan:v.closingClaimReceivableWan,closingWan:disposed||status==='review_required'?null:v.closingClaimReceivableWan});
+ }
+ return {teamId,periods,notice:'教学保险归属明细；清算前须先结清应收；异常旧退出记录的分项回款待核验；赛季结束不预记下一季到账。'};
+}
+module.exports={validate,prepare,close,timing,disclosure};
