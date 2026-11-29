@@ -1,0 +1,37 @@
+{
+  "pr70": {
+    "commit": "210fb2cfdec8b1e89c83d2820eb88a12db180cf9",
+    "merged": "95a4647bf4218cd92ba2915a3ede4119c1b272fc",
+    "regression": {
+      "runId": 46243803449,
+      "jobId": 141286296929,
+      "tests": 1077,
+      "pass": 1077,
+      "fail": 0
+    }
+  },
+  "pr71": {
+    "commit": "2167fcde51b28c58fdd812207579ed370d703f54",
+    "regression": {
+      "runId": 46243923520,
+      "jobId": 141286671126,
+      "tests": 1078,
+      "pass": 1077,
+      "fail": 1,
+      "failure": "innovation-retention-ui-v5 fixture missing openingScenario"
+    },
+    "nativeManagement": {
+      "runId": 46243923459,
+      "jobId": 141286670618,
+      "openingTemplateVisible": true,
+      "privateRoleSuggestions": true,
+      "pageErrors": 0
+    },
+    "innovationBrowser": {
+      "runId": 46243923469,
+      "jobId": 141286670732,
+      "status": "PASS",
+      "pageErrors": 0
+    }
+  }
+}

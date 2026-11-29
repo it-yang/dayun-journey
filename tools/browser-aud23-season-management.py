@@ -36,7 +36,13 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as pw:
         one=create('one',5)
         copied=admin_action(lambda:row('one').get_by_role('button',name='复制模板').click())['result']
         assert copied['parameterHash']==one['parameterHash'] and copied['period']==0 and copied['templateOf']=='one'
-        create('different',8)
+        page.locator('#openingScenario').select_option('mixed-problem-v1')
+        expect(page.locator('#openingNotice')).to_be_visible()
+        different=create('different',8)
+        assert different['openingScenario']=='mixed-problem-v1'
+        expect(row('different')).to_contain_text('问题企业接管')
+        page.locator('#openingScenario').select_option('standard')
+        assert one['openingScenario']=='standard' and copied['openingScenario']=='standard'
         expect(page.locator('#compare')).to_be_disabled()
         row('one').locator('input').check();expect(page.locator('#compare')).to_be_disabled()
         row('different').locator('input').check();expect(page.locator('#compareSelection')).to_contain_text('已选 2 个赛季');expect(page.locator('#compare')).to_be_enabled()
@@ -67,6 +73,10 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as pw:
             expect(learner.locator('#assessment')).to_be_visible()
             with learner.expect_response(lambda r:'/api/talent' in r.url and r.request.method=='POST') as res:learner.locator('#assessment').click()
             assert res.value.status==200
+            expect(learner.locator('#roleSuggestions')).to_be_visible()
+            expect(learner.locator('#roleSuggestions')).to_contain_text('仅本人自评学习建议')
+            assert talent(id,keys[id]['teams'][0]['members'][1]['token'])==200
+            expect(learner.locator('#roleSuggestions')).to_have_count(0)
         for id in ['one','copy']:admin_action(lambda id=id:row(id).get_by_role('button',name='停止').click())
         # Archive and restore preserve the learner's consent and assessment, without linking identities.
         admin_action(lambda:row('one').get_by_role('button',name='归档').click());expect(row('one')).to_contain_text('已归档')
@@ -97,7 +107,7 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as pw:
         admin_action(lambda:row('one').get_by_role('button',name='停止').click())
         page.locator('#logout').click();personal(member['one'],member['copy'],403)
         assert not errors,errors
-        print(json.dumps({'status':'PASS','nativeBrowser':True,'createdSeasons':3,'cloneFrozenParameters':True,'comparisonGuard':True,'independentPorts':True,'crossSeasonCredentialRejected':True,'archiveRestore':True,'learnerConsentAndAssessment':True,'consentWithdrawalRejected':True,'credentialInputsCleared':True,'pageErrors':len(errors)},ensure_ascii=False))
+        print(json.dumps({'status':'PASS','nativeBrowser':True,'createdSeasons':3,'cloneFrozenParameters':True,'comparisonGuard':True,'independentPorts':True,'crossSeasonCredentialRejected':True,'archiveRestore':True,'learnerConsentAndAssessment':True,'consentWithdrawalRejected':True,'credentialInputsCleared':True,'openingTemplateVisible':True,'privateRoleSuggestions':True,'pageErrors':len(errors)},ensure_ascii=False))
         browser.close()
     finally:
         proc.terminate();proc.wait(timeout=20)

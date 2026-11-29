@@ -21,11 +21,15 @@ function manager(root){
  function withSeason(entry,fn){const unlock=D.lock(entry.dir);try{return fn();}finally{unlock();}}
  function state(entry){return W.recover(path.join(entry.dir,'season.json')).state;}
  function meta(entry){const m=JSON.parse(fs.readFileSync(path.join(entry.dir,'metadata.json'),'utf8'));check(m.id===entry.id&&m.schema===1,'赛季元数据不匹配');return m;}
- function brief(entry,s){const m=meta(entry);return {id:entry.id,label:m.label,status:entry.status,createdAt:m.createdAt,templateOf:m.templateOf,years:s.league.config.years,period:s.league.period,revision:s.rev,parameterHash:s.league.parameterHash,teams:s.league.teams.length,teamSize:Object.values(s.teams)[0].members.length};}
- function createInternal(id,options={},templateOf=null){
+ function brief(entry,s){const m=meta(entry);return {id:entry.id,label:m.label,status:entry.status,createdAt:m.createdAt,templateOf:m.templateOf,openingScenario:m.openingScenario??'unspecified',years:s.league.config.years,period:s.league.period,revision:s.rev,parameterHash:s.league.parameterHash,teams:s.league.teams.length,teamSize:Object.values(s.teams)[0].members.length};}
+ function createInternal(id,options={},templateOf=null,inheritedOpening=null){
   id=idOf(id);check(!Object.values(dirs).some(dir=>fs.existsSync(path.join(dir,id))),'赛季ID已存在');
   const label=options.label??id;check(typeof label==='string'&&label.trim().length>0&&label.length<=80,'赛季名称须为1–80字');
-  const config=structuredClone(options.config??require('../config/league.json'));
+  const opening=options.openingScenario;
+  check(opening===undefined||['standard','mixed-problem-v1'].includes(opening),'开局教学场景非法');
+  check(opening===undefined||options.config===undefined,'不可同时指定模板与自定义配置');
+  const openingScenario=inheritedOpening??opening??(options.config?'custom':'standard');
+  const config=structuredClone(options.config??(opening==='mixed-problem-v1'?require('../config/takeover-mixed-opening.example.json'):require('../config/league.json')));
   if(options.years!==undefined)config.years=options.years;
   if(options.dispatchPolicy!==undefined){const p=options.dispatchPolicy,allowed=Object.keys(require('../config/dispatch-policy.example.json'));check(p&&typeof p==='object'&&!Array.isArray(p)&&Object.keys(p).length===allowed.length&&Object.keys(p).every(k=>allowed.includes(k)),'调度教学参数字段非法');require('./dispatch-policy').validate(p);config.dispatchPolicy=structuredClone(p);}
   if(options.innovationPilotPolicy!==undefined){require('./innovation-pilot-v5').validatePolicy(options.innovationPilotPolicy);config.innovationPilotPolicy=structuredClone(options.innovationPilotPolicy);}
@@ -36,7 +40,7 @@ function manager(root){
   try{
    D.write(path.join(temp,'season.json'),s,{backup:false});
    writePrivate(path.join(temp,'credentials.json'),credentials);
-   writePrivate(path.join(temp,'metadata.json'),{schema:1,id,label:label.trim(),templateOf,createdAt:new Date().toISOString()});
+   writePrivate(path.join(temp,'metadata.json'),{schema:1,id,label:label.trim(),templateOf,openingScenario,createdAt:new Date().toISOString()});
    syncDir(temp);const target=path.join(dirs.active,id);fs.renameSync(temp,target);published=true;syncDir(dirs.active);
    return brief({id,status:'active',dir:target},s);
   }finally{if(!published)fs.rmSync(temp,{recursive:true,force:true});}
@@ -55,7 +59,7 @@ function manager(root){
  },championshipStatus:s.championship?.status??'not-published'};}
  return {
   create:(id,options)=>withRoot(()=>createInternal(id,options)),
-  clone:(source,id,label)=>withRoot(()=>{const entry=locate(source);return withSeason(entry,()=>{const s=state(entry);return createInternal(id,{label,config:s.league.config,snapshot:s.league.snapshot,size:Object.values(s.teams)[0].members.length,businessWeight:s.scoringPolicy?.businessWeight??60},entry.id);});}),
+  clone:(source,id,label)=>withRoot(()=>{const entry=locate(source);return withSeason(entry,()=>{const s=state(entry);return createInternal(id,{label,config:s.league.config,snapshot:s.league.snapshot,size:Object.values(s.teams)[0].members.length,businessWeight:s.scoringPolicy?.businessWeight??60},entry.id,meta(entry).openingScenario??'unspecified');});}),
   archive:id=>move(id,'active','archived'),
   restore:id=>move(id,'archived','active'),
   list:()=>withRoot(()=>Object.entries(dirs).flatMap(([status,dir])=>fs.readdirSync(dir).filter(id=>/^[a-z0-9][a-z0-9_-]{0,47}$/.test(id)).sort().map(id=>{const entry=locate(id);if(fs.existsSync(path.join(entry.dir,'server.lock')))return {id,status,busy:true};try{return withSeason(entry,()=>brief(entry,state(entry)));}catch(e){if(e.code==='EEXIST')return {id,status,busy:true};return {id,status,damaged:true};}}))),
