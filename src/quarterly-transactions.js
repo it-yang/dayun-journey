@@ -614,6 +614,7 @@ function settle(sInput, leagueInput, decisions, event) {
   // For pure operating quarters, a discrepancy is a regression and rejects the atomic settlement.
   if(!results.length&&financialCloseAudit.some(a=>a.status!=='reconciled'))fail('OPERATING_CLOSE_AUDIT_FAILED','经营季度期末对账失败',{audits:financialCloseAudit});
   for(const row of league.history.at(-1).rows)row.financialCloseAudit=financialCloseAudit.find(a=>a.teamId===row.teamId);
+  for(const row of league.history.at(-1).rows){const m=row.managementMetrics;if(m?.businessCapitalReturn)m.businessCapitalBridge=require('./business-roic-v5').postTransactionBridge(m.businessCapitalReturn,row.statements);}
   s.cumulativeBook=require('./cumulative-ledger').append(s.cumulativeBook,leagueInput,league,s.ledger,periodId,financialCloseAudit);
   GroupFinance.close(s,league,periodId);
   s.pending={periodId:null,contractSettlements:[],capitalActions:[],crisisActions:[]};

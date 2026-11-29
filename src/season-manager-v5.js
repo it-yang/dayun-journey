@@ -32,6 +32,7 @@ function manager(root){
   const config=structuredClone(options.config??(opening==='mixed-problem-v1'?require('../config/takeover-mixed-opening.example.json'):require('../config/league.json')));
   if(options.years!==undefined)config.years=options.years;
   if(options.dispatchPolicy!==undefined){const p=options.dispatchPolicy,allowed=Object.keys(require('../config/dispatch-policy.example.json'));check(p&&typeof p==='object'&&!Array.isArray(p)&&Object.keys(p).length===allowed.length&&Object.keys(p).every(k=>allowed.includes(k)),'调度教学参数字段非法');require('./dispatch-policy').validate(p);config.dispatchPolicy=structuredClone(p);}
+  if(options.dispatchRosterArchive!==undefined){check(typeof options.dispatchRosterArchive==='boolean'&&(!options.dispatchRosterArchive||!!config.dispatchPolicy),'排班留存须启用调度策略');config.dispatchRosterArchive=options.dispatchRosterArchive;}
   if(options.innovationPilotPolicy!==undefined){require('./innovation-pilot-v5').validatePolicy(options.innovationPilotPolicy);config.innovationPilotPolicy=structuredClone(options.innovationPilotPolicy);}
   check([5,8,10].includes(config.years),'仅支持5/8/10年赛季');
   const {state:s,credentials}=G.create({size:options.size??8,config,snapshot:options.snapshot});

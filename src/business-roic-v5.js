@@ -27,4 +27,16 @@ function derive({businesses,results,vehicles,assignments,statements,teamId,taxRa
  if(Object.values(reconciliation).some(x=>x!==0))throw Error('segment reconciliation failed');
  return {basis:'pre-transaction teaching allocation; quarterly NOPAT / closing operating capital proxy; not average-capital ROIC',rows,reconciliation,closingOperatingCapitalWan:money(totalCapital),entityClosingInvestedCapitalWan:money(entityCapital),unallocatedOtherNetCapitalWan:money(entityCapital-totalCapital),averageCapitalBasis:openingMatches?'prior pre-transaction segment allocation matches opening aggregate balances; not transaction-level attribution':'opening allocation unavailable or changed; average return not computed',taxBasis:'positive segment EBIT × teaching tax rate; not additive actual tax'};
 }
-module.exports={derive,split};
+// Bridge from frozen pre-transaction allocation to final legal-entity books.
+// No arbitrary redistribution of transferred vehicles, contracts, goodwill or financing.
+function postTransactionBridge(segment,statements){
+ if(!segment?.rows)return null;
+ const b=statements.balanceSheet,i=statements.incomeStatement,rows=segment.rows;
+ const pre={fixedNet:cents(sum(rows,r=>r.fixedNetWan)),receivables:cents(sum(rows,r=>r.receivableWan)),payables:cents(sum(rows,r=>r.payableWan)),revenue:cents(sum(rows,r=>r.revenueWan)),ebit:cents(sum(rows,r=>r.ebitWan)),investedCapital:cents(segment.entityClosingInvestedCapitalWan)};
+ const post={fixedNet:cents(b.fixedAssetsGross)-cents(b.accumulatedDepreciation),receivables:cents(b.accountsReceivable),payables:cents(b.accountsPayable),revenue:cents(i.revenue),ebit:cents(i.operatingProfit),investedCapital:cents(b.totalEquity)+cents(b.debt)-cents(b.cash)};
+ const delta=Object.fromEntries(Object.keys(pre).map(k=>[k,post[k]-pre[k]])),preOperating=pre.fixedNet+pre.receivables-pre.payables,postOperating=post.fixedNet+post.receivables-post.payables;
+ if(preOperating!==cents(segment.closingOperatingCapitalWan))throw Error('pre-transaction segment capital mismatch');
+ const amounts=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,money(v)]));
+ return {basis:'legal-entity post-transaction bridge; no new segment attribution',status:statements.reconciliation?.transactionAdjusted?'unattributed_transaction_adjustments':'unchanged_or_no_transaction_adjustment',pre:amounts(pre),post:amounts(post),unattributedDelta:amounts(delta),preOperatingCapitalWan:money(preOperating),postOperatingCapitalWan:money(postOperating),unattributedOperatingCapitalDeltaWan:money(postOperating-preOperating),postOtherNetCapitalWan:money(post.investedCapital-postOperating),reconciliationDifferenceWan:money(preOperating+delta.fixedNet+delta.receivables-delta.payables-postOperating),notice:'保留原交易前分业务回报；交易调整单列未归属，不分摊到便民快巴或其他业务，不产生虚假交易后分业务ROIC。'};
+}
+module.exports={derive,split,postTransactionBridge};
