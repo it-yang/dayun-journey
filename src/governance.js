@@ -62,7 +62,8 @@ function transitionActor(s,a,b,key){fail(b?.expectedPeriod===undefined||b.expect
   eventChange = { before: clone(s.event), after: clone(n.event) };
   if(b.scenarioId!==undefined){
    fail(b.confirm===true&&b.rev===s.rev&&b.expectedPeriod===p,'剧本发布需确认及当前版本','CONFLICT');
-   const candidate=require('./event-scenarios-v5').preview(s).find(x=>x.id===b.scenarioId);
+   const scenarios=require('./event-scenarios-v5');
+   const candidate=b.scenarioId==='custom'?scenarios.previewCustom(s,b.event):scenarios.preview(s).find(x=>x.id===b.scenarioId);
    fail(candidate&&candidate.fingerprint===b.scenarioFingerprint&&hash(candidate.event)===hash(b.event),'剧本预览已过期或内容变化','CONFLICT');
    eventChange.scenario={id:candidate.id,source:candidate.source,fingerprint:candidate.fingerprint};
   }
