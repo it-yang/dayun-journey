@@ -2303,8 +2303,8 @@
       "historicalAcceptance": "自愿授权；前测后测、岗位行为证据和讲师观察分开；个人数据按最小权限访问",
       "packet": "PK-05",
       "status": "partial",
-      "evidenceSummary": "自愿独立档案、前后自评、历史岗位行为证据、授权讲师观察、HTTP持久化及隔离通过；组织培养投入及经营效率代理指标独立于个人自评；689项全量回归通过；新增固定六维案例前后测、实际季度证据复盘、服务端判分及隐私隔离专项。 692项全量回归通过。 新增独立双向授权互评与CEO团队证据复盘、聚合行为指标。 694项全量回归通过（退出码0）。 RC9团队复盘全文与经营证据指纹共同确认，严格多数、异议、重复/跨组隔离及WAL通过。 统一完整回归915/915通过，101测试文件，原生浏览器与真人验收尚未完成。 RC11新增证据化个人行动跟踪、非计分里程碑、培训效能结算汇总及可选互评唯一通道；新增专项4/4，含真实HTTP与WAL。 RC11统一主工程全量924/924，失败0跳过0；静态检查通过。；新增本人前测自评岗位建议候选，不读案例正确答案、不改变岗位。；新增学员私有岗位建议页面和原生浏览器隔离候选，待CI。；PR70修复后1077/1077通过，已合并95a4647。PR71两浏览器通过，1077/1078，旧创新页面测试夹具缺开局字段，已补齐并增加接管确认拒绝/接受断言，待复验。；新增独立全员自愿组队参考授权、主持人只读蛇形均衡建议；撤回或缺少前测则不生成。；PR81组队预览实际通过；新增主持人自由/均衡名单明确确认保存、全员授权、唯一成员与等人数校验，撤回清除当前方案，候选。；PR82组队方案保存专项实际通过。；修复自由名单输入分隔符双重转义，新增48个合成学员授权（47 API、1原生）及主持人均衡/自由保存、撤回原生专项候选。；PR87组织教学原生验收实际PASS（全量及融合待核验）。；独立六维题库穷举校验工具和历史专项记录纳入融合候选，完整项目复验及真人效度校准仍待。；main #173（46268695177）实际源码1147/1147、审计13/13通过，既有融合候选软件证据已集成；不替代真人、真实数据及新增候选验收。",
-      "remaining": "48合成席位及前后测六维判分软件校验已通过；正式身份配置、真人组队、客观测评效度及录音隐私规则仍待。",
+      "evidenceSummary": "自愿独立档案、前后自评、历史岗位行为证据、授权讲师观察、HTTP持久化及隔离通过；组织培养投入及经营效率代理指标独立于个人自评；689项全量回归通过；新增固定六维案例前后测、实际季度证据复盘、服务端判分及隐私隔离专项。 692项全量回归通过。 新增独立双向授权互评与CEO团队证据复盘、聚合行为指标。 694项全量回归通过（退出码0）。 RC9团队复盘全文与经营证据指纹共同确认，严格多数、异议、重复/跨组隔离及WAL通过。 统一完整回归915/915通过，101测试文件，原生浏览器与真人验收尚未完成。 RC11新增证据化个人行动跟踪、非计分里程碑、培训效能结算汇总及可选互评唯一通道；新增专项4/4，含真实HTTP与WAL。 RC11统一主工程全量924/924，失败0跳过0；静态检查通过。；新增本人前测自评岗位建议候选，不读案例正确答案、不改变岗位。；新增学员私有岗位建议页面和原生浏览器隔离候选，待CI。；PR70修复后1077/1077通过，已合并95a4647。PR71两浏览器通过，1077/1078，旧创新页面测试夹具缺开局字段，已补齐并增加接管确认拒绝/接受断言，待复验。；新增独立全员自愿组队参考授权、主持人只读蛇形均衡建议；撤回或缺少前测则不生成。；PR81组队预览实际通过；新增主持人自由/均衡名单明确确认保存、全员授权、唯一成员与等人数校验，撤回清除当前方案，候选。；PR82组队方案保存专项实际通过。；修复自由名单输入分隔符双重转义，新增48个合成学员授权（47 API、1原生）及主持人均衡/自由保存、撤回原生专项候选。；PR87组织教学原生验收实际PASS（全量及融合待核验）。；独立六维题库穷举校验工具和历史专项记录纳入融合候选，完整项目复验及真人效度校准仍待。；main #173（46268695177）实际源码1147/1147、审计13/13通过，既有融合候选软件证据已集成；不替代真人、真实数据及新增候选验收。；新增AUD-17空赛季培训效能误标完成修复候选：无已结算季度时改为incomplete且不输出零累计；隔离V8四种场景结果符合预期，Node22原生回归尚待。",
+      "remaining": "空赛季培训效能状态修复候选及新增Node22回归用例待原生执行；正式身份配置、真人组队、客观测评效度及录音隐私规则仍待。",
       "evidence": [
         "tests/teaching.test.js",
         "tests/teaching-eight-team.test.js",
@@ -2405,7 +2405,8 @@
         "evidence/audit-v5/aud17-case-scoring-local-verification.json",
         "tests/aud17-case-scoring-calibration.test.js",
         "tools/aud17-case-scoring-calibration-v5.js",
-        "evidence/audit-v5/main173-and-aud22-history-candidate.json"
+        "evidence/audit-v5/main173-and-aud22-history-candidate.json",
+        "evidence/audit-v5/aud17-empty-training-period-candidate.json"
       ],
       "scope": "open",
       "closure": null
@@ -5388,11 +5389,11 @@
     "evidence/rc10-delegation/full.log": "78a35df879af69acd6bdec2a605397bcd3b000e31c4bd5916a5acd1a28dd2e0b",
     "docs/V5-RC10岗位权限与代理授权报告.md": "49788736e282f705b0c5c5577544ab4f8b53dbe9686faa9c2a77ac30283cc57d",
     "config/talent-growth-rc11.example.json": "3551e6efa25c747ac3f0cec98021600c492415b088784e121bade331d6111fd9",
-    "tests/talent-growth-rc11.test.js": "896d3ece9facd890fed0e6630389e8f20f7cdc13329b0c95afa1bbde60dcbd3c",
+    "tests/talent-growth-rc11.test.js": "9131b36af517e2ecfd96dafe522fa4ac8f30d86081bb58db39fc15069e7e66c9",
     "evidence/rc11-talent/pk05-team-rc10-original.json": "d39cbfe7a80ed23116d989b3f248f1038ec19b09416bae88c3632804436629e9",
     "docs/V5-RC11人才成长与组织效能报告.md": "8a8bc4fbf1157651da484f6d2ee4ea76ec21cdef1db2ce038e7adb922a1f9366",
     "tests/release17.test.js": "f12f887bf40383778090f8e01f5d075765e8019e2ce97147143325210ebefad0",
-    "src/talent-growth-v5.js": "d6421f5af28c563e6d72cba3d1563ca39a8f90a316e9fa193b9fc4efa6e7841a",
+    "src/talent-growth-v5.js": "9ff2c8e8189f284cdede7be95be21c156e59201df63b14428af8a3314669179c",
     "evidence/rc11-talent/special.log": "ac4280af46f66e72ced4e21485370e89b0166dcb194b30d1541fc0c02726a38b",
     "evidence/rc11-talent/prior-evidence/evidence/pk05-talent/season.json": "cdb369c1188231d600ee7a321056285cd62c471b01903f9ef555ad5bb180677b",
     "evidence/rc11-talent/prior-evidence/evidence/pk05-team/season.json": "d39cbfe7a80ed23116d989b3f248f1038ec19b09416bae88c3632804436629e9",
@@ -5619,7 +5620,8 @@
     "evidence/audit-v5/main173-and-aud22-history-candidate.json": "76c8a7b231d57d242c8ff05b9f2bbea39401ed9b2e38d75124363def61a367b1",
     "tests/market-release-status-integrity-v5.test.js": "5e83fefbf79816fb80bf40bede46813b66b2bc40cfad3af593461434d751e088",
     "evidence/audit-v5/post-main173-market-diagnostic-status-candidate.json": "c517f5e3d095e12cf2045c4d206c4ae3a7d81a86a877c988abb4ee89eb55eadb",
-    "evidence/audit-v5/aud26-migration-dangling-symlink-candidate.json": "586b437414d5fd7c55182126a7fa449b353c49963f971d49746e14d6510c15b5"
+    "evidence/audit-v5/aud26-migration-dangling-symlink-candidate.json": "586b437414d5fd7c55182126a7fa449b353c49963f971d49746e14d6510c15b5",
+    "evidence/audit-v5/aud17-empty-training-period-candidate.json": "e5cde37299eb55b096e1cda89e6e4803490605556d99a4fc5c6cd790891987f8"
   },
   "counts": {
     "requirements": {

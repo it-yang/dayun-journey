@@ -1,0 +1,38 @@
+{
+  "task": "AUD-17",
+  "baseCommit": "5c4676e41ed9592896232fb771b68c3033f41047",
+  "scope": "learning and organizational training effectiveness empty-period status",
+  "defect": "When organization capability tracking is enabled but the season has zero settled periods, rows.length and qs.length are both zero; the old equality marked the training rollup complete and returned fabricated-looking zero totals.",
+  "fix": "Require at least one settled period before the aggregate may be complete: enabled && qs.length > 0 && rows.length === qs.length.",
+  "checks": {
+    "before": {
+      "status": "complete",
+      "totals": {
+        "trainingWan": 0,
+        "savingsWan": 0,
+        "netExpenseWan": 0,
+        "closingIndex": null
+      }
+    },
+    "afterEmpty": {
+      "status": "incomplete",
+      "totals": null
+    },
+    "afterOneCoveredPeriod": {
+      "status": "complete",
+      "trainingWan": 0,
+      "closingIndex": 50
+    },
+    "afterOneOfTwoPeriodsMissing": {
+      "status": "incomplete",
+      "totals": null
+    }
+  },
+  "validation": {
+    "isolatedV8ExactModuleScenarios": "4/4 expected outcomes",
+    "nativeNode22Execution": false,
+    "fullProjectRegression": false,
+    "githubActionsTriggered": false
+  },
+  "limitations": "Two native Node regression assertions were added to the existing RC11 test file but have not yet been run by Node 22. This does not establish real learner effectiveness or psychometric validity."
+}
