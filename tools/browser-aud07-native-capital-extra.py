@@ -136,6 +136,13 @@ with tempfile.TemporaryDirectory() as d:
             settle_native();v=request('/api/workspace',c['host']);tx=v['transactions']
             evidence=verify_ledger(d,'CAP:UI-FINAL', 'Y1Q4' if crisis else 'Y1Q1')
             evidence.update(verify_detail(d,'CAP:UI-FINAL','Y1Q4' if crisis else 'Y1Q1',kind));evidence['browserNegative']=negative
+            timeline=next(x for x in tx['timeline']['rows'] if x['id']=='UI-FINAL' and x['kind']==('crisis' if crisis else 'capital'))
+            assert timeline['status']=='settled' and not timeline['risks'],timeline
+            close=timeline['events'][-1];assert close['action']==('crisisSettled' if crisis else 'capitalSettled') and close['actor']=='HOST' and close['at'],close
+            actual=[j['id'] for j in json.loads(saved_bytes(d))['state']['transactions']['ledger']['journals'] if j['id'].startswith('CAP:UI-FINAL:') and j['periodId']==evidence['period']]
+            assert close['journalIds']==actual and len(actual)==evidence['operationJournals'],(close,actual)
+            member_timeline=request('/api/workspace',c['teams'][0]['members'][0]['token'])['transactions']['timeline'];assert not any(x['kind'] in ('capital','crisis') for x in member_timeline['rows'])
+            evidence['timelineSettlement']={'status':timeline['status'],'journalIds':actual,'hostOnly':True,'actor':close['actor']}
             if crisis:
                 a=next(a for a in tx['crisis']['T1']['audit'] if a['id']=='UI-FINAL:crisis');assert a['type']==kind and a['detail']['amount']==terms['amount'],a
                 amount=terms['amount'];expected={'repay':(-amount,-amount),'rescue':(amount,0),'convert':(0,-amount),'haircut':(0,-amount)}[kind]
@@ -151,6 +158,8 @@ with tempfile.TemporaryDirectory() as d:
             page.locator('#refresh').click();page.locator('#refresh').wait_for(state='visible');expect(page.locator('#refresh')).to_be_enabled(timeout=60000);
             if not crisis:page.locator('section.panel').filter(has=page.get_by_role('heading',name='资本交易暂存',exact=True)).get_by_text('UI-FINAL',exact=True).wait_for()
             else:page.get_by_text('最近季度交易批次',exact=True).wait_for();assert tx['settlementHistory'][-1]['crisisOperationCount']==1
+            row=page.locator('.tx-timeline tbody tr').filter(has_text=close['action']).filter(has_text='UI-FINAL')
+            expect(row).to_have_count(1);expect(row).to_contain_text('settled');expect(row).to_contain_text(actual[0])
             assert not errors,errors
             browser.close();print(json.dumps({'status':'PASS','scenario':kind,'transport':'native Chromium direct HTTP','checks':['shareholder resolution/vote/close','structured transaction stage','duplicate stage rejected with byte-identical persisted state','premature settlement rejected and persisted state unchanged','eight teams browser propose/vote/submit','host browser settle','transaction result and financial reconciliation'],'fixturePreparationQuarters':3 if crisis else 0,'pageErrors':len(errors),'ledgerEvidence':evidence},ensure_ascii=False),flush=True)
     finally:proc.terminate();proc.wait(timeout=5)

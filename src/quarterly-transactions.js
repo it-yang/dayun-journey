@@ -447,7 +447,7 @@ function settle(sInput, leagueInput, decisions, event) {
   for(const t of leagueInput.teams)if(round(t.internalLoanPrincipalWan||0)!==internalPrincipal(s.capitalState,t.id))fail('INTERNAL_LOAN_OPENING_MISMATCH','企业间借款期初底稿不符');
   const league=LRun(leagueInput,decisions,event);
   const stagedContracts=clone(s.pending.contractSettlements), stagedCapital=clone(s.pending.capitalActions), stagedCrisis=clone(s.pending.crisisActions);
-  const journals=[],results=[],contractJournalRefs=[];
+  const journals=[],results=[],contractJournalRefs=[],operationJournalRefs=[];
   const operatingJournals=[];
   for(const row of league.history.at(-1).rows){
     const opening=balanceTeam(leagueInput,row.teamId).balance;
@@ -535,7 +535,7 @@ function settle(sInput, leagueInput, decisions, event) {
   // the capital engine before applying any capital action in this same atomic quarter.
   s.capitalState=syncCapitalCapTablesFromContracts(s.capitalState,league._transactionCapTables);
   for(const staged of stagedCapital){
-    const before=clone(s.capitalState); let r;
+    const before=clone(s.capitalState),journalStart=s.ledger.journals.length; let r;
     if(staged.type==='capitalIncrease') r=Capital.capitalIncrease(s.capitalState,staged.input);
     else if(staged.type==='transferShares') r=Capital.transferShares(s.capitalState,staged.input);
     else if(staged.type==='acquireShares') r=Capital.acquireShares(s.capitalState,staged.input);
@@ -581,9 +581,10 @@ function settle(sInput, leagueInput, decisions, event) {
     GroupFinance.capture(s,league,before,r.state,staged,periodId);
     s.capTables = syncContractCapTablesFromCapital(s.capitalState, s.capTables);
     league._transactionCapTables = clone(s.capTables);
+    operationJournalRefs.push({kind:'capital',id:staged.input.id,type:staged.type,journalIds:s.ledger.journals.slice(journalStart).map(j=>j.id)});
     results.push({kind:'capital',type:staged.type,detail:effect.detail});
   }
-  for(const action of stagedCrisis){applyCrisisAction(s,league,action,periodId);s.capTables=syncContractCapTablesFromCapital(s.capitalState,s.capTables);league._transactionCapTables=clone(s.capTables);results.push({kind:'crisis',teamId:action.teamId,type:action.type});}
+  for(const action of stagedCrisis){const journalStart=s.ledger.journals.length;applyCrisisAction(s,league,action,periodId);operationJournalRefs.push({kind:'crisis',id:action.input.id,type:action.type,journalIds:s.ledger.journals.slice(journalStart).map(j=>j.id)});s.capTables=syncContractCapTablesFromCapital(s.capitalState,s.capTables);league._transactionCapTables=clone(s.capTables);results.push({kind:'crisis',teamId:action.teamId,type:action.type});}
   s.capTables=clone(league._transactionCapTables||s.capTables); s.routeRights=clone(league._transactionRouteRights||s.routeRights); s.routeRightBooks=clone(league._transactionRouteRightBooks||s.routeRightBooks);
   delete league._transactionCapTables; delete league._transactionRouteRights; delete league._transactionRouteRightBooks;
   // Post all contract journals as a single idempotent batch only after every operation validates.
@@ -602,7 +603,7 @@ function settle(sInput, leagueInput, decisions, event) {
   s.cumulativeBook=require('./cumulative-ledger').append(s.cumulativeBook,leagueInput,league,s.ledger,periodId,financialCloseAudit);
   GroupFinance.close(s,league,periodId);
   s.pending={periodId:null,contractSettlements:[],capitalActions:[],crisisActions:[]};
-  s.settlementHistory.push({periodId,contractJournalRefs,results:clone(results),journalCount:journals.length,operatingJournalCount:operatingJournals.length,capitalOperationCount:stagedCapital.length,crisisOperationCount:stagedCrisis.length});
+  s.settlementHistory.push({periodId,contractJournalRefs,operationJournalRefs,results:clone(results),journalCount:journals.length,operatingJournalCount:operatingJournals.length,capitalOperationCount:stagedCapital.length,crisisOperationCount:stagedCrisis.length});
   s.audit.push({periodId,contractIds:stagedContracts.map(x=>x.contractId),capitalIds:stagedCapital.map(x=>x.input.id),crisisIds:stagedCrisis.map(x=>x.input.id)});
   return {league,transactions:s,results};
 }
