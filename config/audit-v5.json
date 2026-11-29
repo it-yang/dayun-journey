@@ -38,14 +38,17 @@
         "PK-08",
         "PK-10"
       ],
-      "evidenceSummary": "单赛局目录及存档已支持；64身份本地HTTP已测试；64身份32季度自动化彩排已通过；部署、主持人、学员文档已有",
-      "remaining": "跨赛季、现场执行",
+      "evidenceSummary": "单赛局目录及存档已支持；64身份本地HTTP已测试；64身份32季度自动化彩排已通过；部署、主持人、学员文档已有；AUD-23 已实现多赛季管理首批，独立942/942；网页管理及个人对照待CI。",
+      "remaining": "多赛季综合验收、现场执行",
       "evidence": [
         "docs/RC440-部署交接手册.md",
         "evidence/audit-v5/late-season-workspace-440.json",
         "evidence/audit-v5/workshop-rehearsal-440.json",
         "src/durable-store.js",
-        "workshop/RC440-工作坊运行与验收手册.md"
+        "workshop/RC440-工作坊运行与验收手册.md",
+        "src/season-manager-v5.js",
+        "src/season-admin-http-v5.js",
+        "tests/season-personal-compare-v5.test.js"
       ],
       "closure": null
     },
@@ -675,12 +678,14 @@
         "PK-08"
       ],
       "evidenceSummary": "三赛制引擎已运行至终局；WAL、进程终止、恢复已测试",
-      "remaining": "全赛制治理教学及迁移",
+      "remaining": "全赛制治理教学、旧年度跨架构迁移及综合验收；现行季度兼容迁移已提交待CI",
       "evidence": [
         "docs/RC440-WAL.md",
         "tests/incremental-store-440.test.js",
         "tests/season-format.test.js",
-        "tests/season-integration-430.test.js"
+        "tests/season-integration-430.test.js",
+        "src/season-migration-v5.js",
+        "tests/season-migration-v5.test.js"
       ],
       "closure": null
     },
@@ -2167,8 +2172,8 @@
       "historicalAcceptance": "AI仅执行被授权的赛事推进动作；所有动作可预览、审计、撤销；人工随时接管",
       "packet": "PK-06",
       "status": "partial",
-      "evidenceSummary": "新增单步授权主持状态机、版本预览、暂停接管、审计及32季度专项；保留原未完成状态。；统一主工程RC1实际运行时融合及专项证据已补，保留原验收范围。；RC12已接入主持人限时当季自动授权、末组真实提交触发、审批/事件/撤权门禁、失败停机及WAL恢复。；RC15 联合教学发布及结算授权、主持人确认中断恢复、92季度专项与HTTP/WAL恢复通过。；复核云初始化 RC15 完整回归939/939。主持人可预览、审计和撤销当季未冻结事件，事件变更失效的自动授权不会因撤销恢复。 事件控制交付复跑专项12/12、全量941/941。；本轮提交可选教学事件剧本与本地规则建议、版本指纹确认及HTTP/WAL专项代码；尚待独立CI验证，不提前计为通过。；新增自由文本经营假设与明确经营参数受控只读沙盒，基线/方案/需求压力三个真实季度引擎情景，专项待CI。；独立CI 46210129490 确认944/944；第三批CI 46210505218 实测946/947，唯一失败为沙盒资产负债差额-0与0严格比较，已提交仅规范化负零的输出修复，原断言不变。",
-      "remaining": "第三批修复后待完整回归；已执行动作不可撤销规则确认、真实AI（AUD-19）及自由业务创新（AUD-03）和正式验收仍开放。",
+      "evidenceSummary": "新增单步授权主持状态机、版本预览、暂停接管、审计及32季度专项；保留原未完成状态。；统一主工程RC1实际运行时融合及专项证据已补，保留原验收范围。；RC12已接入主持人限时当季自动授权、末组真实提交触发、审批/事件/撤权门禁、失败停机及WAL恢复。；RC15 联合教学发布及结算授权、主持人确认中断恢复、92季度专项与HTTP/WAL恢复通过。；复核云初始化 RC15 完整回归939/939。主持人可预览、审计和撤销当季未冻结事件，事件变更失效的自动授权不会因撤销恢复。 事件控制交付复跑专项12/12、全量941/941。；本轮提交可选教学事件剧本与本地规则建议、版本指纹确认及HTTP/WAL专项代码；尚待独立CI验证，不提前计为通过。；新增自由文本经营假设与明确经营参数受控只读沙盒，基线/方案/需求压力三个真实季度引擎情景，专项待CI。；独立CI 46210129490 确认944/944；第三批CI 46210505218 实测946/947，唯一失败为沙盒资产负债差额-0与0严格比较，已提交仅规范化负零的输出修复，原断言不变。；修复后独立CI 46211032692 实测947/947、失败/跳过/取消0；PR #33已合并至main（9cd6295）。",
+      "remaining": "已执行动作不可撤销规则确认、真实AI（AUD-19）及自由业务创新（AUD-03）和正式验收仍开放；阶段源码已合并。",
       "evidence": [
         "src/governance.js",
         "src/ai-host-v5.js",
@@ -2318,11 +2323,22 @@
       "historicalDependency": "AUD-04、AUD-02",
       "historicalAcceptance": "赛季创建、复制模板、归档、恢复、对比和权限隔离",
       "packet": "PK-08",
-      "status": "develop",
-      "evidenceSummary": "单赛局目录及存档已支持",
-      "remaining": "多赛季管理、模板复制、跨赛季档案与隔离",
+      "status": "partial",
+      "evidenceSummary": "单赛局目录及存档已支持；首批本地管理器与CLI独立942/942已核实；网页本机管理、独立管理员鉴权及启动停止已提交；本人逐赛季授权、凭证隔离及最小化跨赛季学习指标对照已提交待CI。；综合CI 46211857170 实测954/954，失败/跳过/取消0；PR #34已合并main d0b8873。",
+      "remaining": "跨场次实名身份关联规则确认及正式现场验收；现有最小化本人档案对照与本机管理已融合。",
       "evidence": [
-        "src/durable-store.js"
+        "src/durable-store.js",
+        "docs/AUD23-season-manager-stage1.md",
+        "public/season-admin-v5.html",
+        "src/season-admin-http-v5.js",
+        "src/season-manager-v5.js",
+        "tests/season-admin-http-v5.test.js",
+        "tests/season-manager-v5.test.js",
+        "tools/season-admin-v5.js",
+        "tools/season-admin-web-v5.js",
+        "src/talent-v5.js",
+        "public/talent.html",
+        "tests/season-personal-compare-v5.test.js"
       ],
       "scope": "open",
       "closure": null
@@ -2374,12 +2390,19 @@
       "historicalAcceptance": "模拟进程崩溃/断电、主档损坏、备份恢复、迁移失败回滚；旧赛局可读可回放可继续",
       "packet": "PK-08",
       "status": "partial",
-      "evidenceSummary": "WAL、进程终止、恢复已测试；原始源码及回放证据可用；未迁移旧赛局写入状态。",
-      "remaining": "真实断电/介质、长期容量及旧存档迁移；年度历史只读保存及跨架构迁移边界核验。",
+      "evidenceSummary": "WAL、进程终止、恢复已测试；原始源码及回放证据可用；未迁移旧赛局写入状态。；新增多版本离线备份及指纹确认非覆盖恢复、现行schema 1存档/WAL迁移预演、真实32季度历史回放及未知JSON原件只读归档，5项新增专项待综合CI。",
+      "remaining": "自动阶段备份、多赛季管理台接入、旧年度真实赛局可继续迁移（尚不支持）、真实断电/介质及长期容量验收；综合CI待结果。",
       "evidence": [
         "tests/incremental-store-440.test.js",
         "docs/RC440-WAL.md",
-        "evidence/rc2-history/migration-review.json"
+        "evidence/rc2-history/migration-review.json",
+        "src/season-backup-v5.js",
+        "tools/season-backup-v5.js",
+        "tests/season-backup-v5.test.js",
+        "docs/AUD26-backup-stage1.md",
+        "src/season-migration-v5.js",
+        "tools/season-migrate-v5.js",
+        "tests/season-migration-v5.test.js"
       ],
       "scope": "open",
       "closure": null
@@ -4053,9 +4076,9 @@
     "evidence/pk04-growth/perf.log": "31287ddce346e141747b17c4349c4ec800bbb0c814f1b93f62213c24db10026b",
     "evidence/pk04-growth/release-audit.log": "5837b3e262be62aeb7ae069e88af6a85a33456b44c0b45bd35797a1bcbf10052",
     "tools/check-talent-ui.js": "e73a708af1a67d4b55abaab6fbd61c4df0c5c3df604d330e68228ca22f249ca8",
-    "public/talent.html": "29d28ec0268f74a6794f0d656d8a7b7966b4bee28ee27fa883e20adcefec5f09",
+    "public/talent.html": "a31ef0e13b1a723a49d3a98fdf364dbe77000f542196514caa805ea9b73ab59b",
     "docs/PK05-talent.md": "e4c33acef0f0a64a89748b037b4557b741d5017fb7570679117f547446f653f5",
-    "src/talent-v5.js": "714b148ea20bf76a9f193d02604f99c650c858512def3ca5a240fd9be6393855",
+    "src/talent-v5.js": "8bbc303b3ecac8d495235935e7712332fdbc647f98da306c3fe1b5fe8c996432",
     "governance-server.js": "f4257c9ac5fa30bf37ba7461621adcb4135dd6e899a58fb754a09a7212e1da10",
     "evidence/pk05-talent/special.log": "b83bb0ff00d80cb60ce44c77a5ad80018ea44d70c927c3e08e3256f3e4c3ee95",
     "tests/talent-v5.test.js": "3203a71b35f44faa7be8d4be8ef092cd0fd133dc09922aa34fea1e1260a911d3",
@@ -4399,7 +4422,23 @@
     "src/event-scenarios-v5.js": "e48de44dc0b7b01ccef1cb6b3c9b22def15cb45f66617babae1c44a750d87c1e",
     "tests/event-scenarios-v5.test.js": "9149e54b13db975d24ca6bd9588aa2d22c47a30e17592c89d8f786b49b1ac37d",
     "src/proposal-sandbox-v5.js": "9265c32bebd33d5c4e7260f286c34f1541a20b210b403cbe4f4a934489d13f2c",
-    "tests/proposal-sandbox-v5.test.js": "377236a1ef2db00ca3b9bfe0acdd9e026fad11bcc041e59e1f5df9fa099b742b"
+    "tests/proposal-sandbox-v5.test.js": "377236a1ef2db00ca3b9bfe0acdd9e026fad11bcc041e59e1f5df9fa099b742b",
+    "docs/AUD23-season-manager-stage1.md": "58cf0e41135c1661ddc75147c2c0fe2514fa9a3f7722756c4b6dabce3da86873",
+    "public/season-admin-v5.html": "f5f5ae52a053fc7272f420f36795a5cc30142d530bd58585897e1aa672bdcb6c",
+    "src/season-admin-http-v5.js": "912b2d21a2f8234bb64ffe64b7bd24f90c4e103f6abfa92b560e125d3f1ef85f",
+    "src/season-manager-v5.js": "9c031973e311cc746f56c074e4d79b71988c1a9dacfc1059a5c7920eb4396bdc",
+    "tests/season-admin-http-v5.test.js": "cd7a3e85027620c1d0a52847fe69ec3694886a7a7b9e0f8dd2a0e5f83c1fafed",
+    "tests/season-manager-v5.test.js": "3ef32d8d70de29203ef3b67119a3573a3d0c39aac2ba09da12e1f2b1ab00ad03",
+    "tools/season-admin-v5.js": "f9f7e20b4c3354ff92a1be900cf08019c5cac910b504246ff31b90ceca74abef",
+    "tools/season-admin-web-v5.js": "6fe2ee1e9604768def58aa273fad3386fe779c6c0929404823c3c9a16353d660",
+    "tests/season-personal-compare-v5.test.js": "ed1e128956fc4eace7108c57cc67f539a6c4ff0eb237f4ac112dfd65fc8d89aa",
+    "src/season-backup-v5.js": "0637ab8e21cc62d56a2c71c8ee4f8c202f40cbbb3ee00e165834bf9781ec6301",
+    "tools/season-backup-v5.js": "6bdf60b83b324927827017d1d962595797bb669a0223a2948adab5cee3676c54",
+    "tests/season-backup-v5.test.js": "2fec79d03ff91ae57d03056cb3333e5de555701070609928d319ff1dbbdd1633",
+    "docs/AUD26-backup-stage1.md": "6cf3bcb3d3bad5343d9214ebba6c6aa5083278a8df93d50018f2f03bd95cdb92",
+    "src/season-migration-v5.js": "919be82aca3f658bb6e6219c96d71e2fd7e926cd890411ab9746ca6d65255e3f",
+    "tools/season-migrate-v5.js": "16663079b14a34f8c13d07debdddd2cfd09d93f6e42195fc28fe0e8fcedb5d46",
+    "tests/season-migration-v5.test.js": "c8b2c100227cb85b247f1bfd4683d39d7a24fbdc9c1e2c5f5d3fdb744168f6fe"
   },
   "counts": {
     "requirements": {
@@ -4408,11 +4447,10 @@
     },
     "tasks": {
       "closed_software": 5,
-      "partial": 21,
+      "partial": 22,
       "external": 5,
       "verify": 1,
-      "confirm": 3,
-      "develop": 1
+      "confirm": 3
     },
     "fastbus": {
       "representative_pass": 12,
@@ -4480,6 +4518,8 @@
     "二期 AUD-20：RC15完整回归已复核；先完成当季手动事件审计及撤销，原验收范围保留，36项中5项软件关闭。",
     "AUD-20 第二批：提交预设剧本及本地规则建议，复用原事件授权、冻结、撤销；新增3项专项待独立CI，不提前关单。",
     "AUD-20 第三批：开放式经营假设与现有经营参数受控只读沙盒，复用岗位和经营校验，三场景不读取真实对手私有状态，3项新增专项待独立CI。",
-    "独立CI证据：46210129490（aff5e23）944/944；46210505218（a6a9bdf）946/947、失败1、跳过0。仅规范化沙盒输出-0为0，非零差额保持，不修改测试断言，待新CI。"
+    "独立CI证据：46210129490（aff5e23）944/944；46210505218（a6a9bdf）946/947、失败1、跳过0。仅规范化沙盒输出-0为0，非零差额保持，不修改测试断言，待新CI。",
+    "AUD-23 首批942/942，第二批与第三批待合并后完整CI；任务从develop转partial，不新增关单。AUD-20 947/947阶段合并已核实。",
+    "AUD-23综合954/954已核实并合并；AUD-26独立研发分支继承最新main，备份及迁移5项专项待综合CI；不关闭原历史任务。"
   ]
 }

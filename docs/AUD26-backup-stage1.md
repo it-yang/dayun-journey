@@ -15,3 +15,13 @@
 
 ## 迁移边界
 本轮仅支持现行schema 1 存档经现有校验读写。历史年度引擎记录不拆成虚假季度、不冒充可继续的季度存档。后续增加历史原件只读归档、结构识别、兼容迁移预演与失败回滚。仍待真实介质、长期容量、现场验证及多赛季管理接入。
+
+## 第二批：历史存档识别及迁移预演（待综合CI）
+
+三类输入：通过现行schema 1及校验的完整季度存档（可继续，WAL有效状态指纹须匹配）；仓库真实32季度回放格式（只读利润、现金，不补造快巴指标）；其他可解析JSON（原件只读归档、结构未知）。损坏JSON及未知schema的存档封套拒绝处理。源文件原始字节保存于 original.json，兼容完整存档另写 season.json；全新目标目录内原子发布，失败清理临时目录，不覆盖既有存档。当前不是旧年度引擎的自动转换器，也不承诺年度赛局可继续。
+
+    node tools/season-migrate-v5.js preview /private/old/season.json
+    node tools/season-migrate-v5.js transfer /private/old/season.json /private/new/restored <sourceSha256> <stateHash> --confirm
+    node tools/season-migrate-v5.js replay /private/new/history 32
+
+只读档案的 stateHash 参数位置用 - 占位。源和目标均须为私有目录，源赛局先停止；明文凭证不复制。新增3项专项，其中实际32季度回放使用仓库既有证据（不改写）。自动备份及多赛季管理台集成仍待完成。
