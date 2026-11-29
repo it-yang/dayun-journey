@@ -2146,8 +2146,8 @@
       "historicalAcceptance": "自愿授权；前测后测、岗位行为证据和讲师观察分开；个人数据按最小权限访问",
       "packet": "PK-05",
       "status": "partial",
-      "evidenceSummary": "自愿独立档案、前后自评、历史岗位行为证据、授权讲师观察、HTTP持久化及隔离通过；组织培养投入及经营效率代理指标独立于个人自评；689项全量回归通过；新增固定六维案例前后测、实际季度证据复盘、服务端判分及隐私隔离专项。 692项全量回归通过。 新增独立双向授权互评与CEO团队证据复盘、聚合行为指标。 694项全量回归通过（退出码0）。 RC9团队复盘全文与经营证据指纹共同确认，严格多数、异议、重复/跨组隔离及WAL通过。 统一完整回归915/915通过，101测试文件，原生浏览器与真人验收尚未完成。 RC11新增证据化个人行动跟踪、非计分里程碑、培训效能结算汇总及可选互评唯一通道；新增专项4/4，含真实HTTP与WAL。 RC11统一主工程全量924/924，失败0跳过0；静态检查通过。；新增本人前测自评岗位建议候选，不读案例正确答案、不改变岗位。；新增学员私有岗位建议页面和原生浏览器隔离候选，待CI。；PR70修复后1077/1077通过，已合并95a4647。PR71两浏览器通过，1077/1078，旧创新页面测试夹具缺开局字段，已补齐并增加接管确认拒绝/接受断言，待复验。",
-      "remaining": "客观测评校准、旧档案互评迁移、实际人才激励晋升流失、真人组队与现场验收；新赛季可使用唯一双向授权互评通道。；Q31自愿录音授权/撤回与保存期限、Q36 AI初始测评岗位推荐、Q37自由/均衡组队仍缺完整闭环；客观测评、组队、界面与现场仍待。；实际能力测评及组队仍开放。",
+      "evidenceSummary": "自愿独立档案、前后自评、历史岗位行为证据、授权讲师观察、HTTP持久化及隔离通过；组织培养投入及经营效率代理指标独立于个人自评；689项全量回归通过；新增固定六维案例前后测、实际季度证据复盘、服务端判分及隐私隔离专项。 692项全量回归通过。 新增独立双向授权互评与CEO团队证据复盘、聚合行为指标。 694项全量回归通过（退出码0）。 RC9团队复盘全文与经营证据指纹共同确认，严格多数、异议、重复/跨组隔离及WAL通过。 统一完整回归915/915通过，101测试文件，原生浏览器与真人验收尚未完成。 RC11新增证据化个人行动跟踪、非计分里程碑、培训效能结算汇总及可选互评唯一通道；新增专项4/4，含真实HTTP与WAL。 RC11统一主工程全量924/924，失败0跳过0；静态检查通过。；新增本人前测自评岗位建议候选，不读案例正确答案、不改变岗位。；新增学员私有岗位建议页面和原生浏览器隔离候选，待CI。；PR70修复后1077/1077通过，已合并95a4647。PR71两浏览器通过，1077/1078，旧创新页面测试夹具缺开局字段，已补齐并增加接管确认拒绝/接受断言，待复验。；新增独立全员自愿组队参考授权、主持人只读蛇形均衡建议；撤回或缺少前测则不生成。",
+      "remaining": "客观测评校准、旧档案互评迁移、实际人才激励晋升流失、真人组队与现场验收；新赛季可使用唯一双向授权互评通道。；Q31自愿录音授权/撤回与保存期限、Q36 AI初始测评岗位推荐、Q37自由/均衡组队仍缺完整闭环；客观测评、组队、界面与现场仍待。；实际能力测评及组队仍开放。；自由组队实际应用、客观测评、真实组队仍待；候选待CI。",
       "evidence": [
         "tests/teaching.test.js",
         "tests/teaching-eight-team.test.js",
@@ -2236,7 +2236,8 @@
         "docs/AUD13-14-17-28-parallel-stage.md",
         "tools/browser-aud23-season-management.py",
         "evidence/audit-v5/pr70-71-verification.json",
-        "tests/innovation-retention-ui-v5.test.js"
+        "tests/innovation-retention-ui-v5.test.js",
+        "tests/aud17-26-36-parallel.test.js"
       ],
       "scope": "open",
       "closure": null
@@ -2469,8 +2470,8 @@
       "historicalAcceptance": "权重赛前锁定；经营榜/团队榜/综合榜/专项荣誉；同分规则；策略公平性回放",
       "packet": "PK-07",
       "status": "partial",
-      "evidenceSummary": "综合冠军与权重已有；统一主工程RC1实际运行时融合及专项证据已补，保留原验收范围。；RC7真实治理引擎五年20季度、需求/柴油冲击单场景八座次轮换8/8，原冠军经营分、逐季舍入对账及11业务记录；同策略座次分差0，服务差异化8/8胜，触发WIN_CONCENTRATION及NO_OBSERVED_WIN_PATH。；RC8五/八/十年代表场景均为服务差异化领先；可选成本领先贡献导向使同场景经营分0→21.43，未解决胜率集中。 RC8纠偏后完整八座次轮换8/8，评分差0但服务差异化仍8胜。；新增5/8/10年三情景24场完整八座次回放工具及失败/缺失门禁测试，待CI及实际回放。；PR68实际24/24完整回放，三情景服务差异化均8/8胜，所有策略快巴平均累计贡献为负，REVIEW_REQUIRED。新增5年2×2教学对照32场计划，待实测。；PR69 32/32对照实验完成，服务差异化32胜，成本领先组合快巴累计贡献-673.77万（基准-1271.67），集中度仍不通过。；新增最新引擎5/8/10年同情景基准/组合配对48场、1472联盟季度计划；6个独立CI作业，保留公平性待核验信号，执行结果尚待。；PR79实际48/48、1472联盟季度、11776企业季度，成本领先减亏597.90/992.21/1170.11万元；全部快巴策略均值负，服务差异化48胜，REVIEW_REQUIRED。新增按真实结算拆分收入、直接成本、能源、折旧、可售运力利用和缺口诊断，6场代表回放待CI。",
-      "remaining": "真实单场景轮换完成；策略集中度未达标，完整360场原计划未运行；种子仅为标识，未接入随机引擎。需要多场景与赛制检验及独立参数校准，不人为更改评分或强制不同冠军。 RC8仍需完整轮换、多情景及实际参数校准。；24场计划尚未执行，不计为公平性通过。；集中度未解决，真实行业校准及全360场计划仍开放；短途线路配置为组合因素，不等于纯里程因果。；后续机制校准与真实参数仍待。；48场不得提前算作完成；真实行业参数及360场原计划仍待。；真实校准、策略胜率集中及原360场未关闭。",
+      "evidenceSummary": "综合冠军与权重已有；统一主工程RC1实际运行时融合及专项证据已补，保留原验收范围。；RC7真实治理引擎五年20季度、需求/柴油冲击单场景八座次轮换8/8，原冠军经营分、逐季舍入对账及11业务记录；同策略座次分差0，服务差异化8/8胜，触发WIN_CONCENTRATION及NO_OBSERVED_WIN_PATH。；RC8五/八/十年代表场景均为服务差异化领先；可选成本领先贡献导向使同场景经营分0→21.43，未解决胜率集中。 RC8纠偏后完整八座次轮换8/8，评分差0但服务差异化仍8胜。；新增5/8/10年三情景24场完整八座次回放工具及失败/缺失门禁测试，待CI及实际回放。；PR68实际24/24完整回放，三情景服务差异化均8/8胜，所有策略快巴平均累计贡献为负，REVIEW_REQUIRED。新增5年2×2教学对照32场计划，待实测。；PR69 32/32对照实验完成，服务差异化32胜，成本领先组合快巴累计贡献-673.77万（基准-1271.67），集中度仍不通过。；新增最新引擎5/8/10年同情景基准/组合配对48场、1472联盟季度计划；6个独立CI作业，保留公平性待核验信号，执行结果尚待。；PR79实际48/48、1472联盟季度、11776企业季度，成本领先减亏597.90/992.21/1170.11万元；全部快巴策略均值负，服务差异化48胜，REVIEW_REQUIRED。新增按真实结算拆分收入、直接成本、能源、折旧、可售运力利用和缺口诊断，6场代表回放待CI。；PR80实际1093/1093、六个代表性诊断通过；成本领先组合单客收入17.95/17.97/17.98，直接成本加折旧35.57/33.30/35.21元，仍未扭亏。",
+      "remaining": "真实单场景轮换完成；策略集中度未达标，完整360场原计划未运行；种子仅为标识，未接入随机引擎。需要多场景与赛制检验及独立参数校准，不人为更改评分或强制不同冠军。 RC8仍需完整轮换、多情景及实际参数校准。；24场计划尚未执行，不计为公平性通过。；集中度未解决，真实行业校准及全360场计划仍开放；短途线路配置为组合因素，不等于纯里程因果。；后续机制校准与真实参数仍待。；48场不得提前算作完成；真实行业参数及360场原计划仍待。；真实校准、策略胜率集中及原360场未关闭。；真实线路、成本及客流校准仍待，不将诊断误作公平性验收。",
       "evidence": [
         "src/championship.js",
         "tests/natural-season-430.test.js",
@@ -2518,7 +2519,8 @@
         "tools/fastbus-loss-diagnostics-v5.js",
         ".github/workflows/aud22-fastbus-loss.yml",
         "tests/aud22-fastbus-loss-v5.test.js",
-        "evidence/audit-v5/pr78-79-verified.json"
+        "evidence/audit-v5/pr78-79-verified.json",
+        "evidence/audit-v5/pr80-verified.json"
       ],
       "scope": "open",
       "closure": null
@@ -2649,8 +2651,8 @@
       "historicalAcceptance": "模拟进程崩溃/断电、主档损坏、备份恢复、迁移失败回滚；旧赛局可读可回放可继续",
       "packet": "PK-08",
       "status": "partial",
-      "evidenceSummary": "WAL、进程终止、恢复已测试；原始源码及回放证据可用；未迁移旧赛局写入状态。；新增多版本离线备份及指纹确认非覆盖恢复、现行schema 1存档/WAL迁移预演、真实32季度历史回放及未知JSON原件只读归档，5项新增专项待综合CI。；第二批独立综合CI 46212600231实测959/959，失败、跳过、取消0；第三批新增季度提交后自动备份、备份失败告警、管理台校验及隔离恢复、连续经营测试，待综合CI。；第三批CI 46214834794 实测962/962、失败/跳过/取消0，PR #35已合并main dfb0752。；第四批独立拒绝审计随最新离线/自动备份及隔离恢复、损坏保护、历史兼容候选待CI。；PR64独立CI 46238152087实际1064/1064、审计8/8，创新浏览器通过；离线日志备份及真实HTTP连续经营专项通过，融合PR63后待综合CI。；PR64融合8ba9429两条CI全绿，1066/1066、审计8/8，合并7e5317c，main推送回归待核验。；main #111（46239727220）实际1066/1066、审计8/8，失败/取消/跳过0。；新增经正式结算的排班原件随兼容存档离线迁移与指纹校验专项。 待CI。；PR72排班离线迁移专项实际通过。",
-      "remaining": "独立拒绝审计最新备份与隔离恢复已通过融合回归；旧年度跨架构继续迁移、真实断电/介质、长期容量及异地灾备仍待。；旧年度跨架构迁移、真实灾备仍开放。；旧年度跨架构仍待。",
+      "evidenceSummary": "WAL、进程终止、恢复已测试；原始源码及回放证据可用；未迁移旧赛局写入状态。；新增多版本离线备份及指纹确认非覆盖恢复、现行schema 1存档/WAL迁移预演、真实32季度历史回放及未知JSON原件只读归档，5项新增专项待综合CI。；第二批独立综合CI 46212600231实测959/959，失败、跳过、取消0；第三批新增季度提交后自动备份、备份失败告警、管理台校验及隔离恢复、连续经营测试，待综合CI。；第三批CI 46214834794 实测962/962、失败/跳过/取消0，PR #35已合并main dfb0752。；第四批独立拒绝审计随最新离线/自动备份及隔离恢复、损坏保护、历史兼容候选待CI。；PR64独立CI 46238152087实际1064/1064、审计8/8，创新浏览器通过；离线日志备份及真实HTTP连续经营专项通过，融合PR63后待综合CI。；PR64融合8ba9429两条CI全绿，1066/1066、审计8/8，合并7e5317c，main推送回归待核验。；main #111（46239727220）实际1066/1066、审计8/8，失败/取消/跳过0。；新增经正式结算的排班原件随兼容存档离线迁移与指纹校验专项。 待CI。；PR72排班离线迁移专项实际通过。；新增离线归档原件/清单/只读结构复核及兼容存档状态检查CLI。",
+      "remaining": "独立拒绝审计最新备份与隔离恢复已通过融合回归；旧年度跨架构继续迁移、真实断电/介质、长期容量及异地灾备仍待。；旧年度跨架构迁移、真实灾备仍开放。；旧年度跨架构仍待。；缺旧年度原始档案，禁止虚构跨架构转换；真实灾备仍待。",
       "evidence": [
         "tests/incremental-store-440.test.js",
         "docs/RC440-WAL.md",
@@ -2670,7 +2672,8 @@
         "src/transaction-rejection-v5.js",
         "docs/AUD26-rejection-audit-backup-stage4.md",
         "tests/aud33-roster-archive-v5.test.js",
-        "evidence/audit-v5/pr71-72-verified.json"
+        "evidence/audit-v5/pr71-72-verified.json",
+        "tests/aud17-26-36-parallel.test.js"
       ],
       "scope": "open",
       "closure": null
@@ -3099,8 +3102,8 @@
       "historicalAcceptance": "分业务及企业层面计算投入资本、税后经营利润、ROIC、ROA、ROE、资产周转和现金回报；分母/口径透明且可追溯",
       "packet": "PK-03",
       "status": "partial",
-      "evidenceSummary": "企业级ROIC及交易前分业务期末经营资本回报已融合；32季度11类业务勾稽通过；PK03新增车辆全额提前清偿、首次外部股权收购及商誉情景减值、分业务平均经营资本回报专项7项通过（详见PK03-close.md）。；正式交易结算后新增法人级资本和EBIT/收入桥接，未归属交易变动单列，不改变分业务ROIC。；新增客户服务合同收入/应收/赔付明确业务归属补充，基于已过账凭证，不重写票务及分业务ROIC；其他调整保留剩余未归属。；PR76首次1086/1087，旧企业通勤市场池编号触发待核验；修正正向夹具并新增旧编号负向专项，过滤未实际过账零金额凭证引用，待复验。；PR76正负合同归属专项修复后实际通过，保留快巴独立票务。",
-      "remaining": "交易后分业务资本归属、首期与旧存档期初分账、集团层面分业务及现金回报待融合；逐项交易分业务归属及集团层面仍待。；首期期初、联营及资产交易归属、集团分业务仍待。；联营、资产归属及集团分业务仍待。",
+      "evidenceSummary": "企业级ROIC及交易前分业务期末经营资本回报已融合；32季度11类业务勾稽通过；PK03新增车辆全额提前清偿、首次外部股权收购及商誉情景减值、分业务平均经营资本回报专项7项通过（详见PK03-close.md）。；正式交易结算后新增法人级资本和EBIT/收入桥接，未归属交易变动单列，不改变分业务ROIC。；新增客户服务合同收入/应收/赔付明确业务归属补充，基于已过账凭证，不重写票务及分业务ROIC；其他调整保留剩余未归属。；PR76首次1086/1087，旧企业通勤市场池编号触发待核验；修正正向夹具并新增旧编号负向专项，过滤未实际过账零金额凭证引用，待复验。；PR76正负合同归属专项修复后实际通过，保留快巴独立票务。；新增真实联营收入成本双向重分配凭证归属补充及本组财务展示，原票务不重计，待CI。",
+      "remaining": "交易后分业务资本归属、首期与旧存档期初分账、集团层面分业务及现金回报待融合；逐项交易分业务归属及集团层面仍待。；首期期初、联营及资产交易归属、集团分业务仍待。；联营、资产归属及集团分业务仍待。；资产交易及集团分业务归属仍待。",
       "evidence": [
         "tests/finance-kpi-audit.test.js",
         "src/finance.js",
@@ -3120,7 +3123,8 @@
         "tests/aud33-36-native-bridge.test.js",
         "evidence/audit-v5/pr71-72-verified.json",
         "tests/aud35-36-contract-cash-return.test.js",
-        "evidence/audit-v5/pr76-77-verified.json"
+        "evidence/audit-v5/pr76-77-verified.json",
+        "tests/aud17-26-36-parallel.test.js"
       ],
       "scope": "open",
       "closure": null
@@ -4465,7 +4469,7 @@
     "evidence/audit-v5/rc440-structured-transfer.log": "0b21e15d1a41c4fa64f60e37ae8c1e465eb714a0d541d5eb797a3d879aa4e1fe",
     "evidence/audit-v5/rc440-structured-transferShares.log": "0b21e15d1a41c4fa64f60e37ae8c1e465eb714a0d541d5eb797a3d879aa4e1fe",
     "evidence/audit-v5/workshop-rehearsal-440.json": "6d047b8ccea573900066370a7f9195659e329e008ab1856cf3ab64e532c95ff4",
-    "public/workspace.js": "c5593b34bd42145f9b25bc5d4e292692894a19f74c10cb1a4b1ef5dcccc5805e",
+    "public/workspace.js": "b5efa841cb3ada94a5035b8c0b8571ebe5bf075af995e3ac3217b937f0878f2b",
     "src/advisors.js": "c53ec29c930a5bd6151d7bc9d40b96fcbe0aced8c17db477b8685aef0c253b45",
     "src/ai-investment.js": "9df7662f006ca18d6cdb91c489b68209e41c833b7e6529b04d7c12f4499efb8f",
     "src/assets.js": "79a4c6952f58e2a5df736519e825bc1cabe83e3c7ab813cc0e77a6580ce665c3",
@@ -4477,7 +4481,7 @@
     "src/league.js": "ba73025d82e43ed80d4c5e08d465caa51c98188cc51958e719841424216669c9",
     "src/model-provider.js": "76a15a28f87061fe8d4e84218d93ccc9725fb36b63281001b4f270f0168cb628",
     "src/quarter-energy-ledger.js": "13eca44002585829eba8af70cfbb53423a18362710721f85e362b3bd800d434e",
-    "src/quarterly-transactions.js": "9df49c5d72db618c19171df20c72b1a280f66ff5921d4a3fb130eed8f061aa45",
+    "src/quarterly-transactions.js": "45b4194f634aca5583633afcc0a581d0cf9f5f0c8761fae54b6d8b2989bd7757",
     "src/teaching.js": "1a99c10eb072f53b31ce59d649198d40595f0812d6aa3a55c314642d251c414d",
     "src/vehicle-ledger-adapter.js": "b1fa008b4d34bf6c9af8d45b01f536e1e1c70adaa1b5cc3e28397fea8baf2314",
     "src/workspace.js": "518e1db77e981c15445759c26240ceda6b5fb618501ae590ac2babb47d9e10d4",
@@ -4605,7 +4609,7 @@
     "evidence/pk03-equity/audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
     "evidence/pk03-equity/audit-v5.log": "863f78bf775022559fcc000900271a282d6bedd72c0948eed18a3a815bbc83c8",
     "evidence/pk03-equity/audit-v5.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
-    "src/business-roic-v5.js": "b0ac1b72b5aadc4bbcec735b81f67e09ed5a6fef2dd4204b27fad54deeca1697",
+    "src/business-roic-v5.js": "dccd51c9de23bb2b665127c7f83e05ef4df20fbe8826864dee2c267f938b0718",
     "tests/business-roic-v5.test.js": "e50da659aface7cfc9308d053c91e419b32242a31a3bed7f3695e45aa38b351f",
     "evidence/pk03-roic/special.log": "0a22cfaaa79e90c4d888a6ebe3299ef30e7659316712429b9808bedd68bc447c",
     "docs/PK03-close.md": "e682a74d80ac9ae6e79c35c7bab69472f0eb0045311325020f03c94b59092f79",
@@ -4773,9 +4777,9 @@
     "evidence/pk04-growth/perf.log": "31287ddce346e141747b17c4349c4ec800bbb0c814f1b93f62213c24db10026b",
     "evidence/pk04-growth/release-audit.log": "5837b3e262be62aeb7ae069e88af6a85a33456b44c0b45bd35797a1bcbf10052",
     "tools/check-talent-ui.js": "e73a708af1a67d4b55abaab6fbd61c4df0c5c3df604d330e68228ca22f249ca8",
-    "public/talent.html": "82ca03b38a42fd2b7f59f4e991e85684d7e63d603c36ace8c64b8c65e1bde5ee",
+    "public/talent.html": "6b9a749eeb6b5adccb78bab17d5a62b64088b88d05fe80de86ab1463de46ba00",
     "docs/PK05-talent.md": "e4c33acef0f0a64a89748b037b4557b741d5017fb7570679117f547446f653f5",
-    "src/talent-v5.js": "972c9448d59c643776602a465be248f0c669a07c35205f65183796876d196ec4",
+    "src/talent-v5.js": "29bebb816866c9240d54fb6763b546e8cc648b81d92bca65992600ad2f23ffda",
     "governance-server.js": "a62376d9e2234b74f2b6810a91918be06990eab3ea86ea2f8b863d56309545ff",
     "evidence/pk05-talent/special.log": "b83bb0ff00d80cb60ce44c77a5ad80018ea44d70c927c3e08e3256f3e4c3ee95",
     "tests/talent-v5.test.js": "3203a71b35f44faa7be8d4be8ef092cd0fd133dc09922aa34fea1e1260a911d3",
@@ -5133,8 +5137,8 @@
     "tools/season-backup-v5.js": "6bdf60b83b324927827017d1d962595797bb669a0223a2948adab5cee3676c54",
     "tests/season-backup-v5.test.js": "bfd11a930a30f0690aa2e83ca58f90eeb62274aff4d8d9334bea448a8d7c0092",
     "docs/AUD26-backup-stage1.md": "eb5d2be1754fbba1df05e174d7cd81d03d51c4fa852f0f846a4287c4d8d3e628",
-    "src/season-migration-v5.js": "919be82aca3f658bb6e6219c96d71e2fd7e926cd890411ab9746ca6d65255e3f",
-    "tools/season-migrate-v5.js": "16663079b14a34f8c13d07debdddd2cfd09d93f6e42195fc28fe0e8fcedb5d46",
+    "src/season-migration-v5.js": "dd2d5689e244a1228ae7da0ad911a28ab2c630e1967ccf66ad0a117af8dc876f",
+    "tools/season-migrate-v5.js": "de93b4f60765d6f9c933f945df235540e560193c75a4258879f2eb0b3389a0a7",
     "tests/season-migration-v5.test.js": "c8b2c100227cb85b247f1bfd4683d39d7a24fbdc9c1e2c5f5d3fdb744168f6fe",
     "tests/season-checkpoint-v5.test.js": "03da5be6a7239855ff86eae62e39b66925f085b43b231da81fd17a15667ebaa6",
     "tests/int01-rc19-integration.test.js": "acb530d976fcc565c008c04638c8c878fed81e8342ece5feaf0d3fabee6259e8",
@@ -5248,7 +5252,9 @@
     "tools/fastbus-loss-diagnostics-v5.js": "c66fdc7034b759153c91d7877eb8f34f456fd8d4af8a92bee61f69d8c6632146",
     ".github/workflows/aud22-fastbus-loss.yml": "ac65e454cd796cdb36d24730bd69d32d74cac3a2e41869d0795104fbb56e27a9",
     "tests/aud22-fastbus-loss-v5.test.js": "744f1843503ee9a7afe44143f52a7bfec54050a511d5993500659719bfd85bb3",
-    "evidence/audit-v5/pr78-79-verified.json": "cd3bb20c13b25288d532aefd026ae6016c3428c43f5acffd357dc853d1ee888f"
+    "evidence/audit-v5/pr78-79-verified.json": "cd3bb20c13b25288d532aefd026ae6016c3428c43f5acffd357dc853d1ee888f",
+    "tests/aud17-26-36-parallel.test.js": "037352c92abb7427afc640775f5ee98c1a19e443d7e9f1bdeb96088520cb08ea",
+    "evidence/audit-v5/pr80-verified.json": "9619357390d2c67e708291bbf7e00156775109b1e477d5b7c4a1cd2293286b07"
   },
   "counts": {
     "requirements": {

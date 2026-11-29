@@ -1,0 +1,99 @@
+{
+  "pr80": {
+    "commit": "011700f78c20e824d9f561e2f001c79a1f5a965c",
+    "merged": "b34549fec46d4d3b100f5307ce8a01366f77f53e",
+    "regression": {
+      "runId": 46251170712,
+      "jobId": 141309504021,
+      "tests": 1093,
+      "pass": 1093,
+      "fail": 0,
+      "audit": 10
+    },
+    "diagnostics": {
+      "runId": 46251170798,
+      "representativeSeasons": 6,
+      "scope": "cost leadership representative results; no new fairness claim",
+      "groups": [
+        {
+          "profile": "cost-pressure",
+          "variant": "baseline",
+          "jobId": 141309504330,
+          "utilizationPct": 59.95,
+          "unitRevenueYuan": 17.28,
+          "unitDirectPlusDepYuan": 43.06,
+          "revenueWan": 852.3,
+          "directCostWan": 1951.81,
+          "energyCostWan": 609.69,
+          "depreciationWan": 172.16,
+          "contributionWan": -1271.67
+        },
+        {
+          "profile": "cost-pressure",
+          "variant": "combined",
+          "jobId": 141309504582,
+          "utilizationPct": 78.82,
+          "unitRevenueYuan": 17.95,
+          "unitDirectPlusDepYuan": 35.57,
+          "revenueWan": 686.41,
+          "directCostWan": 1249.6,
+          "energyCostWan": 396.58,
+          "depreciationWan": 110.58,
+          "contributionWan": -673.77
+        },
+        {
+          "profile": "demand-expansion",
+          "variant": "baseline",
+          "jobId": 141309504501,
+          "utilizationPct": 63.72,
+          "unitRevenueYuan": 17.28,
+          "unitDirectPlusDepYuan": 40.33,
+          "revenueWan": 1509.44,
+          "directCostWan": 3236.72,
+          "energyCostWan": 1001.28,
+          "depreciationWan": 285.92,
+          "contributionWan": -2013.2
+        },
+        {
+          "profile": "demand-expansion",
+          "variant": "combined",
+          "jobId": 141309504579,
+          "utilizationPct": 83.55,
+          "unitRevenueYuan": 17.97,
+          "unitDirectPlusDepYuan": 33.3,
+          "revenueWan": 1197.04,
+          "directCostWan": 2037.37,
+          "energyCostWan": 644.35,
+          "depreciationWan": 180.66,
+          "contributionWan": -1020.99
+        },
+        {
+          "profile": "prolonged-contraction",
+          "variant": "baseline",
+          "jobId": 141309504543,
+          "utilizationPct": 63.17,
+          "unitRevenueYuan": 17.25,
+          "unitDirectPlusDepYuan": 40.93,
+          "revenueWan": 1854.13,
+          "directCostWan": 4043.57,
+          "energyCostWan": 1256.03,
+          "depreciationWan": 354.48,
+          "contributionWan": -2543.92
+        },
+        {
+          "profile": "prolonged-contraction",
+          "variant": "combined",
+          "jobId": 141309504695,
+          "utilizationPct": 80.1,
+          "unitRevenueYuan": 17.98,
+          "unitDirectPlusDepYuan": 35.21,
+          "revenueWan": 1433.09,
+          "directCostWan": 2579.9,
+          "energyCostWan": 819.08,
+          "depreciationWan": 227,
+          "contributionWan": -1373.81
+        }
+      ]
+    }
+  }
+}
