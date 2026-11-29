@@ -33,6 +33,14 @@ function validate(d,{checkFiles=true}={}){
   require(x?.externalAiVerified===false&&x?.liveWorkshopVerified===false&&x?.postedQuarterReversalVerified===false&&d.requirements.find(q=>q.id==='Q32')?.status==='partial'&&d.requirements.find(q=>q.id==='Q10')?.status==='partial'&&d.tasks.find(t=>t.id==='AUD-19')?.status==='external'&&d.tasks.find(t=>t.id==='AUD-29')?.status==='external','AUD-20 unresolved scope must remain open');
   require(Array.isArray(x?.seasons)&&x.seasons.length===3&&[5,8,10].every(y=>x.seasons.some(s=>s.years===y&&s.quarters===y*4&&s.autoSettlements===y*4&&s.teams===8&&s.tasks===11)),'AUD-20 three season evidence missing');
  }
+ const aud23=d.tasks.find(t=>t.id==='AUD-23');
+ if(aud23?.status==='closed_software'){
+  const x=aud23.closure?.verification,b=x?.browser;
+  require(aud23.scope==='software_only'&&aud23.closure?.evidence?.includes('docs/AUD23-local-season-software-closure.md')&&aud23.closure?.evidence?.includes('evidence/audit-v5/aud23-native-verification.json'),'AUD-23 scoped closure lacks trace evidence');
+  require(x?.scope==='local_season_management_and_opt_in_comparison'&&x.sourceHead==='6397f1f725235c702d57f04db3851278c0ff9eb9'&&x.mergedCommit==='88b4da71b17a329ae2bb394c38f7df31fad7640b'&&x.sourceRunId===46239813299&&x.sourceJobId===141273828937&&x.sourceConclusion==='success'&&x.tests===1066&&x.passed===1066&&x.failed===0&&x.skipped===0&&x.cancelled===0&&x.auditPassed===8,'AUD-23 source verification missing');
+  require(x?.browserRunId===46239813275&&x.browserJobId===141273828556&&b?.status==='PASS'&&b.nativeBrowser===true&&b.createdSeasons===3&&b.pageErrors===0&&['cloneFrozenParameters','comparisonGuard','independentPorts','crossSeasonCredentialRejected','archiveRestore','learnerConsentAndAssessment','consentWithdrawalRejected','credentialInputsCleared'].every(k=>b[k]===true),'AUD-23 native evidence incomplete');
+  require(x?.realIdentityLinkageVerified===false&&x?.liveWorkshopVerified===false&&d.requirements.find(q=>q.id==='Q01')?.status==='partial'&&d.tasks.find(t=>t.id==='AUD-29')?.status==='external','AUD-23 unresolved scope must remain open');
+ }
  require(d.releaseStatus==='candidate_only','candidate audit cannot authorize formal release');
  require(same((d.releaseGates||[]).map(g=>g.id),['G-01','G-02','G-03'])&&d.releaseGates.every(g=>g.status==='pending'),'external gates cannot be closed by this audit');
  const hist=['config/requirements-audit-17e.json','config/release-backlog-17e.json','config/fastbus-regression-matrix.json','config/transaction-coverage-17e.json','config/transaction-coverage-17j.json','docs/17J-融合验收状态.json'];
