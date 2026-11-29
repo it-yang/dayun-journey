@@ -4,12 +4,15 @@
 const round=x=>Math.round(x*100)/100,sum=(a,f)=>a.reduce((n,x)=>n+f(x),0);
 function quarter(h,row){
  if(row.financialCloseAudit?.status!=='reconciled')throw Error('unverified financial close');
- const b=row.byBusiness.find(x=>x.id==='fastbus'),rs=h.results.filter(x=>x.teamId===row.teamId&&x.businessId==='fastbus');
+ const bs=row.byBusiness.filter(x=>x.id==='fastbus'),b=bs[0],rs=h.results.filter(x=>x.teamId===row.teamId&&x.businessId==='fastbus');
+ if(bs.length>1)throw Error('duplicate fastbus row');
  if(!b){if(row.exited&&!rs.length)return null;throw Error('fastbus row missing');}
- if(rs.some(x=>![x.capacityUnits,x.servedUnits,x.recognizedRevenue,x.gmv,x.supplierSettlement,x.directCost,x.vehicleKm].every(n=>Number.isFinite(n)&&n>=0)||x.servedUnits>x.capacityUnits||x.recognizedRevenue!==x.gmv||x.supplierSettlement!==0))throw Error('fastbus source mismatch');
+ if(rs.some(x=>x.revenuePolicy!=='ticket_gross'||![x.capacityUnits,x.servedUnits,x.recognizedRevenue,x.gmv,x.supplierSettlement,x.directCost,x.vehicleKm].every(n=>Number.isFinite(n)&&n>=0)||x.servedUnits>x.capacityUnits||x.recognizedRevenue!==x.gmv||x.supplierSettlement!==0))throw Error('fastbus source mismatch');
  const served=sum(rs,x=>x.servedUnits),capacity=sum(rs,x=>x.capacityUnits),revenue=round(sum(rs,x=>x.recognizedRevenue)/10000),cost=round(sum(rs,x=>x.directCost)/10000),dep=b.depreciationWan;
  if(served!==b.servedUnits||revenue!==b.revenueWan||cost!==b.costWan||!Number.isFinite(dep)||dep<0)throw Error('fastbus settled amount mismatch');
- const groups=(row.energyLedger?.groups??[]).filter(g=>g.businessId==='fastbus'),energy=round(sum(groups,g=>g.energyCostYuan)/10000);
+ const groups=(row.energyLedger?.groups??[]).filter(g=>g.businessId==='fastbus');
+ if(groups.some(g=>![g.energyCostYuan,g.directCostYuan].every(n=>Number.isFinite(n)&&n>=0)||g.energyCostYuan>g.directCostYuan))throw Error('fastbus energy source mismatch');
+ const energy=round(sum(groups,g=>g.energyCostYuan)/10000);
  if(energy>cost||round(sum(groups,g=>g.directCostYuan)/10000)!==cost)throw Error('fastbus energy reconciliation');
  return {periodId:h.periodId,servedUnits:served,capacityUnits:capacity,vehicleKm:round(sum(rs,x=>x.vehicleKm)),revenueWan:revenue,directCostWan:cost,energyCostWan:energy,otherDirectCostWan:round(cost-energy),depreciationWan:dep,contributionWan:round(revenue-cost-dep)};
 }
