@@ -1,0 +1,52 @@
+name: AUD-07 native transaction acceptance batch 3 contracts
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/browser-aud07-native-contracts.py'
+      - 'tools/browser-aud07-contract-fixture.js'
+      - 'public/workspace.js'
+      - 'public/governance.html'
+      - 'src/governance.js'
+      - 'src/quarterly-transactions.js'
+      - 'governance-server.js'
+      - '.github/workflows/aud07-native-contracts.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        scenario: [customer_service, vehicle_lease, vehicle_sale, route_right_transfer, joint_operation, equity_transfer]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install native browser
+        run: |
+          python -m pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium
+      - name: Execute native transaction path
+        shell: bash
+        env:
+          DAYUN_SCENARIO: ${{ matrix.scenario }}
+        run: |
+          set -o pipefail
+          python tools/browser-aud07-native-contracts.py 2>&1 | tee "${RUNNER_TEMP}/aud07-native.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aud07-native-${{ matrix.scenario }}
+          path: ${{ runner.temp }}/aud07-native.log
+          if-no-files-found: warn
