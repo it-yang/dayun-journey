@@ -2494,7 +2494,7 @@
       "historicalAcceptance": "FB-28/29/30关闭；票务、平台GMV佣金、成本、EBITDA、折旧不重复",
       "packet": "PK-09",
       "status": "external",
-      "evidenceSummary": "快巴教学口径与导入已验证；RC8真实108组单季度模拟校准，原90km零正贡献，35km虚拟走廊14组正贡献；非实测数据。 真实引擎三种五年经营对照：单组短程走廊20/20季度正直接贡献，八组集中后8组累计贡献均不为正。",
+      "evidenceSummary": "快巴教学口径与导入已验证；RC8真实108组单季度模拟校准，原90km零正贡献，35km虚拟走廊14组正贡献；非实测数据。 真实引擎三种五年经营对照：单组短程走廊20/20季度正直接贡献，八组集中后8组累计贡献均不为正。；快巴独立线路只读诊断及AI接入候选，三项专项待实际CI；真实数据门禁不变。",
       "remaining": "提供真实客流、票价、班次、成本、车辆数据并对账",
       "evidence": [
         "tests/calibration-440.test.js",
@@ -2507,7 +2507,11 @@
         "evidence/rc8-calibration/special.log",
         "tools/fastbus-longitudinal-rc8.js",
         "evidence/rc8-calibration/fastbus-longitudinal.json",
-        "evidence/rc8-calibration/longitudinal.log"
+        "evidence/rc8-calibration/longitudinal.log",
+        "src/fastbus-line-insight-v5.js",
+        "src/advisors.js",
+        "tests/fastbus-line-insight-v5.test.js",
+        "docs/AUD30-fastbus-line-insight.md"
       ],
       "scope": "open",
       "closure": null
@@ -3807,7 +3811,7 @@
     "evidence/audit-v5/rc440-structured-transferShares.log": "0b21e15d1a41c4fa64f60e37ae8c1e465eb714a0d541d5eb797a3d879aa4e1fe",
     "evidence/audit-v5/workshop-rehearsal-440.json": "6d047b8ccea573900066370a7f9195659e329e008ab1856cf3ab64e532c95ff4",
     "public/workspace.js": "e570f80ff9323a9881d0db5bbef16f7dc6aee60d72c3d9e6e0c17594216bfd4e",
-    "src/advisors.js": "2e43f18fec0bfd7f4c61b50989460fffe381e4bac0db1447b7c059a09ef1bc64",
+    "src/advisors.js": "c53ec29c930a5bd6151d7bc9d40b96fcbe0aced8c17db477b8685aef0c253b45",
     "src/ai-investment.js": "9df7662f006ca18d6cdb91c489b68209e41c833b7e6529b04d7c12f4499efb8f",
     "src/assets.js": "79a4c6952f58e2a5df736519e825bc1cabe83e3c7ab813cc0e77a6580ce665c3",
     "src/calibration-440.js": "31263914e54ce4c4ebfbe45c6e47cbe5f90c771d18bb5e5aa639803e9df66bb2",
@@ -4496,7 +4500,10 @@
     "docs/AUD03-innovation-pilot-stage1.md": "d6212c4478435457047441054c83df5703efdfbe68d6287821cb8f3fd78b81f9",
     "public/innovation-v5.html": "822032314320cc76d12dc8ace9cb844343f30b0c5a8d5a3db82468c43658fc6a",
     "tests/innovation-workspace-v5.test.js": "289a8a8edbd96b9fe44a6e0d8d96c3c27630483322beb5ae8a0a4a8a8126c88f",
-    "docs/AUD03-innovation-pilot-stage3.md": "0bd9efb3d77d97b067db670f12c91a5fd950b2cc8aa55d40aa4879219b8e4bb0"
+    "docs/AUD03-innovation-pilot-stage3.md": "0bd9efb3d77d97b067db670f12c91a5fd950b2cc8aa55d40aa4879219b8e4bb0",
+    "src/fastbus-line-insight-v5.js": "4d7b07192435215fe2d9a0ffb94e10b868efdfbbf82669e565330f93a83be3d4",
+    "tests/fastbus-line-insight-v5.test.js": "1d63c0a2e7308c2fc9c1c31b9027f5e4ec55a1efdecad17bc0a0d298d56b20d2",
+    "docs/AUD30-fastbus-line-insight.md": "9499d986b93e6991c8bc7bfd875f83156a80ebb1ffda2272c6ce0368d7dfbc20"
   },
   "counts": {
     "requirements": {
