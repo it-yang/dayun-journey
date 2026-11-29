@@ -1625,7 +1625,7 @@
       "historicalAcceptance": "增资、转让、收购、债转股、清算后权益变动表与资产负债表/总账一致",
       "packet": "PK-03",
       "status": "partial",
-      "evidenceSummary": "资本交易和累计账已对账；稳定控股范围集团权益变动表由当期来源凭证驱动，八年及外部增资、内部车辆折旧场景对账通过；PK03新增车辆全额提前清偿、首次外部股权收购及商誉情景减值、分业务平均经营资本回报专项7项通过（详见PK03-close.md）。 企业间借款、独立本金、现金利息、部分及全额还本、单层收购后借款抵销及未清偿退出保护通过专项4项。 欠息非现金确认、恢复支付、合并抵销、旧底稿兼容及车辆融资部分提前还款专项通过。；新增真实增资控股→跨季度全额转让→第三季度权益延续及双方主账、累积账对账，待CI。；PR88实际1114/1114及审计11/11已融合744546e。",
+      "evidenceSummary": "资本交易和累计账已对账；稳定控股范围集团权益变动表由当期来源凭证驱动，八年及外部增资、内部车辆折旧场景对账通过；PK03新增车辆全额提前清偿、首次外部股权收购及商誉情景减值、分业务平均经营资本回报专项7项通过（详见PK03-close.md）。 企业间借款、独立本金、现金利息、部分及全额还本、单层收购后借款抵销及未清偿退出保护通过专项4项。 欠息非现金确认、恢复支付、合并抵销、旧底稿兼容及车辆融资部分提前还款专项通过。；新增真实增资控股→跨季度全额转让→第三季度权益延续及双方主账、累积账对账，待CI。；PR88实际1114/1114及审计11/11已融合744546e。；资本源模块隔离执行修复前2/6、修复后6/6，股权版本失效及清算股东剩余金额精确分配；Node全量与季度集成仍待。",
       "remaining": "实际增资、取得控股、跨季度全额股权转让、第三季度权益延续和双账累计核对已通过；其他债转股、清算、股利及复杂控制范围仍待。",
       "evidence": [
         "tests/cumulative-ledger.test.js",
@@ -1692,7 +1692,9 @@
         "evidence/pk03-arrears/check.log",
         "evidence/pk03-arrears/report.md",
         "tests/p1-capital-continuity.test.js",
-        "evidence/audit-v5/pr87-88-and-finance-closure.json"
+        "evidence/audit-v5/pr87-88-and-finance-closure.json",
+        "tests/aud10-12-capital-resolution-liquidation.test.js",
+        "evidence/audit-v5/aud10-12-capital-isolated-verification.json"
       ],
       "scope": "open",
       "closure": null
@@ -1753,7 +1755,7 @@
       "historicalAcceptance": "保护期限制、救助条件、债权人排序、持续合同、恢复条件、退出后顾问身份和资产释放均有端到端测试",
       "packet": "PK-03",
       "status": "partial",
-      "evidenceSummary": "危机交易与清算已融合；PK03新增车辆全额提前清偿、首次外部股权收购及商誉情景减值、分业务平均经营资本回报专项7项通过（详见PK03-close.md）。 企业间借款、独立本金、现金利息、部分及全额还本、单层收购后借款抵销及未清偿退出保护通过专项4项。 欠息非现金确认、恢复支付、合并抵销、旧底稿兼容及车辆融资部分提前还款专项通过。 双方决议批准的内部借款本金减免及后续利息、集团权益勾稽、32季度专项通过。；新增自然亏损触发保护、禁止新增采购、次年批准救助后恢复经营及正式账务专项候选。；PR85/86实际全量1106/1112全部通过，新增专项已验收并融合；不代表真实参数或公平性通过。",
+      "evidenceSummary": "危机交易与清算已融合；PK03新增车辆全额提前清偿、首次外部股权收购及商誉情景减值、分业务平均经营资本回报专项7项通过（详见PK03-close.md）。 企业间借款、独立本金、现金利息、部分及全额还本、单层收购后借款抵销及未清偿退出保护通过专项4项。 欠息非现金确认、恢复支付、合并抵销、旧底稿兼容及车辆融资部分提前还款专项通过。 双方决议批准的内部借款本金减免及后续利息、集团权益勾稽、32季度专项通过。；新增自然亏损触发保护、禁止新增采购、次年批准救助后恢复经营及正式账务专项候选。；PR85/86实际全量1106/1112全部通过，新增专项已验收并融合；不代表真实参数或公平性通过。；资本源模块隔离执行修复前2/6、修复后6/6，股权版本失效及清算股东剩余金额精确分配；Node全量与季度集成仍待。",
       "remaining": "自然危机触发、保护、重整后恢复经营全过程；内部借款欠息减免、债转股、实际清算债权分配仍开放（车辆融资部分提前还款已通过）。；授信耗尽拒绝、自然清算和内部欠息重整仍待。",
       "evidence": [
         "tests/crisis-bridge.test.js",
@@ -1822,7 +1824,9 @@
         "evidence/pk03-restructure/report.md",
         "tests/p0-crisis-cashflow-release.test.js",
         "docs/V5-necessary-release-backlog.md",
-        "evidence/audit-v5/pr85-86-verified.json"
+        "evidence/audit-v5/pr85-86-verified.json",
+        "tests/aud10-12-capital-resolution-liquidation.test.js",
+        "evidence/audit-v5/aud10-12-capital-isolated-verification.json"
       ],
       "scope": "open",
       "closure": null
@@ -4831,7 +4835,7 @@
     "evidence/pk03-loans/special.log": "7ada09bcb58503abef4aece6dc41eb74eda23b2d382fb1e4667ce5d278c4f952",
     "src/group-loan-v5.js": "3fcf2f58ed73803366e442a796d89130de9c475dd37a4c449785702123e15106",
     "docs/PK03-loans.md": "28e13ad380461539ed671ca46d3dec8ceb957dd9a5e64695135ebc5d93e08275",
-    "src/capital.js": "1de519a842d2f8c18a31dd2ff32b44db6bace9dff83267b3a65caa88e665360a",
+    "src/capital.js": "1a073f057cf1574b0018aa352d680e071d5e166d2942837e017174be822be9f9",
     "tests/intercompany-loan-v5.test.js": "7c9d9c75aac184c7ccaab4e8dfe71300040b95f26ea0f29e1dbbe8b5a4dfb96b",
     "evidence/pk03-loans/report.md": "9c22a955150a3fd28d0308eafaa9fa728f45422d80ad532e9b69582b9b481d90",
     "evidence/pk03-loans/compatibility.log": "1b5099fc9c6764ec5b4919d31708b171030dd9c5c7d13c4de2482bd05a8becca",
@@ -5486,7 +5490,9 @@
     "tests/p1-capital-continuity.test.js": "b197a597d888263658161edbdc70eef1ec1dbc6999de7febef4b7feca5ce0105",
     "deployment/preflight-440.js": "1b138b7117d70fa74dc0f8bcb4dea423e70f4cdfa2aa073451aa744b093e6303",
     "evidence/audit-v5/pr87-88-and-finance-closure.json": "db13f16a77a845b04eec9fd8d79d869496b0b5d11e00bd73d9de3971a3fa6019",
-    "docs/V5-bounded-transaction-finance-closure.md": "e01208016741075d894dca4b01f0ab3c24314d48c6658d3d96ce37aca991c4be"
+    "docs/V5-bounded-transaction-finance-closure.md": "e01208016741075d894dca4b01f0ab3c24314d48c6658d3d96ce37aca991c4be",
+    "tests/aud10-12-capital-resolution-liquidation.test.js": "a43164a74a5c0372a9170563f77c7c91d355326bb641901edd7b3a26c7dac6a4",
+    "evidence/audit-v5/aud10-12-capital-isolated-verification.json": "7a14575573337c73151025f022f7d2e0acfc3f9e1b7ffa353324a0e53cf0a23e"
   },
   "counts": {
     "requirements": {
