@@ -103,9 +103,12 @@ with tempfile.TemporaryDirectory() as d:
             }[kind]
             for key,value in fields.items():f.locator('[data-term-path="'+key+'"]').fill(str(value))
             click('button[type="submit"]',scope=f)
-            expect(page.get_by_text(id,exact=True)).to_be_visible()
+            expect(page.locator('.tx-head').get_by_text(id,exact=True)).to_be_visible()
+            expect(page.locator('.tx-timeline')).to_contain_text(id)
+            expect(page.locator('.tx-timeline')).to_contain_text('contractCreate')
             click('[data-tx-action="contractOffer"][data-contract="'+id+'"]')
             login(c['teams'][3]['members'][0]['token']);expect(page.get_by_text(id,exact=True)).to_have_count(0)
+            expect(page.locator('.tx-timeline').get_by_text(id,exact=True)).to_have_count(0)
             if kind!='customer_service':
                 login(t2);click('[data-tx-action="contractAccept"][data-contract="'+id+'"]')
             login(host)
@@ -150,6 +153,8 @@ with tempfile.TemporaryDirectory() as d:
                 assert own['statements']['reconciliation']['ok'] and own['financialCloseAudit']['status']=='reconciled',t['teamId']
             page.locator('#refresh').click();expect(page.locator('#refresh')).to_be_enabled(timeout=60000)
             expect(page.locator('.tx-card').filter(has_text=id)).to_contain_text('Y1Q1')
+            expect(page.locator('.tx-timeline')).to_contain_text('contractSettled')
+            expect(page.locator('.tx-timeline')).to_contain_text(id+':Y1Q1:')
             assert not errors,errors
             browser.close();print(json.dumps({'status':'PASS','scenario':kind,'transport':'native Chromium direct HTTP','checks':['structured contract create/offer','unrelated company isolation','counterparty acceptance and host approval/activation','stage settlement','duplicate stage rejection unchanged revision/pending','eight-team browser approvals','host browser settle','contract period and eight-team reconciliation'],'pageErrors':len(errors),'ledgerEvidence':evidence},ensure_ascii=False))
     finally:proc.terminate();proc.wait(timeout=5)

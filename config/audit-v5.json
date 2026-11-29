@@ -1548,14 +1548,18 @@
       "historicalAcceptance": "每笔交易显示发起、报价、还价、决议、审批、履约、结算、冲正/拒绝时间线；展示责任人及凭证引用",
       "packet": "PK-03",
       "status": "partial",
-      "evidenceSummary": "已有交易台账与状态追踪；第一批合同/决议时间轴、精确主账凭证引用、角色隔离与状态风险提示候选待CI。",
+      "evidenceSummary": "已有交易台账与状态追踪；第一批合同/决议时间轴、精确主账凭证引用、角色隔离与状态风险提示候选待CI。；首次浏览器三批因全页编号定位多匹配失败，已追加语义区定位与独立时间轴断言，待重跑。",
       "remaining": "第一批合同与股东决议时间轴待CI；资本/危机结算关联、HTTP拒绝审计、冲正及完整风险规则仍待。",
       "evidence": [
         "src/quarterly-transactions.js",
         "src/workspace.js",
         "src/transaction-timeline-v5.js",
         "tests/aud09-transaction-timeline.test.js",
-        "docs/AUD09-transaction-timeline-stage1.md"
+        "docs/AUD09-transaction-timeline-stage1.md",
+        "public/workspace.js",
+        "tools/browser-aud07-native-contracts.py",
+        "tools/browser-aud07-native-capital.py",
+        "tools/browser-aud07-native-capital-extra.py"
       ],
       "scope": "open",
       "closure": null
@@ -4245,7 +4249,7 @@
     "evidence/audit-v5/rc440-structured-transfer.log": "0b21e15d1a41c4fa64f60e37ae8c1e465eb714a0d541d5eb797a3d879aa4e1fe",
     "evidence/audit-v5/rc440-structured-transferShares.log": "0b21e15d1a41c4fa64f60e37ae8c1e465eb714a0d541d5eb797a3d879aa4e1fe",
     "evidence/audit-v5/workshop-rehearsal-440.json": "6d047b8ccea573900066370a7f9195659e329e008ab1856cf3ab64e532c95ff4",
-    "public/workspace.js": "56b1a7df4e9a29e3bbc60d2f565eaa9ca42a9e72735921460cd2d37a15afb7cc",
+    "public/workspace.js": "6d1415509f430a27731bb3d0260a8b81fa997e5532e315497deb2694fbd1ac44",
     "src/advisors.js": "c53ec29c930a5bd6151d7bc9d40b96fcbe0aced8c17db477b8685aef0c253b45",
     "src/ai-investment.js": "9df7662f006ca18d6cdb91c489b68209e41c833b7e6529b04d7c12f4499efb8f",
     "src/assets.js": "79a4c6952f58e2a5df736519e825bc1cabe83e3c7ab813cc0e77a6580ce665c3",
@@ -4964,9 +4968,9 @@
     "tests/aud07-settlement-rollback.test.js": "c06174f8f5250602926b9a39164b1d78a29b49d249c3b0f7cd0cc81743125318",
     "docs/AUD07-settlement-rollback-stage2.md": "b1e3fafcc9e4957d7bfe9f299ca76e96fe751ef139e1cfd488cced1db82215a0",
     "tools/aud07_persisted_evidence.py": "e6f7837b6c9fbd0d189eca5613281d016bb01e2d96983005f0568321113cd48d",
-    "tools/browser-aud07-native-contracts.py": "2362e1561691c80999dcb831066b2d81c6909d312816e860a1daf3540efcc34a",
-    "tools/browser-aud07-native-capital.py": "2aeb47e5ddc676f387335a2daed0a1f22232c858f34106c2eaf33816516f963a",
-    "tools/browser-aud07-native-capital-extra.py": "145297490eac0542590577c1877ef7183912ee28ac39ff2b027b438af83c9b83",
+    "tools/browser-aud07-native-contracts.py": "b048189f69fd5705fe45c68421e2d355f4248691bb89242697b4634f67c82e76",
+    "tools/browser-aud07-native-capital.py": "bf3dbf0d4f1dd310a8dc72e266e6c00641f326c95fc981b7937b23d089ced50e",
+    "tools/browser-aud07-native-capital-extra.py": "0cd8df0ca61cb245184432cfd23f3773e8b6e1edd1fae01dde16f87711636ffa",
     "docs/AUD07-native-ledger-detail-stage3.md": "78fdf81d9448f896cff08abaa92fdb47e508b758e40f6afd66b4c704abab068d",
     "evidence/audit-v5/aud07-native-stage3-verification.json": "9a422a043d2c9646ad213d6e4e93e6b37e6123eaf01b5b345b9ab6e50a9af628",
     "docs/AUD07-software-closure.md": "c5b1a6713308dc4e31bb3bee4744d0a8e93df25a08de784f02d1f1004d87ca06",
@@ -4976,7 +4980,7 @@
     "docs/AUD06-cross-field-review-stage4.md": "6244fef98e42d80615d98ecf1dd61381ade7408bdc31e61e1b05511b7d8b5b6a",
     "src/transaction-timeline-v5.js": "7eaf1d2bd7cd84c2a6f1f1d321b5b1d209f3a500653f2353e81de891e03e435d",
     "tests/aud09-transaction-timeline.test.js": "192f9e1567fc0169bfbce9f175d89732728bf78e358972f292bfe5322e877899",
-    "docs/AUD09-transaction-timeline-stage1.md": "a13dc723b268a2ba63de84fe5b464fb43767d16247a9619b86fdaf272e88f95c"
+    "docs/AUD09-transaction-timeline-stage1.md": "3a3c78ad4917aabc56f101567ab2471c373f3ff797a4d65d51e5e17925c5ebaa"
   },
   "counts": {
     "requirements": {
