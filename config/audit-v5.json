@@ -2273,9 +2273,9 @@
       "historicalDependency": "AUD-19可选",
       "historicalAcceptance": "AI仅执行被授权的赛事推进动作；所有动作可预览、审计、撤销；人工随时接管",
       "packet": "PK-06",
-      "status": "partial",
-      "evidenceSummary": "新增单步授权主持状态机、版本预览、暂停接管、审计及32季度专项；保留原未完成状态。；统一主工程RC1实际运行时融合及专项证据已补，保留原验收范围。；RC12已接入主持人限时当季自动授权、末组真实提交触发、审批/事件/撤权门禁、失败停机及WAL恢复。；RC15 联合教学发布及结算授权、主持人确认中断恢复、92季度专项与HTTP/WAL恢复通过。；复核云初始化 RC15 完整回归939/939。主持人可预览、审计和撤销当季未冻结事件，事件变更失效的自动授权不会因撤销恢复。 事件控制交付复跑专项12/12、全量941/941。；本轮提交可选教学事件剧本与本地规则建议、版本指纹确认及HTTP/WAL专项代码；尚待独立CI验证，不提前计为通过。；新增自由文本经营假设与明确经营参数受控只读沙盒，基线/方案/需求压力三个真实季度引擎情景，专项待CI。；独立CI 46210129490 确认944/944；第三批CI 46210505218 实测946/947，唯一失败为沙盒资产负债差额-0与0严格比较，已提交仅规范化负零的输出修复，原断言不变。；修复后独立CI 46211032692 实测947/947、失败/跳过/取消0；PR #33已合并至main（9cd6295）。；V5.0-INT-01 增量融合分支新增复合韧性剧本、主持人自定义事件指纹预览和专项测试；首次CI 46217143332 静态检查通过，审计因4项源码指纹未更新而失败，全量未运行。本次仅同步实测指纹并登记新增证据，待独立CI和浏览器验收，不提前关单。；INT-01独立CI 965/965及真实浏览器9/9，已合并main b0cef757；原开放事项保留。；新增自动主持交易上下文治理版本绑定，正式交易变更永久使旧授权失效、旧存档缺绑定须重新授权，2项专项候选待CI。；PR63融合9b8d80e八条CI全绿，1065/1065；main推送CI #107（46238303807）1065/1065、审计8/8，合并95219da。",
-      "remaining": "交易上下文授权门禁已验收；已执行动作不可撤销规则确认、真实AI与现场验收仍开放。",
+      "status": "closed_software",
+      "evidenceSummary": "新增单步授权主持状态机、版本预览、暂停接管、审计及32季度专项；保留原未完成状态。；统一主工程RC1实际运行时融合及专项证据已补，保留原验收范围。；RC12已接入主持人限时当季自动授权、末组真实提交触发、审批/事件/撤权门禁、失败停机及WAL恢复。；RC15 联合教学发布及结算授权、主持人确认中断恢复、92季度专项与HTTP/WAL恢复通过。；复核云初始化 RC15 完整回归939/939。主持人可预览、审计和撤销当季未冻结事件，事件变更失效的自动授权不会因撤销恢复。 事件控制交付复跑专项12/12、全量941/941。；本轮提交可选教学事件剧本与本地规则建议、版本指纹确认及HTTP/WAL专项代码；尚待独立CI验证，不提前计为通过。；新增自由文本经营假设与明确经营参数受控只读沙盒，基线/方案/需求压力三个真实季度引擎情景，专项待CI。；独立CI 46210129490 确认944/944；第三批CI 46210505218 实测946/947，唯一失败为沙盒资产负债差额-0与0严格比较，已提交仅规范化负零的输出修复，原断言不变。；修复后独立CI 46211032692 实测947/947、失败/跳过/取消0；PR #33已合并至main（9cd6295）。；V5.0-INT-01 增量融合分支新增复合韧性剧本、主持人自定义事件指纹预览和专项测试；首次CI 46217143332 静态检查通过，审计因4项源码指纹未更新而失败，全量未运行。本次仅同步实测指纹并登记新增证据，待独立CI和浏览器验收，不提前关单。；INT-01独立CI 965/965及真实浏览器9/9，已合并main b0cef757；原开放事项保留。；新增自动主持交易上下文治理版本绑定，正式交易变更永久使旧授权失效、旧存档缺绑定须重新授权，2项专项候选待CI。；PR63融合9b8d80e八条CI全绿，1065/1065；main推送CI #107（46238303807）1065/1065、审计8/8，合并95219da。；main #107实际1065/1065，92季度自动结算及HTTP/WAL证据复核；限定本地规则授权主持软件关单候选。",
+      "remaining": "本地规则授权主持软件范围关闭候选；已发布教学任务撤销、已入账季度冲正/撤销待用户规则确认；真实AI（AUD-19）、现场（AUD-29）与Q10/Q32仍开放。非正式发布。",
       "evidence": [
         "src/governance.js",
         "src/ai-host-v5.js",
@@ -2314,10 +2314,79 @@
         "tests/proposal-sandbox-v5.test.js",
         "tests/int01-rc19-integration.test.js",
         "docs/V5-INT-01-rc19-integration.md",
-        "docs/AUD20-transaction-authorization-stage4.md"
+        "docs/AUD20-transaction-authorization-stage4.md",
+        "evidence/audit-v5/aud20-main107-verification.json",
+        "docs/AUD20-local-rule-software-closure.md",
+        "src/audit-v5.js",
+        "tests/audit-v5.test.js"
       ],
-      "scope": "open",
-      "closure": null
+      "scope": "software_only",
+      "closure": {
+        "decision": "限定本地规则授权主持软件范围关闭，非正式发布",
+        "scope": "当季未执行授权、单步确认、教学任务发布并授权、八组审批、事件及交易上下文失效、暂停接管、WAL恢复与一次性结算；不含已入账季度/已发布任务撤销、真实AI及现场。",
+        "review": "main CI #107真实日志复核，1065/1065，审计8/8，三赛制92/92季度及HTTP/WAL",
+        "evidence": [
+          "docs/AUD20-local-rule-software-closure.md",
+          "evidence/audit-v5/aud20-main107-verification.json",
+          "tests/ai-host-arm-v5.test.js",
+          "tests/ai-host-prepare-rc15.test.js",
+          "tests/event-control-v5.test.js"
+        ],
+        "verification": {
+          "scope": "local_rule_authorized_host_only",
+          "mainCommit": "95219da6be8a95d8db82a0cd8abdcc5aea2d1b40",
+          "runId": 46238303807,
+          "jobId": 141269260890,
+          "workflowNumber": 107,
+          "conclusion": "success",
+          "tests": 1065,
+          "passed": 1065,
+          "failed": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "auditPassed": 8,
+          "seasons": [
+            {
+              "years": 5,
+              "quarters": 20,
+              "teams": 8,
+              "tasks": 11,
+              "autoSettlements": 20
+            },
+            {
+              "years": 8,
+              "quarters": 32,
+              "teams": 8,
+              "tasks": 11,
+              "autoSettlements": 32
+            },
+            {
+              "years": 10,
+              "quarters": 40,
+              "teams": 8,
+              "tasks": 11,
+              "autoSettlements": 40
+            }
+          ],
+          "http": {
+            "firstQuarter": "automatic",
+            "secondQuarter": "awaiting-manual",
+            "teams": 8,
+            "walRestarts": 2
+          },
+          "recovery": {
+            "period": 1,
+            "teams": 8,
+            "recovered": 1,
+            "duplicate": 0,
+            "preSettlementWalEntries": 82
+          },
+          "externalAiVerified": false,
+          "liveWorkshopVerified": false,
+          "postedQuarterReversalVerified": false,
+          "source": "actual main push CI job log"
+        }
+      }
     },
     {
       "id": "AUD-21",
@@ -2429,8 +2498,8 @@
       "historicalAcceptance": "赛季创建、复制模板、归档、恢复、对比和权限隔离",
       "packet": "PK-08",
       "status": "partial",
-      "evidenceSummary": "单赛局目录及存档已支持；首批本地管理器与CLI独立942/942已核实；网页本机管理、独立管理员鉴权及启动停止已提交；本人逐赛季授权、凭证隔离及最小化跨赛季学习指标对照已提交待CI。；综合CI 46211857170 实测954/954，失败/跳过/取消0；PR #34已合并main d0b8873。；第二批原生浏览器管理/本人授权闭环与比较口径提示候选待CI。；首轮原生CI比较HTTP400未通过，源码1065/1065；比较选择门禁、操作时序及错误诊断修复候选待复验。；PR65修复a281a9c三条CI全绿，1065/1065，原生专项46239209657 PASS，三赛季、双端口、归档恢复、授权撤回、页面错误0；融合后待复验。",
-      "remaining": "原生浏览器多赛季管理与逐赛季本人授权闭环候选待CI；跨场次实名关联规则及实际现场验收仍待。",
+      "evidenceSummary": "单赛局目录及存档已支持；首批本地管理器与CLI独立942/942已核实；网页本机管理、独立管理员鉴权及启动停止已提交；本人逐赛季授权、凭证隔离及最小化跨赛季学习指标对照已提交待CI。；综合CI 46211857170 实测954/954，失败/跳过/取消0；PR #34已合并main d0b8873。；第二批原生浏览器管理/本人授权闭环与比较口径提示候选待CI。；首轮原生CI比较HTTP400未通过，源码1065/1065；比较选择门禁、操作时序及错误诊断修复候选待复验。；PR65修复a281a9c三条CI全绿，1065/1065，原生专项46239209657 PASS，三赛季、双端口、归档恢复、授权撤回、页面错误0；融合后待复验。；PR65融合6397f1f三条CI全绿，1066/1066、审计8/8，原生专项46239813275 PASS，合并88b4da7；main推送待复验。",
+      "remaining": "本机管理与逐赛季本人授权原生闭环已通过融合验收；实名关联规则及实际现场验收仍待。",
       "evidence": [
         "src/durable-store.js",
         "docs/AUD23-season-manager-stage1.md",
@@ -2498,7 +2567,7 @@
       "historicalAcceptance": "模拟进程崩溃/断电、主档损坏、备份恢复、迁移失败回滚；旧赛局可读可回放可继续",
       "packet": "PK-08",
       "status": "partial",
-      "evidenceSummary": "WAL、进程终止、恢复已测试；原始源码及回放证据可用；未迁移旧赛局写入状态。；新增多版本离线备份及指纹确认非覆盖恢复、现行schema 1存档/WAL迁移预演、真实32季度历史回放及未知JSON原件只读归档，5项新增专项待综合CI。；第二批独立综合CI 46212600231实测959/959，失败、跳过、取消0；第三批新增季度提交后自动备份、备份失败告警、管理台校验及隔离恢复、连续经营测试，待综合CI。；第三批CI 46214834794 实测962/962、失败/跳过/取消0，PR #35已合并main dfb0752。；第四批独立拒绝审计随最新离线/自动备份及隔离恢复、损坏保护、历史兼容候选待CI。；PR64独立CI 46238152087实际1064/1064、审计8/8，创新浏览器通过；离线日志备份及真实HTTP连续经营专项通过，融合PR63后待综合CI。；PR64融合8ba9429两条CI全绿，1066/1066、审计8/8，合并7e5317c，main推送回归待核验。",
+      "evidenceSummary": "WAL、进程终止、恢复已测试；原始源码及回放证据可用；未迁移旧赛局写入状态。；新增多版本离线备份及指纹确认非覆盖恢复、现行schema 1存档/WAL迁移预演、真实32季度历史回放及未知JSON原件只读归档，5项新增专项待综合CI。；第二批独立综合CI 46212600231实测959/959，失败、跳过、取消0；第三批新增季度提交后自动备份、备份失败告警、管理台校验及隔离恢复、连续经营测试，待综合CI。；第三批CI 46214834794 实测962/962、失败/跳过/取消0，PR #35已合并main dfb0752。；第四批独立拒绝审计随最新离线/自动备份及隔离恢复、损坏保护、历史兼容候选待CI。；PR64独立CI 46238152087实际1064/1064、审计8/8，创新浏览器通过；离线日志备份及真实HTTP连续经营专项通过，融合PR63后待综合CI。；PR64融合8ba9429两条CI全绿，1066/1066、审计8/8，合并7e5317c，main推送回归待核验。；main #111（46239727220）实际1066/1066、审计8/8，失败/取消/跳过0。",
       "remaining": "独立拒绝审计最新备份与隔离恢复已通过融合回归；旧年度跨架构继续迁移、真实断电/介质、长期容量及异地灾备仍待。",
       "evidence": [
         "tests/incremental-store-440.test.js",
@@ -4971,8 +5040,8 @@
     "docs/AUD03-innovation-retention-stage4.md": "72b83876c1e9e621a38f3efd4ab7b25220f0453a318ae103363302dc4bb25186",
     "tests/innovation-retention-ui-v5.test.js": "22246f19f7909301582cd3b941949eca2b394c86024c832b94752a1ea05fdbbb",
     "docs/AUD07-native-representative-evidence.md": "92b7f48e33cfea92ff158ae27b55a97d844dd9f09806d32f073efc44e9b859b5",
-    "src/audit-v5.js": "2134ecb1bab07da80a5e311b0681095a1eda89ff7b9a8d7601397eed3d59bc21",
-    "tests/audit-v5.test.js": "49e3b6fe93b2927a0414ad50e38a9c29f603e9e18083c5438f64d12da35680ab",
+    "src/audit-v5.js": "d5d37b73e5a27604c2032084193fed1a601b3df7d7bc2571196d14a4b971c503",
+    "tests/audit-v5.test.js": "737b8b4f27e0cc5f36d13c0be93b102f6c46bd6cb56b7ac1c76c662cbb55208e",
     "src/classroom-clock-v5.js": "76ba34da6f675def7124d4563bcf83847ce2479e1dbf38009da306f90d3875b5",
     "tests/classroom-clock-v5.test.js": "65788a317d188e6698e889ad3ff3a90df30a7f3ce654d2f44ddb05be8be1cea0",
     "docs/AUD04-classroom-clock.md": "4031830ac43a7503f450e313e7d26c5e6b294c9dc89e345e6d57a3c22fb958ad",
@@ -5017,7 +5086,9 @@
     "docs/AUD26-rejection-audit-backup-stage4.md": "d492d971008263fe689e8eba42c509d041695872fb0227af5b5e70488ab9057a",
     "tools/browser-aud23-season-management.py": "16024603c93a544db703a84a3053beffc2ad70f2f35b13bad9f9a4d89b6d2dd2",
     ".github/workflows/aud23-browser.yml": "9e66fbecc16b592d7e085752e21632042c85e128312d7183be6857b4da90e208",
-    "docs/AUD23-native-season-management-stage2.md": "9badaa8d8adb17a7bd72bf3747f2257b5c00efab0f53ed37e44ce50b13f718af"
+    "docs/AUD23-native-season-management-stage2.md": "9badaa8d8adb17a7bd72bf3747f2257b5c00efab0f53ed37e44ce50b13f718af",
+    "evidence/audit-v5/aud20-main107-verification.json": "cf77f7f90ca9465f45cb54f72a04f5fbe6fb06f8eb2dbd3de64feddd743ced4d",
+    "docs/AUD20-local-rule-software-closure.md": "94fabfa189875edb3ff16abbc5e971dce9631c51c8987bb71d7412543786615a"
   },
   "counts": {
     "requirements": {
@@ -5025,8 +5096,8 @@
       "confirm": 1
     },
     "tasks": {
-      "closed_software": 7,
-      "partial": 21,
+      "closed_software": 8,
+      "partial": 20,
       "external": 5,
       "confirm": 3
     },

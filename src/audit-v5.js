@@ -25,6 +25,14 @@ function validate(d,{checkFiles=true}={}){
   require(aud07.scope==='software_only'&&aud07.closure?.evidence?.includes('docs/AUD07-software-closure.md')&&aud07.closure?.evidence?.includes('evidence/audit-v5/aud07-native-stage3-verification.json'),'AUD-07 scoped closure requires trace evidence');
   require(d.transactions.every(r=>{const x=r.softwareAcceptance;return x?.scope==='enumerated_cross_layer'&&Number.isSafeInteger(x.runId)&&x.runId>0&&Number.isSafeInteger(x.jobId)&&x.jobId>0&&/^[a-f0-9]{40}$/.test(x.sourceHead)&&x.browserUnauthorized===403&&x.browserStaleQuarter===409&&x.persistedBytesUnchanged===true&&x.perEntityJournalBalanced===true&&Number.isSafeInteger(x.accountChecks)&&x.accountChecks>0&&x.engineRollback===true&&r.nativeBrowser==='representative_pass'&&r.negativePaths==='pending_full_matrix'&&r.evidence.includes('evidence/audit-v5/aud07-native-stage3-verification.json');})&&new Set(d.transactions.map(r=>r.softwareAcceptance?.jobId)).size===16,'AUD-07 closure requires sixteen bounded cross-layer evidence records');
  }
+ const aud20=d.tasks.find(t=>t.id==='AUD-20');
+ if(aud20?.status==='closed_software'){
+  const x=aud20.closure?.verification;
+  require(aud20.scope==='software_only'&&aud20.closure.evidence.includes('docs/AUD20-local-rule-software-closure.md')&&aud20.closure.evidence.includes('evidence/audit-v5/aud20-main107-verification.json'),'AUD-20 scoped closure lacks trace evidence');
+  require(x?.scope==='local_rule_authorized_host_only'&&x.mainCommit==='95219da6be8a95d8db82a0cd8abdcc5aea2d1b40'&&x.runId===46238303807&&x.jobId===141269260890&&x.conclusion==='success'&&x.tests===1065&&x.passed===1065&&x.failed===0&&x.cancelled===0&&x.skipped===0&&x.auditPassed===8,'AUD-20 verified main CI missing');
+  require(x?.externalAiVerified===false&&x?.liveWorkshopVerified===false&&x?.postedQuarterReversalVerified===false&&d.requirements.find(q=>q.id==='Q32')?.status==='partial'&&d.requirements.find(q=>q.id==='Q10')?.status==='partial'&&d.tasks.find(t=>t.id==='AUD-19')?.status==='external'&&d.tasks.find(t=>t.id==='AUD-29')?.status==='external','AUD-20 unresolved scope must remain open');
+  require(Array.isArray(x?.seasons)&&x.seasons.length===3&&[5,8,10].every(y=>x.seasons.some(s=>s.years===y&&s.quarters===y*4&&s.autoSettlements===y*4&&s.teams===8&&s.tasks===11)),'AUD-20 three season evidence missing');
+ }
  require(d.releaseStatus==='candidate_only','candidate audit cannot authorize formal release');
  require(same((d.releaseGates||[]).map(g=>g.id),['G-01','G-02','G-03'])&&d.releaseGates.every(g=>g.status==='pending'),'external gates cannot be closed by this audit');
  const hist=['config/requirements-audit-17e.json','config/release-backlog-17e.json','config/fastbus-regression-matrix.json','config/transaction-coverage-17e.json','config/transaction-coverage-17j.json','docs/17J-融合验收状态.json'];

@@ -1,0 +1,54 @@
+{
+  "scope": "local_rule_authorized_host_only",
+  "mainCommit": "95219da6be8a95d8db82a0cd8abdcc5aea2d1b40",
+  "runId": 46238303807,
+  "jobId": 141269260890,
+  "workflowNumber": 107,
+  "conclusion": "success",
+  "tests": 1065,
+  "passed": 1065,
+  "failed": 0,
+  "cancelled": 0,
+  "skipped": 0,
+  "auditPassed": 8,
+  "seasons": [
+    {
+      "years": 5,
+      "quarters": 20,
+      "teams": 8,
+      "tasks": 11,
+      "autoSettlements": 20
+    },
+    {
+      "years": 8,
+      "quarters": 32,
+      "teams": 8,
+      "tasks": 11,
+      "autoSettlements": 32
+    },
+    {
+      "years": 10,
+      "quarters": 40,
+      "teams": 8,
+      "tasks": 11,
+      "autoSettlements": 40
+    }
+  ],
+  "http": {
+    "firstQuarter": "automatic",
+    "secondQuarter": "awaiting-manual",
+    "teams": 8,
+    "walRestarts": 2
+  },
+  "recovery": {
+    "period": 1,
+    "teams": 8,
+    "recovered": 1,
+    "duplicate": 0,
+    "preSettlementWalEntries": 82
+  },
+  "externalAiVerified": false,
+  "liveWorkshopVerified": false,
+  "postedQuarterReversalVerified": false,
+  "source": "actual main push CI job log"
+}
