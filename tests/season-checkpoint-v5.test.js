@@ -11,14 +11,15 @@ test('成功结算自动备份、两赛季隔离及恢复后真实连续经营�
   const m=manager(root),config=structuredClone(require('../config/league.json'));config.years=5;config.gates.fastbus=1;
   m.create('one',{config});m.create('two',{config});
   const c=JSON.parse(fs.readFileSync(path.join(root,'active/one/credentials.json'),'utf8'));
-  app=m.open('one');await listen(app);await quarter(app,c);
+  app=m.open('one');await listen(app);
+  const rejected=await fetch('http://127.0.0.1:'+app.server.address().port+'/api/action',{method:'POST',headers:{authorization:'Bearer '+c.host,'content-type':'application/json'},body:JSON.stringify({action:'settle',rev:-1})});a.equal(rejected.status,409);await quarter(app,c);
   const s=app.getState(),report=m.backupList('one'),backup=report.backups[0];
-  a.equal(report.checkpoint.ok,true);a.equal(backup.period,1);a.equal(backup.stateHash,L.hash(s));a.equal(m.backupList('two').backups.length,0);
+  a.equal(report.checkpoint.ok,true);a.equal(backup.rejectionAudit.status,'included');a.equal(backup.rejectionAudit.rows,1);a.equal(backup.period,1);a.equal(backup.stateHash,L.hash(s));a.equal(m.backupList('two').backups.length,0);
   const old=L.hash(s);await close(app);app=null;
   a.throws(()=>m.backupRecover('two',backup.id,'copy',{confirm:true,expectedSeasonFingerprint:backup.seasonFingerprint,expectedStateHash:backup.stateHash}));
   const r=m.backupRecover('one',backup.id,'copy',{confirm:true,expectedSeasonFingerprint:backup.seasonFingerprint,expectedStateHash:backup.stateHash});a.equal(r.isolated,true);a.equal(m.list().length,2);
   recovered=createGovernanceServer({savePath:path.join(root,'recovery',r.recoveryId,'season.json'),journalMode:true});await listen(recovered);
-  a.equal(L.hash(recovered.getState()),old);await quarter(recovered,c);const n=recovered.getState();a.equal(n.league.period,2);
+  a.equal(L.hash(recovered.getState()),old);const rr=await fetch('http://127.0.0.1:'+recovered.server.address().port+'/api/workspace',{headers:{authorization:'Bearer '+c.host}});const audit=(await rr.json()).transactions.rejectedRequests;a.equal(audit.totalRecorded,1);a.equal(audit.rows[0].code,'CONFLICT');await quarter(recovered,c);const n=recovered.getState();a.equal(n.league.period,2);
   a.deepEqual(n.league.history[0],s.league.history[0]);a.equal(n.league.history[0].rows.length,8);a.ok(n.league.history[1].rows.every(row=>row.financialCloseAudit.status==='reconciled'&&row.byBusiness.some(b=>b.id==='fastbus')));
   a.equal(L.hash(W.recover(path.join(root,'active/one/season.json')).state),old);
  }finally{if(recovered)await close(recovered);if(app)await close(app);fs.rmSync(root,{recursive:true,force:true});}
