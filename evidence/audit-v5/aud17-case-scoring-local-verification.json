@@ -24,7 +24,7 @@
     "failed": 0,
     "cancelled": 0,
     "skipped": 0,
-    "durationMs": 96.242896
+    "durationMs": 86.402143
   },
   "forms": [
     {
@@ -66,5 +66,12 @@
   "independentApproval": false,
   "fullProjectRegressionExecuted": false,
   "releaseGateClosed": false,
-  "notes": "未访问学员记录；未修改正式评分、组织权限、经营参数或已存在的源码。后续集中验收后登记权威台账，真实试点与效度校准保留。"
+  "notes": "未访问学员记录；未修改正式评分、组织权限、经营参数或已存在的源码。后续集中验收后登记权威台账，真实试点与效度校准保留。",
+  "reverification": {
+    "node": "v22.16.0",
+    "verifiedBlobSha": true,
+    "testDurationMs": 22.721128,
+    "scope": "实际重新执行；此前记录的耗时以本次输出替代",
+    "commandsExitZero": true
+  }
 }
