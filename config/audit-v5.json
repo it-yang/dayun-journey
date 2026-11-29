@@ -1443,12 +1443,13 @@
       "historicalAcceptance": "16类逐项完成真实浏览器HTTP操作、授权、审批/同意、统一结算、三表/总账/台账核对及失败回滚；当前仅2/16代表性路径通过",
       "packet": "PK-09",
       "status": "verify",
-      "evidenceSummary": "16类交易已有服务端HTTP及历史Chromium桥接代表性覆盖；历史原始验收中2/16为旧阶段数据，不代表当前覆盖。",
-      "remaining": "16类逐项原生浏览器全流程、负路径/回滚矩阵及真实设备验收；桥接测试与脚本结算不是原生或真人验收。",
+      "evidenceSummary": "16类交易已有服务端HTTP及历史Chromium桥接代表性覆盖；历史原始验收中2/16为旧阶段数据，不代表当前覆盖。；三批16/16原生Chromium真实HTTP代表性路径已通过，六合同重复暂存拒绝及状态不变通过；完整负路径与真实设备仍开放。",
+      "remaining": "逐类完整负路径/回滚矩阵、总账细项、真实设备；代表性原生浏览器16/16已通过，非真人验收。",
       "evidence": [
         "tests/transaction-http-coverage-r5.test.js",
         "docs/RC430-browser-final-acceptance.md",
-        "evidence/audit-v5/rc440-structured-capital.log"
+        "evidence/audit-v5/rc440-structured-capital.log",
+        "docs/AUD07-native-representative-evidence.md"
       ],
       "scope": "open",
       "closure": null
@@ -3281,17 +3282,22 @@
       "engine": "representative_pass",
       "http": "representative_pass",
       "browserBridge": "representative_pass",
-      "nativeBrowser": "pending",
+      "nativeBrowser": "representative_pass",
       "negativePaths": "pending_full_matrix",
       "packet": "PK-09",
       "evidence": [
         "evidence/audit-v5/rc440-structured-baseline.log",
         "tools/browser-baseline-430.py",
         "docs/RC430-browser-acceptance.md",
-        "tests/transaction-http-coverage-r5.test.js"
+        "tests/transaction-http-coverage-r5.test.js",
+        "docs/AUD07-native-representative-evidence.md"
       ],
-      "remaining": "原生浏览器与真实设备；逐类异常路径/回滚；不等同于完整真人操作",
-      "closure": null
+      "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
+      "closure": null,
+      "nativeEvidence": {
+        "runId": 46225200602,
+        "artifactId": 15295911337
+      }
     },
     {
       "id": "CON-02",
@@ -3301,16 +3307,21 @@
       "engine": "representative_pass",
       "http": "representative_pass",
       "browserBridge": "representative_pass",
-      "nativeBrowser": "pending",
+      "nativeBrowser": "representative_pass",
       "negativePaths": "pending_full_matrix",
       "packet": "PK-09",
       "evidence": [
         "evidence/audit-v5/rc440-structured-contract.log",
         "evidence/audit-v5/rc440-final-contract.log",
-        "tests/transaction-http-coverage-r5.test.js"
+        "tests/transaction-http-coverage-r5.test.js",
+        "docs/AUD07-native-representative-evidence.md"
       ],
-      "remaining": "原生浏览器与真实设备；逐类异常路径/回滚；不等同于完整真人操作",
-      "closure": null
+      "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
+      "closure": null,
+      "nativeEvidence": {
+        "runId": 46225200602,
+        "artifactId": 15296020920
+      }
     },
     {
       "id": "CON-03",
@@ -3320,16 +3331,21 @@
       "engine": "representative_pass",
       "http": "representative_pass",
       "browserBridge": "representative_pass",
-      "nativeBrowser": "pending",
+      "nativeBrowser": "representative_pass",
       "negativePaths": "pending_full_matrix",
       "packet": "PK-09",
       "evidence": [
         "evidence/audit-v5/rc440-structured-contract.log",
         "evidence/audit-v5/rc440-final-contract.log",
-        "tests/transaction-http-coverage-r5.test.js"
+        "tests/transaction-http-coverage-r5.test.js",
+        "docs/AUD07-native-representative-evidence.md"
       ],
-      "remaining": "原生浏览器与真实设备；逐类异常路径/回滚；不等同于完整真人操作",
-      "closure": null
+      "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
+      "closure": null,
+      "nativeEvidence": {
+        "runId": 46225200602,
+        "artifactId": 15296120646
+      }
     },
     {
       "id": "CON-04",
@@ -3339,15 +3355,20 @@
       "engine": "representative_pass",
       "http": "representative_pass",
       "browserBridge": "representative_pass",
-      "nativeBrowser": "pending",
+      "nativeBrowser": "representative_pass",
       "negativePaths": "pending_full_matrix",
       "packet": "PK-09",
       "evidence": [
         "evidence/audit-v5/rc440-final-extra-contract.log",
-        "tests/transaction-http-coverage-r5.test.js"
+        "tests/transaction-http-coverage-r5.test.js",
+        "docs/AUD07-native-representative-evidence.md"
       ],
-      "remaining": "原生浏览器与真实设备；逐类异常路径/回滚；不等同于完整真人操作",
-      "closure": null
+      "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
+      "closure": null,
+      "nativeEvidence": {
+        "runId": 46225200602,
+        "artifactId": 15295104248
+      }
     },
     {
       "id": "CON-05",
@@ -3357,15 +3378,20 @@
       "engine": "representative_pass",
       "http": "representative_pass",
       "browserBridge": "representative_pass",
-      "nativeBrowser": "pending",
+      "nativeBrowser": "representative_pass",
       "negativePaths": "pending_full_matrix",
       "packet": "PK-09",
       "evidence": [
         "evidence/audit-v5/rc440-final-extra-contract.log",
-        "tests/transaction-http-coverage-r5.test.js"
+        "tests/transaction-http-coverage-r5.test.js",
+        "docs/AUD07-native-representative-evidence.md"
       ],
-      "remaining": "原生浏览器与真实设备；逐类异常路径/回滚；不等同于完整真人操作",
-      "closure": null
+      "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
+      "closure": null,
+      "nativeEvidence": {
+        "runId": 46225200602,
+        "artifactId": 15295562808
+      }
     },
     {
       "id": "CON-06",
@@ -3375,15 +3401,20 @@
       "engine": "representative_pass",
       "http": "representative_pass",
       "browserBridge": "representative_pass",
-      "nativeBrowser": "pending",
+      "nativeBrowser": "representative_pass",
       "negativePaths": "pending_full_matrix",
       "packet": "PK-09",
       "evidence": [
         "evidence/audit-v5/rc440-final-extra-contract.log",
-        "tests/transaction-http-coverage-r5.test.js"
+        "tests/transaction-http-coverage-r5.test.js",
+        "docs/AUD07-native-representative-evidence.md"
       ],
-      "remaining": "原生浏览器与真实设备；逐类异常路径/回滚；不等同于完整真人操作",
-      "closure": null
+      "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
+      "closure": null,
+      "nativeEvidence": {
+        "runId": 46225200602,
+        "artifactId": 15295237635
+      }
     },
     {
       "id": "CAP-01",
@@ -3393,17 +3424,22 @@
       "engine": "representative_pass",
       "http": "representative_pass",
       "browserBridge": "representative_pass",
-      "nativeBrowser": "pending",
+      "nativeBrowser": "representative_pass",
       "negativePaths": "pending_full_matrix",
       "packet": "PK-09",
       "evidence": [
         "evidence/audit-v5/rc440-structured-baseline.log",
         "tools/browser-baseline-430.py",
         "docs/RC430-browser-acceptance.md",
-        "tests/transaction-http-coverage-r5.test.js"
+        "tests/transaction-http-coverage-r5.test.js",
+        "docs/AUD07-native-representative-evidence.md"
       ],
-      "remaining": "原生浏览器与真实设备；逐类异常路径/回滚；不等同于完整真人操作",
-      "closure": null
+      "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
+      "closure": null,
+      "nativeEvidence": {
+        "runId": 46224686577,
+        "artifactId": 15295072398
+      }
     },
     {
       "id": "CAP-02",
@@ -3413,16 +3449,21 @@
       "engine": "representative_pass",
       "http": "representative_pass",
       "browserBridge": "representative_pass",
-      "nativeBrowser": "pending",
+      "nativeBrowser": "representative_pass",
       "negativePaths": "pending_full_matrix",
       "packet": "PK-09",
       "evidence": [
         "evidence/audit-v5/rc440-structured-transferShares.log",
         "evidence/audit-v5/rc440-structured-transfer.log",
-        "tests/transaction-http-coverage-r5.test.js"
+        "tests/transaction-http-coverage-r5.test.js",
+        "docs/AUD07-native-representative-evidence.md"
       ],
-      "remaining": "原生浏览器与真实设备；逐类异常路径/回滚；不等同于完整真人操作",
-      "closure": null
+      "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
+      "closure": null,
+      "nativeEvidence": {
+        "runId": 46224543939,
+        "artifactId": 15294954208
+      }
     },
     {
       "id": "CAP-03",
@@ -3432,15 +3473,20 @@
       "engine": "representative_pass",
       "http": "representative_pass",
       "browserBridge": "representative_pass",
-      "nativeBrowser": "pending",
+      "nativeBrowser": "representative_pass",
       "negativePaths": "pending_full_matrix",
       "packet": "PK-09",
       "evidence": [
         "evidence/audit-v5/rc440-structured-acquireShares.log",
-        "tests/transaction-http-coverage-r5.test.js"
+        "tests/transaction-http-coverage-r5.test.js",
+        "docs/AUD07-native-representative-evidence.md"
       ],
-      "remaining": "原生浏览器与真实设备；逐类异常路径/回滚；不等同于完整真人操作",
-      "closure": null
+      "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
+      "closure": null,
+      "nativeEvidence": {
+        "runId": 46224543939,
+        "artifactId": 15295710650
+      }
     },
     {
       "id": "CAP-04",
@@ -3450,15 +3496,20 @@
       "engine": "representative_pass",
       "http": "representative_pass",
       "browserBridge": "representative_pass",
-      "nativeBrowser": "pending",
+      "nativeBrowser": "representative_pass",
       "negativePaths": "pending_full_matrix",
       "packet": "PK-09",
       "evidence": [
         "evidence/audit-v5/rc440-structured-capital.log",
-        "tests/transaction-http-coverage-r5.test.js"
+        "tests/transaction-http-coverage-r5.test.js",
+        "docs/AUD07-native-representative-evidence.md"
       ],
-      "remaining": "原生浏览器与真实设备；逐类异常路径/回滚；不等同于完整真人操作",
-      "closure": null
+      "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
+      "closure": null,
+      "nativeEvidence": {
+        "runId": 46224686577,
+        "artifactId": 15295322871
+      }
     },
     {
       "id": "CAP-05",
@@ -3468,15 +3519,20 @@
       "engine": "representative_pass",
       "http": "representative_pass",
       "browserBridge": "representative_pass",
-      "nativeBrowser": "pending",
+      "nativeBrowser": "representative_pass",
       "negativePaths": "pending_full_matrix",
       "packet": "PK-09",
       "evidence": [
         "evidence/audit-v5/rc440-structured-capital.log",
-        "tests/transaction-http-coverage-r5.test.js"
+        "tests/transaction-http-coverage-r5.test.js",
+        "docs/AUD07-native-representative-evidence.md"
       ],
-      "remaining": "原生浏览器与真实设备；逐类异常路径/回滚；不等同于完整真人操作",
-      "closure": null
+      "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
+      "closure": null,
+      "nativeEvidence": {
+        "runId": 46224686577,
+        "artifactId": 15294784969
+      }
     },
     {
       "id": "CAP-06",
@@ -3486,15 +3542,20 @@
       "engine": "representative_pass",
       "http": "representative_pass",
       "browserBridge": "representative_pass",
-      "nativeBrowser": "pending",
+      "nativeBrowser": "representative_pass",
       "negativePaths": "pending_full_matrix",
       "packet": "PK-09",
       "evidence": [
         "evidence/audit-v5/rc440-structured-liquidateCompany.log",
-        "tests/transaction-http-coverage-r5.test.js"
+        "tests/transaction-http-coverage-r5.test.js",
+        "docs/AUD07-native-representative-evidence.md"
       ],
-      "remaining": "原生浏览器与真实设备；逐类异常路径/回滚；不等同于完整真人操作",
-      "closure": null
+      "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
+      "closure": null,
+      "nativeEvidence": {
+        "runId": 46224543939,
+        "artifactId": 15295476174
+      }
     },
     {
       "id": "CRI-01",
@@ -3504,15 +3565,20 @@
       "engine": "representative_pass",
       "http": "representative_pass",
       "browserBridge": "representative_pass",
-      "nativeBrowser": "pending",
+      "nativeBrowser": "representative_pass",
       "negativePaths": "pending_full_matrix",
       "packet": "PK-09",
       "evidence": [
         "evidence/audit-v5/rc440-structured-repay.log",
-        "tests/transaction-http-coverage-r5.test.js"
+        "tests/transaction-http-coverage-r5.test.js",
+        "docs/AUD07-native-representative-evidence.md"
       ],
-      "remaining": "原生浏览器与真实设备；逐类异常路径/回滚；不等同于完整真人操作",
-      "closure": null
+      "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
+      "closure": null,
+      "nativeEvidence": {
+        "runId": 46224543939,
+        "artifactId": 15294967792
+      }
     },
     {
       "id": "CRI-02",
@@ -3522,15 +3588,20 @@
       "engine": "representative_pass",
       "http": "representative_pass",
       "browserBridge": "representative_pass",
-      "nativeBrowser": "pending",
+      "nativeBrowser": "representative_pass",
       "negativePaths": "pending_full_matrix",
       "packet": "PK-09",
       "evidence": [
         "evidence/audit-v5/rc440-structured-rescue.log",
-        "tests/transaction-http-coverage-r5.test.js"
+        "tests/transaction-http-coverage-r5.test.js",
+        "docs/AUD07-native-representative-evidence.md"
       ],
-      "remaining": "原生浏览器与真实设备；逐类异常路径/回滚；不等同于完整真人操作",
-      "closure": null
+      "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
+      "closure": null,
+      "nativeEvidence": {
+        "runId": 46224543939,
+        "artifactId": 15295187900
+      }
     },
     {
       "id": "CRI-03",
@@ -3540,15 +3611,20 @@
       "engine": "representative_pass",
       "http": "representative_pass",
       "browserBridge": "representative_pass",
-      "nativeBrowser": "pending",
+      "nativeBrowser": "representative_pass",
       "negativePaths": "pending_full_matrix",
       "packet": "PK-09",
       "evidence": [
         "evidence/audit-v5/rc440-structured-convert.log",
-        "tests/transaction-http-coverage-r5.test.js"
+        "tests/transaction-http-coverage-r5.test.js",
+        "docs/AUD07-native-representative-evidence.md"
       ],
-      "remaining": "原生浏览器与真实设备；逐类异常路径/回滚；不等同于完整真人操作",
-      "closure": null
+      "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
+      "closure": null,
+      "nativeEvidence": {
+        "runId": 46224543939,
+        "artifactId": 15295421234
+      }
     },
     {
       "id": "CRI-04",
@@ -3558,15 +3634,20 @@
       "engine": "representative_pass",
       "http": "representative_pass",
       "browserBridge": "representative_pass",
-      "nativeBrowser": "pending",
+      "nativeBrowser": "representative_pass",
       "negativePaths": "pending_full_matrix",
       "packet": "PK-09",
       "evidence": [
         "evidence/audit-v5/rc440-structured-haircut.log",
-        "tests/transaction-http-coverage-r5.test.js"
+        "tests/transaction-http-coverage-r5.test.js",
+        "docs/AUD07-native-representative-evidence.md"
       ],
-      "remaining": "原生浏览器与真实设备；逐类异常路径/回滚；不等同于完整真人操作",
-      "closure": null
+      "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
+      "closure": null,
+      "nativeEvidence": {
+        "runId": 46224543939,
+        "artifactId": 15295925089
+      }
     }
   ],
   "packets": [
@@ -4514,7 +4595,10 @@
     "config/innovation-retention-policy.example.json": "3bbc2f48f00d1a173d3a40f025eed3f98a704af9f41f0f84fe4a0b21030ab89c",
     "tests/innovation-retention-v5.test.js": "82451a0ceb3e0643c11f2ad11ca005051c3992f4786b95ffa9cbd9377e8317de",
     "docs/AUD03-innovation-retention-stage4.md": "72b83876c1e9e621a38f3efd4ab7b25220f0453a318ae103363302dc4bb25186",
-    "tests/innovation-retention-ui-v5.test.js": "22246f19f7909301582cd3b941949eca2b394c86024c832b94752a1ea05fdbbb"
+    "tests/innovation-retention-ui-v5.test.js": "22246f19f7909301582cd3b941949eca2b394c86024c832b94752a1ea05fdbbb",
+    "docs/AUD07-native-representative-evidence.md": "92b7f48e33cfea92ff158ae27b55a97d844dd9f09806d32f073efc44e9b859b5",
+    "src/audit-v5.js": "fd73ea043d96112044e0f0c22edcb9ce8a7fb3bd3701e488ed22311457b20046",
+    "tests/audit-v5.test.js": "f5a719abbcddf235ff5a1a2c6bac8dbae6193c2edf5d14ee363f36b5f6254a62"
   },
   "counts": {
     "requirements": {
@@ -4603,6 +4687,7 @@
     "AUD-33第三批：可选票务业务供给上限，正式治理审批绑定，原代表日成本不重复计入；4项新增专项待CI，未提前关单。",
     "INT-01已合并main b0cef757：CI 46217733361实测965/965，失败/跳过/取消0；浏览器CI 46217733228真实Chromium/HTTP 9/9、页面错误0。AUD-33在原候选78cacc9基础融合该main，保留双方源码与台账，重新计算两个共享源码指纹；待融合后CI，不关单。",
     "AUD-03首批981/981通过；第二批可选正式非票务创新市场治理及主账联动，未实际验收、不关单；原11类及快巴独立核算不变。",
-    "AUD-03第二批985/985通过，第三批创新经营页面与可选冻结配置候选，未验收、不关单。"
+    "AUD-03第二批985/985通过，第三批创新经营页面与可选冻结配置候选，未验收、不关单。",
+    "AUD-07三批代表性原生浏览器16/16，996项回归基线；新增台账证据字段及防提前关单校验。正式发布门禁保持pending。"
   ]
 }
