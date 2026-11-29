@@ -2469,8 +2469,8 @@
       "historicalAcceptance": "权重赛前锁定；经营榜/团队榜/综合榜/专项荣誉；同分规则；策略公平性回放",
       "packet": "PK-07",
       "status": "partial",
-      "evidenceSummary": "综合冠军与权重已有；统一主工程RC1实际运行时融合及专项证据已补，保留原验收范围。；RC7真实治理引擎五年20季度、需求/柴油冲击单场景八座次轮换8/8，原冠军经营分、逐季舍入对账及11业务记录；同策略座次分差0，服务差异化8/8胜，触发WIN_CONCENTRATION及NO_OBSERVED_WIN_PATH。；RC8五/八/十年代表场景均为服务差异化领先；可选成本领先贡献导向使同场景经营分0→21.43，未解决胜率集中。 RC8纠偏后完整八座次轮换8/8，评分差0但服务差异化仍8胜。；新增5/8/10年三情景24场完整八座次回放工具及失败/缺失门禁测试，待CI及实际回放。；PR68实际24/24完整回放，三情景服务差异化均8/8胜，所有策略快巴平均累计贡献为负，REVIEW_REQUIRED。新增5年2×2教学对照32场计划，待实测。；PR69 32/32对照实验完成，服务差异化32胜，成本领先组合快巴累计贡献-673.77万（基准-1271.67），集中度仍不通过。",
-      "remaining": "真实单场景轮换完成；策略集中度未达标，完整360场原计划未运行；种子仅为标识，未接入随机引擎。需要多场景与赛制检验及独立参数校准，不人为更改评分或强制不同冠军。 RC8仍需完整轮换、多情景及实际参数校准。；24场计划尚未执行，不计为公平性通过。；集中度未解决，真实行业校准及全360场计划仍开放；短途线路配置为组合因素，不等于纯里程因果。；后续机制校准与真实参数仍待。",
+      "evidenceSummary": "综合冠军与权重已有；统一主工程RC1实际运行时融合及专项证据已补，保留原验收范围。；RC7真实治理引擎五年20季度、需求/柴油冲击单场景八座次轮换8/8，原冠军经营分、逐季舍入对账及11业务记录；同策略座次分差0，服务差异化8/8胜，触发WIN_CONCENTRATION及NO_OBSERVED_WIN_PATH。；RC8五/八/十年代表场景均为服务差异化领先；可选成本领先贡献导向使同场景经营分0→21.43，未解决胜率集中。 RC8纠偏后完整八座次轮换8/8，评分差0但服务差异化仍8胜。；新增5/8/10年三情景24场完整八座次回放工具及失败/缺失门禁测试，待CI及实际回放。；PR68实际24/24完整回放，三情景服务差异化均8/8胜，所有策略快巴平均累计贡献为负，REVIEW_REQUIRED。新增5年2×2教学对照32场计划，待实测。；PR69 32/32对照实验完成，服务差异化32胜，成本领先组合快巴累计贡献-673.77万（基准-1271.67），集中度仍不通过。；新增最新引擎5/8/10年同情景基准/组合配对48场、1472联盟季度计划；6个独立CI作业，保留公平性待核验信号，执行结果尚待。",
+      "remaining": "真实单场景轮换完成；策略集中度未达标，完整360场原计划未运行；种子仅为标识，未接入随机引擎。需要多场景与赛制检验及独立参数校准，不人为更改评分或强制不同冠军。 RC8仍需完整轮换、多情景及实际参数校准。；24场计划尚未执行，不计为公平性通过。；集中度未解决，真实行业校准及全360场计划仍开放；短途线路配置为组合因素，不等于纯里程因果。；后续机制校准与真实参数仍待。；48场不得提前算作完成；真实行业参数及360场原计划仍待。",
       "evidence": [
         "src/championship.js",
         "tests/natural-season-430.test.js",
@@ -2510,7 +2510,10 @@
         "tools/fastbus-fairness-factorial-v5.js",
         "tests/aud22-28-factorial-ui.test.js",
         ".github/workflows/aud22-fastbus-factorial.yml",
-        "evidence/audit-v5/pr69-verified-factorial.json"
+        "evidence/audit-v5/pr69-verified-factorial.json",
+        "tools/fastbus-cross-season-v5.js",
+        ".github/workflows/aud22-fastbus-cross-season.yml",
+        "tests/aud22-cross-season-v5.test.js"
       ],
       "scope": "open",
       "closure": null
@@ -2943,7 +2946,8 @@
         "public/season-admin-v5.html",
         "src/workspace.js",
         "tests/aud34-insurance-admin-disclosure.test.js",
-        "evidence/audit-v5/pr76-77-verified.json"
+        "evidence/audit-v5/pr76-77-verified.json",
+        "evidence/audit-v5/pr78-first-verification.json"
       ],
       "scope": "open",
       "closure": null
@@ -5229,7 +5233,11 @@
     "tests/aud34-insurance-accrual.test.js": "97dc6c562f5b12c99633b9b8f415356b205061d160c07c1cc52a8b63ae179b1b",
     "config/insurance-accrual-policy.example.json": "8d5699600eb5d6be939dfbdf6168b6091743fc8e3949f7158e461c666f1b7cd4",
     "tests/aud34-insurance-admin-disclosure.test.js": "84a802b26647de81be00ea410f4a1cb148271e75f5c539026d74a68389ea4821",
-    "evidence/audit-v5/pr76-77-verified.json": "de3aa3b4490cd4eadadaa52fca412ea9d2080d5c1ff7e9d30b3a2c36373ac3c0"
+    "evidence/audit-v5/pr76-77-verified.json": "de3aa3b4490cd4eadadaa52fca412ea9d2080d5c1ff7e9d30b3a2c36373ac3c0",
+    "tools/fastbus-cross-season-v5.js": "634a86e185df927ae9f47d7d8fb39543905a7ef932bafab6d2d8b892270ddcd8",
+    ".github/workflows/aud22-fastbus-cross-season.yml": "63d025c77a6e8a9a8f5c9c76d0f735644ffd690250ee454e7d85c633c72dbabb",
+    "tests/aud22-cross-season-v5.test.js": "df433cd0a45521e218d69011a56260756dc75b18a6b141f46d2f6923c04b7ac5",
+    "evidence/audit-v5/pr78-first-verification.json": "60ff4eab26bce596a948e8dffed4be45d4ff35869b80cf7d10e34ea84b0ef96a"
   },
   "counts": {
     "requirements": {
