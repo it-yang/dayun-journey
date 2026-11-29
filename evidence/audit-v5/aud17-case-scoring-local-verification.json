@@ -1,0 +1,70 @@
+{
+  "task": "AUD-17",
+  "scope": "synthetic_scoring_consistency_only",
+  "verifiedHead": "2290bfd68d0874f0752d1ddc5f95ccd2e034d6df",
+  "environment": {
+    "node": "v22.16.0",
+    "execution": "isolated local sandbox, not GitHub Actions; reconstructed files verified against remote Git blob SHA"
+  },
+  "blobs": {
+    "src/talent-cases-v5.js": "4b1255bfcd30927276e2f4d41259670bee5bef41",
+    "tools/aud17-case-scoring-calibration-v5.js": "678c01495cc73228f614c631245ccbe03b74db37",
+    "tests/aud17-case-scoring-calibration.test.js": "167789cb2336fb2a9e1ee8ee934e4c4e27efd1dd"
+  },
+  "commands": [
+    "node --check tools/aud17-case-scoring-calibration-v5.js",
+    "node --check tests/aud17-case-scoring-calibration.test.js",
+    "node --test tests/aud17-case-scoring-calibration.test.js",
+    "node tools/aud17-case-scoring-calibration-v5.js"
+  ],
+  "syntaxChecksPassed": 2,
+  "tests": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "durationMs": 96.242896
+  },
+  "forms": [
+    {
+      "phase": "pre",
+      "questionCount": 6,
+      "combinations": 729,
+      "scoreDistribution": [
+        64,
+        192,
+        240,
+        160,
+        60,
+        12,
+        1
+      ],
+      "balancedAnswerPositions": true,
+      "invalidCasesRejected": 8
+    },
+    {
+      "phase": "post",
+      "questionCount": 6,
+      "combinations": 729,
+      "scoreDistribution": [
+        64,
+        192,
+        240,
+        160,
+        60,
+        12,
+        1
+      ],
+      "balancedAnswerPositions": true,
+      "invalidCasesRejected": 8
+    }
+  ],
+  "totalCombinations": 1458,
+  "psychometricValidityVerified": false,
+  "realLearnerEffectVerified": false,
+  "independentApproval": false,
+  "fullProjectRegressionExecuted": false,
+  "releaseGateClosed": false,
+  "notes": "未访问学员记录；未修改正式评分、组织权限、经营参数或已存在的源码。后续集中验收后登记权威台账，真实试点与效度校准保留。"
+}
