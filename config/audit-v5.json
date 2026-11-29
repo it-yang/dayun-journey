@@ -2139,8 +2139,8 @@
       "historicalAcceptance": "自愿授权；前测后测、岗位行为证据和讲师观察分开；个人数据按最小权限访问",
       "packet": "PK-05",
       "status": "partial",
-      "evidenceSummary": "自愿独立档案、前后自评、历史岗位行为证据、授权讲师观察、HTTP持久化及隔离通过；组织培养投入及经营效率代理指标独立于个人自评；689项全量回归通过；新增固定六维案例前后测、实际季度证据复盘、服务端判分及隐私隔离专项。 692项全量回归通过。 新增独立双向授权互评与CEO团队证据复盘、聚合行为指标。 694项全量回归通过（退出码0）。 RC9团队复盘全文与经营证据指纹共同确认，严格多数、异议、重复/跨组隔离及WAL通过。 统一完整回归915/915通过，101测试文件，原生浏览器与真人验收尚未完成。 RC11新增证据化个人行动跟踪、非计分里程碑、培训效能结算汇总及可选互评唯一通道；新增专项4/4，含真实HTTP与WAL。 RC11统一主工程全量924/924，失败0跳过0；静态检查通过。；新增本人前测自评岗位建议候选，不读案例正确答案、不改变岗位。",
-      "remaining": "客观测评校准、旧档案互评迁移、实际人才激励晋升流失、真人组队与现场验收；新赛季可使用唯一双向授权互评通道。；Q31自愿录音授权/撤回与保存期限、Q36 AI初始测评岗位推荐、Q37自由/均衡组队仍缺完整闭环；客观测评、组队、界面与现场仍待。",
+      "evidenceSummary": "自愿独立档案、前后自评、历史岗位行为证据、授权讲师观察、HTTP持久化及隔离通过；组织培养投入及经营效率代理指标独立于个人自评；689项全量回归通过；新增固定六维案例前后测、实际季度证据复盘、服务端判分及隐私隔离专项。 692项全量回归通过。 新增独立双向授权互评与CEO团队证据复盘、聚合行为指标。 694项全量回归通过（退出码0）。 RC9团队复盘全文与经营证据指纹共同确认，严格多数、异议、重复/跨组隔离及WAL通过。 统一完整回归915/915通过，101测试文件，原生浏览器与真人验收尚未完成。 RC11新增证据化个人行动跟踪、非计分里程碑、培训效能结算汇总及可选互评唯一通道；新增专项4/4，含真实HTTP与WAL。 RC11统一主工程全量924/924，失败0跳过0；静态检查通过。；新增本人前测自评岗位建议候选，不读案例正确答案、不改变岗位。；新增学员私有岗位建议页面和原生浏览器隔离候选，待CI。",
+      "remaining": "客观测评校准、旧档案互评迁移、实际人才激励晋升流失、真人组队与现场验收；新赛季可使用唯一双向授权互评通道。；Q31自愿录音授权/撤回与保存期限、Q36 AI初始测评岗位推荐、Q37自由/均衡组队仍缺完整闭环；客观测评、组队、界面与现场仍待。；实际能力测评及组队仍开放。",
       "evidence": [
         "tests/teaching.test.js",
         "tests/teaching-eight-team.test.js",
@@ -2226,7 +2226,8 @@
         "evidence/rc11-talent/check.exit",
         "evidence/rc11-talent/audit-preflight.log",
         "tests/aud13-14-17-28-stage.test.js",
-        "docs/AUD13-14-17-28-parallel-stage.md"
+        "docs/AUD13-14-17-28-parallel-stage.md",
+        "tools/browser-aud23-season-management.py"
       ],
       "scope": "open",
       "closure": null
@@ -2679,8 +2680,8 @@
       "historicalAcceptance": "开局混合经营状态、财务/线路/车辆问题清单、接管方案、董事会/团队确认",
       "packet": "PK-07",
       "status": "partial",
-      "evidenceSummary": "RC1真实治理融合：体检读取原财务/车队/11类业务，CEO接管计划、两岗位评审、权限隔离已测试。；新增已审批接管计划逐季只读实际经营证据、到期复盘标记及快巴独立指标，待CI。；PR68接管行动证据专项通过；新增接管界面表格和到期复盘状态渲染候选，待CI。；PR69接管表格渲染专项通过；新增同条件问题企业开局配置及真实引擎体检候选。",
-      "remaining": "混合经营问题企业开局注入、开局历史财务与线路证据、接管方案执行追踪及完整流程；不能宣称已达到原验收。；到期不等于完成，实际团队复盘确认、混合开局与界面仍待。；混合问题开局、实际团队确认及原生浏览器待验。；开局历史、线路实绩、行动复盘确认、配置界面仍待。",
+      "evidenceSummary": "RC1真实治理融合：体检读取原财务/车队/11类业务，CEO接管计划、两岗位评审、权限隔离已测试。；新增已审批接管计划逐季只读实际经营证据、到期复盘标记及快巴独立指标，待CI。；PR68接管行动证据专项通过；新增接管界面表格和到期复盘状态渲染候选，待CI。；PR69接管表格渲染专项通过；新增同条件问题企业开局配置及真实引擎体检候选。；新增管理台白名单问题企业开局选择、确认提示、冻结克隆、真实HTTP及原生浏览器候选。",
+      "remaining": "混合经营问题企业开局注入、开局历史财务与线路证据、接管方案执行追踪及完整流程；不能宣称已达到原验收。；到期不等于完成，实际团队复盘确认、混合开局与界面仍待。；混合问题开局、实际团队确认及原生浏览器待验。；开局历史、线路实绩、行动复盘确认、配置界面仍待。；开局历史、线路实绩和团队行动复盘仍开放。",
       "evidence": [
         "src/workspace.js",
         "docs/V5-统一主工程融合报告.md",
@@ -2695,7 +2696,12 @@
         "config/takeover-mixed-opening.example.json",
         "evidence/audit-v5/pr69-verified-factorial.json",
         "tests/aud13-14-17-28-stage.test.js",
-        "docs/AUD13-14-17-28-parallel-stage.md"
+        "docs/AUD13-14-17-28-parallel-stage.md",
+        "src/season-manager-v5.js",
+        "src/season-admin-http-v5.js",
+        "public/season-admin-v5.html",
+        "tools/browser-aud23-season-management.py",
+        "tests/aud28-opening-admin.test.js"
       ],
       "scope": "open",
       "closure": null
@@ -4720,7 +4726,7 @@
     "evidence/pk04-growth/perf.log": "31287ddce346e141747b17c4349c4ec800bbb0c814f1b93f62213c24db10026b",
     "evidence/pk04-growth/release-audit.log": "5837b3e262be62aeb7ae069e88af6a85a33456b44c0b45bd35797a1bcbf10052",
     "tools/check-talent-ui.js": "e73a708af1a67d4b55abaab6fbd61c4df0c5c3df604d330e68228ca22f249ca8",
-    "public/talent.html": "a31ef0e13b1a723a49d3a98fdf364dbe77000f542196514caa805ea9b73ab59b",
+    "public/talent.html": "82ca03b38a42fd2b7f59f4e991e85684d7e63d603c36ace8c64b8c65e1bde5ee",
     "docs/PK05-talent.md": "e4c33acef0f0a64a89748b037b4557b741d5017fb7570679117f547446f653f5",
     "src/talent-v5.js": "972c9448d59c643776602a465be248f0c669a07c35205f65183796876d196ec4",
     "governance-server.js": "4ce83bfaeda90c7112a6607677d6d15b69bffb271cfdd4f323ab0178dfb0f2c2",
@@ -5068,9 +5074,9 @@
     "src/proposal-sandbox-v5.js": "9265c32bebd33d5c4e7260f286c34f1541a20b210b403cbe4f4a934489d13f2c",
     "tests/proposal-sandbox-v5.test.js": "377236a1ef2db00ca3b9bfe0acdd9e026fad11bcc041e59e1f5df9fa099b742b",
     "docs/AUD23-season-manager-stage1.md": "58cf0e41135c1661ddc75147c2c0fe2514fa9a3f7722756c4b6dabce3da86873",
-    "public/season-admin-v5.html": "55424e988d3822bc9516fe35fa00f8c24598b11ab3aee5935ab1208813ff3a09",
-    "src/season-admin-http-v5.js": "bb30185be2b706106831027bf267305766b7f41b5cbbf793bd5abba24d5a659f",
-    "src/season-manager-v5.js": "cc9e64bec6fb8c4f2aa248884afd2727a8c103870e01a98a8a6bf00d17060b5a",
+    "public/season-admin-v5.html": "0e4893d6bbc95c43b0b1928d1634a78025306f9ada31d272f05740a1ea7729cd",
+    "src/season-admin-http-v5.js": "bfb48cc1964ab4c21488552b18bcdeb0d829fe7276e80df9da582e6b01928b98",
+    "src/season-manager-v5.js": "7883e6888b80cb8e4daeec0d12cc1e5afc0557739e791a71bc6aed1c5289e1f4",
     "tests/season-admin-http-v5.test.js": "cd7a3e85027620c1d0a52847fe69ec3694886a7a7b9e0f8dd2a0e5f83c1fafed",
     "tests/season-manager-v5.test.js": "3ef32d8d70de29203ef3b67119a3573a3d0c39aac2ba09da12e1f2b1ab00ad03",
     "tools/season-admin-v5.js": "f9f7e20b4c3354ff92a1be900cf08019c5cac910b504246ff31b90ceca74abef",
@@ -5156,7 +5162,7 @@
     "docs/AUD15-native-line-network-stage1.md": "4d6aeee10e0054787de86b1fcb9742cee31c50f06548c271771720adcc300ed5",
     "docs/AUD20-transaction-authorization-stage4.md": "6862e11153e855fc0dc9ec719cd60cb07d29c682e33c5a83c87c5a66d5f4240d",
     "docs/AUD26-rejection-audit-backup-stage4.md": "d492d971008263fe689e8eba42c509d041695872fb0227af5b5e70488ab9057a",
-    "tools/browser-aud23-season-management.py": "16024603c93a544db703a84a3053beffc2ad70f2f35b13bad9f9a4d89b6d2dd2",
+    "tools/browser-aud23-season-management.py": "908198f2a48c792491d048554e9393d51efe0ceea0fb7d16b064b43c9272dc15",
     ".github/workflows/aud23-browser.yml": "9e66fbecc16b592d7e085752e21632042c85e128312d7183be6857b4da90e208",
     "docs/AUD23-native-season-management-stage2.md": "9badaa8d8adb17a7bd72bf3747f2257b5c00efab0f53ed37e44ce50b13f718af",
     "evidence/audit-v5/aud20-main107-verification.json": "cf77f7f90ca9465f45cb54f72a04f5fbe6fb06f8eb2dbd3de64feddd743ced4d",
@@ -5172,7 +5178,8 @@
     "config/takeover-mixed-opening.example.json": "49051359e15db36f69ccbfa180b756a1bcf6930636173069c3c64804f104da94",
     "tests/aud13-14-17-28-stage.test.js": "5b208a60a70f4c8f5b1805ad76bf41dece567b540397215a642c18ca12c99689",
     "docs/AUD13-14-17-28-parallel-stage.md": "cac919d10b1e3999a62820760097274b9373befe1fb947f717373626c04cf483",
-    "evidence/audit-v5/pr69-verified-factorial.json": "53f83241c1103b9a7ef591742976ab93c9ab9bf99f83054553cd1385159d3709"
+    "evidence/audit-v5/pr69-verified-factorial.json": "53f83241c1103b9a7ef591742976ab93c9ab9bf99f83054553cd1385159d3709",
+    "tests/aud28-opening-admin.test.js": "e43d501beffde2a826d7241eed585de6c7e5291e44b8cd7a4d6c94ddc58b7540"
   },
   "counts": {
     "requirements": {
