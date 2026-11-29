@@ -27,6 +27,7 @@ function manager(root){
   const label=options.label??id;check(typeof label==='string'&&label.trim().length>0&&label.length<=80,'赛季名称须为1–80字');
   const config=structuredClone(options.config??require('../config/league.json'));
   if(options.years!==undefined)config.years=options.years;
+  if(options.dispatchPolicy!==undefined){const p=options.dispatchPolicy,allowed=Object.keys(require('../config/dispatch-policy.example.json'));check(p&&typeof p==='object'&&!Array.isArray(p)&&Object.keys(p).length===allowed.length&&Object.keys(p).every(k=>allowed.includes(k)),'调度教学参数字段非法');require('./dispatch-policy').validate(p);config.dispatchPolicy=structuredClone(p);}
   check([5,8,10].includes(config.years),'仅支持5/8/10年赛季');
   const {state:s,credentials}=G.create({size:options.size??8,config,snapshot:options.snapshot});
   s.scoringPolicy=C.policy(options.businessWeight??60);

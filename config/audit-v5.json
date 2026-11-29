@@ -2173,7 +2173,7 @@
       "historicalAcceptance": "AI仅执行被授权的赛事推进动作；所有动作可预览、审计、撤销；人工随时接管",
       "packet": "PK-06",
       "status": "partial",
-      "evidenceSummary": "新增单步授权主持状态机、版本预览、暂停接管、审计及32季度专项；保留原未完成状态。；统一主工程RC1实际运行时融合及专项证据已补，保留原验收范围。；RC12已接入主持人限时当季自动授权、末组真实提交触发、审批/事件/撤权门禁、失败停机及WAL恢复。；RC15 联合教学发布及结算授权、主持人确认中断恢复、92季度专项与HTTP/WAL恢复通过。；复核云初始化 RC15 完整回归939/939。主持人可预览、审计和撤销当季未冻结事件，事件变更失效的自动授权不会因撤销恢复。 事件控制交付复跑专项12/12、全量941/941。；本轮提交可选教学事件剧本与本地规则建议、版本指纹确认及HTTP/WAL专项代码；尚待独立CI验证，不提前计为通过。；新增自由文本经营假设与明确经营参数受控只读沙盒，基线/方案/需求压力三个真实季度引擎情景，专项待CI。；独立CI 46210129490 确认944/944；第三批CI 46210505218 实测946/947，唯一失败为沙盒资产负债差额-0与0严格比较，已提交仅规范化负零的输出修复，原断言不变。；修复后独立CI 46211032692 实测947/947、失败/跳过/取消0；PR #33已合并至main（9cd6295）。；V5.0-INT-01 增量融合分支新增复合韧性剧本、主持人自定义事件指纹预览和专项测试；首次CI 46217143332 静态检查通过，审计因4项源码指纹未更新而失败，全量未运行。本次仅同步实测指纹并登记新增证据，待独立CI和浏览器验收，不提前关单。",
+      "evidenceSummary": "新增单步授权主持状态机、版本预览、暂停接管、审计及32季度专项；保留原未完成状态。；统一主工程RC1实际运行时融合及专项证据已补，保留原验收范围。；RC12已接入主持人限时当季自动授权、末组真实提交触发、审批/事件/撤权门禁、失败停机及WAL恢复。；RC15 联合教学发布及结算授权、主持人确认中断恢复、92季度专项与HTTP/WAL恢复通过。；复核云初始化 RC15 完整回归939/939。主持人可预览、审计和撤销当季未冻结事件，事件变更失效的自动授权不会因撤销恢复。 事件控制交付复跑专项12/12、全量941/941。；本轮提交可选教学事件剧本与本地规则建议、版本指纹确认及HTTP/WAL专项代码；尚待独立CI验证，不提前计为通过。；新增自由文本经营假设与明确经营参数受控只读沙盒，基线/方案/需求压力三个真实季度引擎情景，专项待CI。；独立CI 46210129490 确认944/944；第三批CI 46210505218 实测946/947，唯一失败为沙盒资产负债差额-0与0严格比较，已提交仅规范化负零的输出修复，原断言不变。；修复后独立CI 46211032692 实测947/947、失败/跳过/取消0；PR #33已合并至main（9cd6295）。；V5.0-INT-01 增量融合分支新增复合韧性剧本、主持人自定义事件指纹预览和专项测试；首次CI 46217143332 静态检查通过，审计因4项源码指纹未更新而失败，全量未运行。本次仅同步实测指纹并登记新增证据，待独立CI和浏览器验收，不提前关单。；INT-01独立CI 965/965及真实浏览器9/9，已合并main b0cef757；原开放事项保留。",
       "remaining": "已执行动作不可撤销规则确认、真实AI（AUD-19）及自由业务创新（AUD-03）和正式验收仍开放；阶段源码已合并。",
       "evidence": [
         "src/governance.js",
@@ -2393,8 +2393,8 @@
       "historicalAcceptance": "模拟进程崩溃/断电、主档损坏、备份恢复、迁移失败回滚；旧赛局可读可回放可继续",
       "packet": "PK-08",
       "status": "partial",
-      "evidenceSummary": "WAL、进程终止、恢复已测试；原始源码及回放证据可用；未迁移旧赛局写入状态。；新增多版本离线备份及指纹确认非覆盖恢复、现行schema 1存档/WAL迁移预演、真实32季度历史回放及未知JSON原件只读归档，5项新增专项待综合CI。；第二批独立综合CI 46212600231实测959/959，失败、跳过、取消0；第三批新增季度提交后自动备份、备份失败告警、管理台校验及隔离恢复、连续经营测试，待综合CI。",
-      "remaining": "第三批综合回归及审查；旧年度真实赛局跨架构可继续迁移尚不支持，真实断电/介质、长期容量及异地灾备验收仍开放。",
+      "evidenceSummary": "WAL、进程终止、恢复已测试；原始源码及回放证据可用；未迁移旧赛局写入状态。；新增多版本离线备份及指纹确认非覆盖恢复、现行schema 1存档/WAL迁移预演、真实32季度历史回放及未知JSON原件只读归档，5项新增专项待综合CI。；第二批独立综合CI 46212600231实测959/959，失败、跳过、取消0；第三批新增季度提交后自动备份、备份失败告警、管理台校验及隔离恢复、连续经营测试，待综合CI。；第三批CI 46214834794 实测962/962、失败/跳过/取消0，PR #35已合并main dfb0752。",
+      "remaining": "旧年度跨架构可继续迁移、真实断电/介质、长期容量及异地灾备验收仍开放。",
       "evidence": [
         "tests/incremental-store-440.test.js",
         "docs/RC440-WAL.md",
@@ -2551,8 +2551,8 @@
       "historicalAcceptance": "车辆可按班次/日期分配，驾驶员工时、充电窗口、SOC、充电桩并发、维修停运互相校验；不得同一时段重复派车",
       "packet": "PK-02",
       "status": "partial",
-      "evidenceSummary": "资产模型有调度；主季度为模拟分配；主季度新增逐车教学成本、闲置成本及固定资产折旧勾稽（PK-02第一批）；第二批可选代表日驾驶员数量、工时与充电时段约束实际进入主季度运力；第三批里程触发整季度保养停运、电池健康度与费用化更换服务，已实际接入季度引擎，车辆出售保留生命周期信息；启用策略的32季度专项通过。；PK02本地64身份末段压力测试通过；三种采购方式同季财务及岗位权限专项通过。；三方式独立32季度直接引擎联算通过，资产负债及累计账全部勾稽。",
-      "remaining": "真实司机ID、日期多班次、跨线路排班、连续SOC及实际充电流水、正式配置界面",
+      "evidenceSummary": "资产模型有调度；主季度为模拟分配；主季度新增逐车教学成本、闲置成本及固定资产折旧勾稽（PK-02第一批）；第二批可选代表日驾驶员数量、工时与充电时段约束实际进入主季度运力；第三批里程触发整季度保养停运、电池健康度与费用化更换服务，已实际接入季度引擎，车辆出售保留生命周期信息；启用策略的32季度专项通过。；PK02本地64身份末段压力测试通过；三种采购方式同季财务及岗位权限专项通过。；三方式独立32季度直接引擎联算通过，资产负债及累计账全部勾稽。；首批独立CI 46215238877实测958/958；新增统一工作台、九项可选冻结调度参数、资源/事件指纹及3项HTTP专项待综合CI。；第三批提交明确选定票务业务的经审批排班供给上限，复用正式季度引擎、快巴独立供给及原成本账，新增4项专项待CI。",
+      "remaining": "综合回归；逐班原始记录长期保存、真实司机身份、充电流水及跨日调位；逐班实际成本替代代表日口径与实际校准仍待。",
       "evidence": [
         "src/assets.js",
         "src/quarter-energy-ledger.js",
@@ -2569,7 +2569,21 @@
         "config/lifecycle-policy.example.json",
         "evidence/pk02-perf/late-season-vehicles.json",
         "evidence/pk02-perf/mixed.log",
-        "evidence/pk02-perf/mixed-season.json"
+        "evidence/pk02-perf/mixed-season.json",
+        "src/minute-dispatch-v5.js",
+        "tools/minute-dispatch-v5.js",
+        "tests/minute-dispatch-v5.test.js",
+        "docs/AUD33-minute-dispatch-stage1.md",
+        "governance-server.js",
+        "public/workspace.js",
+        "src/season-manager-v5.js",
+        "src/season-admin-http-v5.js",
+        "public/season-admin-v5.html",
+        "public/minute-dispatch-v5.html",
+        "tests/minute-dispatch-http-v5.test.js",
+        "src/governance.js",
+        "src/dispatch-cap-v5.js",
+        "tests/dispatch-cap-v5.test.js"
       ],
       "scope": "open",
       "closure": null
@@ -3776,7 +3790,7 @@
     "evidence/audit-v5/rc440-structured-transfer.log": "0b21e15d1a41c4fa64f60e37ae8c1e465eb714a0d541d5eb797a3d879aa4e1fe",
     "evidence/audit-v5/rc440-structured-transferShares.log": "0b21e15d1a41c4fa64f60e37ae8c1e465eb714a0d541d5eb797a3d879aa4e1fe",
     "evidence/audit-v5/workshop-rehearsal-440.json": "6d047b8ccea573900066370a7f9195659e329e008ab1856cf3ab64e532c95ff4",
-    "public/workspace.js": "7b65a33a36a98dbcc78d52f3a905b408ae3db328ab25235169db581d4cc5cce2",
+    "public/workspace.js": "599910e06088fb9e87628eb68501f8b78f3e2e67d46c259d91ab55ef423ef1c4",
     "src/advisors.js": "2e43f18fec0bfd7f4c61b50989460fffe381e4bac0db1447b7c059a09ef1bc64",
     "src/ai-investment.js": "9df7662f006ca18d6cdb91c489b68209e41c833b7e6529b04d7c12f4499efb8f",
     "src/assets.js": "79a4c6952f58e2a5df736519e825bc1cabe83e3c7ab813cc0e77a6580ce665c3",
@@ -3784,8 +3798,8 @@
     "src/championship.js": "f87097cb65c00d5e3eaf32f2b4ea8eb46249a1f32ddb0f7fde73a06e6e288e29",
     "src/durable-store.js": "2f2f388b6afa0ba3c6ac60fa339ed86972a1223a7941df4be0558db30adaca90",
     "src/finance.js": "9685f88d2e9f8cad543de1e38e3b305e2e91ea8e806e9cba6a377f06754991bc",
-    "src/governance.js": "fb2601dd0aa90a32c9eebdf7ee320b864b00e94c69572b116b0aee8a3dbca8f3",
-    "src/league.js": "faa721840dfa6e12f68e8475c680767ef03b63cca6d4e9342630fdcc40c96891",
+    "src/governance.js": "41370af705f3a2e8aa0fc8f40e85dc4ca41f9e60511c604df1fc079c2dbdd81d",
+    "src/league.js": "a6701e18a7b2dd2c9de4ec60c963ddb40ccdc80d747abeb7362495721c6c730a",
     "src/model-provider.js": "76a15a28f87061fe8d4e84218d93ccc9725fb36b63281001b4f270f0168cb628",
     "src/quarter-energy-ledger.js": "13eca44002585829eba8af70cfbb53423a18362710721f85e362b3bd800d434e",
     "src/quarterly-transactions.js": "7360faf855901367d838cb6f367b703d50a585c8da5dbde1a1ec91ee3a5f686b",
@@ -4087,7 +4101,7 @@
     "public/talent.html": "a31ef0e13b1a723a49d3a98fdf364dbe77000f542196514caa805ea9b73ab59b",
     "docs/PK05-talent.md": "e4c33acef0f0a64a89748b037b4557b741d5017fb7570679117f547446f653f5",
     "src/talent-v5.js": "8bbc303b3ecac8d495235935e7712332fdbc647f98da306c3fe1b5fe8c996432",
-    "governance-server.js": "9ea44b1c22e9f26541d18d539da86709d7c1d081c7e483c24d7d0e1a4cf864bd",
+    "governance-server.js": "acc8d4e0147f0693d0d5b51ecfd31e4738241ddbee75eb5cfee08c4cdd8819de",
     "evidence/pk05-talent/special.log": "b83bb0ff00d80cb60ce44c77a5ad80018ea44d70c927c3e08e3256f3e4c3ee95",
     "tests/talent-v5.test.js": "3203a71b35f44faa7be8d4be8ef092cd0fd133dc09922aa34fea1e1260a911d3",
     "config/organization-policy.example.json": "b464b07c04c775187b76ea725bab506cdb0f261f3a53dbbfff1b348512bff7fa",
@@ -4432,9 +4446,9 @@
     "src/proposal-sandbox-v5.js": "9265c32bebd33d5c4e7260f286c34f1541a20b210b403cbe4f4a934489d13f2c",
     "tests/proposal-sandbox-v5.test.js": "377236a1ef2db00ca3b9bfe0acdd9e026fad11bcc041e59e1f5df9fa099b742b",
     "docs/AUD23-season-manager-stage1.md": "58cf0e41135c1661ddc75147c2c0fe2514fa9a3f7722756c4b6dabce3da86873",
-    "public/season-admin-v5.html": "a0a4a1206906b1bd53484a2d83e83753be2725462c2d7e4925b6d42690bc73f0",
-    "src/season-admin-http-v5.js": "497b6fdadc48e8a74f98de3b7f11de69f93eb4f9889df9c57e55c1b4feab46d9",
-    "src/season-manager-v5.js": "52e0e601bb73572b453f73f1ee468ed290ce2ea9f0e735480cd45610f0a9038b",
+    "public/season-admin-v5.html": "53d6f5b443d39e87fc96422164d25c9755a7380a72818c717d40d9fe6291d0d4",
+    "src/season-admin-http-v5.js": "99915a4ff6d35ab509a219d04ddadec6cd38229cff33707ab7c90d15e10258a6",
+    "src/season-manager-v5.js": "8c6a978d47d4e7fd8760995e196b4d3df8655abb19cdf0ecab473a5741f6a9ad",
     "tests/season-admin-http-v5.test.js": "cd7a3e85027620c1d0a52847fe69ec3694886a7a7b9e0f8dd2a0e5f83c1fafed",
     "tests/season-manager-v5.test.js": "3ef32d8d70de29203ef3b67119a3573a3d0c39aac2ba09da12e1f2b1ab00ad03",
     "tools/season-admin-v5.js": "f9f7e20b4c3354ff92a1be900cf08019c5cac910b504246ff31b90ceca74abef",
@@ -4449,7 +4463,15 @@
     "tests/season-migration-v5.test.js": "c8b2c100227cb85b247f1bfd4683d39d7a24fbdc9c1e2c5f5d3fdb744168f6fe",
     "tests/season-checkpoint-v5.test.js": "e73c8c76aff0d5a3ef322ba2659817dd9d96cf10cecfae8f9f672bcef13aed74",
     "tests/int01-rc19-integration.test.js": "acb530d976fcc565c008c04638c8c878fed81e8342ece5feaf0d3fabee6259e8",
-    "docs/V5-INT-01-rc19-integration.md": "950b5819672372d5e41df021605cfb04bac3340cf1eb6a082364a9db13710bc5"
+    "docs/V5-INT-01-rc19-integration.md": "950b5819672372d5e41df021605cfb04bac3340cf1eb6a082364a9db13710bc5",
+    "src/minute-dispatch-v5.js": "ee68fb4745cf43ea9e6e50ee46103232eaccc60db6d58e77ea53f175274481cd",
+    "tools/minute-dispatch-v5.js": "84739b1b46bd50745454cb65993af315ddaad619b17e782e3a9d398238778fca",
+    "tests/minute-dispatch-v5.test.js": "dd8a9f12aaf595f8d19b878c8b5e3f418b276ec091d04790ca31b265d2b145e3",
+    "docs/AUD33-minute-dispatch-stage1.md": "0c7c7724137a6ddbdf56c783252ee836e98368a50cf841b1ba387f7b24a9b662",
+    "public/minute-dispatch-v5.html": "94242e62f73cee06d10616671c8929841ef80e1c45ee09f52ee3b7e9c2add078",
+    "tests/minute-dispatch-http-v5.test.js": "6e725423ae8381d9429c2f95d28c5adfcc321f5300f0c6e7d75688b2905b3521",
+    "src/dispatch-cap-v5.js": "dfdf16e04292ef5b01613287d5dcd65576877182cc66d46bd319575d83184cea",
+    "tests/dispatch-cap-v5.test.js": "6b7140c31e920b220aee8d0ee9aa2cfc3b0000457f51017e16729d334fe89e3b"
   },
   "counts": {
     "requirements": {
@@ -4533,6 +4555,9 @@
     "AUD-23 首批942/942，第二批与第三批待合并后完整CI；任务从develop转partial，不新增关单。AUD-20 947/947阶段合并已核实。",
     "AUD-23综合954/954已核实并合并；AUD-26独立研发分支继承最新main，备份及迁移5项专项待综合CI；不关闭原历史任务。",
     "AUD-26第二批综合959/959已核实；第三批自动阶段备份及多赛季管理台接入待CI。原任务仍开放，保留旧年度跨架构及真实介质验收。",
-    "V5.0-INT-01：基线 dfb0752，保留 AUD-20/23/26 原验收与状态；更新4项变更源码指纹，登记专项测试及融合说明；首次CI 46217143332 全量未运行，待复验。"
+    "V5.0-INT-01：基线 dfb0752，保留 AUD-20/23/26 原验收与状态；更新4项变更源码指纹，登记专项测试及融合说明；首次CI 46217143332 全量未运行，待复验。",
+    "AUD-33首批958/958（旧954项基线），第二批继承main 962项基线并新增3项HTTP专项，待综合CI；未提前关单。",
+    "AUD-33第三批：可选票务业务供给上限，正式治理审批绑定，原代表日成本不重复计入；4项新增专项待CI，未提前关单。",
+    "INT-01已合并main b0cef757：CI 46217733361实测965/965，失败/跳过/取消0；浏览器CI 46217733228真实Chromium/HTTP 9/9、页面错误0。AUD-33在原候选78cacc9基础融合该main，保留双方源码与台账，重新计算两个共享源码指纹；待融合后CI，不关单。"
   ]
 }

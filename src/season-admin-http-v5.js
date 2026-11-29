@@ -19,7 +19,7 @@ function createAdminServer({root,token}){
   if(closing)throw failure(503,'管理服务正在关闭');
   if(!b||typeof b.action!=='string')throw failure(400,'缺少操作');
   switch(b.action){
-   case 'create':exact(b,['action','id','label','years','size','businessWeight']);return m.create(b.id,{label:b.label,years:b.years,size:b.size,businessWeight:b.businessWeight});
+   case 'create':exact(b,['action','id','label','years','size','businessWeight','dispatchPolicy']);return m.create(b.id,{label:b.label,years:b.years,size:b.size,businessWeight:b.businessWeight,dispatchPolicy:b.dispatchPolicy});
    case 'clone':exact(b,['action','source','id','label']);return m.clone(b.source,b.id,b.label);
    case 'inspect':exact(b,['action','id']);return m.inspect(b.id);
    case 'backupList':exact(b,['action','id']);return m.backupList(b.id);
