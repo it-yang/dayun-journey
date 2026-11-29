@@ -541,7 +541,7 @@ function settle(sInput, leagueInput, decisions, event) {
       }
       return {...j,entries};
     });
-    journals.push(...normalizedJournals); contractJournalRefs.push({contractId:staged.contractId,journalIds:normalizedJournals.map(j=>j.id)}); s.contracts[staged.contractId]=r.contract;
+    journals.push(...normalizedJournals); contractJournalRefs.push({contractId:staged.contractId,journalIds:normalizedJournals.filter(j=>j.entries.filter(e=>e.amount>0).length>=2).map(j=>j.id)}); s.contracts[staged.contractId]=r.contract;
     results.push({kind:'contract',contractId:staged.contractId,settlement:r.settlement});
   }
   for(const a of Object.values(s.capitalState.assets)){if(a.kind==='vehicle'){a.activeContractIds=Object.values(s.contracts).filter(c=>c.type==='vehicle_lease'&&c.status==='active'&&c.terms.vehicleId===a.id.split(':').slice(2).join(':')).map(c=>c.id);}}
@@ -614,7 +614,7 @@ function settle(sInput, leagueInput, decisions, event) {
   // For pure operating quarters, a discrepancy is a regression and rejects the atomic settlement.
   if(!results.length&&financialCloseAudit.some(a=>a.status!=='reconciled'))fail('OPERATING_CLOSE_AUDIT_FAILED','经营季度期末对账失败',{audits:financialCloseAudit});
   for(const row of league.history.at(-1).rows)row.financialCloseAudit=financialCloseAudit.find(a=>a.teamId===row.teamId);
-  for(const row of league.history.at(-1).rows){const m=row.managementMetrics;if(m?.businessCapitalReturn)m.businessCapitalBridge=require('./business-roic-v5').postTransactionBridge(m.businessCapitalReturn,row.statements);}
+  for(const row of league.history.at(-1).rows){const m=row.managementMetrics;if(m?.businessCapitalReturn){const segment=require('./business-roic-v5');m.businessCapitalBridge=segment.postTransactionBridge(m.businessCapitalReturn,row.statements);m.businessContractAttribution=segment.contractAttribution({row,periodId,contracts:s.contracts,results,refs:contractJournalRefs,journals:periodJournals});}}
   s.cumulativeBook=require('./cumulative-ledger').append(s.cumulativeBook,leagueInput,league,s.ledger,periodId,financialCloseAudit);
   GroupFinance.close(s,league,periodId);
   s.pending={periodId:null,contractSettlements:[],capitalActions:[],crisisActions:[]};
