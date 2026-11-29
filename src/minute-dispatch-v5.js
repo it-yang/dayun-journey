@@ -24,6 +24,10 @@ function context(s,key){
  return {actor,l,c,p,team,policy,vehicleRows,drivers,routes,contextFingerprint,resourceFingerprint};
 }
 function options(s,key){
+ const actor=G.authenticate(s,key);fail(!actor.host,'仅本组学员','FORBIDDEN');
+ const l=s.league,c=l.config,own=l.teams.find(t=>t.id===actor.teamId);
+ fail(c.dispatchPolicy,'赛季未启用调度策略','FORBIDDEN');
+ if(l.period>=c.years*4||own.status==='exited'||own.crisisPhase!=='normal')return {readOnly:true,historyOnly:true,teamId:actor.teamId,period:l.period+1,settledThrough:l.period,parameterHash:l.parameterHash,rosterArchiveEnabled:c.dispatchRosterArchive===true,reason:l.period>=c.years*4?'赛季已结束':own.status==='exited'?'企业已退出':'企业处于危机状态',vehicles:[],drivers:[],routes:[],ticketBusinesses:[],canAttach:false,capacityConstraint:null,policy:structuredClone(c.dispatchPolicy),limits:{maxActivities:0,maxServiceDay:0}};
  const x=context(s,key);return {readOnly:true,teamId:x.actor.teamId,period:x.p,revision:x.team.revision,parameterHash:x.l.parameterHash,contextFingerprint:x.contextFingerprint,vehicles:x.vehicleRows,drivers:x.drivers,routes:x.routes,policy:structuredClone(x.policy),capacityConstraint:x.team.draft.dispatchCap??null,rosterArchiveEnabled:x.c.dispatchRosterArchive===true,canAttach:['CEO','COO'].includes(x.actor.role),ticketBusinesses:[...new Set(x.routes.filter(r=>E.CATALOG.businesses.some(b=>b.id===r.businessId&&b.revenuePolicy==='ticket_gross'&&b.unit==='人次')).map(r=>r.businessId))],limits:{maxActivities:3000,maxServiceDay:92},warning:'教学模拟司机编号和季度内相对日期，不是实际驾驶员身份、法定工时或真实调度记录。'};
 }
 function evaluate(s,key,b){
