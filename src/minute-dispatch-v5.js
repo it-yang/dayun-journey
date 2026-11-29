@@ -19,11 +19,12 @@ function context(s,key){
  });
  const vehicleRows=vehicles.map(v=>{const m=c.models[v.type],capacity=v.type==='electric'?(v.batteryCapacityKwh??policy.batteryCapacityKwh)*(v.lifecycle?.batteryHealth??100)/100:null;return {id:v.id,type:v.type,seats:m.seats,blocked:blocked.has(v.id),capacityKwh:capacity,reserveKwh:capacity===null?null:capacity*policy.reserveFraction,energyPerKm:v.type==='electric'?m.energyKwhPerKm:m.litresPer100Km/100};});
  const drivers=Array.from({length:policy.driversPerTeam},(_,i)=>actor.teamId+'-D'+(i+1));
- const contextFingerprint=L.hash({teamId:actor.teamId,parameterHash:l.parameterHash,p,revision:team.revision,vehicleRows,routes,event:s.event});
- return {actor,l,c,p,team,policy,vehicleRows,drivers,routes,contextFingerprint};
+ const resourceFingerprint=L.hash({teamId:actor.teamId,parameterHash:l.parameterHash,p,vehicleRows,routes,event:s.event});
+ const contextFingerprint=L.hash({resourceFingerprint,revision:team.revision});
+ return {actor,l,c,p,team,policy,vehicleRows,drivers,routes,contextFingerprint,resourceFingerprint};
 }
 function options(s,key){
- const x=context(s,key);return {readOnly:true,teamId:x.actor.teamId,period:x.p,revision:x.team.revision,parameterHash:x.l.parameterHash,contextFingerprint:x.contextFingerprint,vehicles:x.vehicleRows,drivers:x.drivers,routes:x.routes,policy:structuredClone(x.policy),limits:{maxActivities:3000,maxServiceDay:92},warning:'教学模拟司机编号和季度内相对日期，不是实际驾驶员身份、法定工时或真实调度记录。'};
+ const x=context(s,key);return {readOnly:true,teamId:x.actor.teamId,period:x.p,revision:x.team.revision,parameterHash:x.l.parameterHash,contextFingerprint:x.contextFingerprint,vehicles:x.vehicleRows,drivers:x.drivers,routes:x.routes,policy:structuredClone(x.policy),capacityConstraint:x.team.draft.dispatchCap??null,canAttach:['CEO','COO'].includes(x.actor.role),ticketBusinesses:[...new Set(x.routes.filter(r=>E.CATALOG.businesses.some(b=>b.id===r.businessId&&b.revenuePolicy==='ticket_gross'&&b.unit==='人次')).map(r=>r.businessId))],limits:{maxActivities:3000,maxServiceDay:92},warning:'教学模拟司机编号和季度内相对日期，不是实际驾驶员身份、法定工时或真实调度记录。'};
 }
 function evaluate(s,key,b){
  const x=context(s,key),{actor,l,c,p,team,policy,vehicleRows,drivers,routes}=x;
@@ -90,4 +91,24 @@ function evaluate(s,key,b){
  const businesses=[...byBusiness].map(([businessId,data])=>({businessId,...rounded(data)}));
  return {source:'minute-roster-teaching-preview',readOnly:true,teamId:actor.teamId,period:p,revision:team.revision,parameterHash:l.parameterHash,contextFingerprint:x.contextFingerprint,totals:rounded(total),businesses,fastbus:businesses.find(x=>x.businessId==='fastbus')??null,vehicles:[...byVehicle].map(([vehicleId,data])=>({vehicleId,...rounded(data),endingSocKwh:soc.has(vehicleId)?round(soc.get(vehicleId)):null})),driverDays:[...driverDays.values()],chargeSessions:sessions,warnings:['班次座位为供给能力，不是成交客流或营业收入；不重复计入便民快巴与其他业务。','柴油/汽油按模型油耗及当期倍率；纯电充电支出与行驶电耗分开，默认期初满电是教学假设。','季度内相对日期、模拟驾驶员和充电枪；不提供实际法定工时、空驶调位或车辆日间地理定位。','只读预演，不修改草稿、正式审批、资产或财务账；季度引擎仍按原有代表日约束结算。']};
 }
-module.exports={options,evaluate};
+// Explicit selected ticket business, bounded by the existing representative-day supply.
+// Store only a compact server-computed proof; the client-supplied activities are hashed,
+// not copied into every governance snapshot. This is not actual trip-cost accounting.
+function makeCap(s,key,request,businessId){
+ const x=context(s,key);
+ fail(request?.contextFingerprint===x.contextFingerprint,'排班预演指纹已变化','CONFLICT');
+ fail(E.CATALOG.businesses.some(b=>b.id===businessId&&b.revenuePolicy==='ticket_gross'&&b.unit==='人次')&&x.routes.some(r=>r.businessId===businessId),'仅支持已准入票务客运业务');
+ const result=evaluate(s,key,request),vm=new Map(x.vehicleRows.map(v=>[v.id,v])),rows=new Map();
+ for(const trip of request.activities.filter(a=>a.kind==='trip'&&a.businessId===businessId)){
+  const v=vm.get(trip.vehicleId),k=JSON.stringify([v.type,trip.routeId]),entry=rows.get(k)??{type:v.type,routeId:trip.routeId,seatTrips:0};
+  entry.seatTrips+=v.seats;rows.set(k,entry);
+ }
+ fail(rows.size>0,'所选业务没有有效营运班次');
+ const proof={source:'approved-roster-cap-v1',teamId:x.actor.teamId,period:x.p,parameterHash:x.l.parameterHash,eventHash:L.hash(s.event),resourceFingerprint:x.resourceFingerprint,sourceRevision:x.team.revision,businessId,rows:[...rows.values()].sort((a,b)=>a.type.localeCompare(b.type)||a.routeId.localeCompare(b.routeId)),rosterHash:L.hash({activities:request.activities,initialSocKwh:request.initialSocKwh??{}}),seatTrips:result.businesses.find(b=>b.businessId===businessId).seatTrips};
+ return {...proof,proofHash:L.hash(proof)};
+}
+function assertCurrentCap(s,key,cap){
+ const x=context(s,key);
+ fail(cap.resourceFingerprint===x.resourceFingerprint&&cap.period===x.p&&cap.sourceRevision+1===x.team.revision,'排班约束过期，请重新校验并附加','CONFLICT');
+}
+module.exports={options,evaluate,makeCap,assertCurrentCap};
