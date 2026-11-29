@@ -25,3 +25,8 @@ test('AUD-22 repeated settled period cannot duplicate fastbus revenue or cost in
 test('AUD-22 invalid quarter labels cannot be presented as verified fastbus history',()=>{
  for(const periodId of ['',null,'Y0Q1','Y1Q5','Y01Q1']){const {h}=fixture();h.periodId=periodId;const r=D.history({history:[h]},'T1');a.equal(r.status,'review_required');a.equal(r.totals,null);}
 });
+
+test('AUD-22 missing quarter object suppresses cumulative history instead of throwing',()=>{
+ const {h}=fixture(),v=D.history({history:[h,null]},'T1');
+ a.equal(v.status,'review_required');a.equal(v.totals,null);a.deepEqual(v.periods.map(p=>p.status),['verified','review_required']);a.equal(v.periods[1].periodId,null);
+});

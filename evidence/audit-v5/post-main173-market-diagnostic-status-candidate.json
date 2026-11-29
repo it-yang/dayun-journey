@@ -1,0 +1,92 @@
+{
+  "baseCommit": "d30640dc87cd2409654e03918cf317c228b44b11",
+  "scope": "read-only market pool/business status propagation and fastbus malformed historical record handling; no official market engine or settlement changes",
+  "environment": "isolated V8, exact modules and actual catalog and season-format; adapters for league.hash (JSON.stringify), node:test/assert and structuredClone; synthetic zero-sale fixtures; native Node regression pending",
+  "baseBlobs": {
+    "src/market-release-review-v5.js": "1fd77ccd7cd9496febc92eba4b65a347c95588b6",
+    "src/fastbus-diagnostics-v5.js": "33db02c79fa822430fe157005d9ce3666a988448",
+    "tests/aud22-fastbus-integrity.test.js": "8f010aec1cd7c41ce868b289f20a1825e4b1c3ee",
+    "config/business-catalog.json": "95831e40eb99651b3ac2b16370a3ffc215ef9628",
+    "src/season-format.js": "8f53b33105b42fc24caf0cf5027613d0c617c25e"
+  },
+  "candidateSha256": {
+    "src/market-release-review-v5.js": "4b4fc46140b5dd509d1d2409cdc7eaf1ed0acb4e5251249cd44ab3a60f369320",
+    "src/fastbus-diagnostics-v5.js": "4dc5ccdb7771bfe584fef7baf3d4856ae6785192575e3c8276ee2cc7a2299c9a",
+    "tests/aud22-fastbus-integrity.test.js": "d5a752b40ece3ee8c4c5c7ff88e5885065d267564d85d0ad35e0093c066f2165",
+    "tests/market-release-status-integrity-v5.test.js": "5e83fefbf79816fb80bf40bede46813b66b2bc40cfad3af593461434d751e088"
+  },
+  "before": [
+    {
+      "name": "AUD-03/13/14 valid synthetic zero-sales pool status and six core coverage remain unchanged",
+      "pass": true
+    },
+    {
+      "name": "AUD-13/14 pool projection reflects its own line and cohort failures without contaminating unrelated pools",
+      "pass": false,
+      "error": "\"verified\" != \"review_required\""
+    },
+    {
+      "name": "AUD-03/22 business projection reflects preexisting result-level policy errors even at zero sales",
+      "pass": false,
+      "error": "\"open_no_sales\" != \"review_required\""
+    },
+    {
+      "name": "AUD-22 fastbus diagnostic accepts reconciled ticket-only revenue and stays read-only",
+      "pass": true
+    },
+    {
+      "name": "AUD-22 invalid revenue policy, duplicate fastbus row and negative energy fail closed",
+      "pass": true
+    },
+    {
+      "name": "AUD-22 repeated settled period cannot duplicate fastbus revenue or cost in private history",
+      "pass": true
+    },
+    {
+      "name": "AUD-22 invalid quarter labels cannot be presented as verified fastbus history",
+      "pass": true
+    },
+    {
+      "name": "AUD-22 missing quarter object suppresses cumulative history instead of throwing",
+      "pass": false,
+      "error": "Cannot read properties of null (reading 'periodId')"
+    }
+  ],
+  "after": [
+    {
+      "name": "AUD-03/13/14 valid synthetic zero-sales pool status and six core coverage remain unchanged",
+      "pass": true
+    },
+    {
+      "name": "AUD-13/14 pool projection reflects its own line and cohort failures without contaminating unrelated pools",
+      "pass": true
+    },
+    {
+      "name": "AUD-03/22 business projection reflects preexisting result-level policy errors even at zero sales",
+      "pass": true
+    },
+    {
+      "name": "AUD-22 fastbus diagnostic accepts reconciled ticket-only revenue and stays read-only",
+      "pass": true
+    },
+    {
+      "name": "AUD-22 invalid revenue policy, duplicate fastbus row and negative energy fail closed",
+      "pass": true
+    },
+    {
+      "name": "AUD-22 repeated settled period cannot duplicate fastbus revenue or cost in private history",
+      "pass": true
+    },
+    {
+      "name": "AUD-22 invalid quarter labels cannot be presented as verified fastbus history",
+      "pass": true
+    },
+    {
+      "name": "AUD-22 missing quarter object suppresses cumulative history instead of throwing",
+      "pass": true
+    }
+  ],
+  "fullNodeRegressionExecuted": false,
+  "githubActionsTriggered": false,
+  "realParameterOrFairnessVerified": false
+}
