@@ -1474,13 +1474,15 @@
       "historicalAcceptance": "16类逐项完成真实浏览器HTTP操作、授权、审批/同意、统一结算、三表/总账/台账核对及失败回滚；当前仅2/16代表性路径通过",
       "packet": "PK-09",
       "status": "verify",
-      "evidenceSummary": "16类交易已有服务端HTTP及历史Chromium桥接代表性覆盖；历史原始验收中2/16为旧阶段数据，不代表当前覆盖。；三批16/16原生Chromium真实HTTP代表性路径已通过，六合同重复暂存拒绝及状态不变通过；完整负路径与真实设备仍开放。",
+      "evidenceSummary": "16类交易已有服务端HTTP及历史Chromium桥接代表性覆盖；历史原始验收中2/16为旧阶段数据，不代表当前覆盖。；三批16/16原生Chromium真实HTTP代表性路径已通过，六合同重复暂存拒绝及状态不变通过；完整负路径与真实设备仍开放。；新增16类HTTP暂存拒绝及1项正式结算原子回滚候选，待CI。",
       "remaining": "逐类完整负路径/回滚矩阵、总账细项、真实设备；代表性原生浏览器16/16已通过，非真人验收。",
       "evidence": [
         "tests/transaction-http-coverage-r5.test.js",
         "docs/RC430-browser-final-acceptance.md",
         "evidence/audit-v5/rc440-structured-capital.log",
-        "docs/AUD07-native-representative-evidence.md"
+        "docs/AUD07-native-representative-evidence.md",
+        "tests/aud07-http-negative-matrix.test.js",
+        "docs/AUD07-http-negative-matrix-stage1.md"
       ],
       "scope": "open",
       "closure": null
@@ -3321,7 +3323,8 @@
         "tools/browser-baseline-430.py",
         "docs/RC430-browser-acceptance.md",
         "tests/transaction-http-coverage-r5.test.js",
-        "docs/AUD07-native-representative-evidence.md"
+        "docs/AUD07-native-representative-evidence.md",
+        "tests/aud07-http-negative-matrix.test.js"
       ],
       "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
       "closure": null,
@@ -3345,7 +3348,8 @@
         "evidence/audit-v5/rc440-structured-contract.log",
         "evidence/audit-v5/rc440-final-contract.log",
         "tests/transaction-http-coverage-r5.test.js",
-        "docs/AUD07-native-representative-evidence.md"
+        "docs/AUD07-native-representative-evidence.md",
+        "tests/aud07-http-negative-matrix.test.js"
       ],
       "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
       "closure": null,
@@ -3369,7 +3373,8 @@
         "evidence/audit-v5/rc440-structured-contract.log",
         "evidence/audit-v5/rc440-final-contract.log",
         "tests/transaction-http-coverage-r5.test.js",
-        "docs/AUD07-native-representative-evidence.md"
+        "docs/AUD07-native-representative-evidence.md",
+        "tests/aud07-http-negative-matrix.test.js"
       ],
       "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
       "closure": null,
@@ -3392,7 +3397,8 @@
       "evidence": [
         "evidence/audit-v5/rc440-final-extra-contract.log",
         "tests/transaction-http-coverage-r5.test.js",
-        "docs/AUD07-native-representative-evidence.md"
+        "docs/AUD07-native-representative-evidence.md",
+        "tests/aud07-http-negative-matrix.test.js"
       ],
       "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
       "closure": null,
@@ -3415,7 +3421,8 @@
       "evidence": [
         "evidence/audit-v5/rc440-final-extra-contract.log",
         "tests/transaction-http-coverage-r5.test.js",
-        "docs/AUD07-native-representative-evidence.md"
+        "docs/AUD07-native-representative-evidence.md",
+        "tests/aud07-http-negative-matrix.test.js"
       ],
       "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
       "closure": null,
@@ -3438,7 +3445,8 @@
       "evidence": [
         "evidence/audit-v5/rc440-final-extra-contract.log",
         "tests/transaction-http-coverage-r5.test.js",
-        "docs/AUD07-native-representative-evidence.md"
+        "docs/AUD07-native-representative-evidence.md",
+        "tests/aud07-http-negative-matrix.test.js"
       ],
       "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
       "closure": null,
@@ -3463,7 +3471,8 @@
         "tools/browser-baseline-430.py",
         "docs/RC430-browser-acceptance.md",
         "tests/transaction-http-coverage-r5.test.js",
-        "docs/AUD07-native-representative-evidence.md"
+        "docs/AUD07-native-representative-evidence.md",
+        "tests/aud07-http-negative-matrix.test.js"
       ],
       "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
       "closure": null,
@@ -3487,7 +3496,8 @@
         "evidence/audit-v5/rc440-structured-transferShares.log",
         "evidence/audit-v5/rc440-structured-transfer.log",
         "tests/transaction-http-coverage-r5.test.js",
-        "docs/AUD07-native-representative-evidence.md"
+        "docs/AUD07-native-representative-evidence.md",
+        "tests/aud07-http-negative-matrix.test.js"
       ],
       "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
       "closure": null,
@@ -3510,7 +3520,8 @@
       "evidence": [
         "evidence/audit-v5/rc440-structured-acquireShares.log",
         "tests/transaction-http-coverage-r5.test.js",
-        "docs/AUD07-native-representative-evidence.md"
+        "docs/AUD07-native-representative-evidence.md",
+        "tests/aud07-http-negative-matrix.test.js"
       ],
       "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
       "closure": null,
@@ -3533,7 +3544,8 @@
       "evidence": [
         "evidence/audit-v5/rc440-structured-capital.log",
         "tests/transaction-http-coverage-r5.test.js",
-        "docs/AUD07-native-representative-evidence.md"
+        "docs/AUD07-native-representative-evidence.md",
+        "tests/aud07-http-negative-matrix.test.js"
       ],
       "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
       "closure": null,
@@ -3556,7 +3568,8 @@
       "evidence": [
         "evidence/audit-v5/rc440-structured-capital.log",
         "tests/transaction-http-coverage-r5.test.js",
-        "docs/AUD07-native-representative-evidence.md"
+        "docs/AUD07-native-representative-evidence.md",
+        "tests/aud07-http-negative-matrix.test.js"
       ],
       "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
       "closure": null,
@@ -3579,7 +3592,8 @@
       "evidence": [
         "evidence/audit-v5/rc440-structured-liquidateCompany.log",
         "tests/transaction-http-coverage-r5.test.js",
-        "docs/AUD07-native-representative-evidence.md"
+        "docs/AUD07-native-representative-evidence.md",
+        "tests/aud07-http-negative-matrix.test.js"
       ],
       "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
       "closure": null,
@@ -3602,7 +3616,8 @@
       "evidence": [
         "evidence/audit-v5/rc440-structured-repay.log",
         "tests/transaction-http-coverage-r5.test.js",
-        "docs/AUD07-native-representative-evidence.md"
+        "docs/AUD07-native-representative-evidence.md",
+        "tests/aud07-http-negative-matrix.test.js"
       ],
       "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
       "closure": null,
@@ -3625,7 +3640,8 @@
       "evidence": [
         "evidence/audit-v5/rc440-structured-rescue.log",
         "tests/transaction-http-coverage-r5.test.js",
-        "docs/AUD07-native-representative-evidence.md"
+        "docs/AUD07-native-representative-evidence.md",
+        "tests/aud07-http-negative-matrix.test.js"
       ],
       "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
       "closure": null,
@@ -3648,7 +3664,8 @@
       "evidence": [
         "evidence/audit-v5/rc440-structured-convert.log",
         "tests/transaction-http-coverage-r5.test.js",
-        "docs/AUD07-native-representative-evidence.md"
+        "docs/AUD07-native-representative-evidence.md",
+        "tests/aud07-http-negative-matrix.test.js"
       ],
       "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
       "closure": null,
@@ -3671,7 +3688,8 @@
       "evidence": [
         "evidence/audit-v5/rc440-structured-haircut.log",
         "tests/transaction-http-coverage-r5.test.js",
-        "docs/AUD07-native-representative-evidence.md"
+        "docs/AUD07-native-representative-evidence.md",
+        "tests/aud07-http-negative-matrix.test.js"
       ],
       "remaining": "代表性原生浏览器已实测通过；完整逐类异常路径/回滚矩阵、总账细项及真实设备仍待验收；不等同于真人操作。",
       "closure": null,
@@ -4641,7 +4659,9 @@
     "src/parameter-review-v5.js": "0e074f089db8f7b0c1142378bd507b08c3e691ead2346a28fa0ef3ee704c4cca",
     "tests/parameter-review-v5.test.js": "2a621a5069971ef15f40ae4f88e74052ad91fbd054e460e1648784e6e62c26ea",
     "docs/AUD06-parameter-review-stage1.md": "55a8dfbc5db120e63fdca3724de7e16cdd8d31f0b22809469cb5fbe0d139b2d7",
-    "docs/AUD06-parameter-review-stage2.md": "14b89ab580d45af73de42ef42877a73ab178797a2ec7a74384863fd4532329d8"
+    "docs/AUD06-parameter-review-stage2.md": "14b89ab580d45af73de42ef42877a73ab178797a2ec7a74384863fd4532329d8",
+    "tests/aud07-http-negative-matrix.test.js": "f118a07ea38d18734f0de6f7d2148506844d820164b99a0a2d907b176b921e80",
+    "docs/AUD07-http-negative-matrix-stage1.md": "9f032c5bf51c2e346cc7f0c55c4be825120590363064c360f4e7eece34f0a16b"
   },
   "counts": {
     "requirements": {
