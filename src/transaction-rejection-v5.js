@@ -4,11 +4,17 @@ const LIMIT=512;
 const actions=new Set(['contractCreate','contractOffer','contractCounter','contractAccept','contractExternalAccept','contractWithdraw','contractApprove','contractActivate','contractTerminate','contractStageSettlement','routeRightRegister','capitalResolutionPropose','capitalResolutionVote','capitalResolutionClose','capitalStage','crisisStage','transactionCancelPending','settle']);
 const hash=v=>crypto.createHash('sha256').update(v).digest('hex');
 const validRow=r=>r&&Number.isSafeInteger(r.seq)&&r.seq>0&&typeof r.at==='string'&&typeof r.actor==='string'&&typeof r.role==='string'&&Number.isInteger(r.period)&&Number.isInteger(r.rev)&&actions.has(r.action)&&typeof r.code==='string'&&/^[A-Z][A-Z0-9_]{0,79}$/.test(r.code)&&[400,403,409].includes(r.status)&&(r.referenceHash===null||/^[a-f0-9]{64}$/.test(r.referenceHash));
+function decode(bytes,seasonKey){
+ if(bytes.length>1048576)throw Error('invalid sidecar size');
+ const envelope=JSON.parse(bytes.toString('utf8')),v=envelope.data;
+ if(!v||envelope.checksum!==hash(JSON.stringify(v))||v.schema!==1||v.scope!==hash(seasonKey)||!Number.isSafeInteger(v.nextSeq)||v.nextSeq<1||!Array.isArray(v.rows)||v.rows.length>LIMIT||!v.rows.every(validRow)||!v.rows.every((r,i)=>r.seq===v.nextSeq-v.rows.length+i))throw Error('invalid sidecar');
+ return v;
+}
 function open(savePath,seasonKey){
  const file=savePath?savePath+'.transaction-rejections.json':null,scope=hash(seasonKey);
  let data={schema:1,scope,nextSeq:1,rows:[]},healthy=true;
  if(file&&fs.existsSync(file)){
-  try{const st=fs.lstatSync(file);if(!st.isFile()||st.size>1048576)throw Error('invalid sidecar');const envelope=JSON.parse(fs.readFileSync(file,'utf8')),v=envelope.data;if(envelope.checksum!==hash(JSON.stringify(v))||v.schema!==1||v.scope!==scope||!Number.isSafeInteger(v.nextSeq)||v.nextSeq<1||!Array.isArray(v.rows)||v.rows.length>LIMIT||!v.rows.every(validRow)||!v.rows.every((r,i)=>r.seq===v.nextSeq-v.rows.length+i))throw Error('invalid sidecar');data=v;}catch{healthy=false;}
+  try{const st=fs.lstatSync(file);if(!st.isFile()||st.size>1048576)throw Error('invalid sidecar');data=decode(fs.readFileSync(file),seasonKey);}catch{healthy=false;}
  }
  function persist(next){
   if(!file)return;
@@ -30,4 +36,4 @@ function open(savePath,seasonKey){
  }
  return {record,view};
 }
-module.exports={open,LIMIT};
+module.exports={open,LIMIT,decode};

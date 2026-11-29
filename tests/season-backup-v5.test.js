@@ -38,3 +38,27 @@ test('篡改备份、错误赛季指纹、路径越界、运行锁及恢复失�
   a.equal(f.r.list().find(x=>x.id==='good').ok,false);a.equal(f.r.verify('other').stateHash,m2.stateHash);a.equal(L.hash(W.recover(f.file).state),m.stateHash);
  }finally{f.cleanup();}
 });
+
+test('AUD-26 latest backup carries bounded rejection audit; previous and legacy backups do not invent evidence',()=>{
+ const f=setup(),R=require('../src/transaction-rejection-v5'),side=f.file+'.transaction-rejections.json';
+ try{
+  const s=f.store.state,actor=G.authenticate(s,f.c.host);
+  R.open(f.file,s.hostHash).record(s,actor,{action:'settle'},Object.assign(Error('private'),{code:'CONFLICT'}));
+  const raw=fs.readFileSync(side),m=f.r.create(f.source,'audit');
+  a.equal(m.rejectionAudit.status,'included');a.equal(m.rejectionAudit.rows,1);a.deepEqual(f.r.verify('audit'),m);
+  const dest=path.join(f.restore,'audit');const report=f.r.restore('audit',dest,confirm(m));a.equal(report.rejectionAudit,'included');
+  const restoredFile=path.join(dest,'season.json');a.deepEqual(fs.readFileSync(restoredFile+'.transaction-rejections.json'),raw);a.equal(fs.statSync(restoredFile+'.transaction-rejections.json').mode&0o777,0o600);
+  a.deepEqual(R.open(restoredFile,s.hostHash).view().rows,R.open(f.file,s.hostHash).view().rows);
+  a.equal(fs.existsSync(path.join(dest,'credentials.json')),false);
+  // Previous checkpoint has no matching sidecar; never copy the latest audit into it.
+  D.write(f.file,s);const prev=f.r.create(f.source,'prev',{mode:'previous-checkpoint'});a.equal(prev.rejectionAudit.status,'not_captured_historical_checkpoint');
+  a.equal(fs.existsSync(path.join(f.backups,'prev','season.json.transaction-rejections.json')),false);
+  const mf=path.join(f.backups,'prev','manifest.json'),legacy=JSON.parse(fs.readFileSync(mf));delete legacy.rejectionAudit;fs.writeFileSync(mf,JSON.stringify(legacy));
+  a.deepEqual(f.r.verify('prev'),legacy);const oldDest=path.join(f.restore,'legacy');a.equal(f.r.restore('prev',oldDest,confirm(legacy)).rejectionAudit,'legacy_not_captured');
+  a.equal(fs.existsSync(path.join(oldDest,'season.json.transaction-rejections.json')),false);
+  const backupSide=path.join(f.backups,'audit','season.json.transaction-rejections.json');fs.appendFileSync(backupSide,' ');
+  a.throws(()=>f.r.verify('audit'),/拒绝审计备份校验/);a.throws(()=>f.r.restore('audit',path.join(f.restore,'bad'),confirm(m)));a.equal(fs.existsSync(path.join(f.restore,'bad')),false);
+  a.deepEqual(fs.readFileSync(side),raw);
+  fs.writeFileSync(side,'corrupt');a.throws(()=>f.r.create(f.source,'bad-source'));a.equal(fs.existsSync(path.join(f.backups,'bad-source')),false);
+ }finally{f.cleanup();}
+});

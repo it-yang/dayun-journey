@@ -73,7 +73,7 @@ function manager(root){
    return {seasons,readOnly:true,warning:'仅对照本人逐赛季授权的学习指标；不建立实名关联，不存储凭证或跨赛季身份，不比较能力排名。'};
   }),
   open:id=>withRoot(()=>{const entry=locate(id);check(entry.status==='active','已归档赛季不可启动');const unlock=D.lock(entry.dir);let released=false;const release=()=>{if(!released){released=true;unlock();}};
-   try{const r=backupRepo(entry.id);const app=require('../governance-server').createGovernanceServer({savePath:path.join(entry.dir,'season.json'),journalMode:true,onCheckpoint:s=>{const id='auto-q'+s.league.period+'-r'+s.rev;try{const m=r.captureCommitted(s,id);checkpointStatus.set(entry.id,{ok:true,period:m.period,revision:m.revision,id:m.id});}catch(e){checkpointStatus.set(entry.id,{ok:false,period:s.league.period,revision:s.rev,warning:'季度结算已提交，自动备份失败；请停止赛季后手动补备份'});}}});app.server.once('close',release);app.server.once('error',release);return app;}
+   try{const r=backupRepo(entry.id);const app=require('../governance-server').createGovernanceServer({savePath:path.join(entry.dir,'season.json'),journalMode:true,onCheckpoint:s=>{const id='auto-q'+s.league.period+'-r'+s.rev;try{const m=r.captureCommitted(s,id,entry.dir);checkpointStatus.set(entry.id,{ok:true,period:m.period,revision:m.revision,id:m.id});}catch(e){checkpointStatus.set(entry.id,{ok:false,period:s.league.period,revision:s.rev,warning:'季度结算已提交，自动备份失败；请停止赛季后手动补备份'});}}});app.server.once('close',release);app.server.once('error',release);return app;}
    catch(e){release();throw e;}
   })
  };
