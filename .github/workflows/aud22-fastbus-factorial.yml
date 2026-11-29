@@ -1,0 +1,33 @@
+name: AUD-22 fastbus factorial evidence
+on:
+  pull_request:
+    paths:
+      - 'tools/fastbus-fairness-factorial-v5.js'
+      - '.github/workflows/aud22-fastbus-factorial.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: aud22-fastbus-factorial-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [baseline, corridor, margin, combined]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run eight real seasons
+        run: node tools/fastbus-fairness-factorial-v5.js "${{ matrix.variant }}" factorial.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fastbus-factorial-${{ matrix.variant }}
+          path: factorial.json
+          if-no-files-found: error
