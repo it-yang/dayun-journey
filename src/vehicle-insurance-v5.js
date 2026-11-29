@@ -2,7 +2,7 @@
 // Teaching-only prior-quarter exposure model; no actual claim data.
 const crypto=require('node:crypto');
 const cents=x=>Math.round(x*100), wan=x=>x/100;
-function validate(p){if(p===undefined)return;if(!p||typeof p!=='object'||Array.isArray(p)||typeof p.seed!=='string'||!p.seed||p.seed.length>100)throw Error('insurancePolicy seed invalid');
+function validate(p){if(p===undefined)return;if(!p||typeof p!=='object'||Array.isArray(p)||typeof p.seed!=='string'||!p.seed||p.seed.length>100)throw Error('insurancePolicy seed invalid');if(p.payoutLagQuarters!==undefined&&![0,1].includes(p.payoutLagQuarters))throw Error('insurancePolicy.payoutLagQuarters invalid');
  for(const [k,min,max] of [['accidentProbabilityPer10000Km',0,1],['lossWan',0.01,500],['deductibleWan',0,500],['coverageRate',0,1],['claimLimitWan',0,500]])if(!Number.isFinite(p[k])||p[k]<min||p[k]>max)throw Error('insurancePolicy.'+k+' invalid');return p;}
 function prepare(vehicles,p,period){const blocked=new Set(),claims=[],renewals=[];if(!p)return {blocked,claims,renewals,lossWan:0,recoveryWan:0};
  let loss=0,recovery=0;for(const v of vehicles){const h=v.lifecycle;const covered=v.insuranceAnnualYuan>0;const ins=h.insurance??={validThrough:0,claims:0,lastQuarterKm:0};if(!Number.isSafeInteger(ins.validThrough)||ins.validThrough<0||!Number.isSafeInteger(ins.claims)||ins.claims<0||!Number.isFinite(ins.lastQuarterKm)||ins.lastQuarterKm<0)throw Error('invalid insurance state');
@@ -11,4 +11,18 @@ function prepare(vehicles,p,period){const blocked=new Set(),claims=[],renewals=[
  if(draw>=probability)continue;blocked.add(v.id);const l=cents(p.lossWan),r=covered?Math.min(l,cents(p.claimLimitWan),Math.round(Math.max(0,l-cents(p.deductibleWan))*p.coverageRate)):0;loss+=l;recovery+=r;ins.claims++;claims.push({vehicleId:v.id,period,exposureKm:ins.lastQuarterKm,covered,lossWan:wan(l),recoveryWan:wan(r),netLossWan:wan(l-r),downtime:'one-modeled-quarter'});
  }return {blocked,claims,renewals,lossWan:wan(loss),recoveryWan:wan(recovery)};}
 function close(vehicles,p,ledger,prepared){if(!p)return null;const byId=new Map(ledger.rows.map(r=>[r.vehicleId,r]));for(const v of vehicles){const km=byId.get(v.id)?.km??0;if(prepared.blocked.has(v.id)&&km!==0)throw Error('accident vehicle operated');v.lifecycle.insurance.lastQuarterKm=km;}return {source:'teaching-prior-quarter-exposure-not-actual-claims',lossWan:prepared.lossWan,recoveryWan:prepared.recoveryWan,netLossWan:wan(cents(prepared.lossWan)-cents(prepared.recoveryWan)),blockedVehicles:prepared.blocked.size,claims:prepared.claims,renewals:prepared.renewals,postingPolicy:'gross-nonoperating-expense-and-income-same-quarter-cash'};}
-module.exports={validate,prepare,close};
+// Claim entitlement belongs to the company at the accident date, never to a transferred vehicle.
+function timing(insurance,policy,prior,openingReceivableWan,period){
+ if(policy?.payoutLagQuarters!==1)return null;
+ if(!insurance||!Number.isFinite(insurance.recoveryWan))throw Error('insurance timing source missing');
+ if(period>1&&!prior)throw Error('insurance timing prior quarter missing');
+ const pending=prior?.closingClaimReceivableWan??0;
+ if(!Number.isFinite(pending)||pending<0||cents(pending)>cents(openingReceivableWan)||prior&&prior.period!==period-1)throw Error('insurance timing opening receivable mismatch');
+ const recognized=cents(insurance.recoveryWan);
+ if(recognized<0)throw Error('insurance recovery invalid');
+ const claims=insurance.claims.filter(c=>c.recoveryWan>0).map(c=>({vehicleId:c.vehicleId,originPeriod:period,duePeriod:period+1,amountWan:c.recoveryWan}));
+ if(claims.reduce((n,c)=>n+cents(c.amountWan),0)!==recognized)throw Error('insurance claim total mismatch');
+ if(prior&&(!Array.isArray(prior.outstandingClaims)||prior.outstandingClaims.some(c=>c.duePeriod!==period||!Number.isFinite(c.amountWan)||c.amountWan<=0)||prior.outstandingClaims.reduce((n,c)=>n+cents(c.amountWan),0)!==cents(pending)))throw Error('insurance prior claim mismatch');
+ return {period,openingClaimReceivableWan:pending,recognizedRecoveryWan:wan(recognized),cashCollectedWan:pending,closingClaimReceivableWan:wan(recognized),outstandingClaims:claims,collectedClaims:structuredClone(prior?.outstandingClaims??[]),postingPolicy:'one-quarter-lag; current accrual next-quarter cash; teaching only'};
+}
+module.exports={validate,prepare,close,timing};
