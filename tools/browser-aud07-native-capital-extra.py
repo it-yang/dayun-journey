@@ -1,12 +1,13 @@
 """Native Chromium only: target-quarter resolutions, transactions, votes and settlement via real pages. Crisis setup quarters use HTTP fixtures. No bridge or mocked fetch."""
 import os,json,pathlib,tempfile,subprocess,time,urllib.request,urllib.error
 from playwright.sync_api import sync_playwright, expect
+from aud07_persisted_evidence import saved_bytes, verify_ledger
 root=pathlib.Path(__file__).resolve().parents[1]
 kind=os.environ['DAYUN_SCENARIO']; years=8
 assert kind in ('capitalIncrease','acquireAsset','debtRestructure')
 assert years in (5,8,10)
 with tempfile.TemporaryDirectory() as d:
-    proc=subprocess.Popen(['node','tools/browser-final-fixture-430.js'],cwd=root,env={**os.environ,'DAYUN_GOV_DIR':d,'DAYUN_SEASON_YEARS':str(years)},stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+    proc=subprocess.Popen(['node','tools/browser-final-fixture-430.js'],cwd=root,env={**os.environ,'DAYUN_GOV_DIR':d,'DAYUN_AUD07_PERSIST':'1','DAYUN_SEASON_YEARS':str(years)},stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
     try:
         f=pathlib.Path(d)/'credentials.json'
         for _ in range(100):
@@ -60,9 +61,10 @@ with tempfile.TemporaryDirectory() as d:
                 return rr.json()
             def settle_native():
                 gov_login(c['host'])
-                before=request('/api/state',c['host'])['rev']
+                before=request('/api/state',c['host'])['rev'];saved=saved_bytes(d)
                 action('settle',400)
                 assert request('/api/state',c['host'])['rev']==before
+                assert saved_bytes(d)==saved,'premature settle changed persisted state'
                 for team in c['teams']:
                     ceo=team['members'][0]['token']
                     gov_login(ceo)
@@ -106,7 +108,28 @@ with tempfile.TemporaryDirectory() as d:
                 if any(x['input']['id']=='UI-FINAL' for x in v['transactions']['pending'][pending]):break
                 page.wait_for_timeout(100)
             else:raise AssertionError(page.locator('body').inner_text()[-3000:])
+            # Wait for actual UI completion after asynchronous rerender.
+            expect(page.locator('#notice')).to_have_text('已提交。请刷新核对交易状态及审批结果。',timeout=60000)
+            expect(page.locator('#refresh')).to_be_enabled(timeout=60000)
+            before=request('/api/state',c['host']);saved=saved_bytes(d)
+            summary=page.locator('summary').filter(has_text='暂存年度末危机动作' if crisis else '暂存资本交易')
+            if summary.locator('..').get_attribute('open') is None:summary.click()
+            f=page.locator('[data-tx-form="crisisStage"]' if crisis else '[data-tx-form="capitalStage"]')
+            if crisis:f.locator('[name="teamId"]').select_option('T1')
+            f.locator('[name="crisisType"]' if crisis else '[name="capitalType"]').select_option(kind)
+            for key,value in terms.items():
+                field=f.locator(f'[data-structured-key="{key}"]')
+                if isinstance(value,bool):field.set_checked(value)
+                elif field.evaluate('e=>e.tagName')=='SELECT':field.select_option(str(value))
+                else:field.fill(str(value))
+            with page.expect_response(lambda r:r.url==base+'/api/action' and r.request.method=='POST',timeout=60000) as res:f.locator('button[type="submit"]').click()
+            assert res.value.status>=400,res.value.text()
+            expect(page.locator('#refresh')).to_be_enabled(timeout=60000)
+            after=request('/api/state',c['host'])
+            assert before['rev']==after['rev'] and before['transactions']['pending']==after['transactions']['pending']
+            assert saved_bytes(d)==saved,'duplicate operation changed persisted state'
             settle_native();v=request('/api/workspace',c['host']);tx=v['transactions']
+            evidence=verify_ledger(d,'CAP:UI-FINAL', 'Y1Q4' if crisis else 'Y1Q1')
             if crisis:
                 a=next(a for a in tx['crisis']['T1']['audit'] if a['id']=='UI-FINAL:crisis');assert a['type']==kind and a['detail']['amount']==terms['amount'],a
                 amount=terms['amount'];expected={'repay':(-amount,-amount),'rescue':(amount,0),'convert':(0,-amount),'haircut':(0,-amount)}[kind]
@@ -123,5 +146,5 @@ with tempfile.TemporaryDirectory() as d:
             if not crisis:page.get_by_text('UI-FINAL',exact=True).wait_for()
             else:page.get_by_text('最近季度交易批次',exact=True).wait_for();assert tx['settlementHistory'][-1]['crisisOperationCount']==1
             assert not errors,errors
-            browser.close();print(json.dumps({'status':'PASS','scenario':kind,'transport':'native Chromium direct HTTP','checks':['shareholder resolution/vote/close','structured transaction stage','premature settlement rejected and revision unchanged','eight teams browser propose/vote/submit','host browser settle','transaction result and financial reconciliation'],'fixturePreparationQuarters':3 if crisis else 0,'pageErrors':len(errors)},ensure_ascii=False),flush=True)
+            browser.close();print(json.dumps({'status':'PASS','scenario':kind,'transport':'native Chromium direct HTTP','checks':['shareholder resolution/vote/close','structured transaction stage','duplicate stage rejected with byte-identical persisted state','premature settlement rejected and persisted state unchanged','eight teams browser propose/vote/submit','host browser settle','transaction result and financial reconciliation'],'fixturePreparationQuarters':3 if crisis else 0,'pageErrors':len(errors),'ledgerEvidence':evidence},ensure_ascii=False),flush=True)
     finally:proc.terminate();proc.wait(timeout=5)
