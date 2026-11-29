@@ -46,6 +46,7 @@ try:
                 expect(pg.locator('#workspace')).to_be_visible()
             login(page, host)
             expect(page.locator('#hostPanel')).to_be_visible()
+            expect(page.locator('#hostOutput')).to_contain_text('"rev"')
             expect(page.locator('#customEventConfirm')).to_be_disabled()
             before = api(host)
             page.locator('#customEventJson').fill('{"demand":-1}')
@@ -66,6 +67,7 @@ try:
             assert api(host)['rev'] == before['rev']
             page.locator('#customEventConfirm').click()
             expect(page.locator('#customEventOutput')).to_contain_text('事件已确认发布')
+            expect(page.locator('#status')).to_contain_text('经营事件发布完成')
             expect(page.locator('#customEventConfirm')).to_be_disabled()
             state = api(host)
             assert state['rev'] == before['rev'] + 1
