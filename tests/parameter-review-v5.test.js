@@ -14,3 +14,28 @@ test('AUD-06 declared calibration source retained but not verified, stale and pr
  let {state:s,credentials:c}=G.create({config:built.config,snapshot:built.snapshot});const p=P.preview(s),row=p.rows.find(r=>r.path==='/snapshot/businesses/fastbus/price/basePrice');a.equal(row.sourceRef,'teaching test');a.equal(row.verification,'not_independently_verified');
  s=G.transition(s,c.teams[0].members[0].token,{action:'propose',revision:s.teams.T1.revision,reason:'freeze'});a.throws(()=>V.transition(s,c.host,{action:'confirmParameters',rev:s.rev,confirm:true,parameterHash:p.parameterHash,fingerprint:p.fingerprint}));const broken=structuredClone(s);broken.league.config.initialCashWan+=1;a.throws(()=>P.preview(broken));
 });
+
+test('AUD-06 teaching bounds expose the actual validator rules without changing snapshot fingerprint',()=>{
+ const {state:s}=G.create(),p=P.preview(s),inv=P.inventory(s);
+ a.equal(p.fingerprint,L.hash(inv));a.equal(p.rows.length,inv.rows.length);
+ const at=path=>p.rows.find(r=>r.path===path);
+ a.equal(at('/snapshot/marketPools/short_trip_shared/externalChoiceShare').bounds.max,.95);
+ const fb=at('/snapshot/businesses/fastbus/price/basePrice');
+ a.equal(fb.bounds.minExclusive,true);a.equal(fb.rangeStatus,'within_single_value_bounds');
+ a.equal(at('/snapshot/businesses/fastbus/cost/fuelPerVehicleKm').rangeStatus,'not_editable_in_current_quarter');
+ a.equal(p.rangeCoverage.scope,'single_value_only');a.match(p.rangeCoverage.crossFieldNotice,/8—28/);
+ a.equal(p.rangeCoverage.catalogued+p.rangeCoverage.notCatalogued+p.rangeCoverage.notEditable,p.rows.length);
+});
+test('AUD-06 range declarations match calibration boundary rejection and keep fastbus policy independent',()=>{
+ const path='snapshot.marketPools.short_trip_shared.externalChoiceShare';
+ const build=(path,value)=>Cal.build({schema:1,profileId:'bounds-test',changes:[{path,value,sourceType:'teaching_assumption',sourceRef:'test',reason:'fixture'}]});
+ a.equal(Cal.valueBounds(path).max,.95);a.throws(()=>build(path,.96));
+ a.equal(Cal.valueBounds('snapshot.businesses.fastbus.fleet.operatingDays').integer,true);
+ a.throws(()=>build('snapshot.businesses.fastbus.fleet.operatingDays',366.5));
+ a.throws(()=>build('snapshot.businesses.fastbus.price.minPrice',7));
+ a.throws(()=>build('snapshot.businesses.fastbus.price.basePrice',0));
+ const built=build('snapshot.businesses.fastbus.price.basePrice',19);
+ a.equal(built.snapshot.businesses.fastbus.revenuePolicy,'ticket_gross');
+ a.equal(built.snapshot.businesses.fastbus.marketPoolId,'short_trip_shared');
+ a.equal(built.report.productionReady,false);
+});

@@ -17,10 +17,23 @@ function inventory(s){
  const core=Object.fromEntries(Object.entries(snapshot.businesses||{}).filter(([k])=>['custom_mobility_brokerage','enterprise_commute','tourism_charter','study_tourism','airport_shuttle','fastbus'].includes(k)).map(([k,b])=>[k,{businessId:k,marketPoolId:b.marketPoolId,parameterRows:rows.filter(x=>x.path.startsWith('/snapshot/businesses/'+k+'/')).length}]));
  return {parameterHash,rows,core,unclassified:rows.filter(r=>r.sourceType==='unclassified').length,unknownUnit:rows.filter(r=>r.modelUsage!=='metadata'&&r.unit===null).length,unknownUsage:rows.filter(r=>r.modelUsage==='not_yet_verified').length};
 }
+// Keep the original inventory fingerprint stable for existing saved acknowledgements.
+function rangeReview(inv){
+ const fields=new Map(Calibration.fields().map(f=>[f.path,f]));
+ return inv.rows.map(r=>{
+  const path=r.path.slice(1).split('/').map(k=>k.replace(/~1/g,'/').replace(/~0/g,'~')).join('.');
+  const f=fields.get(path);
+  if(!f||r.modelUsage==='metadata')return {...r,bounds:null,rangeStatus:'not_catalogued',rangeLabel:'未登记'};
+  if(f.modelUsage!=='quarter_model_candidate')return {...r,bounds:null,rangeStatus:'not_editable_in_current_quarter',rangeLabel:'当前季度引擎不可直接校准'};
+  const b=Calibration.valueBounds(path),v=r.value,valid=Number.isFinite(v)&&v>=b.min&&v<=b.max&&(!b.minExclusive||v>b.min)&&(!b.integer||Number.isInteger(v));
+  return {...r,bounds:b,rangeStatus:valid?'within_single_value_bounds':'outside_single_value_bounds',rangeLabel:(b.minExclusive?'(':'[')+b.min+', '+b.max+']'+(b.integer?' 整数':'')};
+ });
+}
 function preview(s){
  const inv=inventory(s),fingerprint=L.hash(inv);
  const eligible=s.league.period===0&&!s.v5ParameterReview&&!Object.values(s.teams).some(t=>t.proposal||t.submitted)&&!s.audit.some(x=>x.action==='propose');
- return {...inv,fingerprint,eligible,review:s.v5ParameterReview??null,notice:'配置叶节点清单，不等于运行时有效字段或真实来源验证；未分类、单位未核验明确列出。主持人确认仅为教学参数快照审阅，不是独立审批或行业数据签署。'};
+ const rows=rangeReview(inv);
+ return {...inv,rows,rangeCoverage:{catalogued:rows.filter(r=>r.bounds!==null).length,outside:rows.filter(r=>r.rangeStatus==='outside_single_value_bounds').length,notCatalogued:rows.filter(r=>r.rangeStatus==='not_catalogued').length,notEditable:rows.filter(r=>r.rangeStatus==='not_editable_in_current_quarter').length,scope:'single_value_only',crossFieldNotice:'业务票价排序、便民快巴8—28元教学票价、佣金结算一致性及引擎配置需另过完整校准校验；不表示真实行业范围或运行时生效验证。'},fingerprint,eligible,review:s.v5ParameterReview??null,notice:'配置叶节点清单，不等于运行时有效字段或真实来源验证；未分类、单位未核验明确列出。主持人确认仅为教学参数快照审阅，不是独立审批或行业数据签署。'};
 }
 function confirm(s,b,actor){
  const p=preview(s);
