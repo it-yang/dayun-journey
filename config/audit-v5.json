@@ -1323,7 +1323,7 @@
       "historicalAcceptance": "11业务、8市场池、车辆/合同/总账只有一个权威分配与记账路径；旧开关关闭时金样本不变",
       "packet": "PK-09",
       "status": "partial",
-      "evidenceSummary": "11业务、8市场池及季度主账已联算；六关键版本路径核验与原年度金样本恢复，旧网络投资与客户竞标尚未等价迁移。；RC3恢复40/30/30网络投资、资源衰减维护、下一季度供给/吸引力，八组32季度审批联算专项通过。；95文件887/887统一回归、5/10年网络专项、HTTP与WAL复验通过。；RC4具名企业通勤客户竞标迁移：真实季度市场共享需求和容量、锁价履约、违约费用及团队审批专项通过；其他业务具名竞标、真实留存、行业参数及发布验收仍开放。；首批独立创新市场试算CI 46220050300实测981/981；第二批候选源码接入CEO草稿、原审批、真实季度共享需求及统一三表、独立贡献，4项新增专项待CI。；第二批CI 46220615077 全量985/985、创新9/9；第三批创新工作台及赛季冻结配置源码、2项HTTP专项待综合CI。；前三批已合并（987/987、创新浏览器11/11）；第四批可选跨期复购代理候选，3项专项待实际CI。",
+      "evidenceSummary": "11业务、8市场池及季度主账已联算；六关键版本路径核验与原年度金样本恢复，旧网络投资与客户竞标尚未等价迁移。；RC3恢复40/30/30网络投资、资源衰减维护、下一季度供给/吸引力，八组32季度审批联算专项通过。；95文件887/887统一回归、5/10年网络专项、HTTP与WAL复验通过。；RC4具名企业通勤客户竞标迁移：真实季度市场共享需求和容量、锁价履约、违约费用及团队审批专项通过；其他业务具名竞标、真实留存、行业参数及发布验收仍开放。；首批独立创新市场试算CI 46220050300实测981/981；第二批候选源码接入CEO草稿、原审批、真实季度共享需求及统一三表、独立贡献，4项新增专项待CI。；第二批CI 46220615077 全量985/985、创新9/9；第三批创新工作台及赛季冻结配置源码、2项HTTP专项待综合CI。；前三批已合并（987/987、创新浏览器11/11）；第四批可选跨期复购代理候选，3项专项待实际CI。；第四批增加管理端可选冻结复购比例及学员历史复购/竞争成交展示，2项UI渲染专项待CI。",
       "remaining": "旧网络投资、通勤具名竞标已按季度教学口径迁移；其他业务具名客户、历史全业务语义对照、真实校准及发布验收仍开放。；Q28自由新业务提案、审批及独立损益的运行闭环仍未验收；创新正式结算候选待综合CI、操作界面及跨期资源验收。",
       "evidence": [
         "tests/season-integration-430.test.js",
@@ -1369,7 +1369,8 @@
         "docs/AUD03-innovation-pilot-stage3.md",
         "config/innovation-retention-policy.example.json",
         "tests/innovation-retention-v5.test.js",
-        "docs/AUD03-innovation-retention-stage4.md"
+        "docs/AUD03-innovation-retention-stage4.md",
+        "tests/innovation-retention-ui-v5.test.js"
       ],
       "scope": "open",
       "closure": null
@@ -4465,7 +4466,7 @@
     "src/proposal-sandbox-v5.js": "9265c32bebd33d5c4e7260f286c34f1541a20b210b403cbe4f4a934489d13f2c",
     "tests/proposal-sandbox-v5.test.js": "377236a1ef2db00ca3b9bfe0acdd9e026fad11bcc041e59e1f5df9fa099b742b",
     "docs/AUD23-season-manager-stage1.md": "58cf0e41135c1661ddc75147c2c0fe2514fa9a3f7722756c4b6dabce3da86873",
-    "public/season-admin-v5.html": "7d3a3322264cfbe63ab99d54f81607662004884a43823fcd73f11353a3fe6c93",
+    "public/season-admin-v5.html": "25cbbaea9cfe20dc429fb47d86c7a82d82388f2df93002c2e6b8c60ec2e468a8",
     "src/season-admin-http-v5.js": "bb30185be2b706106831027bf267305766b7f41b5cbbf793bd5abba24d5a659f",
     "src/season-manager-v5.js": "b16d979e28cef70758037b6aefcdbf83dc88f3b12945002996854e6ca7c7cc96",
     "tests/season-admin-http-v5.test.js": "cd7a3e85027620c1d0a52847fe69ec3694886a7a7b9e0f8dd2a0e5f83c1fafed",
@@ -4497,12 +4498,13 @@
     "config/innovation-pilot-policy.example.json": "e7d3d474cb4651db8a8c1e68b57b1aa124651febefd8ef95ed0dc052e95ebcc1",
     "tests/innovation-pilot-v5.test.js": "ac6e3a14c88ef1bbd27349f0a74287231346359bc5433b79ba3d5a8215f3ff66",
     "docs/AUD03-innovation-pilot-stage1.md": "d6212c4478435457047441054c83df5703efdfbe68d6287821cb8f3fd78b81f9",
-    "public/innovation-v5.html": "822032314320cc76d12dc8ace9cb844343f30b0c5a8d5a3db82468c43658fc6a",
+    "public/innovation-v5.html": "9d8586a60df78cb3a7b25ff3a6a676835fa758323d83f27fb734d5c253721168",
     "tests/innovation-workspace-v5.test.js": "289a8a8edbd96b9fe44a6e0d8d96c3c27630483322beb5ae8a0a4a8a8126c88f",
     "docs/AUD03-innovation-pilot-stage3.md": "0bd9efb3d77d97b067db670f12c91a5fd950b2cc8aa55d40aa4879219b8e4bb0",
     "config/innovation-retention-policy.example.json": "3bbc2f48f00d1a173d3a40f025eed3f98a704af9f41f0f84fe4a0b21030ab89c",
     "tests/innovation-retention-v5.test.js": "82451a0ceb3e0643c11f2ad11ca005051c3992f4786b95ffa9cbd9377e8317de",
-    "docs/AUD03-innovation-retention-stage4.md": "72b83876c1e9e621a38f3efd4ab7b25220f0453a318ae103363302dc4bb25186"
+    "docs/AUD03-innovation-retention-stage4.md": "72b83876c1e9e621a38f3efd4ab7b25220f0453a318ae103363302dc4bb25186",
+    "tests/innovation-retention-ui-v5.test.js": "22246f19f7909301582cd3b941949eca2b394c86024c832b94752a1ea05fdbbb"
   },
   "counts": {
     "requirements": {
