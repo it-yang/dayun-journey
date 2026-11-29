@@ -1,0 +1,17 @@
+'use strict';
+const test=require('node:test'),a=require('node:assert/strict'),L=require('../src/league'),Q=require('../src/quarterly-transactions'),G=require('../src/governance'),W=require('../src/workspace'),D=require('../src/fastbus-diagnostics-v5'),T=require('../src/named-tender-v5');
+test('AUD-22 workspace fastbus history verifies own settled ticket economics and suppresses incomplete cumulative totals',()=>{
+ const config=require('../tools/calibration-rc8').localConfig(),{state:s,credentials:c}=G.create({config});const x=Q.settle(s.transactions,s.league,L.plans(s.league,1,'equal'),{}),n={...s,league:x.league,transactions:x.transactions},key=c.teams[0].members[0].token;
+ const d=W.view(n,key).own.fastbusDiagnostics,b=x.league.history[0].rows[0].byBusiness.find(b=>b.id==='fastbus');a.equal(d.status,'verified');a.equal(d.totals.revenueWan,b.revenueWan);a.equal(d.totals.contributionWan,Math.round((b.revenueWan-b.costWan-b.depreciationWan)*100)/100);a.equal(W.view(n,c.host).own,undefined);
+ const bad=structuredClone(n.league);bad.history[0].rows[0].byBusiness.find(b=>b.id==='fastbus').revenueWan++;a.equal(D.history(bad,'T1').totals,null);a.equal(D.history(bad,'T1').status,'review_required');a.equal(D.history(bad,'T2').status,'verified');
+});
+test('AUD-03/13 named tender history ties actual award and next-quarter delivery to existing market revenue and private workspace',()=>{
+ const config=structuredClone(require('../config/league.json'));config.gates.enterprise_commute=1;config.gates.fastbus=1;config.namedTenderPolicy=require('../config/named-tender-policy.example.json');
+ const {state:s,credentials:c}=G.create({config});let l=s.league,tx=s.transactions,p=L.plans(l,1,'equal');p[0].customerBids={east:{price:2000,years:2}};({league:l,transactions:tx}=Q.settle(tx,l,p,{}));({league:l,transactions:tx}=Q.settle(tx,l,L.plans(l,2,'equal'),{}));
+ const n={...s,league:l,transactions:tx},d=W.view(n,c.teams[0].members[0].token).own.namedTenderHistory;a.equal(d.status,'verified');a.equal(d.periods[0].awards.length,1);a.equal(d.periods[1].namedUnits,15);a.equal(d.periods[1].namedRevenueWan,3);const b=l.history[1].rows[0].byBusiness.find(b=>b.id==='enterprise_commute');a.equal(Math.round((d.periods[1].namedRevenueWan+d.periods[1].spotRevenueWan)*100),Math.round(b.revenueWan*100));a.equal(W.view(n,c.teams[1].members[0].token).own.namedTenderHistory.periods[1].deliveries.length,0);a.equal(l.history[1].rows[0].byBusiness.filter(b=>b.id==='fastbus').length,1);
+ const bad=structuredClone(l);bad.history[1].rows[0].managementMetrics.namedTender.deliveries[0].revenueYuan++;a.equal(T.history(bad,'T1').periods[1].status,'review_required');
+});
+test('AUD-36 first quarter opening capital remains explicitly unallocated with no fabricated average segment return',()=>{
+ const l=L.initial(),p=L.plans(l,1,'equal'),n=L.runQuarter(l,p,{});for(const [i,row] of n.history[0].rows.entries()){const m=row.managementMetrics.businessCapitalReturn,o=l.teams[i].balance,d=m.openingDisclosure;a.equal(d.fixedNetWan,o.fixedAssetsGross-o.accumulatedDepreciation);a.equal(d.unallocatedOperatingCapitalWan,Math.round((o.fixedAssetsGross-o.accumulatedDepreciation+o.accountsReceivable-o.accountsPayable)*100)/100);a.ok(m.rows.every(r=>r.averageCapitalReturnPct===null));}
+ const q=L.runQuarter(n,L.plans(n,2,'equal'),{});a.equal(q.history[1].rows[0].managementMetrics.businessCapitalReturn.openingDisclosure,undefined);
+});
