@@ -1449,8 +1449,8 @@
       "historicalAcceptance": "每个参数标注实测/用户确认/行业观察/教学假设；单位、范围、版本、审批和快照可追溯",
       "packet": "PK-09",
       "status": "partial",
-      "evidenceSummary": "CSV导入、来源登记、参数指纹及历史保护；新增赛前冻结配置叶节点、六核心业务覆盖、主持人教学快照审阅与指纹绑定候选；3项专项待CI。；第一批融合CI 1004/1004通过并合并75c6414；第二批单值教学范围共用校验器与展示候选，待CI。",
-      "remaining": "完整运行时生效字段验证、跨字段校验展示、独立参数审批/签署与真实数据门禁；单值教学范围候选待CI。",
+      "evidenceSummary": "CSV导入、来源登记、参数指纹及历史保护；新增赛前冻结配置叶节点、六核心业务覆盖、主持人教学快照审阅与指纹绑定候选；3项专项待CI。；第一批融合CI 1004/1004通过并合并75c6414；第二批单值教学范围共用校验器与展示候选，待CI。；第二批已合并7c6f0a83、1006/1006；第三批5字段独立季度敏感性及快巴共享需求守恒候选待CI。",
+      "remaining": "5个字段实际运行时敏感性候选待CI；其余运行时字段、跨字段校验展示、独立参数审批/签署与真实数据门禁仍待。",
       "evidence": [
         "tests/calibration-csv-440.test.js",
         "tests/calibration-440.test.js",
@@ -1460,7 +1460,9 @@
         "tests/parameter-review-v5.test.js",
         "docs/AUD06-parameter-review-stage1.md",
         "src/calibration-440.js",
-        "docs/AUD06-parameter-review-stage2.md"
+        "docs/AUD06-parameter-review-stage2.md",
+        "tests/aud06-runtime-sensitivity.test.js",
+        "docs/AUD06-runtime-sensitivity-stage3.md"
       ],
       "scope": "open",
       "closure": null
@@ -4962,7 +4964,9 @@
     "tools/browser-aud07-native-capital-extra.py": "145297490eac0542590577c1877ef7183912ee28ac39ff2b027b438af83c9b83",
     "docs/AUD07-native-ledger-detail-stage3.md": "78fdf81d9448f896cff08abaa92fdb47e508b758e40f6afd66b4c704abab068d",
     "evidence/audit-v5/aud07-native-stage3-verification.json": "9a422a043d2c9646ad213d6e4e93e6b37e6123eaf01b5b345b9ab6e50a9af628",
-    "docs/AUD07-software-closure.md": "c5b1a6713308dc4e31bb3bee4744d0a8e93df25a08de784f02d1f1004d87ca06"
+    "docs/AUD07-software-closure.md": "c5b1a6713308dc4e31bb3bee4744d0a8e93df25a08de784f02d1f1004d87ca06",
+    "tests/aud06-runtime-sensitivity.test.js": "77570a38880d4219d2ab4b5f47dc6cfcbc94b1f79ce6f51bb246c8325c1bafa0",
+    "docs/AUD06-runtime-sensitivity-stage3.md": "a5d8247e7155fde2c1a1c832298e24b0a0fe28359b4a2f2b8c38f80abc586748"
   },
   "counts": {
     "requirements": {
