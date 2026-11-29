@@ -20,11 +20,15 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as pw:
         page.on('pageerror',lambda e:errors.append(str(e)));page.on('dialog',lambda d:d.accept('copy' if d.type=='prompt' else None))
         assert page.goto(base).ok
         page.locator('#token').fill(token);page.locator('#enter').click();expect(page.locator('#workspace')).to_be_visible()
-        def admin_action(click,expected=200):
+        def admin_action(click,expected=200,selected=None):
             with page.expect_response(lambda r:r.url==base+'/api/seasons' and r.request.method=='POST',timeout=30000) as res:click()
-            assert res.value.status==expected,(res.value.status,expected)
+            response=res.value.json()
+            if selected is not None:
+                sent=res.value.request.post_data_json
+                assert sorted(sent.get('ids',[]))==sorted(selected),('comparison selection mismatch',sent.get('ids',[]),selected)
+            assert res.value.status==expected,(res.value.status,expected,response.get('error','no error detail'))
             if expected==200:expect(page.locator('#message')).to_have_text('操作成功')
-            return res.value.json()
+            return response
         def row(id):return page.locator('#rows tr').filter(has=page.locator('input[value="'+id+'"]'))
         def create(id,years):
             page.locator('#newId').fill(id);page.locator('#newLabel').fill('教学 '+id);page.locator('#years').select_option(str(years))
@@ -33,11 +37,14 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as pw:
         copied=admin_action(lambda:row('one').get_by_role('button',name='复制模板').click())['result']
         assert copied['parameterHash']==one['parameterHash'] and copied['period']==0 and copied['templateOf']=='one'
         create('different',8)
-        row('one').locator('input').check();row('different').locator('input').check()
-        unequal=admin_action(lambda:page.locator('#compare').click())['result'];assert not unequal['comparable']
+        expect(page.locator('#compare')).to_be_disabled()
+        row('one').locator('input').check();expect(page.locator('#compare')).to_be_disabled()
+        row('different').locator('input').check();expect(page.locator('#compareSelection')).to_contain_text('已选 2 个赛季');expect(page.locator('#compare')).to_be_enabled()
+        unequal=admin_action(lambda:page.locator('#compare').click(),selected=['one','different'])['result'];assert not unequal['comparable']
         expect(page.locator('#comparisonStatus')).to_contain_text('不可直接排名')
-        row('one').locator('input').check();row('copy').locator('input').check()
-        equal=admin_action(lambda:page.locator('#compare').click())['result'];assert equal['comparable']
+        expect(page.locator('#compare')).to_be_disabled()
+        row('one').locator('input').check();row('copy').locator('input').check();expect(page.locator('#compareSelection')).to_contain_text('已选 2 个赛季');expect(page.locator('#compare')).to_be_enabled()
+        equal=admin_action(lambda:page.locator('#compare').click(),selected=['one','copy'])['result'];assert equal['comparable']
         expect(page.locator('#comparisonStatus')).to_contain_text('同周期、同进度、同参数')
         assert all(s['totals']['fastbusRevenueWan']==0 for s in equal['seasons'])
         keys={id:json.loads((directory/'active'/id/'credentials.json').read_text()) for id in ['one','copy']}
@@ -71,8 +78,10 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as pw:
             with page.expect_response(lambda r:r.url==base+'/api/personal-compare') as res:page.locator('#personalCompare').click()
             assert res.value.status==status,(res.value.status,status)
             expect(page.locator('#personalKeyA')).to_have_value('');expect(page.locator('#personalKeyB')).to_have_value('')
-            if status==200:expect(page.locator('#personalResult')).to_contain_text('readOnly')
-            else:expect(page.locator('#personalResult')).to_be_empty()
+            if status==200:
+                expect(page.locator('#message')).to_have_text('本人对比完成');expect(page.locator('#personalResult')).to_contain_text('readOnly')
+            else:
+                expect(page.locator('#message')).to_contain_text('对比不可用');expect(page.locator('#personalResult')).to_be_empty()
             return res.value.json()
         result=personal(member['one'],member['copy'])['result'];assert result['readOnly'] and len(result['seasons'])==2
         assert result['seasons'][0]['pre']==result['seasons'][1]['pre'] and result['seasons'][0]['pre']
