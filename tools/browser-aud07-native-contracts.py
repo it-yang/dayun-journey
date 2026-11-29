@@ -9,11 +9,16 @@ with tempfile.TemporaryDirectory() as d:
     proc=subprocess.Popen(['node','tools/browser-aud07-contract-fixture.js'],cwd=root,env={**os.environ,'DAYUN_GOV_DIR':d,'DAYUN_AUD07_PERSIST':'1','DAYUN_SEASON_YEARS':str(years)},stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
     try:
         f=pathlib.Path(d)/'credentials.json'
-        for _ in range(100):
-            if f.exists(): break
-            if proc.poll() is not None: raise RuntimeError(proc.stdout.read())
+        for _ in range(200):
+            if proc.poll() is not None: raise RuntimeError('fixture process exited before credentials were ready')
+            try:
+                c=json.loads(f.read_text())
+                if isinstance(c,dict) and isinstance(c.get('host'),str) and len(c['host'])==48 and len(c.get('teams',[]))==8:break
+            except (FileNotFoundError,json.JSONDecodeError):
+                pass
             time.sleep(.05)
-        c=json.loads(f.read_text());base='http://127.0.0.1:'+os.environ.get('DAYUN_TEST_PORT','8790')
+        else: raise RuntimeError('complete fixture credentials were not ready')
+        base='http://127.0.0.1:'+os.environ.get('DAYUN_TEST_PORT','8790')
         def request(path,key=None,body=None):
             headers={'content-type':'application/json'}
             if key: headers['authorization']='Bearer '+key
