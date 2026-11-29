@@ -1,0 +1,34 @@
+{
+  "pr74": {
+    "commit": "deb3c2cea0fdbc50a3afeb7bb119e1e7195b2179",
+    "merged": "14a980f7086df7fe52860a807365268182ad2625",
+    "regression": {
+      "runId": 46246207954,
+      "jobId": 141293820770,
+      "tests": 1083,
+      "pass": 1083,
+      "fail": 0,
+      "audit": 10
+    },
+    "workflowRuns": [
+      46246208104,
+      46246207991,
+      46246207938,
+      46246207933,
+      46246207940,
+      46246208031,
+      46246207962,
+      46246207954
+    ],
+    "status": "success"
+  },
+  "pr73": {
+    "routeRightRetry": {
+      "runId": 46245527818,
+      "jobId": 141293325451,
+      "status": "PASS",
+      "pageErrors": 0,
+      "balancedJournals": 74
+    }
+  }
+}
