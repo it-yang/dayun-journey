@@ -2834,8 +2834,8 @@
       "historicalAcceptance": "模拟进程崩溃/断电、主档损坏、备份恢复、迁移失败回滚；旧赛局可读可回放可继续",
       "packet": "PK-08",
       "status": "partial",
-      "evidenceSummary": "WAL、进程终止、恢复已测试；原始源码及回放证据可用；未迁移旧赛局写入状态。；新增多版本离线备份及指纹确认非覆盖恢复、现行schema 1存档/WAL迁移预演、真实32季度历史回放及未知JSON原件只读归档，5项新增专项待综合CI。；第二批独立综合CI 46212600231实测959/959，失败、跳过、取消0；第三批新增季度提交后自动备份、备份失败告警、管理台校验及隔离恢复、连续经营测试，待综合CI。；第三批CI 46214834794 实测962/962、失败/跳过/取消0，PR #35已合并main dfb0752。；第四批独立拒绝审计随最新离线/自动备份及隔离恢复、损坏保护、历史兼容候选待CI。；PR64独立CI 46238152087实际1064/1064、审计8/8，创新浏览器通过；离线日志备份及真实HTTP连续经营专项通过，融合PR63后待综合CI。；PR64融合8ba9429两条CI全绿，1066/1066、审计8/8，合并7e5317c，main推送回归待核验。；main #111（46239727220）实际1066/1066、审计8/8，失败/取消/跳过0。；新增经正式结算的排班原件随兼容存档离线迁移与指纹校验专项。 待CI。；PR72排班离线迁移专项实际通过。；新增离线归档原件/清单/只读结构复核及兼容存档状态检查CLI。；PR81实际1096/1096，归档复核专项通过。；新增完整五年实际经营后迁移及归档原件复核专项候选。；PR84完整20季度实际存档迁移已通过。；新增预检真实路径及WAL/审计文件私有性检查、拒绝审计不安全文件拒读候选；目标部署未验。；独立私有备份文件保护工具 Node22 实际3/3，源码指纹匹配；备份入口接入及整合回归候选待验。；main #173（46268695177）实际源码1147/1147、审计13/13通过，既有融合候选软件证据已集成；不替代真人、真实数据及新增候选验收。",
-      "remaining": "兼容季度迁移、5年赛末复核及私有备份源/恢复目标保护已通过main #173；旧年度原始档案、真实断电/介质、异地灾备与长期容量仍待。",
+      "evidenceSummary": "WAL、进程终止、恢复已测试；原始源码及回放证据可用；未迁移旧赛局写入状态。；新增多版本离线备份及指纹确认非覆盖恢复、现行schema 1存档/WAL迁移预演、真实32季度历史回放及未知JSON原件只读归档，5项新增专项待综合CI。；第二批独立综合CI 46212600231实测959/959，失败、跳过、取消0；第三批新增季度提交后自动备份、备份失败告警、管理台校验及隔离恢复、连续经营测试，待综合CI。；第三批CI 46214834794 实测962/962、失败/跳过/取消0，PR #35已合并main dfb0752。；第四批独立拒绝审计随最新离线/自动备份及隔离恢复、损坏保护、历史兼容候选待CI。；PR64独立CI 46238152087实际1064/1064、审计8/8，创新浏览器通过；离线日志备份及真实HTTP连续经营专项通过，融合PR63后待综合CI。；PR64融合8ba9429两条CI全绿，1066/1066、审计8/8，合并7e5317c，main推送回归待核验。；main #111（46239727220）实际1066/1066、审计8/8，失败/取消/跳过0。；新增经正式结算的排班原件随兼容存档离线迁移与指纹校验专项。 待CI。；PR72排班离线迁移专项实际通过。；新增离线归档原件/清单/只读结构复核及兼容存档状态检查CLI。；PR81实际1096/1096，归档复核专项通过。；新增完整五年实际经营后迁移及归档原件复核专项候选。；PR84完整20季度实际存档迁移已通过。；新增预检真实路径及WAL/审计文件私有性检查、拒绝审计不安全文件拒读候选；目标部署未验。；独立私有备份文件保护工具 Node22 实际3/3，源码指纹匹配；备份入口接入及整合回归候选待验。；main #173（46268695177）实际源码1147/1147、审计13/13通过，既有融合候选软件证据已集成；不替代真人、真实数据及新增候选验收。；新增迁移目标及只读归档悬空符号链接防护，补2项Node22回归用例；独立V8 lstat助手语义4/4，原生Node22文件系统集成尚未执行，等待本地回归。",
+      "remaining": "迁移悬空符号链接防护候选及2项新增Node22用例待原生文件系统回归；旧年度原始档案真实语义、真实断电/介质、异地灾备与长期容量仍待。",
       "evidence": [
         "tests/incremental-store-440.test.js",
         "docs/RC440-WAL.md",
@@ -2867,7 +2867,8 @@
         "src/backup-private-io-v5.js",
         "tests/backup-private-io-v5.test.js",
         "evidence/audit-v5/aud26-private-io-local-verification.json",
-        "evidence/audit-v5/main173-and-aud22-history-candidate.json"
+        "evidence/audit-v5/main173-and-aud22-history-candidate.json",
+        "evidence/audit-v5/aud26-migration-dangling-symlink-candidate.json"
       ],
       "scope": "open",
       "closure": null
@@ -5454,9 +5455,9 @@
     "tools/season-backup-v5.js": "6bdf60b83b324927827017d1d962595797bb669a0223a2948adab5cee3676c54",
     "tests/season-backup-v5.test.js": "995888f1fec61473e1962629cbf741690a2c2b6a64f7e32fa6eaa290083584e8",
     "docs/AUD26-backup-stage1.md": "eb5d2be1754fbba1df05e174d7cd81d03d51c4fa852f0f846a4287c4d8d3e628",
-    "src/season-migration-v5.js": "dd2d5689e244a1228ae7da0ad911a28ab2c630e1967ccf66ad0a117af8dc876f",
+    "src/season-migration-v5.js": "1f40c0804b39d89e5b2dff3d5d5be79ba5ae1c42d50c099d2390bde6ed0722bc",
     "tools/season-migrate-v5.js": "de93b4f60765d6f9c933f945df235540e560193c75a4258879f2eb0b3389a0a7",
-    "tests/season-migration-v5.test.js": "c8b2c100227cb85b247f1bfd4683d39d7a24fbdc9c1e2c5f5d3fdb744168f6fe",
+    "tests/season-migration-v5.test.js": "9a28febaf399ebf7bbb632092fc7a5f713fa9cb7c7b91e42673bc192a55e5afd",
     "tests/season-checkpoint-v5.test.js": "03da5be6a7239855ff86eae62e39b66925f085b43b231da81fd17a15667ebaa6",
     "tests/int01-rc19-integration.test.js": "acb530d976fcc565c008c04638c8c878fed81e8342ece5feaf0d3fabee6259e8",
     "docs/V5-INT-01-rc19-integration.md": "950b5819672372d5e41df021605cfb04bac3340cf1eb6a082364a9db13710bc5",
@@ -5617,7 +5618,8 @@
     "evidence/audit-v5/integration-preflight-912c0ac0.json": "af690b17bc899822800f802481b76c0cb38a78226284050ebf93e5155e5269ea",
     "evidence/audit-v5/main173-and-aud22-history-candidate.json": "76c8a7b231d57d242c8ff05b9f2bbea39401ed9b2e38d75124363def61a367b1",
     "tests/market-release-status-integrity-v5.test.js": "5e83fefbf79816fb80bf40bede46813b66b2bc40cfad3af593461434d751e088",
-    "evidence/audit-v5/post-main173-market-diagnostic-status-candidate.json": "c517f5e3d095e12cf2045c4d206c4ae3a7d81a86a877c988abb4ee89eb55eadb"
+    "evidence/audit-v5/post-main173-market-diagnostic-status-candidate.json": "c517f5e3d095e12cf2045c4d206c4ae3a7d81a86a877c988abb4ee89eb55eadb",
+    "evidence/audit-v5/aud26-migration-dangling-symlink-candidate.json": "586b437414d5fd7c55182126a7fa449b353c49963f971d49746e14d6510c15b5"
   },
   "counts": {
     "requirements": {

@@ -37,3 +37,28 @@ test('未知年度JSON只归档，损坏及不支持schema拒绝，预演过期�
   const unlock=D.lock(f.source);try{a.throws(()=>M.preview(file),/EEXIST/);}finally{unlock();}
  }finally{f.cleanup();}
 });
+
+function historicalSource(f){
+ const file=path.join(f.source,'historic.json');
+ const teams=Array.from({length:8},(_,i)=>({id:'T'+(i+1),profit:0,cash:1}));
+ fs.writeFileSync(file,JSON.stringify({records:[{period:'Y1Q1',teams}]}));
+ return file;
+}
+test('AUD-26 migration refuses to overwrite a dangling symlink destination',()=>{
+ const f=setup();try{
+  const file=historicalSource(f),m=M.preview(file),dest=path.join(f.target,'dangling');
+  const absent=path.join(f.target,'absent-target');fs.symlinkSync(absent,dest);
+  a.throws(()=>M.transfer(file,dest,confirm(m)),/目标已存在，禁止覆盖/);
+  a.equal(fs.lstatSync(dest).isSymbolicLink(),true);a.equal(fs.existsSync(absent),false);
+  a.deepEqual(fs.readdirSync(f.target),['dangling']);
+ }finally{f.cleanup();}
+});
+test('AUD-26 read-only archive rejects a dangling season.json symlink',()=>{
+ const f=setup();try{
+  const file=historicalSource(f),m=M.preview(file),dest=path.join(f.target,'history');
+  M.transfer(file,dest,confirm(m));
+  const season=path.join(dest,'season.json');fs.symlinkSync(path.join(f.target,'absent-season'),season);
+  a.throws(()=>M.verifyArchive(dest),/只读档案不得包含可运行赛局/);
+  a.equal(fs.lstatSync(season).isSymbolicLink(),true);
+ }finally{f.cleanup();}
+});

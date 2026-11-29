@@ -1,0 +1,30 @@
+{
+  "task": "AUD-26",
+  "baseCommit": "63371cd1f1175a5793a385dbab633eedf55c17bd",
+  "scope": "offline migration target-path and read-only archive symlink entry hardening",
+  "defect": {
+    "transfer": "fs.existsSync returns false for a dangling symlink; rename would replace an existing destination entry despite no-overwrite policy",
+    "verifyArchive": "fs.existsSync returns false for a dangling season.json symlink, allowing read-only archive verification to miss a forbidden entry"
+  },
+  "fix": {
+    "helper": "lstat-based pathEntryExists returns true for every directory entry including dangling symlinks, false only for ENOENT, and propagates other filesystem errors",
+    "uses": [
+      "migration target pre-publication check",
+      "migration target pre-rename recheck",
+      "compatible archive season.json presence check",
+      "historical/unrecognized archive season.json absence check"
+    ]
+  },
+  "regressions": [
+    "dangling destination symlink remains intact and migration refuses overwrite",
+    "read-only archive containing dangling season.json symlink fails verification"
+  ],
+  "validation": {
+    "isolatedV8HelperChecks": "4/4: dangling entry true, regular entry true, ENOENT false, EACCES propagated",
+    "newNodeTestsAdded": 2,
+    "nativeNode22Execution": false,
+    "fullProjectRegression": false,
+    "githubActionsTriggered": false
+  },
+  "limitations": "This chat session did not execute the native Node.js filesystem integration tests. The two regression tests are committed as pending native Node 22 verification; no hardware power-loss or offsite disaster-recovery claim is made."
+}

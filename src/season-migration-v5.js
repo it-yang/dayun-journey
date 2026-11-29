@@ -6,6 +6,7 @@ const hash=x=>crypto.createHash('sha256').update(x).digest('hex');
 function check(ok,msg){if(!ok)throw Error(msg);}
 function privateDir(p){const st=fs.lstatSync(p);check(st.isDirectory()&&!st.isSymbolicLink()&&(st.mode&0o077)===0,'须使用私有目录（0700）');return fs.realpathSync(p);}
 function read(p){const st=fs.lstatSync(p);check(st.isFile()&&!st.isSymbolicLink()&&st.size<=128*1024*1024,'须为不超过128MiB的普通文件');return fs.readFileSync(p);}
+function pathEntryExists(p){try{fs.lstatSync(p);return true;}catch(e){if(e.code==='ENOENT')return false;throw e;}}
 function write(p,bytes){const fd=fs.openSync(p,'wx',0o600);try{fs.writeFileSync(fd,bytes);fs.fsyncSync(fd);}finally{fs.closeSync(fd);}}
 function sync(p){const fd=fs.openSync(p,'r');try{fs.fsyncSync(fd);}finally{fs.closeSync(fd);}}
 function locked(p,fn){const unlock=D.lock(p);try{return fn();}finally{unlock();}}
@@ -46,13 +47,13 @@ function transfer(source,destination,{confirm=false,expectedSourceSha256,expecte
   check(expectedSourceSha256===x.report.sourceSha256,'原件指纹变化，重新预演');
   if(x.report.continuable)check(expectedStateHash===x.report.stateHash,'有效存档状态变化，重新预演');
   return locked(parent,()=>{
-   check(!fs.existsSync(target),'目标已存在，禁止覆盖');const temp=fs.mkdtempSync(path.join(parent,'.migration-'));let published=false;
+   check(!pathEntryExists(target),'目标已存在，禁止覆盖');const temp=fs.mkdtempSync(path.join(parent,'.migration-'));let published=false;
    try{
     write(path.join(temp,'original.json'),x.bytes);
     if(x.state){D.write(path.join(temp,'season.json'),x.state,{backup:false});check(L.hash(D.read(path.join(temp,'season.json')))===x.report.stateHash,'迁移状态校验失败');}
     write(path.join(temp,'migration.json'),JSON.stringify({format:'dayun-migration-v1',...x.report,credentialsIncluded:false},null,2));
     check(hash(read(path.join(temp,'original.json')))===x.report.sourceSha256,'原件复制校验失败');
-    sync(temp);check(!fs.existsSync(target),'目标已存在，禁止覆盖');fs.renameSync(temp,target);published=true;sync(parent);
+    sync(temp);check(!pathEntryExists(target),'目标已存在，禁止覆盖');fs.renameSync(temp,target);published=true;sync(parent);
     return {...x.report,credentialsIncluded:false};
    }finally{if(!published)fs.rmSync(temp,{recursive:true,force:true});}
   });
@@ -75,14 +76,14 @@ function verifyArchive(dir){
   const data=JSON.parse(bytes.toString('utf8')),season=path.join(dir,'season.json');
   if(m.kind==='compatible-quarterly'){
    check(m.continuable===true&&data?.state?.schema===1&&data.checksum===L.hash(data.state),'原季度存档校验失败');D.validate(data.state);
-   check(fs.existsSync(season),'目标季度存档缺失');read(season);
+   check(pathEntryExists(season),'目标季度存档缺失');read(season);
    const state=W.recover(season).state;D.validate(state);
    check(state.league.parameterHash===m.parameterHash&&state.rev>=m.revision&&state.league.period>=m.period,'目标状态早于迁移或参数不一致');
    const same=L.hash(state)===m.stateHash;
    check(state.rev!==m.revision||same,'同版本状态指纹不一致');
    return {status:same?'snapshot_matches':'advanced_state_requires_review',kind:m.kind,sourceSha256:m.sourceSha256,continuable:true,revision:state.rev,period:state.league.period,originalEnvelopeMatchesMigratedState:L.hash(data.state)===m.stateHash,notice:'原件与当前存档可读性复核；原WAL可能已使迁移状态晚于原快照。继续经营后仅报告变化，不自动认定篡改或完整历史等价。'};
   }
-  check(m.continuable===false&&!fs.existsSync(season),'只读档案不得包含可运行赛局');
+  check(m.continuable===false&&!pathEntryExists(season),'只读档案不得包含可运行赛局');
   if(m.kind==='historical-quarter-replay'){const rows=replayRows(data);check(rows&&rows.length===m.records,'历史回放结构变化');return {status:'archive_verified',kind:m.kind,records:rows.length,continuable:false,sourceSha256:m.sourceSha256,fastbusRevenueWan:null};}
   check(m.kind==='unrecognized-json'&&!replayRows(data)&&!(data&&typeof data==='object'&&(Object.hasOwn(data,'checksum')||Object.hasOwn(data,'state'))),'未知档案类型不匹配');
   return {status:'original_only_verified',kind:m.kind,continuable:false,sourceSha256:m.sourceSha256,fastbusRevenueWan:null,notice:'旧年度或未知结构只验证原件；未转换季度或身份。'};
