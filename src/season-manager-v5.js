@@ -11,6 +11,10 @@ function manager(root){
  check(typeof root==='string'&&root.length>0,'需要专用管理目录');
  root=path.resolve(root);fs.mkdirSync(root,{recursive:true,mode:0o700});dirSafe(root);
  const dirs={active:path.join(root,'active'),archived:path.join(root,'archived')};
+ const backupRoot=path.join(root,'backups'),recoveryRoot=path.join(root,'recovery');
+ for(const dir of [backupRoot,recoveryRoot]){fs.mkdirSync(dir,{mode:0o700,recursive:true});dirSafe(dir);}
+ const backupRepo=id=>{const dir=path.join(backupRoot,idOf(id));fs.mkdirSync(dir,{mode:0o700,recursive:true});dirSafe(dir);return require('./season-backup-v5').repository(dir);};
+ const checkpointStatus=new Map();
  for(const dir of Object.values(dirs)){fs.mkdirSync(dir,{mode:0o700,recursive:true});dirSafe(dir);}
  function withRoot(fn){const unlock=D.lock(root);try{return fn();}finally{unlock();}}
  function locate(id){id=idOf(id);const hits=Object.entries(dirs).filter(([status,dir])=>fs.existsSync(path.join(dir,id)));check(hits.length===1,hits.length?'赛季目录冲突':'赛季不存在');const [status,dir]=hits[0];return {id,status,dir:dirSafe(path.join(dir,id))};}
@@ -52,9 +56,13 @@ function manager(root){
   clone:(source,id,label)=>withRoot(()=>{const entry=locate(source);return withSeason(entry,()=>{const s=state(entry);return createInternal(id,{label,config:s.league.config,snapshot:s.league.snapshot,size:Object.values(s.teams)[0].members.length,businessWeight:s.scoringPolicy?.businessWeight??60},entry.id);});}),
   archive:id=>move(id,'active','archived'),
   restore:id=>move(id,'archived','active'),
-  list:()=>withRoot(()=>Object.entries(dirs).flatMap(([status,dir])=>fs.readdirSync(dir).filter(id=>/^[a-z0-9][a-z0-9_-]{0,47}$/.test(id)).sort().map(id=>{const entry=locate(id);if(fs.existsSync(path.join(entry.dir,'server.lock')))return {id,status,busy:true};return withSeason(entry,()=>brief(entry,state(entry)));}))),
+  list:()=>withRoot(()=>Object.entries(dirs).flatMap(([status,dir])=>fs.readdirSync(dir).filter(id=>/^[a-z0-9][a-z0-9_-]{0,47}$/.test(id)).sort().map(id=>{const entry=locate(id);if(fs.existsSync(path.join(entry.dir,'server.lock')))return {id,status,busy:true};try{return withSeason(entry,()=>brief(entry,state(entry)));}catch(e){if(e.code==='EEXIST')return {id,status,busy:true};return {id,status,damaged:true};}}))),
   inspect:id=>withRoot(()=>{const entry=locate(id);return withSeason(entry,()=>report(entry,state(entry)));}),
   compare:ids=>withRoot(()=>{check(Array.isArray(ids)&&ids.length>=2&&ids.length<=20&&new Set(ids).size===ids.length,'请选择2–20个不同赛季');const seasons=ids.map(id=>{const entry=locate(id);return withSeason(entry,()=>report(entry,state(entry)));});return {seasons,comparable:seasons.every(x=>x.years===seasons[0].years&&x.period===seasons[0].period&&x.parameterHash===seasons[0].parameterHash),warning:'仅汇总经营结果，不合并参赛者身份、学员档案或评分；不同周期/参数不宜直接排名。'};}),
+  backupList:id=>withRoot(()=>{const e=locate(id);return {id:e.id,checkpoint:checkpointStatus.get(e.id)??null,backups:backupRepo(e.id).list()};}),
+  backupCreate:(id,backupId,mode)=>withRoot(()=>{const e=locate(id);return backupRepo(e.id).create(e.dir,backupId,{mode:mode??'latest'});}),
+  backupVerify:(id,backupId)=>withRoot(()=>{const e=locate(id);return backupRepo(e.id).verify(backupId);}),
+  backupRecover:(id,backupId,recoveryId,confirmation)=>withRoot(()=>{const e=locate(id);const dest=path.join(recoveryRoot,e.id+'--'+idOf(recoveryId));return {...backupRepo(e.id).restore(backupId,dest,confirmation),recoveryId:e.id+'--'+recoveryId,isolated:true};}),
   personalCompare:(entries,confirm)=>withRoot(()=>{
    check(confirm===true&&Array.isArray(entries)&&entries.length>=2&&entries.length<=10,'需明确同意并提供2–10个赛季凭证');
    check(entries.every(x=>x&&typeof x==='object'&&Object.keys(x).every(k=>['id','key'].includes(k))&&typeof x.key==='string'&&/^[a-f0-9]{48}$/i.test(x.key)),'个人凭证格式无效');
@@ -63,7 +71,7 @@ function manager(root){
    return {seasons,readOnly:true,warning:'仅对照本人逐赛季授权的学习指标；不建立实名关联，不存储凭证或跨赛季身份，不比较能力排名。'};
   }),
   open:id=>withRoot(()=>{const entry=locate(id);check(entry.status==='active','已归档赛季不可启动');const unlock=D.lock(entry.dir);let released=false;const release=()=>{if(!released){released=true;unlock();}};
-   try{const app=require('../governance-server').createGovernanceServer({savePath:path.join(entry.dir,'season.json'),journalMode:true});app.server.once('close',release);app.server.once('error',release);return app;}
+   try{const r=backupRepo(entry.id);const app=require('../governance-server').createGovernanceServer({savePath:path.join(entry.dir,'season.json'),journalMode:true,onCheckpoint:s=>{const id='auto-q'+s.league.period+'-r'+s.rev;try{const m=r.captureCommitted(s,id);checkpointStatus.set(entry.id,{ok:true,period:m.period,revision:m.revision,id:m.id});}catch(e){checkpointStatus.set(entry.id,{ok:false,period:s.league.period,revision:s.rev,warning:'季度结算已提交，自动备份失败；请停止赛季后手动补备份'});}}});app.server.once('close',release);app.server.once('error',release);return app;}
    catch(e){release();throw e;}
   })
  };

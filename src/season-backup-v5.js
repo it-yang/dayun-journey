@@ -27,15 +27,19 @@ function repository(root){
  root=path.resolve(root);fs.mkdirSync(root,{recursive:true,mode:0o700});root=privateDir(root);
  const folder=id=>path.join(root,idOf(id));
  function publish(target,writer){check(!fs.existsSync(target),'目标已存在，禁止覆盖');const parent=path.dirname(target),temp=fs.mkdtempSync(path.join(parent,'.pending-'));let moved=false;try{const result=writer(temp);syncDir(temp);check(!fs.existsSync(target),'目标已存在，禁止覆盖');fs.renameSync(temp,target);moved=true;syncDir(parent);return result;}finally{if(!moved)fs.rmSync(temp,{recursive:true,force:true});}}
+ function capture(s,id,mode){
+  D.validate(s);const target=folder(id),bytes=Buffer.from(JSON.stringify({checksum:L.hash(s),state:s})),m=manifestOf(s,bytes,id,mode);
+  return publish(target,temp=>{writePrivate(path.join(temp,'season.json'),bytes);writePrivate(path.join(temp,'manifest.json'),JSON.stringify(m,null,2));check(L.hash(D.read(path.join(temp,'season.json')))===m.stateHash,'备份写入校验失败');return m;});
+ }
  return {
+  // Trusted in-process callback only, after the primary save has committed.
+  captureCommitted(s,id){return locked(root,()=>capture(s,id,'latest'));},
   create(source,id,{mode='latest'}={}){
    const target=folder(id);source=privateDir(path.resolve(source));check(separate(source,root),'备份目录须与赛局目录独立');check(['latest','previous-checkpoint'].includes(mode),'备份模式非法');
    return locked(root,()=>locked(source,()=>{
     const file=path.join(source,'season.json');
     const s=mode==='latest'?W.recover(file).state:D.read(file+'.previous');
-    const bytes=Buffer.from(JSON.stringify({checksum:L.hash(s),state:s}));
-    const m=manifestOf(s,bytes,id,mode);
-    return publish(target,temp=>{writePrivate(path.join(temp,'season.json'),bytes);writePrivate(path.join(temp,'manifest.json'),JSON.stringify(m,null,2));check(L.hash(D.read(path.join(temp,'season.json')))===m.stateHash,'备份写入校验失败');return m;});
+    return capture(s,id,mode);
    }));
   },
   verify:id=>locked(root,()=>verifyDirectory(folder(id)).manifest),
