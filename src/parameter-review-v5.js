@@ -48,7 +48,14 @@ const additionalRuntimeFixtures=Object.freeze({
  '/snapshot/marketPools/charter_service/annualDemand':{fixture:'旅游包车需求池单变量回归（测试提前解锁）',source:'tests/aud06-core-pool-regression.test.js',testId:96},
  '/snapshot/marketPools/study_product/annualDemand':{fixture:'研学文旅需求池单变量回归（测试提前解锁）',source:'tests/aud06-core-pool-regression.test.js',testId:96}
 });
+// PR97 verified exact remaining three demand pools; not evidence of current frozen values.
+const pr97DemandFixtures=Object.freeze({
+ '/snapshot/marketPools/provincial_network/annualDemand':'provincial_network需求池单变量正式季度回归（测试提前解锁）',
+ '/snapshot/marketPools/tourism_route/annualDemand':'tourism_route需求池单变量正式季度回归（测试提前解锁）',
+ '/snapshot/marketPools/digital_platform/annualDemand':'digital_platform需求池单变量正式季度回归（测试提前解锁）'
+});
 function runtimeEvidenceFor(path){
+ if(Object.hasOwn(pr97DemandFixtures,path))return {fixture:pr97DemandFixtures[path],source:'tests/aud06-all-pool-demand.test.js',testId:96,verifiedCommit:'951b609c82be93178cdeb65b8da00251fcd9e744',workflowRunId:46344121987,workflowJobId:141602339693,scope:'controlled_teaching_fixture_only',currentFrozenValueVerified:false};
  if(Object.hasOwn(runtimeFixtures,path))return {fixture:runtimeFixtures[path],source:'tests/aud06-runtime-sensitivity.test.js',verifiedCommit:'ab4faeae4850912e34893ffee7fa815a2f5dce82',workflowRunId:46231173276,scope:'controlled_teaching_fixture_only',currentFrozenValueVerified:false};
  if(!Object.hasOwn(additionalRuntimeFixtures,path))return null;
  return {...additionalRuntimeFixtures[path],verifiedCommit:'ae03d46cd2c8f7b6bf4b9823f907d2b3b7117e7e',workflowRunId:46259690142,workflowJobId:141336284046,scope:'controlled_teaching_fixture_only',currentFrozenValueVerified:false};
