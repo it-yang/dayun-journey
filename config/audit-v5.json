@@ -6292,7 +6292,7 @@
     "tests/workspace-guide-v5.test.js": "b89cfc82bdecaffc157c4179c1a0192ccd84816e38ca3bd6ac024b6bbf0978ce",
     "tests/fastbus-quarter-parameter-chain-v5.test.js": "920da67c250af6a0dd46a11b244766359efcf68c38ce382353c5b4b70bd9f6ff",
     "public/field-help-v5.js": "5c175939ae9dbceca56bed3722e0a59c0f354d5082acf25522c50ae40a83f937",
-    "tests/field-help-v5.test.js": "6d80bc4386b924aefae7aa5f40114457ee1dcbc53bdf7f477ed515b3df976cf8",
+    "tests/field-help-v5.test.js": "f34fc53d24956db2c90f356b09822125da6ac6c2273bd26fd4aa93f9be5d1634",
     "docs/V5-zero-ci-regression-queue.md": "0ad1215e21400467ee320053096b789c690976601e77831fbe7db465ba294836",
     "public/fastbus-investment-v5.js": "b1b6e84f5cce678e478f7c3465c680b39d7466708108f25b1cee6aa6c9beed50",
     "tools/aud22-scenario-plan-v5.js": "cf7b6ca0b8a2ab06088dc28e8dabab43c1855e6aec9639ee11de7a0a70b47889",
@@ -6425,8 +6425,8 @@
         "嵌入治理/AI/教学/调度等操作表单逐字段说明及错误反馈",
         "新手独立完成首个季度、主持人完整流程、桌面与移动端原生浏览器和实际工作坊验收"
       ],
-      "evidenceSummary": "13模块引导、161项字段说明、主持人结算前提醒及异常恢复建议已接入；修复购车总量与融资/租赁子集说明，新增购车融资与现金流教学练习各一组，共10种预设练习情景。7情景及2非法键直接计算通过，新增3项Node测试待执行。；第14批主持人治理与驾驶舱指导区分、异常进度拒绝提示，原4项及新增2项独立Node测试共6/6通过，浏览器与逐字段帮助测试仍待。",
-      "remaining": "全字段覆盖复核、真实浏览器及首次玩家/主持人实战验收、移动端及实际工作坊体验；保持开放。",
+      "evidenceSummary": "13模块引导、161项字段说明、主持人结算前提醒及异常恢复建议已接入；修复购车总量与融资/租赁子集说明，新增购车融资与现金流教学练习各一组，共10种预设练习情景。7情景及2非法键直接计算通过，新增3项Node测试待执行。；第14批主持人治理与驾驶舱指导区分、异常进度拒绝提示，原4项及新增2项独立Node测试共6/6通过，浏览器与逐字段帮助测试仍待。；第15批原始字段帮助10项及新增2项覆盖测试、正式融资报价2项共14/14通过，161条帮助函数查找及10个练习预设全部覆盖。",
+      "remaining": "真实正式页面字段绑定/焦点交互、主持人与玩家首季度、移动端及真实工作坊验收；隔离Chromium导航受环境管理策略拦截，未通过浏览器验收。",
       "evidence": [
         "public/workspace-guide-v5.js",
         "tests/workspace-guide-v5.test.js",

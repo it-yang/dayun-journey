@@ -12,3 +12,18 @@ test('AUD-37 recovery hints preserve authority and unknown errors',()=>{a.match(
 test('AUD-37 purchase total includes finance and lease subsets, not extra vehicles',()=>{a.match(G.explain('governance','buy'),/采购总数量/);a.match(G.explain('governance','financeBuy'),/不能额外增加/);a.match(G.explain('governance','leaseBuy'),/之和不得超过/);});
 test('AUD-37 finance practice follows equal-principal quote without writing any game state',()=>{const q=require('../src/vehicle-finance-quote-v5').quote({priceWan:85,downPaymentWan:17,annualRate:.06,quarters:12}),f=G.investmentPractice('finance');a.equal(f.buy,1);a.equal(f.finance,1);a.equal(f.cashPurchaseWan,q.initialCashWan);a.equal(f.additionalDebtWan,q.initialLiabilityWan);a.equal(f.nextDebtPaymentWan,q.schedule[0].paymentWan);a.equal(f.closingCashWan,93);a.equal(G.investmentPractice('expand').buy,2);a.equal(G.investmentPractice('constructor'),null);});
 test('AUD-37 profitable cash practice preserves receivable and credit constraints',()=>{const p=G.cashPractice('prompt'),d=G.cashPractice('delayed'),o=G.cashPractice('overdue');a.equal(p.profitWan,30);a.equal(d.profitWan,30);a.equal(o.profitWan,30);a.equal(d.receivableWan,60);a.equal(d.closingDebtWan,100);a.equal(o.canSettle,false);a.equal(o.closingCashWan,null);a.equal(o.closingDebtWan,null);a.equal(G.cashPractice('__proto__'),null);});
+
+test('AUD-37 all 161 registered guidance keys resolve through the public helper',()=>{
+ const source=require('node:fs').readFileSync(require.resolve('../public/field-help-v5'),'utf8'),map=JSON.parse(source.split('const fieldMap=')[1].split(';\nfunction explain')[0]);
+ const counts={governance:40,ai:12,teaching:8,dispatch:14,workspace:66,innovation:4,v5:17};
+ a.deepEqual(Object.fromEntries(Object.entries(map).map(([page,fields])=>[page,Object.keys(fields).length])),counts);
+ for(const [page,fields] of Object.entries(map))for(const [key,expected] of Object.entries(fields)){
+  const [field,part]=key.split(':');const actual=page==='governance'&&part?G.explain(page,field,part):page==='workspace'?G.explain(page,key):G.explain(page,'','',key);
+  a.equal(actual,expected,page+':'+key);a.ok(actual.trim());
+ }
+});
+test('AUD-37 all ten practice presets conserve simplified cash, costs and financing',()=>{
+ for(const [choice,value] of [['baseline',3000],['discount',-600],['premium',5000]]){const r=G.practice(choice);a.equal(r.contribution,value);a.equal(r.revenue-r.variable-r.fixed,value);}
+ for(const [choice,buy,finance,cash,debt] of [['defer',0,0,110,30],['cash',1,0,25,30],['finance',1,1,93,98],['expand',2,1,8,98]]){const r=G.investmentPractice(choice);a.deepEqual([r.buy,r.finance,r.closingCashWan,r.closingDebtWan],[buy,finance,cash,debt]);a.equal(r.assetWan,r.cashPurchaseWan+r.additionalDebtWan);a.equal(r.withinCredit,true);a.equal(r.withinCash,true);}
+ for(const [choice,ar,loan,settle] of [['prompt',0,0,true],['delayed',60,10,true],['overdue',100,50,false]]){const r=G.cashPractice(choice);a.deepEqual([r.receivableWan,r.requiredLoanWan,r.canSettle],[ar,loan,settle]);a.equal(r.profitWan,30);if(!settle){a.equal(r.closingCashWan,null);a.equal(r.closingDebtWan,null);}}
+});
