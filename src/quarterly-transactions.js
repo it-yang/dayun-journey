@@ -149,11 +149,11 @@ function stageCrisisAction(s, teamId, type, input, periodId) {
   if (!['repay', 'rescue', 'convert', 'haircut'].includes(type)) fail('CRISIS_ACTION_UNSUPPORTED', '本批次仅支持偿债、救助、债转股及债务减免；退出走清算流程');
   const p = normalizePeriod(periodId ?? input?.periodId);
   if (!/^Y(?:[1-9]|10)Q4$/.test(p) || yearOf(p)>(s.seasonYears||8)) fail('CRISIS_YEAR_END_ONLY', '重整动作仅在本赛制年度末季度执行');
-  assertPeriod(s, p);
   if (!s.crisisTeams?.[teamId]) fail('CRISIS_TEAM_NOT_FOUND', '重整企业不存在', { teamId });
   if(s.crisisTeams[teamId].phase==='exited'||s.capitalState?.companies?.[teamId]?.status==='liquidated')fail('CRISIS_TEAM_EXITED','已完成清算的企业不可再次发起重整',{teamId});
   assertUniqueOperationId(s, input?.id);
   if (s.pending.crisisActions.some(x => x.teamId === teamId)) fail('CRISIS_ACTION_DUPLICATE', '同一企业本年度只能安排一项重整动作');
+  assertPeriod(s, p);
   s.pending.crisisActions.push({ teamId, type, input: { ...clone(input), periodId: p } });
   return s;
 }
