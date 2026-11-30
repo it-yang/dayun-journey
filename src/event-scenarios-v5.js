@@ -12,7 +12,7 @@ const presets = [
 function available(s) {
  const p=s.league.period+1;
  return s.league.period<s.league.config.years*4 &&
-  !Object.values(s.teams).some(t=>t.proposal||t.submitted) &&
+  !Object.entries(s.teams).some(([id,t])=>t.proposal||(t.submitted&&!(s.league.teams.find(x=>x.id===id)?.status==='exited'&&t.submitted.period===p&&t.submitted.proposal?.hash==='AUTO-EXITED'))) &&
   !s.audit.some(x=>x.period===p&&x.action==='propose');
 }
 function preview(s) {
