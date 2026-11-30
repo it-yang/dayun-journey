@@ -1,0 +1,25 @@
+'use strict';
+const test=require('node:test'),a=require('node:assert/strict');
+const G=require('../src/governance'),W=require('../src/workspace'),L=require('../src/league'),Q=require('../src/quarterly-transactions'),R=require('../tools/calibration-rc8');
+test('AUD-03/13/14 host market review reports cross-layer anomalies; team remains isolated',()=>{
+ const cfg=R.localConfig();
+ for(const line of cfg.lineMarketPolicy.pools.short_trip_shared)line.externalCompetition.cohortChoice=true;
+ const {state:s,credentials:c}=G.create({config:cfg});
+ const x=Q.settle(Q.create(s.league),s.league,L.plans(s.league,1,'equal'),{});
+ const n={...s,league:x.league,transactions:x.transactions};
+ const before=L.hash(n.league);
+ const good=W.view(n,c.host).marketReleaseReview;
+ a.equal(good.status,'verified',JSON.stringify(good.issues));
+ a.equal(good.pools.length,8);a.equal(good.businesses.length,11);
+ a.equal(good.businesses.find(b=>b.id==='fastbus').revenuePolicy,'ticket_gross');
+ a.equal(W.view(n,c.teams[0].members[0].token).marketReleaseReview,undefined);
+ a.equal(L.hash(n.league),before);
+ const bad=structuredClone(n),p=bad.league.history.at(-1).pools.find(p=>p.poolId==='short_trip_shared');
+ p.lines[0].gross++;p.lines[0].external++;
+ const changed=L.hash(bad.league),out=W.view(bad,c.host).marketReleaseReview;
+ a.equal(out.status,'review_required');a.equal(out.pools.find(p=>p.poolId==='short_trip_shared').status,'review_required');
+ a.ok(out.issues.some(i=>i.code==='LINE_POOL_TOTAL'&&i.poolId==='short_trip_shared'));
+ a.ok(out.pools.filter(p=>p.poolId!=='short_trip_shared').every(p=>p.status==='verified'));
+ a.equal(W.view(bad,c.teams[0].members[0].token).marketReleaseReview,undefined);
+ a.equal(L.hash(bad.league),changed);
+});

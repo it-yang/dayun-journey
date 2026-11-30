@@ -1,0 +1,81 @@
+{
+  "scope": "local_voluntary_formative_learning_and_private_evidence",
+  "sourceHead": "8f0767ca9aef1e741d8c85a3051cbcfbda7215fd",
+  "mergedCommit": "eac6f8efcc53834d1c1bde457618ff6ebc97457e",
+  "sourceRunId": 46331062899,
+  "sourceJobId": 141560729629,
+  "sourceConclusion": "success",
+  "tests": 1162,
+  "passed": 1162,
+  "failed": 0,
+  "skipped": 0,
+  "cancelled": 0,
+  "auditPassed": 13,
+  "sourceChecks": [
+    {
+      "number": 161,
+      "label": "private self-report role suggestions"
+    },
+    {
+      "number": 170,
+      "label": "unanimous separate group planning consent"
+    },
+    {
+      "number": 175,
+      "label": "free and balanced host plans require full consent"
+    },
+    {
+      "number": 176,
+      "label": "exhaustive synthetic pre/post scoring: 1458 combinations"
+    },
+    {
+      "number": 1034,
+      "label": "32季度经营案例前后测、真实快巴财务复盘证据、与经营分数隔离"
+    },
+    {
+      "number": 1038,
+      "label": "赛前唯一互评通道阻止旧接口绕过双向授权"
+    },
+    {
+      "number": 1039,
+      "label": "真实HTTP：统一互评通道、培训结算、本人跟踪记录及WAL重启隔离"
+    },
+    {
+      "number": 1040,
+      "label": "八年团队复盘绑定真实证据、互评双向授权及匿名门槛、撤回和隔离"
+    },
+    {
+      "number": 1043,
+      "label": "人才档案自愿授权、前后测门禁、隐私和撤销"
+    },
+    {
+      "number": 1044,
+      "label": "八组32季度人才成长、轮岗证据、快巴与讲师观察独立于经营分数"
+    },
+    {
+      "number": 1045,
+      "label": "人才HTTP接口与日志存档重启、跨组访问隔离"
+    }
+  ],
+  "syntheticCaseCombinations": 1458,
+  "browserRunId": 46256821806,
+  "browserJobId": 141327198220,
+  "browser": {
+    "status": "PASS",
+    "nativeBrowser": true,
+    "consentingFixtureMembers": 48,
+    "nativeGroupSave": true,
+    "nativeGroupWithdrawal": true,
+    "actualQuarterSettled": 1,
+    "nativeTakeoverReview": true,
+    "nativeCredentialStop": true,
+    "reissueAPI": true,
+    "pageErrors": 0
+  },
+  "realIdentityVerified": false,
+  "psychometricValidityVerified": false,
+  "liveWorkshopVerified": false,
+  "recordingPrivacyApproved": false,
+  "realNinetyDayTransferVerified": false,
+  "notice": "PR92 source and historical native evidence re-read from actual job logs. This is local formative software scope only; no live learners, scientific validity, recording approval, or formal release. New closure candidate requires its own CI and merge."
+}
