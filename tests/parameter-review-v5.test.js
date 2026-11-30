@@ -3,7 +3,7 @@ const test=require('node:test'),a=require('node:assert/strict'),G=require('../sr
 test('AUD-06 inventory: all frozen leaves, six core businesses, fastbus independent, missing evidence explicit',()=>{
  const {state:s,credentials:c}=G.create();const h=L.hash(s),p=V.view(s,c.host,{kind:'parameters'});
  const count=x=>x!==null&&typeof x==='object'&&Object.keys(x).length?Object.values(x).reduce((n,y)=>n+count(y),0):1;
- a.equal(p.rows.length,count(s.league.config)+count(s.league.snapshot));a.equal(new Set(p.rows.map(r=>r.path)).size,p.rows.length);a.equal(Object.keys(p.core).length,6);a.ok(p.core.fastbus.parameterRows>0);a.ok(p.unclassified>0);a.ok(p.unknownUsage>0);a.ok(p.rows.some(r=>r.sourceType==='teaching_assumption'));a.equal(L.hash(s),h);a.throws(()=>V.view(s,c.teams[0].members[0].token,{kind:'parameters'}));
+ a.equal(p.rows.length,count(s.league.config)+count(s.league.snapshot));a.equal(new Set(p.rows.map(r=>r.path)).size,p.rows.length);a.equal(Object.keys(p.core).length,6);a.ok(p.core.fastbus.parameterRows>0);a.ok(p.unclassified>0);a.equal(p.unknownUsage,0);a.ok(p.rows.some(r=>r.sourceType==='teaching_assumption'));a.equal(L.hash(s),h);a.throws(()=>V.view(s,c.teams[0].members[0].token,{kind:'parameters'}));
 });
 test('AUD-06 host snapshot acknowledgement is immutable, version-bound and not real independent approval',()=>{
  let {state:s,credentials:c}=G.create();const p=P.preview(s),b={action:'confirmParameters',rev:s.rev,confirm:true,parameterHash:p.parameterHash,fingerprint:p.fingerprint};const learner=c.teams[0].members[0].token;
@@ -42,9 +42,9 @@ test('AUD-06 range declarations match calibration boundary rejection and keep fa
 
 test('AUD-06 runtime evidence classification is exact, bounded and keeps original fingerprint',()=>{
  const {state:s}=G.create(),h=L.hash(s),p=P.preview(s),c=p.runtimeCoverage;
- a.equal(p.fingerprint,L.hash(P.inventory(s)));a.equal(L.hash(s),h);a.equal(c.counts.controlled_fixture_pass,28);
+ a.equal(p.fingerprint,L.hash(P.inventory(s)));a.equal(L.hash(s),h);a.equal(c.counts.controlled_fixture_pass,29);
  a.equal(Object.values(c.counts).reduce((a,b)=>a+b,0),p.rows.length);a.ok(c.counts.candidate_unverified>0);
- a.deepEqual(p.rows.filter(r=>r.runtimeEvidence).map(r=>r.path).sort(),['/league/models/diesel/pricePerLitre','/league/models/gasoline/pricePerLitre','/league/models/electric/pricePerKwh','/snapshot/businesses/fastbus/price/basePrice','/snapshot/marketPools/short_trip_shared/annualDemand',"/league/receivableRatio","/league/payableRatio","/league/annualInterestRate","/league/taxRate","/snapshot/marketPools/airport_custom_shared/annualDemand","/snapshot/marketPools/enterprise_commute/annualDemand","/snapshot/marketPools/charter_service/annualDemand","/snapshot/marketPools/study_product/annualDemand","/snapshot/marketPools/provincial_network/annualDemand","/snapshot/marketPools/tourism_route/annualDemand","/snapshot/marketPools/digital_platform/annualDemand",...["laborPerVehicleYear","tollPerVehicleKm","stationFeePerVehicleYear","fixedAnnualCost","variableCostPerUnit"].map(name=>"/snapshot/businesses/fastbus/cost/"+name),...["fleet/averageDistanceKm","fleet/operatingDays","fleet/tripsPerVehiclePerDay","capacity/annualMaxUnits"].map(name=>"/snapshot/businesses/fastbus/"+name),...["diesel","gasoline","electric"].map(type=>"/league/models/"+type+"/seats")].sort());
+ a.deepEqual(p.rows.filter(r=>r.runtimeEvidence).map(r=>r.path).sort(),['/league/models/diesel/pricePerLitre','/league/models/gasoline/pricePerLitre','/league/models/electric/pricePerKwh','/snapshot/businesses/fastbus/price/basePrice','/snapshot/marketPools/short_trip_shared/annualDemand',"/league/receivableRatio","/league/payableRatio","/league/annualInterestRate","/league/taxRate","/snapshot/marketPools/airport_custom_shared/annualDemand","/snapshot/marketPools/enterprise_commute/annualDemand","/snapshot/marketPools/charter_service/annualDemand","/snapshot/marketPools/study_product/annualDemand","/snapshot/marketPools/provincial_network/annualDemand","/snapshot/marketPools/tourism_route/annualDemand","/snapshot/marketPools/digital_platform/annualDemand",...["laborPerVehicleYear","tollPerVehicleKm","stationFeePerVehicleYear","fixedAnnualCost","variableCostPerUnit"].map(name=>"/snapshot/businesses/fastbus/cost/"+name),...["fleet/averageDistanceKm","fleet/operatingDays","fleet/tripsPerVehiclePerDay","capacity/annualMaxUnits"].map(name=>"/snapshot/businesses/fastbus/"+name),...["diesel","gasoline","electric"].map(type=>"/league/models/"+type+"/seats"),"/snapshot/businesses/study_tourism/investment/annualCapabilityInvestment"].sort());
  a.ok(p.rows.filter(r=>r.runtimeEvidence).every(r=>r.runtimeEvidence.currentFrozenValueVerified===false&&r.verification==='not_independently_verified'));
  a.equal(c.businesses.length,6);const fb=c.businesses.find(b=>b.businessId==='fastbus');a.equal(fb.directFixtureCount,10);a.equal(fb.sharedPoolFixtureCount,1);a.ok(c.businesses.every(b=>b.sharedPoolEvidenceNotAdditive));
  a.equal(c.independentApproval,false);a.equal(c.productionReady,false);a.equal(c.currentFrozenValueVerified,false);
@@ -113,8 +113,8 @@ test('AUD-06 metadata and season rules remain distinct from unknown inputs and r
   a.equal(r.runtimeEvidenceStatus,'not_current_quarter');a.equal(r.runtimeEvidence,null);
   a.equal(r.currentValueIndependentlyVerified,false);
  }
- a.equal(at('/snapshot/businesses/study_tourism/investment/annualCapabilityInvestment').runtimeEvidenceStatus,'unclassified');
- a.equal(p.unknownUsage,inv.unknownUsage-169);
+ a.equal(at('/snapshot/businesses/study_tourism/investment/annualCapabilityInvestment').runtimeEvidenceStatus,'controlled_fixture_pass');
+ a.equal(p.unknownUsage,inv.unknownUsage-247);
  a.equal(p.runtimeCoverage.counts.metadata,1281);
  a.equal(p.fingerprint,L.hash(inv));
  a.equal(L.hash(s),before);
@@ -208,8 +208,26 @@ test('AUD-06 quarter uses assigned vehicle models rather than legacy business fl
  const p=P.preview(G.create({config,snapshot:original}).state);
  const rows=p.rows.filter(r=>['fleet_overridden','non_fleet_placeholder'].includes(r.modelUsage));
  a.equal(rows.filter(r=>r.modelUsage==='fleet_overridden').length,21);
- a.equal(rows.filter(r=>r.modelUsage==='non_fleet_placeholder').length,8);
+ a.equal(rows.filter(r=>r.modelUsage==='non_fleet_placeholder').length,48);
  a.ok(rows.every(r=>r.runtimeEvidence===null&&r.currentValueIndependentlyVerified===false));
  const models=p.rows.filter(r=>r.path.startsWith('/league/models/')&&r.path.endsWith('/seats'));
  a.equal(models.length,3);a.ok(models.every(r=>r.runtimeEvidenceStatus==='controlled_fixture_pass'));
+});
+
+test('AUD-06 explicitly classifies absent options without treating unknown fields or nulls as verified',()=>{
+ const cfg=structuredClone(require('../config/league.json'));
+ const snap=structuredClone(require('../config/full-business-teaching-scenario.json'));
+ snap.businesses.fastbus.unspecifiedPlaceholder=null;
+ snap.businesses.fastbus.fleet.seatsNote=null;
+ snap.businesses.fastbus.cost.deliveryCostPerUnit={legacyNote:null};
+ const {state:s}=G.create({config:cfg,snapshot:snap}),p=P.preview(s);
+ a.equal(p.unknownUsage,3);
+ const at=path=>p.rows.find(r=>r.path===path);
+ a.equal(at('/snapshot/businesses/fastbus/unspecifiedPlaceholder').runtimeEvidenceStatus,'unclassified');
+ a.equal(at('/snapshot/businesses/fastbus/fleet/seatsNote').runtimeEvidenceStatus,'unclassified');
+ a.equal(at('/snapshot/businesses/fastbus/cost/deliveryCostPerUnit/legacyNote').runtimeEvidenceStatus,'unclassified');
+ const commission=at('/snapshot/businesses/fastbus/pricing/commissionRate');
+ a.equal(commission.value,null);a.equal(commission.modelUsage,'unset_snapshot_option');a.equal(commission.runtimeEvidence,null);
+ const source=at('/snapshot/businesses/study_tourism/investment/annualCapabilityInvestment');
+ a.equal(source.unit,'元/年');a.equal(source.rangeStatus,'not_catalogued');a.equal(source.currentValueIndependentlyVerified,false);
 });

@@ -155,3 +155,26 @@ for(const type of types){
   a.equal(snapshot.businesses.fastbus.fleet.seats,39);
  });
 }
+
+test('AUD-06 study capability investment posts once outside direct costs and ticket revenue',()=>{
+ const config=structuredClone(defaults);
+ config.gates.study_tourism=1;
+ config.gates.fastbus=1;
+ const run=amount=>{
+  const s=structuredClone(snapshot);
+  s.businesses.study_tourism.investment.annualCapabilityInvestment=amount;
+  return settleFirst(L.initial(config,s));
+ };
+ const value=snapshot.businesses.study_tourism.investment.annualCapabilityInvestment;
+ const before=run(value),after=run(value+40000);
+ a.deepEqual(before.pools,after.pools);a.deepEqual(fastbus(before),fastbus(after));
+ assertPool(before);assertPool(after);
+ const study=after.results.filter(r=>r.businessId==='study_tourism');
+ a.equal(study.length,8);a.ok(study.every(r=>r.capabilityInvestment===(value+40000)/4));
+ for(const [i,row] of after.rows.entries()){
+  const from=before.rows[i].statements.incomeStatement,to=row.statements.incomeStatement;
+  a.equal(to.revenue,from.revenue);a.equal(to.directCost,from.directCost);
+  a.equal(round(to.operatingExpenses-from.operatingExpenses),1);
+ }
+ a.equal(snapshot.businesses.study_tourism.investment.annualCapabilityInvestment,value);
+});

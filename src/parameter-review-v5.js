@@ -50,6 +50,18 @@ const legacyBusinessDeclarations=new Map(businessIds.flatMap(id=>[
 const snapshotFleetFields=new Map(businessIds.flatMap(id=>[
  ['mode','车辆权属枚举'],['seats','座'],['powertrain','动力类型枚举']
 ].map(([field,unit])=>['/snapshot/businesses/'+id+'/fleet/'+field,{field,unit,fleetPath:'/snapshot/businesses/'+id+'/fleet/initialVehicles'}])));
+const noFleetUnits=new Map([
+ ['fleet/initialVehicles','辆'],['fleet/operatingDays','天/年'],
+ ['fleet/tripsPerVehiclePerDay','班/车/日'],['fleet/averageDistanceKm','公里/班'],
+ ...['fuelPerVehicleKm','tollPerVehicleKm'].map(k=>['cost/'+k,'元/车公里']),
+ ...['insurancePerVehicleYear','maintenancePerVehicleYear','laborPerVehicleYear','stationFeePerVehicleYear'].map(k=>['cost/'+k,'元/车/年'])
+]);
+const optionalBusinessUnits=new Map([
+ ['cost/deliveryCostPerUnit','元/业务计量单位'],['cost/variableCostPerUnit','元/业务计量单位'],
+ ['cost/supplierPayoutRate','比例'],['pricing/commissionRate','比例'],
+ ['investment/annualCapabilityInvestment','元/年']
+]);
+const knownBusinessIds=new Set(businessIds);
 // Contract terms are negotiated; league.gates is the authoritative quarterly access rule.
 // Keep the original inventory fingerprint stable for existing saved acknowledgements.
 function rangeReview(inv){
@@ -70,6 +82,16 @@ function rangeReview(inv){
    const count=stored.get(fleetField.fleetPath);
    if(Number.isFinite(count))return {...r,unit:fleetField.unit,modelUsage:'fleet_overridden',ruleSource:'src/league.js',bounds:null,rangeStatus:'not_editable_in_current_quarter',rangeLabel:'正式季度按逐车分配和车型表覆盖'};
    if(count===null&&fleetField.field!=='powertrain')return {...r,unit:fleetField.unit,modelUsage:'non_fleet_placeholder',ruleSource:'src/business-economics.js',bounds:null,rangeStatus:'not_editable_in_current_quarter',rangeLabel:'本快照业务无自营车型运力'};
+  }
+  const parts=r.path.split('/'),[,root,section,sub,key,field]=parts;
+  if(parts.length===6&&root==='snapshot'&&section==='businesses'&&knownBusinessIds.has(sub)){
+   const relative=key+'/'+field,noFleetUnit=noFleetUnits.get(relative),optionalUnit=optionalBusinessUnits.get(relative);
+   if(r.value===null&&noFleetUnit&&stored.get('/snapshot/businesses/'+sub+'/fleet/initialVehicles')===null)
+    return {...r,unit:noFleetUnit,modelUsage:'non_fleet_placeholder',ruleSource:'src/league.js',bounds:null,rangeStatus:'not_editable_in_current_quarter',rangeLabel:'本快照业务无自营车队'};
+   if(r.value===null&&optionalUnit)
+    return {...r,unit:optionalUnit,modelUsage:'unset_snapshot_option',ruleSource:'src/business-economics.js',bounds:null,rangeStatus:'not_editable_in_current_quarter',rangeLabel:'本快照未设置，适用条件由业务规则决定'};
+   if(relative==='investment/annualCapabilityInvestment'&&Number.isFinite(r.value))
+    return {...r,unit:'元/年',modelUsage:'quarter_model_candidate',ruleSource:'src/league.js',bounds:null,rangeStatus:'not_catalogued',rangeLabel:'按季度进入运营费用；现有导入目录未登记'};
   }
   const path=Provenance.fieldPathForPointer(r.path);
   const f=fields.get(path);
@@ -115,12 +137,13 @@ const localQuarterFixtures=Object.freeze({
  '/snapshot/businesses/fastbus/capacity/annualMaxUnits':'快巴年度容量上限',
  '/league/models/diesel/seats':'柴油车型座位对快巴运力',
  '/league/models/gasoline/seats':'汽油车型座位对快巴运力',
- '/league/models/electric/seats':'纯电车型座位对快巴运力'
+ '/league/models/electric/seats':'纯电车型座位对快巴运力',
+ '/snapshot/businesses/study_tourism/investment/annualCapabilityInvestment':'研学能力投入计入运营费用'
 });
 function runtimeEvidenceFor(path){
  if(Object.hasOwn(localQuarterFixtures,path))return {
   fixture:localQuarterFixtures[path]+'单变量正式季度关账',source:'tests/aud06-runtime-sensitivity.test.js',
-  sourceSha256:'e67e67de64554519bbd04464b0548e3263061fc48995878e01fbba8da5f082de',verificationEnvironment:'local_node_v26.4.0',
+  sourceSha256:'1a43d4b39a3dc6e8924193a8fff78947bc72474d13f26516e972ce41e8009b89',verificationEnvironment:'local_node_v26.4.0',
   scope:'controlled_teaching_fixture_only',currentFrozenValueVerified:false
  };
  if(Object.hasOwn(runtimeFixtures,path))return {fixture:runtimeFixtures[path],source:'tests/aud06-runtime-sensitivity.test.js',verifiedCommit:'ab4faeae4850912e34893ffee7fa815a2f5dce82',workflowRunId:46231173276,scope:'controlled_teaching_fixture_only',currentFrozenValueVerified:false};
@@ -134,7 +157,7 @@ function runtimeEvidenceFor(path){
 }
 function runtimeReview(rows,core){
  const labels={controlled_fixture_pass:'已验证受控软件夹具',candidate_unverified:'候选字段，未登记独立运行时证据',not_current_quarter:'当前季度引擎不可直接校准',unclassified:'使用未核验',metadata:'元数据，不适用'};
- const ruleLabels={season_rule:'赛前冻结规则，按正式入口校验',business_catalog_rule:'业务目录规则，按正式快照入口校验',snapshot_compatibility:'保留历史声明，不作为正式季度赛制依据',legacy_business_declaration:'历史业务声明，非正式合同条款或季度准入输入',fleet_overridden:'正式季度由逐车车型及资产台账覆盖',non_fleet_placeholder:'本快照业务无车队配置，权属及座位不参与供给测算'};
+ const ruleLabels={season_rule:'赛前冻结规则，按正式入口校验',business_catalog_rule:'业务目录规则，按正式快照入口校验',snapshot_compatibility:'保留历史声明，不作为正式季度赛制依据',legacy_business_declaration:'历史业务声明，非正式合同条款或季度准入输入',fleet_overridden:'正式季度由逐车车型及资产台账覆盖',non_fleet_placeholder:'本快照业务无车队配置，保留历史字段',unset_snapshot_option:'本快照未设置，由业务规则读取或默认'};
  const mapped=rows.map(r=>{
   const fixture=runtimeEvidenceFor(r.path);
   const status=r.modelUsage==='metadata'?'metadata':r.modelUsage==='quarter_model_candidate'?(fixture?'controlled_fixture_pass':'candidate_unverified'):r.modelUsage==='not_yet_verified'?'unclassified':'not_current_quarter';
