@@ -1,0 +1,865 @@
+{
+  "scope": "96 isolated strategy evaluations with actual plans and quarter AI; not actual market settlement or native CI",
+  "sources": [
+    {
+      "path": "src/quarter-ai.js",
+      "blob": "41f36cf2ad5410c0a3bd18674562f349630cc94f"
+    },
+    {
+      "path": "src/adaptive-strategy-v5.js",
+      "blob": "b33bc6dc56891ad2c5af1212ab0eb6d56545b250"
+    },
+    {
+      "path": "vendor/pt19/src/strategy-archetypes.js",
+      "blob": "87639e78d4aed2efbe8ccec39354f2227de5a215"
+    },
+    {
+      "path": "config/business-catalog.json",
+      "blob": "95831e40eb99651b3ac2b16370a3ffc215ef9628"
+    },
+    {
+      "path": "config/full-business-teaching-scenario.json",
+      "blob": "b222d1a8d1c0985404532af3a04f83c171fc2cfe"
+    },
+    {
+      "path": "config/league.json",
+      "blob": "92f52407a31a8ef6cd1fa854554bb7ad67b96d2d"
+    },
+    {
+      "path": "config/customer-commercial-policy.example.json",
+      "blob": "80cfa9745ad3b31ba1a6bb35e78b77d659885def"
+    },
+    {
+      "path": "src/customer-market-v5.js",
+      "blob": "83828a7574b977e21d2c9f8e64fa026312f7589a"
+    },
+    {
+      "path": "src/governance.js",
+      "blob": "ccb29e1b05f476d2cd41278b03298e4acc32e9bd"
+    },
+    {
+      "path": "src/league.js",
+      "blob": "71000d18fb2c25ae07d8f23ac6da7bb1db6807c3"
+    }
+  ],
+  "correction": "round17 previous-draft carryover is a synthetic repeated-adoption stress test, not normal quarterly reset; governance settlement regenerates equal baseline draft",
+  "checks": [
+    {
+      "mode": "balanced",
+      "pass": true
+    },
+    {
+      "mode": "cost-leadership",
+      "pass": true
+    },
+    {
+      "mode": "service-differentiation",
+      "pass": true
+    },
+    {
+      "mode": "scale-expansion",
+      "pass": true
+    },
+    {
+      "mode": "innovation",
+      "pass": true
+    },
+    {
+      "mode": "focused",
+      "pass": true
+    },
+    {
+      "mode": "asset-light",
+      "pass": true
+    },
+    {
+      "mode": "adaptive-ai",
+      "pass": true
+    }
+  ],
+  "strategies": [
+    {
+      "mode": "balanced",
+      "chosen": "balanced",
+      "base": {
+        "price": 18,
+        "weight": 10,
+        "service": 1,
+        "marketingExtraWan": 10,
+        "serviceCostWan": 0,
+        "totalWan": 10,
+        "marketingFactor": 1.3056051720649522
+      },
+      "priorLoss": {
+        "price": 18,
+        "weight": 10,
+        "buy": {
+          "diesel": 0,
+          "gasoline": 0,
+          "electric": 0
+        },
+        "chosen": "balanced"
+      },
+      "rows": [
+        {
+          "period": 9,
+          "price": 18,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 10,
+          "price": 18,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 11,
+          "price": 18,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 12,
+          "price": 18,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 13,
+          "price": 18,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 14,
+          "price": 18,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 15,
+          "price": 18,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 16,
+          "price": 18,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 17,
+          "price": 18,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 18,
+          "price": 18,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 19,
+          "price": 18,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 20,
+          "price": 18,
+          "service": 1,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "mode": "cost-leadership",
+      "chosen": "cost-leadership",
+      "base": {
+        "price": 17.28,
+        "weight": 10,
+        "service": 0.9,
+        "marketingExtraWan": 5,
+        "serviceCostWan": 0,
+        "totalWan": 5,
+        "marketingFactor": 1.1735108709918103
+      },
+      "priorLoss": {
+        "price": 17.28,
+        "weight": 10,
+        "buy": {
+          "diesel": 0,
+          "gasoline": 0,
+          "electric": 0
+        },
+        "chosen": "cost-leadership"
+      },
+      "rows": [
+        {
+          "period": 9,
+          "price": 17.28,
+          "service": 0.9,
+          "weight": 10
+        },
+        {
+          "period": 10,
+          "price": 17.28,
+          "service": 0.9,
+          "weight": 10
+        },
+        {
+          "period": 11,
+          "price": 17.28,
+          "service": 0.9,
+          "weight": 10
+        },
+        {
+          "period": 12,
+          "price": 17.28,
+          "service": 0.9,
+          "weight": 10
+        },
+        {
+          "period": 13,
+          "price": 17.28,
+          "service": 0.9,
+          "weight": 10
+        },
+        {
+          "period": 14,
+          "price": 17.28,
+          "service": 0.9,
+          "weight": 10
+        },
+        {
+          "period": 15,
+          "price": 17.28,
+          "service": 0.9,
+          "weight": 10
+        },
+        {
+          "period": 16,
+          "price": 17.28,
+          "service": 0.9,
+          "weight": 10
+        },
+        {
+          "period": 17,
+          "price": 17.28,
+          "service": 0.9,
+          "weight": 10
+        },
+        {
+          "period": 18,
+          "price": 17.28,
+          "service": 0.9,
+          "weight": 10
+        },
+        {
+          "period": 19,
+          "price": 17.28,
+          "service": 0.9,
+          "weight": 10
+        },
+        {
+          "period": 20,
+          "price": 17.28,
+          "service": 0.9,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "mode": "service-differentiation",
+      "chosen": "service-differentiation",
+      "base": {
+        "price": 18.72,
+        "weight": 10,
+        "service": 1.15,
+        "marketingExtraWan": 25,
+        "serviceCostWan": 12,
+        "totalWan": 37,
+        "marketingFactor": 1.5596234976067807
+      },
+      "priorLoss": {
+        "price": 18.72,
+        "weight": 10,
+        "buy": {
+          "diesel": 0,
+          "gasoline": 0,
+          "electric": 0
+        },
+        "chosen": "service-differentiation"
+      },
+      "rows": [
+        {
+          "period": 9,
+          "price": 18.72,
+          "service": 1.15,
+          "weight": 10
+        },
+        {
+          "period": 10,
+          "price": 18.72,
+          "service": 1.15,
+          "weight": 10
+        },
+        {
+          "period": 11,
+          "price": 18.72,
+          "service": 1.15,
+          "weight": 10
+        },
+        {
+          "period": 12,
+          "price": 18.72,
+          "service": 1.15,
+          "weight": 10
+        },
+        {
+          "period": 13,
+          "price": 18.72,
+          "service": 1.15,
+          "weight": 10
+        },
+        {
+          "period": 14,
+          "price": 18.72,
+          "service": 1.15,
+          "weight": 10
+        },
+        {
+          "period": 15,
+          "price": 18.72,
+          "service": 1.15,
+          "weight": 10
+        },
+        {
+          "period": 16,
+          "price": 18.72,
+          "service": 1.15,
+          "weight": 10
+        },
+        {
+          "period": 17,
+          "price": 18.72,
+          "service": 1.15,
+          "weight": 10
+        },
+        {
+          "period": 18,
+          "price": 18.72,
+          "service": 1.15,
+          "weight": 10
+        },
+        {
+          "period": 19,
+          "price": 18.72,
+          "service": 1.15,
+          "weight": 10
+        },
+        {
+          "period": 20,
+          "price": 18.72,
+          "service": 1.15,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "mode": "scale-expansion",
+      "chosen": "scale-expansion",
+      "base": {
+        "price": 17.64,
+        "weight": 10,
+        "service": 1,
+        "marketingExtraWan": 20,
+        "serviceCostWan": 0,
+        "totalWan": 20,
+        "marketingFactor": 1.4918246976412703
+      },
+      "priorLoss": {
+        "price": 17.64,
+        "weight": 10,
+        "buy": {
+          "diesel": 1,
+          "gasoline": 0,
+          "electric": 0
+        },
+        "chosen": "scale-expansion"
+      },
+      "rows": [
+        {
+          "period": 9,
+          "price": 17.64,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 10,
+          "price": 17.64,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 11,
+          "price": 17.64,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 12,
+          "price": 17.64,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 13,
+          "price": 17.64,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 14,
+          "price": 17.64,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 15,
+          "price": 17.64,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 16,
+          "price": 17.64,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 17,
+          "price": 17.64,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 18,
+          "price": 17.64,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 19,
+          "price": 17.64,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 20,
+          "price": 17.64,
+          "service": 1,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "mode": "innovation",
+      "chosen": "innovation",
+      "base": {
+        "price": 18,
+        "weight": 13,
+        "service": 1.08,
+        "marketingExtraWan": 15,
+        "serviceCostWan": 6.4,
+        "totalWan": 21.4,
+        "marketingFactor": 1.4089674664819067
+      },
+      "priorLoss": {
+        "price": 18,
+        "weight": 13,
+        "buy": {
+          "diesel": 0,
+          "gasoline": 0,
+          "electric": 1
+        },
+        "chosen": "innovation"
+      },
+      "rows": [
+        {
+          "period": 9,
+          "price": 18,
+          "service": 1.08,
+          "weight": 13
+        },
+        {
+          "period": 10,
+          "price": 18,
+          "service": 1.08,
+          "weight": 13
+        },
+        {
+          "period": 11,
+          "price": 18,
+          "service": 1.08,
+          "weight": 13
+        },
+        {
+          "period": 12,
+          "price": 18,
+          "service": 1.08,
+          "weight": 13
+        },
+        {
+          "period": 13,
+          "price": 18,
+          "service": 1.08,
+          "weight": 13
+        },
+        {
+          "period": 14,
+          "price": 18,
+          "service": 1.08,
+          "weight": 13
+        },
+        {
+          "period": 15,
+          "price": 18,
+          "service": 1.08,
+          "weight": 13
+        },
+        {
+          "period": 16,
+          "price": 18,
+          "service": 1.08,
+          "weight": 13
+        },
+        {
+          "period": 17,
+          "price": 18,
+          "service": 1.08,
+          "weight": 13
+        },
+        {
+          "period": 18,
+          "price": 18,
+          "service": 1.08,
+          "weight": 13
+        },
+        {
+          "period": 19,
+          "price": 18,
+          "service": 1.08,
+          "weight": 13
+        },
+        {
+          "period": 20,
+          "price": 18,
+          "service": 1.08,
+          "weight": 13
+        }
+      ]
+    },
+    {
+      "mode": "focused",
+      "chosen": "focused",
+      "base": {
+        "price": 18,
+        "weight": 10,
+        "service": 1,
+        "marketingExtraWan": 12.5,
+        "serviceCostWan": 0,
+        "totalWan": 12.5,
+        "marketingFactor": 1.3602823761150602
+      },
+      "priorLoss": {
+        "price": 18,
+        "weight": 6,
+        "buy": {
+          "diesel": 0,
+          "gasoline": 0,
+          "electric": 0
+        },
+        "chosen": "focused"
+      },
+      "rows": [
+        {
+          "period": 9,
+          "price": 18,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 10,
+          "price": 18,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 11,
+          "price": 18,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 12,
+          "price": 18,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 13,
+          "price": 18,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 14,
+          "price": 18,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 15,
+          "price": 18,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 16,
+          "price": 18,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 17,
+          "price": 18,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 18,
+          "price": 18,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 19,
+          "price": 18,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 20,
+          "price": 18,
+          "service": 1,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "mode": "asset-light",
+      "chosen": "asset-light",
+      "base": {
+        "price": 18,
+        "weight": 10,
+        "service": 0.9,
+        "marketingExtraWan": 0,
+        "serviceCostWan": 0,
+        "totalWan": 0,
+        "marketingFactor": 1
+      },
+      "priorLoss": {
+        "price": 18,
+        "weight": 6,
+        "buy": {
+          "diesel": 0,
+          "gasoline": 0,
+          "electric": 0
+        },
+        "chosen": "asset-light"
+      },
+      "rows": [
+        {
+          "period": 9,
+          "price": 18,
+          "service": 0.9,
+          "weight": 10
+        },
+        {
+          "period": 10,
+          "price": 18,
+          "service": 0.9,
+          "weight": 10
+        },
+        {
+          "period": 11,
+          "price": 18,
+          "service": 0.9,
+          "weight": 10
+        },
+        {
+          "period": 12,
+          "price": 18,
+          "service": 0.9,
+          "weight": 10
+        },
+        {
+          "period": 13,
+          "price": 18,
+          "service": 0.9,
+          "weight": 10
+        },
+        {
+          "period": 14,
+          "price": 18,
+          "service": 0.9,
+          "weight": 10
+        },
+        {
+          "period": 15,
+          "price": 18,
+          "service": 0.9,
+          "weight": 10
+        },
+        {
+          "period": 16,
+          "price": 18,
+          "service": 0.9,
+          "weight": 10
+        },
+        {
+          "period": 17,
+          "price": 18,
+          "service": 0.9,
+          "weight": 10
+        },
+        {
+          "period": 18,
+          "price": 18,
+          "service": 0.9,
+          "weight": 10
+        },
+        {
+          "period": 19,
+          "price": 18,
+          "service": 0.9,
+          "weight": 10
+        },
+        {
+          "period": 20,
+          "price": 18,
+          "service": 0.9,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "mode": "adaptive-ai",
+      "chosen": "balanced",
+      "base": {
+        "price": 18,
+        "weight": 10,
+        "service": 1,
+        "marketingExtraWan": 10,
+        "serviceCostWan": 0,
+        "totalWan": 10,
+        "marketingFactor": 1.3056051720649522
+      },
+      "priorLoss": {
+        "price": 18,
+        "weight": 8,
+        "buy": {
+          "diesel": 0,
+          "gasoline": 0,
+          "electric": 0
+        },
+        "chosen": "balanced"
+      },
+      "rows": [
+        {
+          "period": 9,
+          "price": 18,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 10,
+          "price": 18,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 11,
+          "price": 18,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 12,
+          "price": 18,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 13,
+          "price": 18,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 14,
+          "price": 18,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 15,
+          "price": 18,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 16,
+          "price": 18,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 17,
+          "price": 18,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 18,
+          "price": 18,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 19,
+          "price": 18,
+          "service": 1,
+          "weight": 10
+        },
+        {
+          "period": 20,
+          "price": 18,
+          "service": 1,
+          "weight": 10
+        }
+      ]
+    }
+  ],
+  "commercialPolicy": {
+    "maxMarketingWan": 50,
+    "serviceCostWan": 80,
+    "marketingStrength": 0.8,
+    "halfSaturationWan": 20
+  },
+  "defaultCommercialEnabled": false
+}
