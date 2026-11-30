@@ -435,3 +435,10 @@ AUD-26第三批综合962/962，PR #35合并main dfb0752。AUD-33首批独立958/
 - 固定360f4ea，尝试完整工程git ls-remote再次因github.com DNS无法解析而失败；改用六个原仓库JS文件精确重建隔离Node测试目录，逐一核对Git blob和审计SHA256。业务目录只投影校验器实际读取的11条id/revenuePolicy，顺序和值与原仓一致，投影SHA256复核通过。
 - Node v22.16.0 实际运行三个原测试文件：increment-fairness 24/24、aud22-distinct-blocks 5/5、aud22-evidence-coverage 6/6，总计35/35，失败/跳过/取消0。包括第四批新增票务/非票务错分断言，以及既有轮换、去重、版本指纹、缺失/冲突证据、快巴独立核算和赢家判定。未修改经营源码、评分或参数。实测结构化证据 evidence/audit-v5/aud22-chatgpt-node-regression-360f4ea.json。
 - 不将既有35项回归重复计为新增测试或模拟；未执行全量npm test、16场快巴配对或360场矩阵。保留Codex 1237/1237历史成绩。任务19/9/5/3不变。当前提交仅验收证据与台账，[skip ci]，不创建PR、不合并main、不派发CI。
+
+
+## ChatGPT 接续第九批：五模块隔离Node联合回归
+
+- 固定6e2d8b0；完整git访问仍因github.com DNS解析失败。9个仓库原JS文件经本地git blob及SHA256和远端、审计清单三方核对；新增测试文件也与本地实测blob一致。Node v22.16.0实际语法检查10文件、原四模块17/17（AUD06 4、34 5、36 4、25 4）及新增AUD03四项，共21/21，失败/取消/跳过0。
+- 新增 tests/named-tender-chain-v5.test.js 实际串联award、reserve、priceResult、history：锁价和违约、需求及容量限制、到期续约、异常历史抑制和跨组隔离，快巴夹具收入不变。合成底稿不代表完整市场分配、会计关账或正式赛季。未改经营源码、参数、评分、审批；17项原测试是复验，不作新增测试计数。
+- 结构化证据 evidence/audit-v5/chatgpt-round9-node-regression.json。整仓回归、快巴16场配对及发布门禁仍待；保留1237/1237原历史成绩，19/9/5/3不变。仅交接分支[skip ci]，不创建PR、不合并main、不派发CI。

@@ -1,0 +1,90 @@
+{
+  "baselineCommit": "6e2d8b049b0237b312680b1cad4cec672732928b",
+  "runtime": "v22.16.0",
+  "scope": "Exact repository standalone modules and tests; new named tender cross-function test uses synthetic rows, not governance/league or financial-close execution",
+  "sources": [
+    {
+      "path": "src/parameter-baseline-v5.js",
+      "gitBlob": "c0bc5f48659f3143ea606789279a9014cf1b57f7",
+      "sha256": "fd63f654fae032a882bffaf726ddab615cebe3bdce0dd226578df4e85321cb07"
+    },
+    {
+      "path": "tests/parameter-baseline-v5.test.js",
+      "gitBlob": "00f27694ba622ad77e377b189133cecf5d103dbd",
+      "sha256": "d68c0e835ea3607bc743cea765e68af0574f149b466b2c5507137a761286b546"
+    },
+    {
+      "path": "src/maintenance-evidence-v5.js",
+      "gitBlob": "ccdf20aeea251841993f3487fb686f2919e38702",
+      "sha256": "27b176edbba28a3d83174a6adb3682ac3bef47c7c8843fda9884ca81ef905c81"
+    },
+    {
+      "path": "tests/maintenance-evidence-v5.test.js",
+      "gitBlob": "75cc88d56403f5816fbcf4e6adec4827811d2b8b",
+      "sha256": "9cb473ad0744430c1885a74ad658d4bcea1395c76b463c4748b69d2d14c2af43"
+    },
+    {
+      "path": "src/service-contract-source-v5.js",
+      "gitBlob": "fb13508540c073e7464bedd4df6895a3a7d72b91",
+      "sha256": "10b27a097ecadf66e2d92ab1435644907e7a863256a2b4c29012715ea79fec25"
+    },
+    {
+      "path": "tests/service-contract-source-v5.test.js",
+      "gitBlob": "b7352f681268115391b3b26a419fd0f2580daa36",
+      "sha256": "7a7fdd787c88ecaca1fd12541533fff5bbe5055ae980db6e39779875bc8bbd63"
+    },
+    {
+      "path": "src/auth-rate-v5.js",
+      "gitBlob": "5ba4a306d9ec4f1ce93bbc9ab9cf59188ba2dacf",
+      "sha256": "cac9afef7ebfa5f9e04650b13b537dc35fac80e965669ddb09a58309bfd70b33"
+    },
+    {
+      "path": "tests/auth-rate-v5.test.js",
+      "gitBlob": "966dacb3559ea01eb12ef1083259a8bac6377a86",
+      "sha256": "c618815bafef489f7d88f3a40c9a27ae10064409a0eb2fe9fd5827078a55d0c9"
+    },
+    {
+      "path": "src/named-tender-v5.js",
+      "gitBlob": "0597e046c1d00c40bc808c354044a6869bfbe1f6",
+      "sha256": "cbc3547cf8f7e92ea7dbb6c04c611b842d09fbfa0ccc990d8b954f25759dd922"
+    }
+  ],
+  "newTest": {
+    "path": "tests/named-tender-chain-v5.test.js",
+    "gitBlob": "c803f2f1ba123380b95825ec7fbb71916f3559a4",
+    "sha256": "e185d3286dd7ef2ca8dcd7d5e945644441870be6382df6318d2700ce77d9feb6"
+  },
+  "results": [
+    {
+      "id": "AUD-06",
+      "passed": 4
+    },
+    {
+      "id": "AUD-34",
+      "passed": 5
+    },
+    {
+      "id": "AUD-36",
+      "passed": 4
+    },
+    {
+      "id": "AUD-25",
+      "passed": 4
+    },
+    {
+      "id": "AUD-03",
+      "passed": 4,
+      "newTests": 4
+    }
+  ],
+  "total": 21,
+  "passed": 21,
+  "failed": 0,
+  "skipped": 0,
+  "cancelled": 0,
+  "syntaxCheck": "passed on 10 exact JS files",
+  "fullRepositoryRegression": false,
+  "newSeasonSimulations": 0,
+  "productionApproval": false,
+  "blocker": "git ls-remote failed to resolve github.com"
+}
