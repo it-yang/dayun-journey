@@ -82,7 +82,100 @@ const fieldMap={
     "soc": "期初可用电量（kWh），不是百分比；受电池容量约束。",
     "capBusiness": "选择拟附加到正式草稿的业务运力上限；预演不等于已附加。",
     "historyPeriod": "已结算季度序号；历史记录按权限只读。"
-  }
+  },
+"workspace":{
+  "contractId": "唯一合同编号，不得重复使用。",
+  "contractType": "合同类型决定条款及审批要求。",
+  "counterparty": "选择符合合同类型的交易对方。",
+  "startPeriod": "合同开始季度，例如Y1Q1。",
+  "endPeriod": "合同结束季度，不得早于开始或超过赛季。",
+  "resolutionId": "引用类型相符且有效的已通过股东决议。",
+  "resolutionType": "选择与交易相符的决议类型。",
+  "quorumPct": "出席门槛（百分数），50表示50%。",
+  "approvalPct": "同意门槛（百分数），50.01表示50.01%。",
+  "purpose": "说明交易目的、风险及授权范围。",
+  "routeId": "线路经营权唯一编号，核对台账。",
+  "ownerTeamId": "选择线路经营权登记所有人。",
+  "bookValue": "账面价值（万元），不等于成交价。",
+  "capitalType": "资本交易类型，暂存不等于入账。",
+  "teamId": "选择危机动作执行企业。",
+  "crisisType": "重整动作类型，核对审批及适用季度。",
+  "term:committedUnits": "承诺服务量（合同单位），按运力和履约能力确定。",
+  "term:unitPrice": "合同服务单价（元/业务单位），不等于万元。",
+  "term:penaltyRate": "违约赔付比例0–2，0.1代表10%；按缺口与单价计算。",
+  "term:defaultThreshold": "违约触发阈值0–1，0.5代表缺口达50%触发。",
+  "term:rentPerPeriod": "每季度租金（万元），注意现金流。",
+  "term:deposit": "押金（万元），不直接视为租金。",
+  "term:maintenanceResponsibility": "选择车辆所有人或承租运营方承担维修责任。",
+  "term:price": "资产或股权成交价（万元），不等于服务票价（元）。",
+  "term:bookValue": "资产账面价值（万元），以台账为准。",
+  "term:exclusive": "是否独家经营权，不绕过市场准入。",
+  "term:sharesPct": "股权转让比例（百分数），10代表10%。",
+  "term:carryingValue": "投资账面价值（万元）。",
+  "term:revenueShare": "联营收入分成用0–1小数，0.6代表60%；各方合计1。",
+  "term:costShare": "联营成本分摊用0–1小数，0.4代表40%；各方合计1。",
+  "term:teamId": "合作企业编号，须符合合同主体。",
+  "term:businessId": "对应业务ID，例如fastbus；须匹配市场池。",
+  "term:marketPoolId": "市场池ID，不重复计算共享需求。",
+  "term:vehicleId": "车辆唯一编号，核对所有权及状态。",
+  "term:routeId": "线路经营权编号，须与台账一致。",
+  "term:customerId": "客户编号，须匹配合同对方。",
+  "term:customerName": "教学客户名称，不填真实个人敏感信息。",
+  "struct:id": "交易唯一编号，撤销或已入账编号不得随意复用。",
+  "struct:resolutionId": "引用有效且类型相符的股东决议。",
+  "struct:creditorResolutionId": "引用出借方已通过的有效决议。",
+  "struct:principal": "本金（万元），核对授信、出借方现金与偿债能力。",
+  "struct:annualRate": "年利率（百分数），6代表6%。",
+  "struct:amount": "增资、偿债或救助金额（万元），以交易类型为准。",
+  "struct:preMoneyValuation": "投前估值（万元），影响新增股权与原股东稀释。",
+  "struct:sharesPct": "股权比例（百分数），10代表10%；不得超过持股。",
+  "struct:price": "成交价（万元），与账面价值分开。",
+  "struct:carryingValue": "投资账面价值（万元）。",
+  "struct:assumedLiabilities": "承接负债（万元）。",
+  "struct:cashRepayment": "现金偿债金额（万元）。",
+  "struct:haircut": "债务减免额（万元），需相应授权。",
+  "struct:debtToEquity": "债转股金额（万元），受支持债务类型及审批限制。",
+  "struct:assetProceeds": "资产处置收入（万元），不等于账面价值。",
+  "struct:administrationFees": "清算费用（万元）。",
+  "struct:reviewedContractIds": "实际核查的合同编号，逗号分隔。",
+  "struct:assetId": "有效资产编号，核对所有权。",
+  "struct:debtId": "有效债务编号，核对债权债务关系。",
+  "struct:deliveredUnits": "实际履约量（合同单位），不等于收入。",
+  "struct:assetBookValue": "资产账面价值（万元），须符合结算台账。",
+  "struct:sourceSettlementId": "引用已确认来源结算，不凭空增加收入。",
+  "struct:grossRevenue": "已确认营业收入（万元），联营不得重复确认。",
+  "struct:directCost": "已确认直接成本（万元），按约定归集。",
+  "struct:revenueAlreadyRecognized": "确认来源收入已入账，避免重复确认。",
+  "struct:hostApproved": "仅在主持人实际确认后勾选，不替代服务端授权。",
+  "struct:sellerConsent": "仅在出售方实际同意后勾选。",
+  "struct:buyerConsent": "仅在购买方实际同意后勾选。",
+  "struct:creditorConsent": "仅在债权方实际同意后勾选。"
+},
+"innovation":{
+  "hypothesis": "描述行李寄存创新假设，文字不直接执行。",
+  "price": "服务单价（元/单），须符合冻结范围。",
+  "capacity": "季度服务容量（单），非负整数。",
+  "assumed": "假设成交量（单），不是市场实际分配。"
+},
+"v5":{
+  "team": "选择有权限查看的小组。",
+  "period": "已结算季度序号，非自然年份。",
+  "clockMinutes": "课堂倒计时（分钟），1–120；到期只提醒，不自动结算。",
+  "mode": "选择赛前难度模板，锁定后遵守原规则。",
+  "event": "选择待预览事件，确认前不改变经营。",
+  "diagnosis": "引用可核查证据描述企业问题。",
+  "strategy": "提出战略及优先顺序，不替代正式审批。",
+  "action": "写出具体行动。",
+  "metric": "选择可度量指标并明确单位。",
+  "target": "与指标使用相同单位。",
+  "owner": "选择负责行动的岗位。",
+  "due": "行动完成期限为开局第一年相应季度。",
+  "reviewIndex": "已到期行动编号，从1开始。",
+  "reviewExecution": "实际执行情况，已执行不等于目标达成。",
+  "reviewNote": "提供证据与差异说明，避免他人隐私。",
+  "role": "AI顾问角色，按权限和预算调用。",
+  "consent": "本人明确同意发送匿名摘要时勾选，不包含凭证。"
+}
 };
 function explain(page,field,part='',id=''){
  if(!Object.hasOwn(fieldMap,page))return null;
@@ -100,24 +193,27 @@ function practice(choice){
  const {price,served}=scenarios[choice],revenue=price*served,variable=10*served,fixed=3000;
  return {price,served,revenue,variable,fixed,contribution:revenue-variable-fixed};
 }
-const api={explain,practice};
+function readiness(s){if(s?.actor?.host!==true)return null;const total=Number(s.seasonYears)*4,period=s.period,p=s.progress;if(![20,32,40].includes(total)||!Number.isInteger(period)||period<0||period>total||!Array.isArray(p)||p.length!==8||new Set(p.map(x=>x?.id)).size!==8||p.some(x=>!/^T[1-8]$/.test(x?.id)||typeof x.submitted!=='boolean'))return {status:'unknown',message:'提交状态不完整，请刷新；不可据此认定可结算。',pending:[]};if(period===total)return {status:'complete',message:'赛季经营已结束，请完成评价与榜单复盘。',pending:[]};const pending=p.filter(x=>!x.submitted).map(x=>x.id);return {status:pending.length?'waiting':'ready_for_review',message:pending.length?'尚有 '+pending.length+' 组待提交：'+pending.join('、')+'。':'八组均已提交，请核对事件、合同及暂存资本动作后再结算。',pending};}
+function recovery(message){const m=String(message??'');if(/版本冲突|版本无效|预览失效|版本.*状态|状态.*版本/.test(m))return '建议：刷新页面，核对最新状态及季度，重新发起本次操作。';if(/八组未全部完成审批|八组.*未.*提交/.test(m))return '建议：查看各组提交进度，提醒未完成组按审批流程处理。';if(/无岗位字段权限|禁止修改|无权限|仅主持人/.test(m))return '建议：检查岗位、提交状态及权限，不要借用他人凭证。';if(/现金缺口超过授信|授信不足|借款超过授信/.test(m))return '建议：核对现金与负债，调整投资、运力或资金安排；不得绕过授信限制。';if(/联营.*合计100%/.test(m))return '建议：收入分成与成本分摊分别使用0–1小数，各自合计1。';if(/危机保护/.test(m))return '建议：查看企业危机阶段与允许动作，按原规则制定救助或重整方案。';return '';}
+const api={explain,practice,readiness,recovery};
 if(typeof module!=='undefined'&&module.exports){module.exports=api;return;}
-const page={'/governance':'governance','/ai':'ai','/teaching':'teaching','/dispatch':'dispatch','/':'workspace'}[location.pathname];
+root.DayunFieldHelp=api;
+const page={'/governance':'governance','/ai':'ai','/teaching':'teaching','/dispatch':'dispatch','/innovation':'innovation','/v5-center':'v5','/':'workspace'}[location.pathname];
 if(!page)return;
 if(page==='workspace'){
  const mount=document.getElementById('practicePanel');
- if(!mount)return;
+ if(mount){
  const select=mount.querySelector('select'),out=mount.querySelector('output');
  function update(){const r=practice(select.value);if(r)out.textContent='收入 '+r.revenue+' 元；变动成本 '+r.variable+' 元；固定成本 '+r.fixed+' 元；简化经营贡献 '+r.contribution+' 元。';}
  select.addEventListener('change',update);update();
- document.getElementById('logout').addEventListener('click',()=>{select.value='baseline';update();mount.open=false;});
- return;
+ document.addEventListener('dayun-workspace-logout',()=>{select.value='baseline';update();mount.open=false;});
+ }
 }
 const style=document.createElement('style');style.textContent='.field-help-v5{margin:6px 0 12px;padding:8px 10px;border-left:3px solid #55d9d1;background:#102b3b;color:#e0eff9;font:14px/1.55 system-ui,sans-serif;white-space:normal;overflow-wrap:anywhere}.field-help-v5[hidden]{display:none!important}';document.head.append(style);
 let active=null,previous=null;
 const tip=document.createElement('div');tip.id='dayun-field-help-v5';tip.className='field-help-v5';tip.setAttribute('role','status');tip.hidden=true;
 function clear(){if(active){if(previous===null)active.removeAttribute('aria-describedby');else active.setAttribute('aria-describedby',previous);}active=null;previous=null;tip.remove();tip.hidden=true;}
-function show(el){if(active===el)return;clear();const info=explain(page,el.dataset.field||'',el.dataset.part||'',el.id);if(!info)return;active=el;previous=el.getAttribute('aria-describedby');el.setAttribute('aria-describedby',[previous,tip.id].filter(Boolean).join(' '));tip.textContent='参数说明：'+info;el.insertAdjacentElement('afterend',tip);tip.hidden=false;}
+function show(el){if(active===el)return;clear();const term=el.dataset.termPath,structured=el.dataset.structuredKey;const key=page==='workspace'?(term?'term:'+term.split('.').at(-1):structured?'struct:'+structured:el.name):el.dataset.field||'';const info=explain(page,key,el.dataset.part||'',el.id);if(!info)return;active=el;previous=el.getAttribute('aria-describedby');el.setAttribute('aria-describedby',[previous,tip.id].filter(Boolean).join(' '));tip.textContent='参数说明：'+info;el.insertAdjacentElement('afterend',tip);tip.hidden=false;}
 document.addEventListener('focusin',e=>{const el=e.target;if(el.matches('input:not([type=password]),select,textarea'))show(el);else clear();});
 document.addEventListener('focusout',e=>{if(e.target===active)clear();});
 })(globalThis);
