@@ -1457,8 +1457,8 @@
       "historicalAcceptance": "每个参数标注实测/用户确认/行业观察/教学假设；单位、范围、版本、审批和快照可追溯",
       "packet": "PK-09",
       "status": "partial",
-      "evidenceSummary": "CSV导入、来源登记、参数指纹及历史保护；新增赛前冻结配置叶节点、六核心业务覆盖、主持人教学快照审阅与指纹绑定候选；3项专项待CI。；第一批融合CI 1004/1004通过并合并75c6414；第二批单值教学范围共用校验器与展示候选，待CI。；第二批已合并7c6f0a83、1006/1006；第三批5字段独立季度敏感性及快巴共享需求守恒候选待CI。；PR55已合并6afc72d、1046/1046，5项运行时敏感性通过；第四批跨字段静态校验及主持人审阅展示候选待CI。；PR56最终84b1796验证1050/1050、审计8/8、原生计时9/9，合并485dc4e。；第五批5条实际运行时夹具证据与其他候选分层，六业务独立/共享池覆盖展示候选待CI。；PR61融合64b0426两条CI全绿，1063/1063、审计8/8，合并9e8bc14；两项证据分类通过。；新增应收比例、应付比例、利率、所得税四条独立运行时敏感性候选，未将候选计入已验证参数。；PR85/86实际全量1106/1112全部通过，新增专项已验收并融合；不代表真实参数或公平性通过。；PR91源CI 46259690142，job 141336284046，1119/1119、审计12/12，四财务及四新增唯一市场池路径证据已确认；本批登记实现待集成复验。",
-      "remaining": "十三条受控运行时证据登记候选待集成复验；其余独立运行时证据及真实参数审批/签署仍待。",
+      "evidenceSummary": "CSV导入、来源登记、参数指纹及历史保护；新增赛前冻结配置叶节点、六核心业务覆盖、主持人教学快照审阅与指纹绑定候选；3项专项待CI。；第一批融合CI 1004/1004通过并合并75c6414；第二批单值教学范围共用校验器与展示候选，待CI。；第二批已合并7c6f0a83、1006/1006；第三批5字段独立季度敏感性及快巴共享需求守恒候选待CI。；PR55已合并6afc72d、1046/1046，5项运行时敏感性通过；第四批跨字段静态校验及主持人审阅展示候选待CI。；PR56最终84b1796验证1050/1050、审计8/8、原生计时9/9，合并485dc4e。；第五批5条实际运行时夹具证据与其他候选分层，六业务独立/共享池覆盖展示候选待CI。；PR61融合64b0426两条CI全绿，1063/1063、审计8/8，合并9e8bc14；两项证据分类通过。；新增应收比例、应付比例、利率、所得税四条独立运行时敏感性候选，未将候选计入已验证参数。；PR85/86实际全量1106/1112全部通过，新增专项已验收并融合；不代表真实参数或公平性通过。；PR91源CI 46259690142，job 141336284046，1119/1119、审计12/12，四财务及四新增唯一市场池路径证据已确认；本批登记实现待集成复验。；main 46268695177/job141364441062和PR92 46331062899/job141560729629实际日志复核通过，仍非真实参数审批。",
+      "remaining": "十三条受控运行时证据登记已在main 1147/1147及PR92 1162/1162复验；其余独立运行时证据及真实参数审批/签署仍待。",
       "evidence": [
         "tests/calibration-csv-440.test.js",
         "tests/calibration-440.test.js",
@@ -2288,9 +2288,9 @@
       "historicalDependency": "AUD-16、隐私规则",
       "historicalAcceptance": "自愿授权；前测后测、岗位行为证据和讲师观察分开；个人数据按最小权限访问",
       "packet": "PK-05",
-      "status": "partial",
-      "evidenceSummary": "自愿独立档案、前后自评、历史岗位行为证据、授权讲师观察、HTTP持久化及隔离通过；组织培养投入及经营效率代理指标独立于个人自评；689项全量回归通过；新增固定六维案例前后测、实际季度证据复盘、服务端判分及隐私隔离专项。 692项全量回归通过。 新增独立双向授权互评与CEO团队证据复盘、聚合行为指标。 694项全量回归通过（退出码0）。 RC9团队复盘全文与经营证据指纹共同确认，严格多数、异议、重复/跨组隔离及WAL通过。 统一完整回归915/915通过，101测试文件，原生浏览器与真人验收尚未完成。 RC11新增证据化个人行动跟踪、非计分里程碑、培训效能结算汇总及可选互评唯一通道；新增专项4/4，含真实HTTP与WAL。 RC11统一主工程全量924/924，失败0跳过0；静态检查通过。；新增本人前测自评岗位建议候选，不读案例正确答案、不改变岗位。；新增学员私有岗位建议页面和原生浏览器隔离候选，待CI。；PR70修复后1077/1077通过，已合并95a4647。PR71两浏览器通过，1077/1078，旧创新页面测试夹具缺开局字段，已补齐并增加接管确认拒绝/接受断言，待复验。；新增独立全员自愿组队参考授权、主持人只读蛇形均衡建议；撤回或缺少前测则不生成。；PR81组队预览实际通过；新增主持人自由/均衡名单明确确认保存、全员授权、唯一成员与等人数校验，撤回清除当前方案，候选。；PR82组队方案保存专项实际通过。；修复自由名单输入分隔符双重转义，新增48个合成学员授权（47 API、1原生）及主持人均衡/自由保存、撤回原生专项候选。；PR87组织教学原生验收实际PASS（全量及融合待核验）。；独立六维题库穷举校验工具和历史专项记录纳入融合候选，完整项目复验及真人效度校准仍待。",
-      "remaining": "48合成席位自由/均衡保存及撤回原生通过；正式身份配置、客观测评及真人组队、录音隐私规则仍待。",
+      "status": "closed_software",
+      "evidenceSummary": "自愿独立档案、前后自评、历史岗位行为证据、授权讲师观察、HTTP持久化及隔离通过；组织培养投入及经营效率代理指标独立于个人自评；689项全量回归通过；新增固定六维案例前后测、实际季度证据复盘、服务端判分及隐私隔离专项。 692项全量回归通过。 新增独立双向授权互评与CEO团队证据复盘、聚合行为指标。 694项全量回归通过（退出码0）。 RC9团队复盘全文与经营证据指纹共同确认，严格多数、异议、重复/跨组隔离及WAL通过。 统一完整回归915/915通过，101测试文件，原生浏览器与真人验收尚未完成。 RC11新增证据化个人行动跟踪、非计分里程碑、培训效能结算汇总及可选互评唯一通道；新增专项4/4，含真实HTTP与WAL。 RC11统一主工程全量924/924，失败0跳过0；静态检查通过。；新增本人前测自评岗位建议候选，不读案例正确答案、不改变岗位。；新增学员私有岗位建议页面和原生浏览器隔离候选，待CI。；PR70修复后1077/1077通过，已合并95a4647。PR71两浏览器通过，1077/1078，旧创新页面测试夹具缺开局字段，已补齐并增加接管确认拒绝/接受断言，待复验。；新增独立全员自愿组队参考授权、主持人只读蛇形均衡建议；撤回或缺少前测则不生成。；PR81组队预览实际通过；新增主持人自由/均衡名单明确确认保存、全员授权、唯一成员与等人数校验，撤回清除当前方案，候选。；PR82组队方案保存专项实际通过。；修复自由名单输入分隔符双重转义，新增48个合成学员授权（47 API、1原生）及主持人均衡/自由保存、撤回原生专项候选。；PR87组织教学原生验收实际PASS（全量及融合待核验）。；独立六维题库穷举校验工具和历史专项记录纳入融合候选，完整项目复验及真人效度校准仍待。；PR92实际1162/1162，已复核自愿授权、前后测、1458组穷举判分、八组32季度、快巴经营复盘、独立讲师证据、互评撤回、HTTP/WAL隔离与48合成席位原生组队证据。",
+      "remaining": "真实身份联动、真人组队和测评效度、90天行为转化、讨论录音隐私与保留期限、现场工作坊和发布验收仍开放；本地软件范围不替代上述验收。",
       "evidence": [
         "tests/teaching.test.js",
         "tests/teaching-eight-team.test.js",
@@ -2390,10 +2390,104 @@
         "evidence/audit-v5/p1-line-takeover-scope.json",
         "evidence/audit-v5/aud17-case-scoring-local-verification.json",
         "tests/aud17-case-scoring-calibration.test.js",
-        "tools/aud17-case-scoring-calibration-v5.js"
+        "tools/aud17-case-scoring-calibration-v5.js",
+        "evidence/audit-v5/aud17-formative-closure-verification.json"
       ],
-      "scope": "open",
-      "closure": null
+      "scope": "software_only",
+      "closure": {
+        "decision": "限定本地形成性教学与个人证据软件范围关闭候选，须本PR独立CI通过及融合后生效",
+        "scope": "自愿授权、本地六维案例前后测、自评互评、岗位证据、讲师观察、组队参考及最小权限",
+        "review": "PR92完整源日志及PR87原生浏览器日志已实际复核；保留所有九条原需求和外部门禁，不将合成测评或组队解释为真人效度。",
+        "evidence": [
+          "evidence/audit-v5/aud17-formative-closure-verification.json",
+          "tests/talent-v5.test.js",
+          "tests/talent-cases-v5.test.js",
+          "tests/talent-team-v5.test.js",
+          "tests/aud17-case-scoring-calibration.test.js",
+          "tools/browser-p0-teaching.py"
+        ],
+        "verification": {
+          "scope": "local_voluntary_formative_learning_and_private_evidence",
+          "sourceHead": "8f0767ca9aef1e741d8c85a3051cbcfbda7215fd",
+          "mergedCommit": "eac6f8efcc53834d1c1bde457618ff6ebc97457e",
+          "sourceRunId": 46331062899,
+          "sourceJobId": 141560729629,
+          "sourceConclusion": "success",
+          "tests": 1162,
+          "passed": 1162,
+          "failed": 0,
+          "skipped": 0,
+          "cancelled": 0,
+          "auditPassed": 13,
+          "sourceChecks": [
+            {
+              "number": 161,
+              "label": "private self-report role suggestions"
+            },
+            {
+              "number": 170,
+              "label": "unanimous separate group planning consent"
+            },
+            {
+              "number": 175,
+              "label": "free and balanced host plans require full consent"
+            },
+            {
+              "number": 176,
+              "label": "exhaustive synthetic pre/post scoring: 1458 combinations"
+            },
+            {
+              "number": 1034,
+              "label": "32季度经营案例前后测、真实快巴财务复盘证据、与经营分数隔离"
+            },
+            {
+              "number": 1038,
+              "label": "赛前唯一互评通道阻止旧接口绕过双向授权"
+            },
+            {
+              "number": 1039,
+              "label": "真实HTTP：统一互评通道、培训结算、本人跟踪记录及WAL重启隔离"
+            },
+            {
+              "number": 1040,
+              "label": "八年团队复盘绑定真实证据、互评双向授权及匿名门槛、撤回和隔离"
+            },
+            {
+              "number": 1043,
+              "label": "人才档案自愿授权、前后测门禁、隐私和撤销"
+            },
+            {
+              "number": 1044,
+              "label": "八组32季度人才成长、轮岗证据、快巴与讲师观察独立于经营分数"
+            },
+            {
+              "number": 1045,
+              "label": "人才HTTP接口与日志存档重启、跨组访问隔离"
+            }
+          ],
+          "syntheticCaseCombinations": 1458,
+          "browserRunId": 46256821806,
+          "browserJobId": 141327198220,
+          "browser": {
+            "status": "PASS",
+            "nativeBrowser": true,
+            "consentingFixtureMembers": 48,
+            "nativeGroupSave": true,
+            "nativeGroupWithdrawal": true,
+            "actualQuarterSettled": 1,
+            "nativeTakeoverReview": true,
+            "nativeCredentialStop": true,
+            "reissueAPI": true,
+            "pageErrors": 0
+          },
+          "realIdentityVerified": false,
+          "psychometricValidityVerified": false,
+          "liveWorkshopVerified": false,
+          "recordingPrivacyApproved": false,
+          "realNinetyDayTransferVerified": false,
+          "notice": "PR92 source and historical native evidence re-read from actual job logs. This is local formative software scope only; no live learners, scientific validity, recording approval, or formal release. New closure candidate requires its own CI and merge."
+        }
+      }
     },
     {
       "id": "AUD-18",
@@ -5464,8 +5558,8 @@
     "docs/AUD03-innovation-retention-stage4.md": "72b83876c1e9e621a38f3efd4ab7b25220f0453a318ae103363302dc4bb25186",
     "tests/innovation-retention-ui-v5.test.js": "569974c93bbffd3b6dc208c649ce8a3839d36e44bba82533f89aaaa49e5564d2",
     "docs/AUD07-native-representative-evidence.md": "92b7f48e33cfea92ff158ae27b55a97d844dd9f09806d32f073efc44e9b859b5",
-    "src/audit-v5.js": "d040caf399280dd2af9a2cdcfcdccd8cf5a2e80d78f88286e267560c6ab1737f",
-    "tests/audit-v5.test.js": "c0c00b7b731561b0d4c2e8a99873530054a439ab3d555489a44942e6b999e9b5",
+    "src/audit-v5.js": "40736e4fd2e0b53a8d481cb9053f38bffa716d4344ad44d2a2bd30f37738a2a6",
+    "tests/audit-v5.test.js": "34e03a901f76ffb05cb1113e21e0c3e57488fc11b192e0475634b87969a720c4",
     "src/classroom-clock-v5.js": "76ba34da6f675def7124d4563bcf83847ce2479e1dbf38009da306f90d3875b5",
     "tests/classroom-clock-v5.test.js": "65788a317d188e6698e889ad3ff3a90df30a7f3ce654d2f44ddb05be8be1cea0",
     "docs/AUD04-classroom-clock.md": "4031830ac43a7503f450e313e7d26c5e6b294c9dc89e345e6d57a3c22fb958ad",
@@ -5592,7 +5686,8 @@
     "tools/aud17-case-scoring-calibration-v5.js": "4d2c931efca0574503944af5470c327a2af2481e466534957ae89ee91a1404ef",
     "tests/finance-source-boundaries.test.js": "47e15efe666b6af54b1ed726a868e5fc83a9f0b75c91995b78350e16775da0be",
     "evidence/audit-v5/finance-source-boundaries-local.json": "513d05c04b0623d33c491c09cb19662d89cbffef8176ab67cf4ec1d3fb8d1ce5",
-    "evidence/audit-v5/integration-preflight-912c0ac0.json": "af690b17bc899822800f802481b76c0cb38a78226284050ebf93e5155e5269ea"
+    "evidence/audit-v5/integration-preflight-912c0ac0.json": "af690b17bc899822800f802481b76c0cb38a78226284050ebf93e5155e5269ea",
+    "evidence/audit-v5/aud17-formative-closure-verification.json": "c81a69cf0b8b15eb2e42a90b702941d6a820b45df3ebc7ddfe02cddaf3e0ea92"
   },
   "counts": {
     "requirements": {
@@ -5600,8 +5695,8 @@
       "confirm": 1
     },
     "tasks": {
-      "closed_software": 14,
-      "partial": 14,
+      "closed_software": 15,
+      "partial": 13,
       "external": 5,
       "confirm": 3
     },
