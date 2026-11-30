@@ -6,9 +6,11 @@ const q2={period:2,openingClaimReceivableWan:2,recognizedRecoveryWan:0,cashColle
 test('AUD-34 exact claim carry-forward and collection evidence',()=>{a.equal(G.insuranceTiming(q1,null,1),true);a.equal(G.insuranceTiming(q2,q1,2),true);});
 test('AUD-34 balanced totals cannot hide swapped claim identity or missing history',()=>{a.equal(G.insuranceTiming({...q2,collectedClaims:[{...claim,vehicleId:'V2'}]},q1,2),false);a.equal(G.insuranceTiming(q2,null,2),false);a.equal(G.insuranceTiming({...q1,outstandingClaims:[]},null,1),false);a.equal(G.insuranceTiming({...q2,collectedClaims:[{...claim,amountWan:2.001}]},q1,2),false);});
 const rec=Object.fromEntries(['revenueDifference','directCostDifference','opexDifference','depreciationDifference','ebitDifference','fixedNetDifference','receivableDifference','payableDifference'].map(k=>[k,0]));
-const row={id:'fastbus',fixedNetWan:10,receivableWan:2,payableWan:1,closingOperatingCapitalWan:11,revenueWan:4,ebitWan:1};
+const row={id:'fastbus',fixedNetWan:10,receivableWan:2,payableWan:1,closingOperatingCapitalWan:11,revenueWan:4,directCostWan:1,allocatedOpexWan:1,depreciationWan:1,ebitWan:1};
 const seg={rows:[row],reconciliation:rec,closingOperatingCapitalWan:11,fixedAssetAttribution:{returnsSupported:true}};
-const balance={fixedAssetsGross:12,accumulatedDepreciation:2,accountsReceivable:2,accountsPayable:1},income={revenue:4,operatingProfit:1};
+const balance={fixedAssetsGross:12,accumulatedDepreciation:2,accountsReceivable:2,accountsPayable:1},income={revenue:4,directCost:1,operatingExpenses:1,depreciation:1,operatingProfit:1};
 test('AUD-35/36 accepts exact legal entity segment bridge, including opening without income',()=>{a.equal(G.segmentSource(seg,balance,income),true);a.equal(G.segmentSource(seg,balance),true);});
 test('AUD-35 equal and opposite entity misallocation cannot be accepted solely by group totals',()=>{for(const d of [-1,1]){const s={...seg,rows:[{...row,revenueWan:row.revenueWan+d}]};a.equal(G.segmentSource(s,balance,income),false);}});
 test('AUD-36 rejects missing reconciliation, invalid historical row, or unsupported asset attribution',()=>{for(const s of [{...seg,reconciliation:{}},{...seg,rows:[{...row,closingOperatingCapitalWan:12}]},{...seg,fixedAssetAttribution:{returnsSupported:false}},{...seg,rows:[{...row,fixedNetWan:10.001}]}])a.equal(G.segmentSource(s,balance),false);});
+
+test('AUD-35/36 refuses offsetting cost-category errors even if total EBIT and capital agree',()=>{a.equal(G.segmentSource({...seg,rows:[{...row,directCostWan:2,allocatedOpexWan:0}]},balance,income),false);a.equal(G.segmentSource({...seg,rows:[{...row,directCostWan:2,ebitWan:1}]},balance),false);a.equal(G.segmentSource({...seg,rows:[{...row,depreciationWan:undefined}]},balance),false);});

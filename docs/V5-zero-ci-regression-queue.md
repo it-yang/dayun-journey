@@ -1,0 +1,19 @@
+# V5 统一候选零CI预检与集中验收队列
+
+基线：a1083a8dc60a94d7461135da8eb9719788cc345b。不以此清单替代测试执行证据。全部任务状态及正式门禁保持不变。
+
+| 顺序 | 验收 | 命令/范围 | 放行标准 |
+|---|---|---|---|
+| 1 | 新增独立模块及语法 | node --check public/field-help-v5.js；node --test tests/field-help-v5.test.js tests/financial-evidence-guard-v5.test.js tests/workspace-guide-v5.test.js | 0失败，保留真实输出 |
+| 2 | 历史及参数追溯 | npm run check；npm run audit:v5 | 全部指纹与原始记录一致，扩展AUD37仍待验收 |
+| 3 | 核心季度风险 | node --test tests/aud10-bank-conversion-continuity.test.js tests/p0-crisis-cashflow-release.test.js tests/pk03-close-v5.test.js tests/fastbus-quarter-parameter-chain-v5.test.js tests/dispatch-policy-v5.test.js | 资本、现金、业务独立收入、三表及错误回滚通过 |
+| 4 | 全量源码 | npm test | 完整测试总数按实报，不预设通过数 |
+| 5 | 原生浏览器 | 复用仓库现有原生工作台、治理、交易、安全与教学验收；补充AUD37首轮体验场景 | 真实浏览器无页面错误；玩家、主持人授权与引导一致 |
+| 6 | 关单及发布 | 对照逐项验收矩阵，正式发布门禁G01/G02/G03独立保留 | 不以候选、静态核查或局部通过提前关单 |
+
+执行环境：完整仓库与Node>=22可用时优先本地执行。Actions实际恢复后先核实执行器及预算，再决定一次综合验收；不新增不必要的CI。PR99失败根因未确认。
+
+AUD10：连续债转股与旧决议拒绝已有候选，未实测。企业间债转股仍不支持，不擅自取消双边授权。
+AUD12：自然零需求授信耗尽已有候选，未实测。正式引擎拒绝当前季度且原账不变是必要条件。
+AUD22：360独立赛季不是标签重命名或合成记录；按真实事件/参数/座次覆盖及胜率复核，不人为指定冠军。
+FB24：已有通用NPV/IRR/回收期数学函数，尚缺基于可追溯增量现金流的快巴车型比较与页面闭环；不把历史ROIC直接当投资现金流，不冒充已验收。

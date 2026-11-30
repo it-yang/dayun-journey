@@ -3999,7 +3999,9 @@
         "evidence/audit-v5/pr76-77-verified.json",
         "tests/aud35-36-group-segment-bridge.test.js",
         "tests/finance-source-boundaries.test.js",
-        "evidence/audit-v5/finance-source-boundaries-local.json"
+        "evidence/audit-v5/finance-source-boundaries-local.json",
+        "src/financial-evidence-guard-v5.js",
+        "tests/financial-evidence-guard-v5.test.js"
       ],
       "scope": "open",
       "closure": null
@@ -4052,7 +4054,9 @@
         "evidence/audit-v5/finance-source-boundaries-local.json",
         "src/segment-fixed-assets-v5.js",
         "tests/segment-fixed-assets-v5.test.js",
-        "tests/aud36-unallocated-fixed-capital.test.js"
+        "tests/aud36-unallocated-fixed-capital.test.js",
+        "src/financial-evidence-guard-v5.js",
+        "tests/financial-evidence-guard-v5.test.js"
       ],
       "scope": "open",
       "closure": null
@@ -4385,9 +4389,10 @@
       "status": "partial",
       "packet": "PK-02",
       "evidence": [
-        "tests/business-economics.test.js"
+        "tests/business-economics.test.js",
+        "tests/fastbus-quarter-parameter-chain-v5.test.js"
       ],
-      "remaining": "确认该项参数/功能在主季度链路实际生效；保留原始模型测试与现实校准差异",
+      "remaining": "源码确认能力建设投入进入当季管理经营费用、非直接成本或固定资产；新增受控主季度对照回归待运行，真实数据待校准。",
       "closure": null
     },
     {
@@ -5551,7 +5556,7 @@
     "src/group-goodwill-v5.js": "0e8a0fd7b575a2927ca01381814f6ad22fb1d161a77151f54b1992f52a0484fc",
     "evidence/pk03-close/special.log": "723afdd8932c9b6b57f145e13b49300aa815427e5fd1a841488a2aaba13763d3",
     "config/group-goodwill-assessments.example.json": "f5146286db6de0a9653dcb9ac448c131f50bd9a860de85041cad9f0363d8616d",
-    "tests/pk03-close-v5.test.js": "826412531fa14a730003ecc95b8d6833803c08f12489d4dc27454f460542159e",
+    "tests/pk03-close-v5.test.js": "b1995436edf4401de096de19397f11ec190429c848d7d74378e91767ce865bd9",
     "evidence/pk03-loans/special.log": "7ada09bcb58503abef4aece6dc41eb74eda23b2d382fb1e4667ce5d278c4f952",
     "src/group-loan-v5.js": "3fcf2f58ed73803366e442a796d89130de9c475dd37a4c449785702123e15106",
     "docs/PK03-loans.md": "28e13ad380461539ed671ca46d3dec8ceb957dd9a5e64695135ebc5d93e08275",
@@ -6254,8 +6259,8 @@
     "src/liquidation-claims-v5.js": "a7967348ffb268a8063c06d9f0f32072e3f6a3e9050ed3a9cc3676c68d77c1bf",
     "tests/liquidation-claims-v5.test.js": "a36b8ef00384aaff5aa83d8dd68cb07d32af5c8c3c09602f8fdd4993a0f18ce5",
     "tests/aud10-bank-conversion-continuity.test.js": "194ded57f66a1c7902174b54ccf6bc22b2773a562b96fdbce3d1ee377b57b65e",
-    "src/financial-evidence-guard-v5.js": "ced2b23f76f1f4024435ca19b20e8a8f04037264c1d00efcc407ad831bfd4b7e",
-    "tests/financial-evidence-guard-v5.test.js": "b0d3514e84917a86d62add06f3ad4ff285d343f3cf3e721f854c63ff1bb12901",
+    "src/financial-evidence-guard-v5.js": "ed763f510d40755770da512493bef78e78fe848bccfc42a9aa0f4f7e3c0c61ed",
+    "tests/financial-evidence-guard-v5.test.js": "86282a03f5737315882a485ceaacd8060941d54bb39c52fa464b42733fe31d88",
     "src/auth-failure-limit-v5.js": "ddf267efe881c4f86a4ef914b21a0b822a926ac5d38659209e4580e296ff51da",
     "src/named-tender-evidence-v5.js": "55d130a1d84c4e1f39917d699f5d72ee2dd3a3d0bc3bbd55d2713d15bd000984",
     "tests/auth-failure-limit-v5.test.js": "61bd09140d9e4272979eb495b80d29bb6693d1138bb2e765fea56c9ab05e828c",
@@ -6264,9 +6269,10 @@
     "public/workspace.css": "7621be6e035d17800bd16f64015a0f7f3e590f9b07908d0c806fa8e1462fc528",
     "public/workspace-guide-v5.js": "713416df575592fb2781ed1960ef255a9dc6b2d7cbf24425e2ebf61e707f2bd3",
     "tests/workspace-guide-v5.test.js": "db5b13f6ac12addabfc161ccf2ae5971ed56ed51080011f615ed431887489adb",
-    "tests/fastbus-quarter-parameter-chain-v5.test.js": "027465ec93587d0382e0693b154bd3b59b939c6d8705449f6e81e7700195ef1e",
+    "tests/fastbus-quarter-parameter-chain-v5.test.js": "910a1ea090e43613dedbaf801d5d4e88f6db3e46047d7c2f0f163aa2b1ce1969",
     "public/field-help-v5.js": "5c175939ae9dbceca56bed3722e0a59c0f354d5082acf25522c50ae40a83f937",
-    "tests/field-help-v5.test.js": "6d80bc4386b924aefae7aa5f40114457ee1dcbc53bdf7f477ed515b3df976cf8"
+    "tests/field-help-v5.test.js": "6d80bc4386b924aefae7aa5f40114457ee1dcbc53bdf7f477ed515b3df976cf8",
+    "docs/V5-zero-ci-regression-queue.md": "55d6d82400f842a5969e2438ee7e61b9d90c893717ef760a990c662d95da317d"
   },
   "counts": {
     "requirements": {

@@ -18,3 +18,5 @@ test('AUD-36 corrupted historical segment reconciliation cannot certify next-qua
  const next=L.runQuarter(broken,L.plans(broken,2));const seg=next.history.at(-1).rows[0].managementMetrics.businessCapitalReturn;
  a.ok(seg.rows.every(r=>r.averageOperatingCapitalWan===null&&r.averageCapitalReturnPct===null));a.equal(seg.rows.filter(r=>r.id==='fastbus').length,1);
 });
+
+test('AUD-36 historical row EBIT arithmetic cannot certify the next average capital return',()=>{let l=L.initial();l=L.runQuarter(l,L.plans(l,1));const damaged=structuredClone(l);const r=damaged.history.at(-1).rows[0].managementMetrics.businessCapitalReturn.rows.find(r=>r.id==='fastbus');r.ebitWan+=1;const next=L.runQuarter(damaged,L.plans(damaged,2));const seg=next.history.at(-1).rows[0].managementMetrics.businessCapitalReturn;a.ok(seg.rows.every(r=>r.averageOperatingCapitalWan===null&&r.averageCapitalReturnPct===null));});

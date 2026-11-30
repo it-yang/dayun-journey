@@ -14,6 +14,12 @@ function insuranceTiming(v,previous,period){
  const prior=new Map(previous.outstandingClaims.map(x=>[x.vehicleId,cents(x.amountWan)]));
  return prior.size===v.collectedClaims.length&&v.collectedClaims.every(x=>prior.get(x.vehicleId)===cents(x.amountWan));
 }
+function profitSource(rows,income){
+ const pairs=[['revenueWan','revenue'],['directCostWan','directCost'],['allocatedOpexWan','operatingExpenses'],['depreciationWan','depreciation']];
+ if(!Array.isArray(rows)||!rows.length||rows.some(r=>!r||typeof r.id!=='string'||!r.id.trim()||!pairs.every(([k])=>nonnegative(r[k]))||cents(r.ebitWan)===null||cents(r.revenueWan)-cents(r.directCostWan)-cents(r.allocatedOpexWan)-cents(r.depreciationWan)!==cents(r.ebitWan)))return false;
+ if(income==null)return true;
+ return pairs.every(([k,account])=>nonnegative(income[account])&&rows.reduce((n,r)=>n+cents(r[k]),0)===cents(income[account]))&&cents(income.operatingProfit)!==null&&rows.reduce((n,r)=>n+cents(r.ebitWan),0)===cents(income.operatingProfit);
+}
 function segmentSource(segment,balance,income){
  const rows=segment?.rows,rec=segment?.reconciliation;
  if(!Array.isArray(rows)||!rows.length||new Set(rows.map(r=>r?.id)).size!==rows.length||!rec||!['revenueDifference','directCostDifference','opexDifference','depreciationDifference','ebitDifference','fixedNetDifference','receivableDifference','payableDifference'].every(k=>rec[k]===0)||segment.fixedAssetAttribution?.returnsSupported===false)return false;
@@ -22,7 +28,7 @@ function segmentSource(segment,balance,income){
  const sum=k=>rows.reduce((n,r)=>n+cents(r[k]),0);
  if(!balance||!['fixedAssetsGross','accumulatedDepreciation','accountsReceivable','accountsPayable'].every(k=>nonnegative(balance[k])))return false;
  if(sum('fixedNetWan')!==cents(balance.fixedAssetsGross)-cents(balance.accumulatedDepreciation)||sum('receivableWan')!==cents(balance.accountsReceivable)||sum('payableWan')!==cents(balance.accountsPayable)||sum('closingOperatingCapitalWan')!==cents(segment.closingOperatingCapitalWan))return false;
- if(income&&(!rows.every(r=>nonnegative(r.revenueWan)&&cents(r.ebitWan)!==null)||!nonnegative(income.revenue)||cents(income.operatingProfit)===null||sum('revenueWan')!==cents(income.revenue)||sum('ebitWan')!==cents(income.operatingProfit)))return false;
+ if(!profitSource(rows,income))return false;
  return true;
 }
 module.exports={insuranceTiming,segmentSource};

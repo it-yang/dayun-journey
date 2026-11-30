@@ -12,3 +12,15 @@ test('FB-07/08/09/10/16/17 quarterly fastbus seats, operating days, trips, dista
   for(const x of rs){const days=b.fleet.operatingDays/4,trips=b.fleet.tripsPerVehiclePerDay,n=x.vehicles.total;a.ok(n>0);a.ok(x.capacityUnits<=Math.floor(n*cfg.models.electric.seats*trips*days));a.ok(Math.abs(x.vehicleKm-n*days*trips*b.fleet.averageDistanceKm)<=.01);a.equal(x.revenuePolicy,'ticket_gross');a.equal(x.supplierSettlement,0);const row=h.rows.find(r=>r.teamId===x.teamId),fb=row.byBusiness.find(y=>y.id==='fastbus');a.ok(Math.abs(fb.electricKwh-x.vehicleKm*cfg.models.electric.energyKwhPerKm)<=.01);a.equal(row.byBusiness.filter(y=>y.id==='fastbus').length,1);a.equal(row.financialCloseAudit.status,'reconciled');}
  }
 });
+
+test('FB-23 fastbus capability investment is expensed once outside direct vehicle costs in the actual quarter',()=>{
+ const cfg=structuredClone(require('../config/league.json'));cfg.gates.fastbus=1;
+ const original=require('../config/full-business-teaching-scenario.json');
+ const run=annual=>{const s=structuredClone(original);s.businesses.fastbus.investment.annualCapabilityInvestment=annual;
+ s.sourceRegistry['businesses.fastbus.investment.annualCapabilityInvestment']={sourceType:'teaching_assumption',sourceRef:'FB23 controlled fixture',approvedBy:'teaching-test',reason:'quarter expense classification',effectiveVersion:s.configId};
+ const l=L.initial(cfg,s),plans=L.plans(l,1,'equal');for(const x of plans)x.weights=Object.fromEntries(Object.keys(x.weights).map(id=>[id,id==='fastbus'?1:0]));
+ const r=Q.settle(Q.create(l),l,plans,{});return r.league.history.at(-1);};
+ const base=run(0),changed=run(40000);
+ for(const r of changed.rows){const prior=base.rows.find(x=>x.teamId===r.teamId),before=prior.statements.incomeStatement,after=r.statements.incomeStatement,rs=changed.results.filter(x=>x.teamId===r.teamId&&x.businessId==='fastbus');
+ const spend=rs.reduce((n,x)=>n+x.capabilityInvestment,0)/10000;a.ok(spend>0);a.equal(Math.round((after.operatingExpenses-before.operatingExpenses)*100),Math.round(spend*100));a.equal(after.directCost,before.directCost);a.equal(after.revenue,before.revenue);a.equal(after.depreciation,before.depreciation);a.equal(r.capex,prior.capex);a.equal(r.financialCloseAudit.status,'reconciled');a.equal(r.byBusiness.filter(b=>b.id==='fastbus').length,1);for(const x of rs){a.equal(x.recognizedRevenue,x.gmv);a.equal(x.supplierSettlement,0);}}
+});
