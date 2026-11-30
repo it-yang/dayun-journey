@@ -5368,6 +5368,8 @@
     }
   ],
   "evidenceSha256": {
+    "tools/aud22-evidence-coverage.js": "566480aa251482ee1d0772f160f7dadd5602d346c5a6b1896152e87684182b48",
+    "tests/aud22-evidence-coverage.test.js": "231bf23699cb67fb340ee0fec2729bf1d6afdc0f753d02bfcc68d043102bbf16",
     "config/business-catalog.json": "09d172cba09edd66be5fe7308527aa8f639e6f24f3c5e03e429e424a8fbda965",
     "config/market-pool-mapping.json": "1f01f774a718829c8bc31f7e49b5a93fafdd560cb099196142b4919318f5874e",
     "docs/17J-主工程真正融合报告.md": "b4801cf35c70600adcb7e66b4800d42cbe611be54f2b5d51d3831336b66d6a8f",
@@ -6240,7 +6242,7 @@
     "tests/aud36-unallocated-fixed-capital.test.js": "f43733292dd6e437b54c1af85c76ef52a94cac7af452777c47f35303c56515da",
     "src/liquidation-claims-v5.js": "a7967348ffb268a8063c06d9f0f32072e3f6a3e9050ed3a9cc3676c68d77c1bf",
     "tests/liquidation-claims-v5.test.js": "a36b8ef00384aaff5aa83d8dd68cb07d32af5c8c3c09602f8fdd4993a0f18ce5",
-    "tests/aud10-bank-conversion-continuity.test.js": "932a260969720a215761f16afcb85f3967ac55cc692436a01ccf4dee242ee57f"
+    "tests/aud10-bank-conversion-continuity.test.js": "194ded57f66a1c7902174b54ccf6bc22b2773a562b96fdbce3d1ee377b57b65e"
   },
   "counts": {
     "requirements": {
