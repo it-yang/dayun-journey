@@ -69,6 +69,20 @@ function validate(d,{checkFiles=true}={}){
   require(v?.browserRunId===46339621079&&v?.browserJobId===141587926713&&b?.status==='PASS'&&b?.nativeBrowser===true&&b?.teamsApproved===8&&b?.settledQuarters===1&&b?.pools===8&&b?.businesses===11&&b?.lines===10&&b?.pageErrors===0&&['hostAuditVerified','cohortConservation','externalCompetitionVisible','fastbusPriceEdited','fastbusTicketPolicy','teamIsolation','financialReconciliation'].every(k=>b?.[k]===true),id+' scoped native evidence incomplete');
   require(['realCustomerDataVerified','realTransportDataVerified','fullRegionalNetworkVerified','liveWorkshopVerified','actualNamedCustomersVerified'].every(k=>v?.[k]===false)&&['Q07','Q39','Q43','Q44'].every(q=>d.requirements.find(x=>x.id===q)?.status==='partial')&&d.tasks.find(x=>x.id==='AUD-29')?.status==='external',id+' unresolved scope must remain open');
  }
+ for(const id of ['AUD-16','AUD-26']){
+  const t=d.tasks.find(x=>x.id===id);if(t?.status!=='closed_software')continue;
+  const v=t.closure?.verification,b=v?.browser;
+  require(t.scope==='software_only'&&t.closure.evidence.includes('evidence/audit-v5/aud16-26-bounded-closure-verification.json')&&v?.sourceHead==='d9820d78721b012f1d7e2cd10988dd5c7c8dd232'&&v?.mergedCommit==='2e2e17d894a6d111ef01aa2da2524cea3623d785'&&v?.sourceRunId===46340822603&&v?.sourceJobId===141591792479&&v?.sourceConclusion==='success'&&v?.tests===1165&&v?.passed===1165&&v?.failed===0&&v?.cancelled===0&&v?.skipped===0&&v?.auditPassed===15&&v?.identicalTree==='fdc2e75e1d5202e152a0728ab9e48ad2aa72686e',id+' scoped source evidence missing');
+  const hasChecks=ns=>Array.isArray(v?.sourceChecks)&&ns.every(n=>v.sourceChecks.some(x=>x.number===n&&typeof x.label==='string'&&x.label.length>0));
+  if(id==='AUD-16'){
+   require(v?.scope==='fixed_teaching_seat_templates_and_draft_authority'&&hasChecks([164,165,166,167,168,169,567,864,865,868,964,965,966,967,968,969,1045])&&v?.browserRunId===46256821806&&v?.browserJobId===141327198220&&b?.status==='PASS'&&b?.nativeBrowser===true&&b?.nativeCredentialStop===true&&b?.reissueAPI===true&&b?.pageErrors===0,id+' scoped organization evidence incomplete');
+   require(['arbitraryHierarchyVerified','ceoSubstituteSignatureVerified','liveWorkshopVerified'].every(k=>v?.[k]===false)&&['Q02','Q05','Q06','Q13','Q16','Q30','Q34','Q36','Q37'].every(q=>d.requirements.find(x=>x.id===q)?.status==='partial'),id+' unresolved scope must remain open');
+  }else{
+   require(v?.scope==='local_compatible_season_recovery_and_readonly_historical_archive'&&v?.processKillVerified===true&&hasChecks([192,194,218,219,220,752,753,754,755,757,758,759,760,960,963,972,973,974,975,976,977,978,993,995,996,997]),id+' scoped recovery evidence incomplete');
+   require(['physicalPowerLossVerified','actualLegacyAnnualArchiveVerified','offsiteDisasterRecoveryVerified','longTermCapacityVerified','liveWorkshopVerified'].every(k=>v?.[k]===false)&&d.requirements.find(x=>x.id==='Q26')?.status==='partial',id+' unresolved scope must remain open');
+  }
+  require(d.tasks.find(x=>x.id==='AUD-29')?.status==='external',id+' live workshop gate must remain open');
+ }
  require(d.releaseStatus==='candidate_only','candidate audit cannot authorize formal release');
  require(same((d.releaseGates||[]).map(g=>g.id),['G-01','G-02','G-03'])&&d.releaseGates.every(g=>g.status==='pending'),'external gates cannot be closed by this audit');
  const hist=['config/requirements-audit-17e.json','config/release-backlog-17e.json','config/fastbus-regression-matrix.json','config/transaction-coverage-17e.json','config/transaction-coverage-17j.json','docs/17J-融合验收状态.json'];
