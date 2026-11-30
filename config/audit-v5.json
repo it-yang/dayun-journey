@@ -5479,7 +5479,7 @@
     "evidence/pk02-close/choice.log": "68d847aada9b8ea79df3e67ff355a473cbbd45fb48df8060a3c405d0878f51cf",
     "docs/PK02-mixed-purchase.md": "a98d9404c2d395cb0e0b6a8be546f4e8411e6f7437040e078bb1b0b3d297979f",
     "tests/vehicle-finance-choice-v5.test.js": "fc61e65ebb610e2d4fc5a5b35043a08d1e3e432558ebbbd52328b97636ff1b43",
-    "public/governance.html": "3df3d2b5fd1049c71cd38245337cf31cac97eb27d76208134be4c4b1100792cd",
+    "public/governance.html": "3c1434969f9078292b57798625eb88a40b8cf27d46de79ebf1f71bbc3870c5be",
     "src/operating-journals.js": "991fd15d332d48ce5f1293703e8dd512225d13ad369b6d154fc255b39aaf14fc",
     "config/vehicle-finance-policy.example.json": "33f5493e6e4a58b1243b2291a2be29bc7655eed0ec68e618140f122ccd64a0f2",
     "src/battery-asset-v5.js": "234d827612cdb79ee2bbf6eb741ad0cb3a240646fe9ad45eff8afcc1dff6bb4d",
@@ -6276,7 +6276,7 @@
     "tests/aud22-evidence-coverage.test.js": "231bf23699cb67fb340ee0fec2729bf1d6afdc0f753d02bfcc68d043102bbf16",
     "public/workspace.html": "db89589cff8a41236a172cf1a8fa222b41c037ac67130a4fdc0f553e6f997b25",
     "tools/browser-workspace.py": "577d933c3d6f65032e8e304b62cfddc2a7587216ce50892c70d23e4aa3b35894",
-    "tests/ux-quickstart-v5.test.js": "71d2992e6c68eed9ca557dfdb9629b747e0eed77c15365663ac25ffbb3b9a30b",
+    "tests/ux-quickstart-v5.test.js": "f5caa3d38b0a51282a6f827d3355f12871cbbef1064e3ef4c609652b18afad04",
     "tests/aud36-opening-evidence.test.js": "4f0302df449906acabc00eb53769896fde3820fa4277fda7ad61b26cf45b890c"
   },
   "counts": {
