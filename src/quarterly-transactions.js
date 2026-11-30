@@ -407,7 +407,7 @@ function syncCapitalState(cap, league) {
   const bank=n.companies.BANK;
   if(bank){
     for(const t of league.teams){const id=`BANK-DEBT-${t.id}`,principal=round(t.balance.debt-VF.outstanding(t)-internalPrincipal(n,t.id)); if(principal>0){if(n.debts[id]){n.debts[id].principal=principal;n.debts[id].status='active';}else n.debts[id]={id,debtorId:t.id,creditorId:'BANK',principal,rate:0,maturityPeriod:`Y${league.config.years}Q4`,status:'active',history:[]};}else if(n.debts[id]){n.debts[id].principal=0;n.debts[id].status='restructured_settled';}}
-    bank.loansReceivable=sum(Object.values(n.debts).filter(d=>d.creditorId==='BANK'&&d.status==='active'),d=>d.principal); bank.totalAssets=round(bank.cash+bank.loansReceivable);
+    bank.loansReceivable=sum(Object.values(n.debts).filter(d=>d.creditorId==='BANK'&&d.status==='active'),d=>d.principal); bank.totalAssets=round(bank.cash+bank.loansReceivable+bank.investments+bank.receivables);
   }
   if(league.config.vehicleFinancePolicy){
     const creditor=n.companies[VF.CREDITOR]||{id:VF.CREDITOR,name:'模拟车辆融资机构',cash:0,totalLiabilities:0,investments:0,investmentsIn:{},receivables:0,status:'active'};
