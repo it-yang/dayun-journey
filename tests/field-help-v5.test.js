@@ -1,0 +1,6 @@
+'use strict';
+const test=require('node:test'),a=require('node:assert/strict'),G=require('../public/field-help-v5');
+test('AUD-37 governor event and player decision field help distinguishes units and authority',()=>{a.match(G.explain('governance','','','demand'),/0–5/);a.match(G.explain('governance','weights'),/不是实际车辆/);a.match(G.explain('governance','buy'),/辆/);a.match(G.explain('governance','customerBids','years'),/1–3/);a.match(G.explain('governance','customerBids','price'),/锁价/);});
+test('AUD-37 embedded AI teaching and dispatch field explanations do not imply execution',()=>{a.match(G.explain('ai','','','proposalHypothesis'),/不自动执行/);a.match(G.explain('teaching','','','plan-30-baseline'),/真实基线/);a.match(G.explain('dispatch','','','start'),/360=06:00/);a.match(G.explain('dispatch','','','soc'),/不是百分比/);});
+test('AUD-37 unknown credential and inherited fields have no help content',()=>{for(const x of ['key','constructor','__proto__','unknown'])a.equal(G.explain('governance',x),null);a.equal(G.explain('unknown','demand'),null);});
+test('AUD-37 isolated practice explains revenue versus contribution, not official game settlement',()=>{a.equal(G.practice('baseline').contribution,3000);a.equal(G.practice('discount').contribution,-600);a.equal(G.practice('premium').contribution,5000);a.equal(G.practice('unknown'),null);});
