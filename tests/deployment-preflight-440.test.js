@@ -14,3 +14,16 @@ test('preflight rejects public path through ancestor alias, unsafe WAL/head and 
  const hidden=side+'.saved';fs.renameSync(side,hidden);fs.symlinkSync(hidden,side);r=run();assert.equal(r.status,1);assert.match(r.stdout,/unsafe file permissions/);assert.ok(fs.lstatSync(side).isSymbolicLink());fs.unlinkSync(side);fs.renameSync(hidden,side);assert.equal(run().status,0);
  }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
+
+test('AUD-25 preflight validates persisted authentication state without resetting it',()=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'dayun-preflight-auth-'));
+ try{const {state,credentials}=G.create(),file=path.join(dir,'season.json'),side=file+'.auth-rate.json';
+  const env={...process.env,DAYUN_GOV_DIR:dir,DAYUN_SEASON_YEARS:'8',DAYUN_TEAM_SIZE:'8',DAYUN_JOURNAL_MODE:'1'};for(const k of ['DAYUN_CALIBRATION_PROFILE','DAYUN_AI_URL','DAYUN_AI_MODEL','DAYUN_AI_KEY'])delete env[k];
+  const run=()=>spawnSync(process.execPath,['deployment/preflight-440.js'],{cwd:root,env,encoding:'utf8'});
+  assert.equal(run().status,0);require('../src/auth-rate-v5').open(file).failure('192.0.2.1');let r=run();assert.equal(r.status,1);assert.match(r.stdout,/orphan authentication rate state/);
+  D.write(file,state);fs.writeFileSync(path.join(dir,'credentials.json'),JSON.stringify(credentials),{mode:0o600});
+  const bytes=fs.readFileSync(side);r=run();assert.equal(r.status,0,r.stdout+r.stderr);assert.deepEqual(fs.readFileSync(side),bytes);
+  fs.chmodSync(side,0o644);r=run();assert.equal(r.status,1);assert.match(r.stdout,/invalid private authentication rate state/);fs.chmodSync(side,0o600);
+  fs.writeFileSync(side,'damaged');r=run();assert.equal(r.status,1);assert.match(r.stdout,/invalid private authentication rate state/);assert.equal(fs.readFileSync(side,'utf8'),'damaged');
+ }finally{fs.rmSync(dir,{recursive:true,force:true});}
+});

@@ -420,3 +420,11 @@ AUD-26第三批综合962/962，PR #35合并main dfb0752。AUD-33首批独立958/
 - 继承63ade1f。复读108项历史单季度试算，54个参考线路均负贡献，35km教学线路54项中14项正贡献，正常需求/七成需求配对后6个组合均正贡献。按最差贡献排序优先18元、相对权重2、日4班，分别16.46/4.89万元，冲击下企业净利润仍为负，非正式行业参数。
 - 新增仅隔离 strategy-league.run 可选的 fastbusTrial 及 CLI tools/fastbus-paired-trial-v5.js，按轮换在同一combined教学配置、同一评分与事件下，对比原决策及指定策略的短线票价/相对权重/班次；CEO实际编辑、原审批、正式市场与财务结算仍保留。未修改默认策略、共享需求或真实房间。运行命令 node tools/fastbus-paired-trial-v5.js 0 NEW.json（轮次0至7分别执行）；不并入独立公平性场次，待完整实际运行。
 - 独立JS执行环境实际检查补丁函数10/10，复核108条历史数据（非新模拟）；新增正式单季测试，未运行Node整仓及8轮全赛季配对。证据 evidence/audit-v5/aud22-fastbus-paired-trial-chatgpt.json。任务19/9/5/3不变；独立分支[skip ci]，不合并、不创建PR、不派发CI。
+
+
+## ChatGPT 接续第七批：AUD-25 限流持久化预检与联合验收收敛
+
+- 继承7a8d596。运行时原有认证限流在损坏文件时保持拒绝错误凭证行为，但部署预检未验证该文件。抽取共用只读校验，预检输出仅存在/不存在或安全错误，不披露盐值、标识或计数；拒绝异常权限、文件类型、校验失败及无赛局的孤立限流状态。未改变成功凭证、限流窗口、计数、保存格式、原经营及快巴规则。
+- 在独立 Node v22.16.0 环境实际 node --check 两文件及 node --test tests/auth-rate-v5.test.js，4/4（原2项、新增2项，失败/跳过/取消0）；本地 blob 5ba4a306d9ec4f1ce93bbc9ab9cf59188ba2dacf 与 966dacb3559ea01eb12ef1083259a8bac6377a86，提交前核对。新增正式预检集成测试未执行；本地容器无法解析 github.com，无法直接拉完整工程；不宣称新整仓成绩。TLS、备份加密、独立安全评估等仍待。
+- 联合验收顺序：固定本分支最新SHA，先 npm run check，定向 node --test tests/auth-rate-v5.test.js tests/deployment-preflight-440.test.js tests/parameter-baseline-v5.test.js tests/aud06-provenance-integration.test.js tests/maintenance-evidence-v5.test.js tests/aud17-34-36-evidence-close.test.js tests/service-contract-source-v5.test.js tests/aud35-36-contract-cash-return.test.js tests/increment-fairness.test.js tests/named-tender-v5.test.js tests/strategy-league.test.js；再 npm test、npm run audit:v5；快巴独立配对实验轮次0至7，每轮新文件。原生浏览器合同与维修历史页面、权限、31–32季度等按原门禁复验，记录实测后才关单。1237/1237保留为Codex历史成绩；19/9/5/3不变。
+- 不修改开放PR98，不合并main，不手动触发CI；仅交接分支[skip ci]。
