@@ -178,3 +178,11 @@ AUD-26第三批综合962/962，PR #35合并main dfb0752。AUD-33首批独立958/
 ## 统一收官候选融合（2026-11-30）
 - 基线 3e7d1802e1261c8ae93db2e562e37ede88e5843b；候选 A da1b6745bb6674513ec93268852d9d1561a3cb88；候选 B fe553be9c5a07b4f10254c71e6e2c27f7b8f1e5a。两边业务源码没有路径冲突，仅合并审计指纹与追加交接记录；保留原任务状态、正式门禁和快巴独立核算。
 - PR99 源码CI 46390371560失败，日志对象仍不可读；未确认失败原因。融合本身不等于全量验收，不合并main、不自动关单。
+
+
+### 统一候选实测与阻塞诊断
+
+- 候选融合提交 73cb24c69cbb3dd398e7c0ff50c811567a328dcd（父提交fe553be9、da1b6745）与main 3e7d1802比较：23个变更文件，两边21个非共享源码/测试文件的Git blob逐个相同；共享审计台账合并21条变化指纹，共881条指纹登记，交接记录均保留；36任务19/9/5/3、47需求、便民快巴、交易矩阵和三门禁均未改变。
+- 隔离本地Node v22.16.0，9个复制文件的Git blob与候选完全一致（含fairness-v5.js基线依赖）。实际逐一执行node --check，9/9成功；node --test tests/*.test.js 19/19通过，0 fail/cancelled/skipped/todo，耗时142.935291ms。按模块：公平性证据7项（含本批新增2项）、认证限流4项、财务来源5项、具名客户3项。此前12项在本批重新运行；公平性7项本批新增实测。合成公平性证据不能算360场真实引擎独立赛季，隔离测试不代表HTTP、完整季度、浏览器及全量回归。
+- 9个实际测试文件blob：tools/aud22-evidence-coverage.js=19d4999d4f15762477e42be071fd3aa86596cd7e；src/fairness-v5.js=d1b7621f72f7d24823de210d4fb8a119ce2ecc01；tests/aud22-evidence-coverage.test.js=b69e4afa24d3163eb56a3a45d7695b7dc948658b；src/auth-failure-limit-v5.js=a96bd3a22f994eb9c0f50e0837a5ae4040058063；src/financial-evidence-guard-v5.js=5fca21694bbd982501183c2b5932548d7a42e4e0；src/named-tender-evidence-v5.js=34d86e6d62f42a782089788ca033e0c033148f13；tests/auth-failure-limit-v5.test.js=5b9892da27bf957c916b629e320dc034e6074238；tests/financial-evidence-guard-v5.test.js=4c6f222ccd0169b76d69f059b232938b040177c8；tests/named-tender-evidence-v5.test.js=9726e18a024ae525d1084d16903336652569dbe3。
+- PR99 run46390371560/job141751020537实际元数据：2026-11-30T09:25:29Z开始，09:25:31Z结束，failure，runner_id=0、runner_name为空、steps=[]、ubuntu-latest；原日志仍404。高度提示执行器未分配、源码未进入可见执行阶段，具体账单/额度/平台原因未确认；不把失败认定为测试失败，也不视为通过。未触发新CI、未创建新PR、未合并main。待可用执行环境后优先一次完整源码回归，保留原必要验收条件。
