@@ -4062,7 +4062,8 @@
         "evidence/audit-v5/finance-source-boundaries-local.json",
         "src/segment-fixed-assets-v5.js",
         "tests/segment-fixed-assets-v5.test.js",
-        "tests/aud36-unallocated-fixed-capital.test.js"
+        "tests/aud36-unallocated-fixed-capital.test.js",
+        "tests/aud36-opening-evidence.test.js"
       ],
       "scope": "open",
       "closure": null
@@ -6214,7 +6215,7 @@
     "deployment/preflight-440.js": "1b138b7117d70fa74dc0f8bcb4dea423e70f4cdfa2aa073451aa744b093e6303",
     "evidence/audit-v5/pr87-88-and-finance-closure.json": "db13f16a77a845b04eec9fd8d79d869496b0b5d11e00bd73d9de3971a3fa6019",
     "docs/V5-bounded-transaction-finance-closure.md": "e01208016741075d894dca4b01f0ab3c24314d48c6658d3d96ce37aca991c4be",
-    "src/settled-capital-v5.js": "46d2cb0e3db801cf1029d5665b2960f85892ba9836a1146294261dd755449c1c",
+    "src/settled-capital-v5.js": "9f652d1366889db58548c0fbaf449eb091df48ec1ebca32e3a0bb518b8fbd639",
     "tests/aud36-final-capital-v5.test.js": "3319f9fb50cca49acb5680970c4009ceea8935e6b12b02cb6023be175a6473e1",
     "evidence/audit-v5/pr72-84-dispatch-closure.json": "a4432726f023946f8c5584d61ecfd9ea0354274ff5bde06db303ecfc23bcde23",
     "docs/V5-bounded-dispatch-closure.md": "821c049a9e9a7e98f1901292b297552203d9aadc087213feb26aa95b352cd7c7",
@@ -6275,7 +6276,8 @@
     "tests/aud22-evidence-coverage.test.js": "231bf23699cb67fb340ee0fec2729bf1d6afdc0f753d02bfcc68d043102bbf16",
     "public/workspace.html": "db89589cff8a41236a172cf1a8fa222b41c037ac67130a4fdc0f553e6f997b25",
     "tools/browser-workspace.py": "577d933c3d6f65032e8e304b62cfddc2a7587216ce50892c70d23e4aa3b35894",
-    "tests/ux-quickstart-v5.test.js": "71d2992e6c68eed9ca557dfdb9629b747e0eed77c15365663ac25ffbb3b9a30b"
+    "tests/ux-quickstart-v5.test.js": "71d2992e6c68eed9ca557dfdb9629b747e0eed77c15365663ac25ffbb3b9a30b",
+    "tests/aud36-opening-evidence.test.js": "4f0302df449906acabc00eb53769896fde3820fa4277fda7ad61b26cf45b890c"
   },
   "counts": {
     "requirements": {
