@@ -6,11 +6,17 @@ function investment(s,t,draft){
  const c=s.league.config,p=s.league.period+1,end=c.years*4,remaining=Math.max(0,Math.min(8,end-p));
  const active=!!(t.aiProject&&p>t.aiProject.start&&p<=t.aiProject.start+8);
  const purchase=round(Object.entries(draft.buy??{}).reduce((n,[type,count])=>n+c.models[type].purchaseWan*count,0));
- const committed=round(purchase+(Customers.commercial(draft,c.customerAssetPolicy)?.totalWan??0)+Org.budget(draft,c.organizationCapabilityPolicy));
- const cashAfter=round(t.balance.cash-committed-20),blocked=[];
- if(p>end)blocked.push('赛季已结束');if(active)blocked.push('已有项目运行');if(t.status==='exited'||t.crisisPhase&&t.crisisPhase!=='normal')blocked.push('危机或退出状态');if(cashAfter<0)blocked.push('按购车全款保守估算现金不足');
+ const blocked=[];let breakdown=null,committed=null,cashAfter=null,conservativeCashAfter=null;
+ // Use the same cash-budget components as the governance proposal; this is not an approval.
+ if(p<=end){try{const stage=require('./season-format').phaseForYear(Math.ceil(p/4),c.years),activeIds=Object.keys(c.gates).filter(id=>c.gates[id]<=stage);
+  const vehicleCashWan=require('./vehicle-finance-v5').purchaseCash(draft,c);
+  breakdown={vehicleCashWan,customerWan:Customers.commercial(draft,c.customerAssetPolicy)?.totalWan??0,trainingWan:Org.budget(draft,c.organizationCapabilityPolicy),networkWan:require('./business-network-v5').budget(draft,c.businessNetworkPolicy,activeIds),intelWan:require('./ai-intel-v5').budget(draft,s.league,t.id).totalWan,innovationWan:require('./innovation-pilot-v5').budgetWan(c.innovationPilotPolicy,draft.innovationProposal,t.balance.cash)};
+  committed=round(Object.values(breakdown).reduce((a,b)=>a+b,0));cashAfter=round(t.balance.cash-committed-20);conservativeCashAfter=round(cashAfter- Math.max(0,purchase-vehicleCashWan));
+ }catch{breakdown=null;blocked.push('现有草稿预算待核验，不能判断现金承受能力');}}
+
+ if(p>end)blocked.push('赛季已结束');if(active)blocked.push('已有项目运行');if(t.status==='exited'||t.crisisPhase&&t.crisisPhase!=='normal')blocked.push('危机或退出状态');if(cashAfter!==null&&cashAfter<0)blocked.push('按现行提案预算口径现金不足');
  const scenario=[0,.5,1].map(factor=>{const tmp={};Investment.advance(tmp,20,1,c);let npv=-20,total=-20;const timeline=[{offset:0,netSavingWan:-20}];for(let i=1;i<=remaining;i++){const a=Investment.advance(tmp,0,i+1,c),net=round(a.savingsWan*factor-a.maintenanceWan);total+=net;npv+=net/1.02**i;timeline.push({offset:i,netSavingWan:net});}return {factor,netSavingWan:round(total),npvWan:round(npv),timeline};});
- return {basis:'actual-ai-project-rule-plus-teaching-sensitivity',nextPeriod:p<=end?p:null,remainingBenefitQuarters:remaining,launchWan:20,quarterlyBaselineSavingWan:round(c.headquartersAnnualWan/4*.1),quarterlyMaintenanceWan:1,discountRate:.02,active,otherDraftCommitmentsWan:committed,cashAfterLaunchWan:cashAfter,blocked,scenarios:scenario,advice:blocked.length?'暂不建议启动':scenario[2].npvWan<=0?'本赛季内基准净现值不为正，建议暂缓':scenario[1].npvWan<=0?'基准净现值为正，但半收益情景不为正，先评估风险':'基准及半收益情景均为正，可提交团队讨论',warning:'税前费用节约测算；基准按现有引擎规则，0和50%为教学敏感性假设，不改变引擎。现金按购车全款估计，未计处置、租赁融资或后续运营现金；并非正式预算审批。'};
+ return {basis:'actual-ai-project-rule-plus-teaching-sensitivity',nextPeriod:p<=end?p:null,remainingBenefitQuarters:remaining,launchWan:20,quarterlyBaselineSavingWan:round(c.headquartersAnnualWan/4*.1),quarterlyMaintenanceWan:1,discountRate:.02,active,otherDraftCommitmentsWan:committed,draftBudgetBreakdown:breakdown,cashAfterLaunchWan:cashAfter,conservativeCashAfterLaunchWan:conservativeCashAfter,blocked,scenarios:scenario,advice:blocked.length?'暂不建议启动':scenario[2].npvWan<=0?'本赛季内基准净现值不为正，建议暂缓':scenario[1].npvWan<=0?'基准净现值为正，但半收益情景不为正，先评估风险':'基准及半收益情景均为正，可提交团队讨论',warning:'税前费用节约测算；基准按现有引擎规则，0和50%为教学敏感性假设，不改变引擎。现金按现行提案预算项目测算，另列购车全款保守情形；20万元为拟启动金额，替代草稿AI启动金额而非重复相加。未计后续运营现金、债务到期或实际融资审批；并非正式预算审批。'};
 }
 const fields=[['revenue',1,'营业收入'],['directCost',-1,'直接成本'],['operatingExpenses',-1,'经营费用'],['depreciation',-1,'折旧'],['interestExpense',-1,'利息'],['nonOperatingIncome',1,'营业外收入'],['nonOperatingExpense',-1,'营业外支出'],['impairmentLoss',-1,'减值'],['incomeTax',-1,'所得税']];
 function review(s,id){const rows=s.league.history.slice(-2).map(h=>({periodId:h.periodId,row:h.rows.find(r=>r.teamId===id)}));const current=rows.at(-1),previous=rows.at(-2);if(!current)return {available:false,warning:'尚无已结算季度'};
