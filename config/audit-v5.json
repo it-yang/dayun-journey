@@ -3115,9 +3115,10 @@
       "packet": "PK-07",
       "status": "partial",
       "evidenceSummary": "综合冠军与权重已有；统一主工程RC1实际运行时融合及专项证据已补，保留原验收范围。；RC7真实治理引擎五年20季度、需求/柴油冲击单场景八座次轮换8/8，原冠军经营分、逐季舍入对账及11业务记录；同策略座次分差0，服务差异化8/8胜，触发WIN_CONCENTRATION及NO_OBSERVED_WIN_PATH。；RC8五/八/十年代表场景均为服务差异化领先；可选成本领先贡献导向使同场景经营分0→21.43，未解决胜率集中。 RC8纠偏后完整八座次轮换8/8，评分差0但服务差异化仍8胜。；新增5/8/10年三情景24场完整八座次回放工具及失败/缺失门禁测试，待CI及实际回放。；PR68实际24/24完整回放，三情景服务差异化均8/8胜，所有策略快巴平均累计贡献为负，REVIEW_REQUIRED。新增5年2×2教学对照32场计划，待实测。；PR69 32/32对照实验完成，服务差异化32胜，成本领先组合快巴累计贡献-673.77万（基准-1271.67），集中度仍不通过。；新增最新引擎5/8/10年同情景基准/组合配对48场、1472联盟季度计划；6个独立CI作业，保留公平性待核验信号，执行结果尚待。；PR79实际48/48、1472联盟季度、11776企业季度，成本领先减亏597.90/992.21/1170.11万元；全部快巴策略均值负，服务差异化48胜，REVIEW_REQUIRED。新增按真实结算拆分收入、直接成本、能源、折旧、可售运力利用和缺口诊断，6场代表回放待CI。；PR80实际1093/1093、六个代表性诊断通过；成本领先组合单客收入17.95/17.97/17.98，直接成本加折旧35.57/33.30/35.21元，仍未扭亏。；新增本组快巴已结算逐季及累计诊断接入工作台，缺失证据不汇总，待CI。；新增外部供给控制对照，不改变正式评分或默认参数，不能视作公平性通过。；PR85/86实际全量1106/1112全部通过，新增专项已验收并融合；不代表真实参数或公平性通过。；快巴票务政策、重复业务行和能耗字段完整性拒绝测试2/2；实际公平性和盈利诊断仍开放。",
-      "remaining": "既有48场跨赛制配对及6场诊断已完成，胜率集中与快巴平均亏损仍待；本批新增按真实场景/冻结三指纹去重后逐块公平性筛查，拒绝空结果与不完整轮换、保留快巴亏损警报，PR98本地三个八座次情景全部执行，三个情景均出现胜率集中，各情景八种策略快巴平均贡献均为负，待评审。360场原计划、真实线路及行业参数仍待，不改评分。 增加完全无结果的计划场景不能从汇总消失的回归。",
+      "remaining": "既有48场跨赛制配对及6场诊断已完成，胜率集中与快巴平均亏损仍待；本批新增按真实场景/冻结三指纹去重后逐块公平性筛查，拒绝空结果与不完整轮换、保留快巴亏损警报，PR98本地三个八座次情景全部执行，三个情景均出现胜率集中，各情景八种策略快巴平均贡献均为负，待评审。360场原计划、真实线路及行业参数仍待，不改评分。 增加完全无结果的计划场景不能从汇总消失的回归。 本地新增四配置各八座次、共32场逐季快巴财务对照。成本领先情景平均直接贡献由基线-1271.67万元改善至组合-673.77万元；四配置均由服务差异化包揽胜场，所有策略的平均快巴贡献仍为负。",
       "evidence": [
         "evidence/audit-v5/pr98-local-fairness.json",
+        "evidence/audit-v5/pr98-fastbus-factorial-local.json",
         "tools/aud22-evidence-coverage.js",
         "tests/aud22-evidence-coverage.test.js",
         "src/championship.js",
@@ -5388,6 +5389,7 @@
     }
   ],
   "evidenceSha256": {
+    "evidence/audit-v5/pr98-fastbus-factorial-local.json": "1801ea3386733af265b1903e87677131c3d4080dd344056bc322ba9b8bb21a77",
     "tests/aud22-evidence-coverage.test.js": "92155f2e0a842700f466dad041231cc41056e0ffb74e0cdfdc562e29467c309d",
     "tools/aud22-evidence-coverage.js": "e7ea64acf390f63f7945df5caf1fbae06659ed513a9c839af40d2522bb18e662",
     "evidence/audit-v5/pr98-local-fairness.json": "7a61074fb2cb7daa830a74cbdad59d2db2b9ab234d3621ac0bc5be1b68d10a2e",
@@ -6168,7 +6170,7 @@
     "docs/AUD23-local-season-software-closure.md": "7c0454ac4016ed7c8dc11b1beee764e07b3eaa8d4a50ca659a462278d6071e96",
     "tools/fairness-multiscenario-v5.js": "72ba6e2ecf8f8f4fe4f0710e811de71e7406f7c84ae10804801b4a854beaca66",
     "tests/parallel-aud03-28-22.test.js": "69cb42f82b520db36e1649bf73a971fdb662ed05e663cbdfe4acac6d803331c3",
-    "tools/fastbus-fairness-factorial-v5.js": "227c38b4a404a4637a5f22a36ef6cf8fee6e3ba22697cb192bc0605a59204ddd",
+    "tools/fastbus-fairness-factorial-v5.js": "c0cc6cbbb6ae3d2c60fb5a47eb4769e2473ee1b57b991440134a03059ab280be",
     "tests/aud22-28-factorial-ui.test.js": "8536cb724449c1463d46086672b1a25134d1f8f15b50a5248c67fa5ceaa1f148",
     "evidence/audit-v5/pr68-verified-matrix.json": "0c5df3950bc6464041997266da29a4d64ecfa47c3f8ad3a6a37a04c74679f243",
     ".github/workflows/aud22-fastbus-factorial.yml": "d8e9cab2971053528ccbbfdbd7bc8ddb7d9cbe815fefc2c281c9c14b22e6c71c",
@@ -6195,7 +6197,7 @@
     "tests/aud22-cross-season-v5.test.js": "df433cd0a45521e218d69011a56260756dc75b18a6b141f46d2f6923c04b7ac5",
     "evidence/audit-v5/pr78-first-verification.json": "60ff4eab26bce596a948e8dffed4be45d4ff35869b80cf7d10e34ea84b0ef96a",
     "src/fastbus-diagnostics-v5.js": "0950c9f90cc42b62fd43294bd980a97b13018d9fd4d16a5e71f02f3f1e6f10bd",
-    "tools/fastbus-loss-diagnostics-v5.js": "c66fdc7034b759153c91d7877eb8f34f456fd8d4af8a92bee61f69d8c6632146",
+    "tools/fastbus-loss-diagnostics-v5.js": "abe2df10bbfae2f2e3346b85b5952e3c7709bfd54aab485e81ad1a163ea7b255",
     ".github/workflows/aud22-fastbus-loss.yml": "ac65e454cd796cdb36d24730bd69d32d74cac3a2e41869d0795104fbb56e27a9",
     "tests/aud22-fastbus-loss-v5.test.js": "744f1843503ee9a7afe44143f52a7bfec54050a511d5993500659719bfd85bb3",
     "evidence/audit-v5/pr78-79-verified.json": "cd3bb20c13b25288d532aefd026ae6016c3428c43f5acffd357dc853d1ee888f",
