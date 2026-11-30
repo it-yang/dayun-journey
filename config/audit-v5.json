@@ -5559,7 +5559,7 @@
     "tests/p0-crisis-cashflow-release.test.js": "58676a0a7cdbfb681d69f97d63fbd53786ae6b81bb7e02690dc64d3e4be59a51",
     "evidence/audit-v5/pr84-verified.json": "c601870faaacf0f3724691b7b5478a105ba5e885102437f84872eab0ae096f76",
     "docs/V5-necessary-release-backlog.md": "7794a3dcbf9e185c438fdc206a26f5a024329a465bdad6991ee252a66db9f432",
-    "src/market-release-review-v5.js": "9565501f5316cf25a3161767d956e9b9908fa2a133817764152e855dce3cc097",
+    "src/market-release-review-v5.js": "f68abaee7422efe5f0414eb58ad047e436db84cd320de029ca74114ca8af2fb7",
     "tests/p0-market-coverage-sensitivity.test.js": "8cdc89cd6ba2200ea4726becfb60a98c82965915bff8f9f3fb89beae70c7f84a",
     "tools/browser-p0-teaching-fixture.js": "b4038b6dd89f6ebebf4cde94a1100854e0660966fed05feeb8a3a7cdcc509db0",
     "tools/browser-p0-teaching.py": "f6b6d91bcc3f82f8598fb9f60bad6c981e92466c25c49aa1e7b8703345374b94",
