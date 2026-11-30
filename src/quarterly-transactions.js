@@ -151,6 +151,7 @@ function stageCrisisAction(s, teamId, type, input, periodId) {
   if (!/^Y(?:[1-9]|10)Q4$/.test(p) || yearOf(p)>(s.seasonYears||8)) fail('CRISIS_YEAR_END_ONLY', '重整动作仅在本赛制年度末季度执行');
   assertPeriod(s, p);
   if (!s.crisisTeams?.[teamId]) fail('CRISIS_TEAM_NOT_FOUND', '重整企业不存在', { teamId });
+  if(s.crisisTeams[teamId].phase==='exited'||s.capitalState?.companies?.[teamId]?.status==='liquidated')fail('CRISIS_TEAM_EXITED','已完成清算的企业不可再次发起重整',{teamId});
   assertUniqueOperationId(s, input?.id);
   if (s.pending.crisisActions.some(x => x.teamId === teamId)) fail('CRISIS_ACTION_DUPLICATE', '同一企业本年度只能安排一项重整动作');
   s.pending.crisisActions.push({ teamId, type, input: { ...clone(input), periodId: p } });
@@ -592,6 +593,7 @@ function settle(sInput, leagueInput, decisions, event) {
     }
     const liquidation=staged.type==='liquidateCompany'?{opening:clone(balanceTeam(league,r.record.companyId).balance),record:r.record}:null;
     const effect=applyCapitalResult(s,league,staged.type,before,r); captureCapitalJournals(s,before,r.state,periodId,vehicleDisposal,liquidation); s.capitalState=r.state;
+    if(liquidation){const id=liquidation.record.companyId;s.crisisTeams[id]=require('./crisis-exit-projection-v5').project(s.crisisTeams[id],liquidation.record,liquidation.opening,balanceTeam(league,id).balance);}
     GroupFinance.capture(s,league,before,r.state,staged,periodId);
     s.capTables = syncContractCapTablesFromCapital(s.capitalState, s.capTables);
     league._transactionCapTables = clone(s.capTables);
