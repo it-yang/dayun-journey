@@ -39,6 +39,15 @@ const compatibilityUnits=new Map([
  ['decisionPeriodsPerYear','期/年'],['phaseCount','阶段'],['teamCount','组'],
  ['minTeamSize','人/组'],['maxTeamSize','人/组'],['years','年']
 ].map(([key,unit])=>['/snapshot/game/'+key,unit]));
+const legacyBusinessDeclarations=new Map(businessIds.flatMap(id=>[
+ ['contract/minTermYears','年','src/contracts.js'],
+ ['contract/maxTermYears','年','src/contracts.js'],
+ ['contract/penaltyRate','比例','src/contracts.js'],
+ ['unlock/minDigital','能力值','src/league.js'],
+ ['unlock/minOrganization','能力值','src/league.js'],
+ ['unlock/stage','阶段','src/league.js']
+].map(([key,unit,ruleSource])=>['/snapshot/businesses/'+id+'/'+key,{unit,ruleSource}])));
+// Contract terms are negotiated; league.gates is the authoritative quarterly access rule.
 // Keep the original inventory fingerprint stable for existing saved acknowledgements.
 function rangeReview(inv){
  const fields=new Map(Calibration.fields().map(f=>[f.path,f]));
@@ -50,6 +59,8 @@ function rangeReview(inv){
   if(catalogUnit)return {...r,unit:catalogUnit,modelUsage:'business_catalog_rule',ruleSource:'src/business-economics.js',bounds:null,rangeStatus:'not_editable_in_current_quarter',rangeLabel:'正式业务目录与整合模式校验'};
   const compatibilityUnit=compatibilityUnits.get(r.path);
   if(compatibilityUnit)return {...r,unit:compatibilityUnit,modelUsage:'snapshot_compatibility',ruleSource:'src/season-format.js',bounds:null,rangeStatus:'not_editable_in_current_quarter',rangeLabel:'历史快照声明；正式季度赛制以 league 配置为准'};
+  const legacy=legacyBusinessDeclarations.get(r.path);
+  if(legacy)return {...r,...legacy,modelUsage:'legacy_business_declaration',bounds:null,rangeStatus:'not_editable_in_current_quarter',rangeLabel:'旧业务声明；正式合同条款及季度准入另有依据'};
   const path=Provenance.fieldPathForPointer(r.path);
   const f=fields.get(path);
   if(!f||r.modelUsage==='metadata')return {...r,...(!f&&r.modelUsage!=='metadata'?{unit:null,modelUsage:'not_yet_verified'}:{}),bounds:null,rangeStatus:'not_catalogued',rangeLabel:'未登记'};
@@ -82,17 +93,21 @@ const localPoolFixtures=Object.freeze({
  '/snapshot/marketPools/tourism_route/annualDemand':'景区专线需求池单变量回归',
  '/snapshot/marketPools/digital_platform/annualDemand':'数字平台需求池单变量回归'
 });
-const localFastbusCostFixtures=Object.freeze({
+const localFastbusFixtures=Object.freeze({
  '/snapshot/businesses/fastbus/cost/laborPerVehicleYear':'快巴人工成本',
  '/snapshot/businesses/fastbus/cost/tollPerVehicleKm':'快巴通行成本',
  '/snapshot/businesses/fastbus/cost/stationFeePerVehicleYear':'快巴站点成本',
  '/snapshot/businesses/fastbus/cost/fixedAnnualCost':'快巴固定成本',
- '/snapshot/businesses/fastbus/cost/variableCostPerUnit':'快巴单位变动成本'
+ '/snapshot/businesses/fastbus/cost/variableCostPerUnit':'快巴单位变动成本',
+ '/snapshot/businesses/fastbus/fleet/averageDistanceKm':'快巴平均班次里程',
+ '/snapshot/businesses/fastbus/fleet/operatingDays':'快巴营业天数',
+ '/snapshot/businesses/fastbus/fleet/tripsPerVehiclePerDay':'快巴单车日班次',
+ '/snapshot/businesses/fastbus/capacity/annualMaxUnits':'快巴年度容量上限'
 });
 function runtimeEvidenceFor(path){
- if(Object.hasOwn(localFastbusCostFixtures,path))return {
-  fixture:localFastbusCostFixtures[path]+'单变量正式季度关账',source:'tests/aud06-runtime-sensitivity.test.js',
-  sourceSha256:'3d6dc31077e1108e110cb5ba3986298d1458aa631a01783e715b9315764abed5',verificationEnvironment:'local_node_v26.4.0',
+ if(Object.hasOwn(localFastbusFixtures,path))return {
+  fixture:localFastbusFixtures[path]+'单变量正式季度关账',source:'tests/aud06-runtime-sensitivity.test.js',
+  sourceSha256:'5edbac26131b09778d739a0ebb6b61d033e99f2dbe4d8887a571ce6a30b4b7ea',verificationEnvironment:'local_node_v26.4.0',
   scope:'controlled_teaching_fixture_only',currentFrozenValueVerified:false
  };
  if(Object.hasOwn(runtimeFixtures,path))return {fixture:runtimeFixtures[path],source:'tests/aud06-runtime-sensitivity.test.js',verifiedCommit:'ab4faeae4850912e34893ffee7fa815a2f5dce82',workflowRunId:46231173276,scope:'controlled_teaching_fixture_only',currentFrozenValueVerified:false};
@@ -106,7 +121,7 @@ function runtimeEvidenceFor(path){
 }
 function runtimeReview(rows,core){
  const labels={controlled_fixture_pass:'已验证受控软件夹具',candidate_unverified:'候选字段，未登记独立运行时证据',not_current_quarter:'当前季度引擎不可直接校准',unclassified:'使用未核验',metadata:'元数据，不适用'};
- const ruleLabels={season_rule:'赛前冻结规则，按正式入口校验',business_catalog_rule:'业务目录规则，按正式快照入口校验',snapshot_compatibility:'保留历史声明，不作为正式季度赛制依据'};
+ const ruleLabels={season_rule:'赛前冻结规则，按正式入口校验',business_catalog_rule:'业务目录规则，按正式快照入口校验',snapshot_compatibility:'保留历史声明，不作为正式季度赛制依据',legacy_business_declaration:'历史业务声明，非正式合同条款或季度准入输入'};
  const mapped=rows.map(r=>{
   const fixture=runtimeEvidenceFor(r.path);
   const status=r.modelUsage==='metadata'?'metadata':r.modelUsage==='quarter_model_candidate'?(fixture?'controlled_fixture_pass':'candidate_unverified'):r.modelUsage==='not_yet_verified'?'unclassified':'not_current_quarter';

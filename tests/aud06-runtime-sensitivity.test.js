@@ -111,3 +111,25 @@ for(const [field,component,valueOrMultiplier] of fastbusCostCases){
   a.equal(snapshot.businesses.fastbus.cost[field],original);
  });
 }
+
+const fastbusSupplyCases=[
+ ['fleet','averageDistanceKm',v=>v*1.1,{distance:1,capacity:0,sales:0}],
+ ['fleet','operatingDays',v=>Math.floor(v*.75),{distance:-1,capacity:-1,sales:0}],
+ ['fleet','tripsPerVehiclePerDay',v=>v-1,{distance:-1,capacity:-1,sales:0}],
+ ['capacity','annualMaxUnits',v=>Math.floor(v*.1),{distance:0,capacity:-1,sales:-1}]
+];
+for(const [group,field,variant,effect] of fastbusSupplyCases){
+ test('AUD-06 official quarterly fastbus supply responds to '+field,()=>{
+  const path='snapshot.businesses.fastbus.'+group+'.'+field,value=snapshot.businesses.fastbus[group][field];
+  const before=firstQuarterFastbusCost([]),after=firstQuarterFastbusCost([change(path,variant(value))]);
+  assertPool(before);assertPool(after);
+  a.deepEqual(after.assignments,before.assignments);
+  a.deepEqual(after.pools.filter(p=>p.poolId!=='short_trip_shared'),before.pools.filter(p=>p.poolId!=='short_trip_shared'));
+  const totals=(h,key)=>round(fastbus(h).reduce((sum,r)=>sum+r[key],0));
+  for(const [key,sign] of [['vehicleKm',effect.distance],['capacityUnits',effect.capacity],['servedUnits',effect.sales],['recognizedRevenue',effect.sales]]){
+   a.equal(Math.sign(totals(after,key)-totals(before,key)),sign,key);
+  }
+  a.ok(fastbus(after).some(r=>r.servedUnits>0));
+  a.equal(snapshot.businesses.fastbus[group][field],value);
+ });
+}
