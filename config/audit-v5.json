@@ -1499,7 +1499,7 @@
       "packet": "PK-09",
       "status": "closed_software",
       "evidenceSummary": "16类交易已有服务端HTTP及历史Chromium桥接代表性覆盖；历史原始验收中2/16为旧阶段数据，不代表当前覆盖。；三批16/16原生Chromium真实HTTP代表性路径已通过，六合同重复暂存拒绝及状态不变通过；完整负路径与真实设备仍开放。；新增16类HTTP暂存拒绝及1项正式结算原子回滚候选，待CI。；第二批16类正式引擎结算拒绝与混合批次纠正后的凭证及对账专项候选待CI。；PR51/52已合并，新增34项自动化全通过，综合1040/1040；第三批原生浏览器越权/过期和关键主账科目候选待CI。；PR53已合并958ea4c，四条CI全通过，16类原生浏览器、越权403、过期409、持久化不变及关键科目16/16；跨层组合教学软件范围关单候选。；PR73全量1082/1082；线路经营权原生场景提交等待超时，其余五合同场景通过；新增表单有效性检查及失败诊断，不跳过任何交易验收。",
-      "remaining": "明确教学软件验收范围关闭；未穷举全部UI异常及负路径矩阵，保留逐类代表性状态；复杂风险/权限/会计/自然危机归AUD-09/10/11/12/25/35，真实设备与真人教学归AUD-24/29，三项发布门禁待验收。；失败场景重跑及新候选待验证。",
+      "remaining": "明确教学软件验收范围关闭；未穷举全部UI异常及负路径矩阵，保留逐类代表性状态；复杂风险/权限/会计/自然危机归AUD-09/10/11/12/25/35，真实设备与真人教学归AUD-24/29，三项发布门禁待验收。；PR98本地六类合同复验通过，线路经营权专项覆盖挂起刷新时表单不可聚焦。",
       "evidence": [
         "tests/transaction-http-coverage-r5.test.js",
         "docs/RC430-browser-final-acceptance.md",
@@ -1510,6 +1510,7 @@
         "tests/aud07-settlement-rollback.test.js",
         "docs/AUD07-settlement-rollback-stage2.md",
         "tools/aud07_persisted_evidence.py",
+        "evidence/audit-v5/pr98-local-transactions.json",
         "tools/browser-aud07-native-contracts.py",
         "tools/browser-aud07-native-capital.py",
         "tools/browser-aud07-native-capital-extra.py",
@@ -5384,6 +5385,7 @@
     }
   ],
   "evidenceSha256": {
+    "evidence/audit-v5/pr98-local-transactions.json": "82d8690931b1b3180a83e12da21898b01d1ff90a7a7ef4ce865af9c6d1678da2",
     "config/business-catalog.json": "09d172cba09edd66be5fe7308527aa8f639e6f24f3c5e03e429e424a8fbda965",
     "config/market-pool-mapping.json": "1f01f774a718829c8bc31f7e49b5a93fafdd560cb099196142b4919318f5874e",
     "docs/17J-主工程真正融合报告.md": "b4801cf35c70600adcb7e66b4800d42cbe611be54f2b5d51d3831336b66d6a8f",
@@ -5407,7 +5409,7 @@
     "evidence/audit-v5/rc440-structured-transfer.log": "0b21e15d1a41c4fa64f60e37ae8c1e465eb714a0d541d5eb797a3d879aa4e1fe",
     "evidence/audit-v5/rc440-structured-transferShares.log": "0b21e15d1a41c4fa64f60e37ae8c1e465eb714a0d541d5eb797a3d879aa4e1fe",
     "evidence/audit-v5/workshop-rehearsal-440.json": "6d047b8ccea573900066370a7f9195659e329e008ab1856cf3ab64e532c95ff4",
-    "public/workspace.js": "193df35427e08cab94f169aee9a7d05c617b0fb4ff6a0077b72225852e5aae08",
+    "public/workspace.js": "c2513c232cd0e18b37f69b7c8319d7091cdb0d38252c0dd491425d45a71b0328",
     "src/advisors.js": "c53ec29c930a5bd6151d7bc9d40b96fcbe0aced8c17db477b8685aef0c253b45",
     "src/ai-investment.js": "9df7662f006ca18d6cdb91c489b68209e41c833b7e6529b04d7c12f4499efb8f",
     "src/assets.js": "79a4c6952f58e2a5df736519e825bc1cabe83e3c7ab813cc0e77a6580ce665c3",
@@ -6126,7 +6128,7 @@
     "tests/aud07-settlement-rollback.test.js": "c06174f8f5250602926b9a39164b1d78a29b49d249c3b0f7cd0cc81743125318",
     "docs/AUD07-settlement-rollback-stage2.md": "b1e3fafcc9e4957d7bfe9f299ca76e96fe751ef139e1cfd488cced1db82215a0",
     "tools/aud07_persisted_evidence.py": "e6f7837b6c9fbd0d189eca5613281d016bb01e2d96983005f0568321113cd48d",
-    "tools/browser-aud07-native-contracts.py": "322f2a56cc870c7374b6ccbe51c78d67ba50bc82499d5b6ba202b8643adc2a9d",
+    "tools/browser-aud07-native-contracts.py": "93931f9118069a2b4cb60471b6e52e407dcaf5ae1d96187e29d8ee2f19b2f471",
     "tools/browser-aud07-native-capital.py": "04d4225068ec24887e89436178c1bc9c13fe24b60f0e68f0600ce363aa1416b7",
     "tools/browser-aud07-native-capital-extra.py": "ed6007bb3ec5e473035edd729808bddcc2ff84afc6ac078db7e24594d62420ad",
     "docs/AUD07-native-ledger-detail-stage3.md": "78fdf81d9448f896cff08abaa92fdb47e508b758e40f6afd66b4c704abab068d",
