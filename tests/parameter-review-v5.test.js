@@ -80,3 +80,5 @@ test('AUD-06 PR97 exact three additional pools complete eight unique demand fixt
  a.equal(p.runtimeCoverage.independentApproval,false);a.equal(p.runtimeCoverage.productionReady,false);
  a.equal(p.fingerprint,L.hash(P.inventory(s)));a.equal(L.hash(s),before);
 });
+
+test('AUD06 execution applicability explains constraints without changing original inventory fingerprint',()=>{const {state:s}=G.create(),p=P.preview(s),at=path=>p.rows.find(r=>r.path===path);a.equal(at('/snapshot/businesses/tourism_charter/cost/supplierPayoutRate').executionApplicability,'inactive');a.equal(at('/snapshot/businesses/custom_mobility_brokerage/cost/supplierPayoutRate').executionApplicability,'constraint');a.equal(at('/snapshot/businesses/fastbus/fleet/initialVehicles').executionApplicability,'conditional');a.equal(at('/snapshot/businesses/fastbus/price/basePrice').executionApplicability,'candidate');a.equal(p.fingerprint,L.hash(P.inventory(s)));a.equal(p.runtimeCoverage.counts.controlled_fixture_pass,16);});
