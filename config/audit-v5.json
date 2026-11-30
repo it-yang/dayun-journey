@@ -1632,7 +1632,7 @@
       "packet": "PK-03",
       "status": "partial",
       "evidenceSummary": "资本交易和累计账已对账；稳定控股范围集团权益变动表由当期来源凭证驱动，八年及外部增资、内部车辆折旧场景对账通过；PK03新增车辆全额提前清偿、首次外部股权收购及商誉情景减值、分业务平均经营资本回报专项7项通过（详见PK03-close.md）。 企业间借款、独立本金、现金利息、部分及全额还本、单层收购后借款抵销及未清偿退出保护通过专项4项。 欠息非现金确认、恢复支付、合并抵销、旧底稿兼容及车辆融资部分提前还款专项通过。；新增真实增资控股→跨季度全额转让→第三季度权益延续及双方主账、累积账对账，待CI。；PR88实际1114/1114及审计11/11已融合744546e。；资本源模块隔离执行修复前2/6、修复后6/6，股权版本失效及清算股东剩余金额精确分配；Node全量与季度集成仍待。",
-      "remaining": "实际增资、取得控股、跨季度全额股权转让、第三季度权益延续和双账累计核对已通过；其他债转股、清算、股利及复杂控制范围仍待。",
+      "remaining": "实际增资、取得控股、跨季度全额股权转让、第三季度权益延续和双账累计核对已通过；其他债转股、清算、股利及复杂控制范围仍待。；银行债转股后跨季同步保留贷款应收、股权投资及其他应收资产候选，三季度双账专项待验。",
       "evidence": [
         "tests/cumulative-ledger.test.js",
         "tests/quarterly-transaction-integration.test.js",
@@ -1700,7 +1700,8 @@
         "tests/p1-capital-continuity.test.js",
         "evidence/audit-v5/pr87-88-and-finance-closure.json",
         "tests/aud10-12-capital-resolution-liquidation.test.js",
-        "evidence/audit-v5/aud10-12-capital-isolated-verification.json"
+        "evidence/audit-v5/aud10-12-capital-isolated-verification.json",
+        "tests/aud10-bank-conversion-continuity.test.js"
       ],
       "scope": "open",
       "closure": null
@@ -5402,7 +5403,7 @@
     "src/league.js": "66a74c79691b641e8e8c8466d73f094653d19f1765d2a25a9cf454b34b5bc1c6",
     "src/model-provider.js": "76a15a28f87061fe8d4e84218d93ccc9725fb36b63281001b4f270f0168cb628",
     "src/quarter-energy-ledger.js": "13eca44002585829eba8af70cfbb53423a18362710721f85e362b3bd800d434e",
-    "src/quarterly-transactions.js": "f9ccef2de6039f05975b9e0cdc324d6ff5ba4eb25398258f1e0ad00fd614afa9",
+    "src/quarterly-transactions.js": "1be7329ee3f9abce2418d876d97fc1bc6f1ee26d1b56af793f8c5b11f2e4e2a9",
     "src/teaching.js": "1a99c10eb072f53b31ce59d649198d40595f0812d6aa3a55c314642d251c414d",
     "src/vehicle-ledger-adapter.js": "b1fa008b4d34bf6c9af8d45b01f536e1e1c70adaa1b5cc3e28397fea8baf2314",
     "src/workspace.js": "846393f49045ec1af6ef2e80513049fa7682bdd7b9f64b722f36ea3d35318c42",
@@ -6238,7 +6239,8 @@
     "tests/aud06-all-pool-demand.test.js": "dc306cf2080375246a9b64d590188986e15bfa5b5efe1b50c14b051482c95485",
     "tests/aud36-unallocated-fixed-capital.test.js": "f43733292dd6e437b54c1af85c76ef52a94cac7af452777c47f35303c56515da",
     "src/liquidation-claims-v5.js": "a7967348ffb268a8063c06d9f0f32072e3f6a3e9050ed3a9cc3676c68d77c1bf",
-    "tests/liquidation-claims-v5.test.js": "a36b8ef00384aaff5aa83d8dd68cb07d32af5c8c3c09602f8fdd4993a0f18ce5"
+    "tests/liquidation-claims-v5.test.js": "a36b8ef00384aaff5aa83d8dd68cb07d32af5c8c3c09602f8fdd4993a0f18ce5",
+    "tests/aud10-bank-conversion-continuity.test.js": "932a260969720a215761f16afcb85f3967ac55cc692436a01ccf4dee242ee57f"
   },
   "counts": {
     "requirements": {
