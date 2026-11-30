@@ -476,3 +476,10 @@ AUD-26第三批综合962/962，PR #35合并main dfb0752。AUD-33首批独立958/
 
 - 固定b94742f。完整季度引擎依赖提取仍触及连接器调用上限。复核真实CEO编辑与策略实验接口；配对工具新增只读证据审阅：逐季8组身份/策略、候选决策标记仅对应实验座次、逐季快巴诊断与经营行及最终赛季汇总一致、输出实际标记季度和同座次差值。标记不等于实际派车或因果结论；默认策略、参数、评分、市场需求不变。
 - 执行新审阅模块及原fastbus-diagnostics-v5.aggregate，隔离V8同步test/assert、合成双季度夹具5/5；非Node或真实赛季。证据 evidence/audit-v5/aud22-paired-evidence-chatgpt.json。16场5年配对、360场矩阵及完整工程回归未执行，19/9/5/3不变。仅独立分支[skip ci]，不创建PR、不合并main、不派发CI。
+
+
+## ChatGPT 接续第十五批：恢复研发主线，快巴候选线路接口联合回归
+
+- 固定0a27356。资料制作不修改主工程。完整仓库git ls-remote仍无法解析github.com。精确复制3个源/测试文件，git blob与SHA256、审计指纹均一致，Node v22.16.0语法检查3文件及原5项专项实际通过（93.900059ms，失败/跳过/取消0）。非新增测试或新赛季。
+- 新增 tests/fastbus-teaching-line-integration-v5.test.js，执行真实trialPatch、line-market-v5及customer-market-v5和原4份配置，隔离V8同步test/assert及纯数据clone适配器3/3。教学走廊拆分原线路份额，原生线路、票价、班次及权重校验通过；9辆已分配的合成车辆按柴油/汽油/纯电各3辆，均仅定线目标走廊，空车队不产出车辆组，保留县域客运线路字段及策略门禁。未执行业务间运力分配、外部竞争、季度结算或全赛季；不宣称盈利。证据 evidence/audit-v5/aud22-paired-node-line-integration-chatgpt.json。
+- 不改生产经营源码、默认参数或评分。19/9/5/3不变，16场正式配对、全仓及发布门禁仍待。独立分支[skip ci]，不创建PR、不合并main、不派发CI。
