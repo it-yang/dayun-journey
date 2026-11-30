@@ -42,9 +42,9 @@ test('AUD-06 range declarations match calibration boundary rejection and keep fa
 
 test('AUD-06 runtime evidence classification is exact, bounded and keeps original fingerprint',()=>{
  const {state:s}=G.create(),h=L.hash(s),p=P.preview(s),c=p.runtimeCoverage;
- a.equal(p.fingerprint,L.hash(P.inventory(s)));a.equal(L.hash(s),h);a.equal(c.counts.controlled_fixture_pass,25);
+ a.equal(p.fingerprint,L.hash(P.inventory(s)));a.equal(L.hash(s),h);a.equal(c.counts.controlled_fixture_pass,28);
  a.equal(Object.values(c.counts).reduce((a,b)=>a+b,0),p.rows.length);a.ok(c.counts.candidate_unverified>0);
- a.deepEqual(p.rows.filter(r=>r.runtimeEvidence).map(r=>r.path).sort(),['/league/models/diesel/pricePerLitre','/league/models/gasoline/pricePerLitre','/league/models/electric/pricePerKwh','/snapshot/businesses/fastbus/price/basePrice','/snapshot/marketPools/short_trip_shared/annualDemand',"/league/receivableRatio","/league/payableRatio","/league/annualInterestRate","/league/taxRate","/snapshot/marketPools/airport_custom_shared/annualDemand","/snapshot/marketPools/enterprise_commute/annualDemand","/snapshot/marketPools/charter_service/annualDemand","/snapshot/marketPools/study_product/annualDemand","/snapshot/marketPools/provincial_network/annualDemand","/snapshot/marketPools/tourism_route/annualDemand","/snapshot/marketPools/digital_platform/annualDemand",...["laborPerVehicleYear","tollPerVehicleKm","stationFeePerVehicleYear","fixedAnnualCost","variableCostPerUnit"].map(name=>"/snapshot/businesses/fastbus/cost/"+name),...["fleet/averageDistanceKm","fleet/operatingDays","fleet/tripsPerVehiclePerDay","capacity/annualMaxUnits"].map(name=>"/snapshot/businesses/fastbus/"+name)].sort());
+ a.deepEqual(p.rows.filter(r=>r.runtimeEvidence).map(r=>r.path).sort(),['/league/models/diesel/pricePerLitre','/league/models/gasoline/pricePerLitre','/league/models/electric/pricePerKwh','/snapshot/businesses/fastbus/price/basePrice','/snapshot/marketPools/short_trip_shared/annualDemand',"/league/receivableRatio","/league/payableRatio","/league/annualInterestRate","/league/taxRate","/snapshot/marketPools/airport_custom_shared/annualDemand","/snapshot/marketPools/enterprise_commute/annualDemand","/snapshot/marketPools/charter_service/annualDemand","/snapshot/marketPools/study_product/annualDemand","/snapshot/marketPools/provincial_network/annualDemand","/snapshot/marketPools/tourism_route/annualDemand","/snapshot/marketPools/digital_platform/annualDemand",...["laborPerVehicleYear","tollPerVehicleKm","stationFeePerVehicleYear","fixedAnnualCost","variableCostPerUnit"].map(name=>"/snapshot/businesses/fastbus/cost/"+name),...["fleet/averageDistanceKm","fleet/operatingDays","fleet/tripsPerVehiclePerDay","capacity/annualMaxUnits"].map(name=>"/snapshot/businesses/fastbus/"+name),...["diesel","gasoline","electric"].map(type=>"/league/models/"+type+"/seats")].sort());
  a.ok(p.rows.filter(r=>r.runtimeEvidence).every(r=>r.runtimeEvidence.currentFrozenValueVerified===false&&r.verification==='not_independently_verified'));
  a.equal(c.businesses.length,6);const fb=c.businesses.find(b=>b.businessId==='fastbus');a.equal(fb.directFixtureCount,10);a.equal(fb.sharedPoolFixtureCount,1);a.ok(c.businesses.every(b=>b.sharedPoolEvidenceNotAdditive));
  a.equal(c.independentApproval,false);a.equal(c.productionReady,false);a.equal(c.currentFrozenValueVerified,false);
@@ -113,8 +113,8 @@ test('AUD-06 metadata and season rules remain distinct from unknown inputs and r
   a.equal(r.runtimeEvidenceStatus,'not_current_quarter');a.equal(r.runtimeEvidence,null);
   a.equal(r.currentValueIndependentlyVerified,false);
  }
- a.equal(at('/snapshot/businesses/fastbus/fleet/mode').runtimeEvidenceStatus,'unclassified');
- a.equal(p.unknownUsage,inv.unknownUsage-140);
+ a.equal(at('/snapshot/businesses/study_tourism/investment/annualCapabilityInvestment').runtimeEvidenceStatus,'unclassified');
+ a.equal(p.unknownUsage,inv.unknownUsage-169);
  a.equal(p.runtimeCoverage.counts.metadata,1281);
  a.equal(p.fingerprint,L.hash(inv));
  a.equal(L.hash(s),before);
@@ -180,4 +180,36 @@ test('AUD-06 legacy contract and unlock declarations do not replace the formal q
  a.equal(declarations.length,66);
  a.ok(declarations.every(r=>r.runtimeEvidence===null&&r.currentValueIndependentlyVerified===false));
  a.equal(p.fingerprint,L.hash(P.inventory(s)));
+});
+
+test('AUD-06 quarter uses assigned vehicle models rather than legacy business fleet declarations',()=>{
+ const Q=require('../src/quarterly-transactions');
+ const config=structuredClone(require('../config/league.json'));
+ const original=structuredClone(require('../config/full-business-teaching-scenario.json'));
+ for(const id of Object.keys(config.gates))config.gates[id]=1;
+ config.initialVehicles.electric=12;
+ const changed=structuredClone(original);
+ for(const b of Object.values(changed.businesses)){
+  b.fleet.mode='leased';b.fleet.seats=77;
+  if(b.fleet.initialVehicles!=null){
+   Object.assign(b.fleet,{powertrain:'electric',energyKwhPerKm:4,energySupply:{chargerCount:1,powerKw:50,hoursPerDay:1}});
+   b.cost.electricityPricePerKwh=3;
+  }
+ }
+ const run=source=>{
+  const l=L.initial(config,source);
+  return Q.settle(Q.create(l),l,L.plans(l,1,'equal'),{}).league.history[0];
+ };
+ const baseline=run(original),variant=run(changed);
+ a.deepEqual(variant.results,baseline.results);
+ a.deepEqual(variant.rows.map(r=>r.statements),baseline.rows.map(r=>r.statements));
+ const accepted=variant.results.filter(r=>r.businessId==='fastbus'&&r.recognizedRevenue>0);
+ a.ok(accepted.length>0 && accepted.every(r=>r.revenuePolicy==='ticket_gross'&&r.supplierSettlement===0));
+ const p=P.preview(G.create({config,snapshot:original}).state);
+ const rows=p.rows.filter(r=>['fleet_overridden','non_fleet_placeholder'].includes(r.modelUsage));
+ a.equal(rows.filter(r=>r.modelUsage==='fleet_overridden').length,21);
+ a.equal(rows.filter(r=>r.modelUsage==='non_fleet_placeholder').length,8);
+ a.ok(rows.every(r=>r.runtimeEvidence===null&&r.currentValueIndependentlyVerified===false));
+ const models=p.rows.filter(r=>r.path.startsWith('/league/models/')&&r.path.endsWith('/seats'));
+ a.equal(models.length,3);a.ok(models.every(r=>r.runtimeEvidenceStatus==='controlled_fixture_pass'));
 });

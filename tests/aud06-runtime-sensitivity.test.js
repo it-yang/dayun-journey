@@ -133,3 +133,25 @@ for(const [group,field,variant,effect] of fastbusSupplyCases){
   a.equal(snapshot.businesses.fastbus[group][field],value);
  });
 }
+
+function earlyMixedFastbus(changes){
+ const b=C.build({schema:1,profileId:'AUD06-mixed-fastbus-seats',changes:[change('league.initialVehicles.electric',12),...changes]});
+ const config=structuredClone(b.config);
+ config.gates.fastbus=1;
+ return settleFirst(L.initial(config,b.snapshot));
+}
+for(const type of types){
+ test('AUD-06 official fastbus capacity reads seats from the '+type+' model',()=>{
+  const base=earlyMixedFastbus([]),reduced=earlyMixedFastbus([change('league.models.'+type+'.seats',8)]);
+  a.deepEqual(base.assignments,reduced.assignments);
+  assertPool(base);assertPool(reduced);
+  const capacity=(h,propulsion)=>fastbus(h).filter(r=>r.propulsion===propulsion).reduce((n,r)=>n+r.capacityUnits,0);
+  for(const propulsion of types){
+   const before=capacity(base,propulsion),after=capacity(reduced,propulsion);
+   a.ok(before>0 && after>0,'fixture must actually operate each propulsion');
+   if(propulsion===type)a.ok(after<before);
+   else a.equal(after,before);
+  }
+  a.equal(snapshot.businesses.fastbus.fleet.seats,39);
+ });
+}
