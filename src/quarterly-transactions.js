@@ -81,8 +81,15 @@ function assertUniqueOperationId(s, id) {
     fail('TRANSACTION_OPERATION_DUPLICATE', '交易编号已在本批次或历史记录中使用', { id });
   }
 }
+// Prevent new obligations with a liquidated party before mutating the contract or pending queue.
+function assertContractPartiesOperating(s,c){
+  for(const teamId of [c.proposerId,c.counterpartyId]){
+    if(s.capitalState?.companies?.[teamId]?.status==='liquidated'||s.crisisTeams?.[teamId]?.phase==='exited')fail('CONTRACT_EXITED_PARTY','退出企业不能新增或履行普通合同',{teamId,contractId:c.id});
+  }
+}
 function addContract(s, input) {
   const c = Contracts.createContract(input);
+  assertContractPartiesOperating(s,c);
   const startNo=normalizePeriod(c.startPeriod), endNo=normalizePeriod(c.endPeriod);
   if (yearOf(startNo)>(s.seasonYears||8) || yearOf(endNo)>(s.seasonYears||8)) fail('CONTRACT_PERIOD_OUTSIDE_SEASON','合同期间超出当前赛制年限');
   if (s.contracts[c.id]) fail('CONTRACT_DUPLICATE', '合同编号重复', { id: c.id });
@@ -114,6 +121,7 @@ function registerRouteRight(s, league, input) {
 }
 function updateContract(s, id, action, actorId, termsPatch, reason) {
   const c = s.contracts[id]; if (!c) fail('CONTRACT_NOT_FOUND', '合同不存在', { id });
+  if (['offer','counter','accept','approve','activate'].includes(action)) assertContractPartiesOperating(s,c);
   let next;
   if (action === 'offer') next = Contracts.offerContract(c, actorId);
   else if (action === 'counter') next = Contracts.counterContract(c, actorId, termsPatch);
@@ -128,6 +136,7 @@ function updateContract(s, id, action, actorId, termsPatch, reason) {
 function stageContractSettlement(s, id, input, periodId) {
   const c = s.contracts[id]; if (!c) fail('CONTRACT_NOT_FOUND', '合同不存在', { id });
   if (c.status !== 'active') fail('CONTRACT_NOT_ACTIVE', '只有生效合同可加入季度结算');
+  assertContractPartiesOperating(s,c);
   const p = normalizePeriod(periodId ?? input?.periodId);
   assertPeriod(s, p);
   if (c.type === 'joint_operation' && s.pending.contractSettlements.some(x => x.input?.sourceSettlementId && x.input.sourceSettlementId === input?.sourceSettlementId)) fail('JOINT_SOURCE_ALREADY_STAGED', '同一市场来源结算不得重复加入联营分配');
