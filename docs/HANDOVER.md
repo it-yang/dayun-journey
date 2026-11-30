@@ -222,3 +222,8 @@ AUD-26第三批综合962/962，PR #35合并main dfb0752。AUD-33首批独立958/
 - AUD35/36：逐业务复算收入减直接成本、经营费用与折旧等于EBIT；有法人利润表时四科目及EBIT逐项勾稽，防止成本相互抵消。历史无利润表时仍检查行公式。8个纯函数直接逻辑断言通过，新增2个正式测试候选待运行。快巴继续独立核算，不改变原财务计算。
 - FB23：新增正式季度对照测试候选；能力投入进入经营费用，直接成本、折旧、收入及购车投资不变。未运行。FB24通用投资函数已存在，但快巴增量现金流比较仍待开发与验证。
 - AUD10/12已核对原候选测试与引擎源码，未宣称通过；企业间债转股仍受原限制。新增集中回归队列docs/V5-zero-ci-regression-queue.md，保持37任务19/10/5/3与门禁不变，无新CI、无主线合并。
+
+## 零CI第7批：FB24车型投资比较与AUD22实验计划
+- 新增只读快巴车型比较（柴油/汽油/纯电），由工作台读取冻结车型和快巴基础参数，按相同假设年客流、上座率、线路运营计算车辆整数需求、年里程、现金成本、NPV/IRR/回收期。零残值、等额年度现金流，排除税费、融资、充换电设施、实际班次约束及需求不确定性，不写正式比赛。7项投资模型直接JS断言通过，默认示例 [{"id":"diesel","vehicles":2,"annualCapacity":119808,"annualKm":134400,"initialInvestmentWan":130,"annualRevenueWan":108,"annualEnergyWan":28.22,"annualOtherCostWan":54.06,"annualNetCashWan":25.71,"npvWan":7.17,"irrPct":11.5,"paybackYears":5.06},{"id":"gasoline","vehicles":3,"annualCapacity":87552,"annualKm":201600,"initialInvestmentWan":144,"annualRevenueWan":108,"annualEnergyWan":29.03,"annualOtherCostWan":75.7,"annualNetCashWan":3.27,"npvWan":-126.54,"irrPct":-27.5,"paybackYears":null},{"id":"electric","vehicles":2,"annualCapacity":119808,"annualKm":134400,"initialInvestmentWan":170,"annualRevenueWan":108,"annualEnergyWan":12.77,"annualOtherCostWan":51.06,"annualNetCashWan":44.17,"npvWan":65.63,"irrPct":19.9,"paybackYears":3.85}]。
+- AUD22新增45种事件组合（3需求×3油价×5电价，Q5–12）及8座次轮换计划，3项独立结构断言通过；360场仅规划，0场实跑，不代表公平性已验收。新增3项Node测试候选待运行，完整浏览器仍待。
+- 37任务19/10/5/3不变，未新建PR、未触发CI、未合并main。

@@ -3114,7 +3114,7 @@
       "packet": "PK-07",
       "status": "partial",
       "evidenceSummary": "综合冠军与权重已有；统一主工程RC1实际运行时融合及专项证据已补，保留原验收范围。；RC7真实治理引擎五年20季度、需求/柴油冲击单场景八座次轮换8/8，原冠军经营分、逐季舍入对账及11业务记录；同策略座次分差0，服务差异化8/8胜，触发WIN_CONCENTRATION及NO_OBSERVED_WIN_PATH。；RC8五/八/十年代表场景均为服务差异化领先；可选成本领先贡献导向使同场景经营分0→21.43，未解决胜率集中。 RC8纠偏后完整八座次轮换8/8，评分差0但服务差异化仍8胜。；新增5/8/10年三情景24场完整八座次回放工具及失败/缺失门禁测试，待CI及实际回放。；PR68实际24/24完整回放，三情景服务差异化均8/8胜，所有策略快巴平均累计贡献为负，REVIEW_REQUIRED。新增5年2×2教学对照32场计划，待实测。；PR69 32/32对照实验完成，服务差异化32胜，成本领先组合快巴累计贡献-673.77万（基准-1271.67），集中度仍不通过。；新增最新引擎5/8/10年同情景基准/组合配对48场、1472联盟季度计划；6个独立CI作业，保留公平性待核验信号，执行结果尚待。；PR79实际48/48、1472联盟季度、11776企业季度，成本领先减亏597.90/992.21/1170.11万元；全部快巴策略均值负，服务差异化48胜，REVIEW_REQUIRED。新增按真实结算拆分收入、直接成本、能源、折旧、可售运力利用和缺口诊断，6场代表回放待CI。；PR80实际1093/1093、六个代表性诊断通过；成本领先组合单客收入17.95/17.97/17.98，直接成本加折旧35.57/33.30/35.21元，仍未扭亏。；新增本组快巴已结算逐季及累计诊断接入工作台，缺失证据不汇总，待CI。；新增外部供给控制对照，不改变正式评分或默认参数，不能视作公平性通过。；PR85/86实际全量1106/1112全部通过，新增专项已验收并融合；不代表真实参数或公平性通过。；快巴票务政策、重复业务行和能耗字段完整性拒绝测试2/2；实际公平性和盈利诊断仍开放。",
-      "remaining": "跨赛制48场配对、六场诊断及学员诊断专项已完成；策略胜率集中和快巴平均贡献为负仍未解决，真实线路及行业成本校准、360场原计划仍待。种子仅标识，未接入随机引擎；不修改评分强制冠军。；本批候选待主工程集成复验。",
+      "remaining": "跨赛制48场配对、六场诊断及学员诊断专项已完成；策略胜率集中和快巴平均贡献为负仍未解决，真实线路及行业成本校准、360场原计划仍待。种子仅标识，未接入随机引擎；不修改评分强制冠军。；本批候选待主工程集成复验。；新增45个不同事件情景×8座次的360场计划，尚未运行。",
       "evidence": [
         "src/championship.js",
         "tests/natural-season-430.test.js",
@@ -3171,7 +3171,9 @@
         "tests/p0-market-coverage-sensitivity.test.js",
         "evidence/audit-v5/pr85-86-verified.json",
         "tests/aud22-fastbus-integrity.test.js",
-        "evidence/audit-v5/parallel-market-fastbus-governance-local-verification.json"
+        "evidence/audit-v5/parallel-market-fastbus-governance-local-verification.json",
+        "tools/aud22-scenario-plan-v5.js",
+        "tests/fastbus-investment-v5.test.js"
       ],
       "scope": "open",
       "closure": null
@@ -4404,9 +4406,13 @@
       "packet": "PK-02",
       "evidence": [
         "tests/business-economics.test.js",
-        "tests/finance.test.js"
+        "tests/finance.test.js",
+        "public/fastbus-investment-v5.js",
+        "tests/fastbus-investment-v5.test.js",
+        "src/workspace.js",
+        "public/workspace.js"
       ],
-      "remaining": "确认该项参数/功能在主季度链路实际生效；保留原始模型测试与现实校准差异",
+      "remaining": "只读车型投资比较已接入候选工作台，冻结教学车型及快巴基础参数、共同客流假设、NPV/IRR/回收期，真实季度结果、运力/充电约束、完整浏览器及行业校准仍待验收。",
       "closure": null
     },
     {
@@ -5409,7 +5415,7 @@
     "evidence/audit-v5/rc440-structured-transfer.log": "0b21e15d1a41c4fa64f60e37ae8c1e465eb714a0d541d5eb797a3d879aa4e1fe",
     "evidence/audit-v5/rc440-structured-transferShares.log": "0b21e15d1a41c4fa64f60e37ae8c1e465eb714a0d541d5eb797a3d879aa4e1fe",
     "evidence/audit-v5/workshop-rehearsal-440.json": "6d047b8ccea573900066370a7f9195659e329e008ab1856cf3ab64e532c95ff4",
-    "public/workspace.js": "e22982acdd4bcc64d723d443db598d8aafc15924d3fa9e864d1faf0d891669b0",
+    "public/workspace.js": "45ab470ae975da8d0358fa959bef55007e42aaeae4b82069ba65c049191702a2",
     "src/advisors.js": "c53ec29c930a5bd6151d7bc9d40b96fcbe0aced8c17db477b8685aef0c253b45",
     "src/ai-investment.js": "9df7662f006ca18d6cdb91c489b68209e41c833b7e6529b04d7c12f4499efb8f",
     "src/assets.js": "79a4c6952f58e2a5df736519e825bc1cabe83e3c7ab813cc0e77a6580ce665c3",
@@ -5424,7 +5430,7 @@
     "src/quarterly-transactions.js": "1be7329ee3f9abce2418d876d97fc1bc6f1ee26d1b56af793f8c5b11f2e4e2a9",
     "src/teaching.js": "1a99c10eb072f53b31ce59d649198d40595f0812d6aa3a55c314642d251c414d",
     "src/vehicle-ledger-adapter.js": "b1fa008b4d34bf6c9af8d45b01f536e1e1c70adaa1b5cc3e28397fea8baf2314",
-    "src/workspace.js": "846393f49045ec1af6ef2e80513049fa7682bdd7b9f64b722f36ea3d35318c42",
+    "src/workspace.js": "e3e38d774634558effb45bfd819a0880978ec0f93e927823464a5bca337ad8a9",
     "tests/advisors.test.js": "5c32866ad931651b0eb6da9ef4da9119ba7326f8aae26764848b473491af238e",
     "tests/assets.test.js": "bb96ed94a22b92bbb08dd59f1d455b181863cfdca2069d117800b55cb892f571",
     "tests/business-economics.test.js": "d36a400ab28dd750ec4c6d05c7bcc2b40359d94b93763a3dd6526ac47b06121d",
@@ -5720,7 +5726,7 @@
     "public/talent.html": "a90543457148f3ef5b77e524599b7f89b6feb0cc3d52ec40aca49011382159af",
     "docs/PK05-talent.md": "e4c33acef0f0a64a89748b037b4557b741d5017fb7570679117f547446f653f5",
     "src/talent-v5.js": "b7f14ed64547a3cc39fff83ef26fce7cf8ec4322ee848ba13ace5d03428ccfea",
-    "governance-server.js": "59c86bfc87ee76e5ca0cf88cf831bd521209b2995806e32f087c77a496c0b4a5",
+    "governance-server.js": "29ec0b05922daaedeb51316b4180de7a5da0142ef5c4dad90f07f608c3b81aad",
     "evidence/pk05-talent/special.log": "b83bb0ff00d80cb60ce44c77a5ad80018ea44d70c927c3e08e3256f3e4c3ee95",
     "tests/talent-v5.test.js": "3203a71b35f44faa7be8d4be8ef092cd0fd133dc09922aa34fea1e1260a911d3",
     "config/organization-policy.example.json": "b464b07c04c775187b76ea725bab506cdb0f261f3a53dbbfff1b348512bff7fa",
@@ -6265,14 +6271,17 @@
     "src/named-tender-evidence-v5.js": "55d130a1d84c4e1f39917d699f5d72ee2dd3a3d0bc3bbd55d2713d15bd000984",
     "tests/auth-failure-limit-v5.test.js": "61bd09140d9e4272979eb495b80d29bb6693d1138bb2e765fea56c9ab05e828c",
     "tests/named-tender-evidence-v5.test.js": "82f096a885c8fa3b748daf803f90302b6ac84dc134953903ca3141a2e99a7f42",
-    "public/workspace.html": "d59e4b949ffd3f4e697683e2ebfb9057eb6ad81384f07a2fe62844333e457fe5",
+    "public/workspace.html": "2a67f439a6c50598e7551317578d32770de9c1003769be3578aa91db50b030b3",
     "public/workspace.css": "7621be6e035d17800bd16f64015a0f7f3e590f9b07908d0c806fa8e1462fc528",
     "public/workspace-guide-v5.js": "713416df575592fb2781ed1960ef255a9dc6b2d7cbf24425e2ebf61e707f2bd3",
     "tests/workspace-guide-v5.test.js": "db5b13f6ac12addabfc161ccf2ae5971ed56ed51080011f615ed431887489adb",
     "tests/fastbus-quarter-parameter-chain-v5.test.js": "910a1ea090e43613dedbaf801d5d4e88f6db3e46047d7c2f0f163aa2b1ce1969",
     "public/field-help-v5.js": "5c175939ae9dbceca56bed3722e0a59c0f354d5082acf25522c50ae40a83f937",
     "tests/field-help-v5.test.js": "6d80bc4386b924aefae7aa5f40114457ee1dcbc53bdf7f477ed515b3df976cf8",
-    "docs/V5-zero-ci-regression-queue.md": "55d6d82400f842a5969e2438ee7e61b9d90c893717ef760a990c662d95da317d"
+    "docs/V5-zero-ci-regression-queue.md": "9adf19b10f79164030c64a3d7dc9a6825463a28bf2dd4aa6b8a7131cf93e7ce3",
+    "public/fastbus-investment-v5.js": "b5f767d9333e50072cf482265a00402422790f2b83f7214febc011957031a580",
+    "tools/aud22-scenario-plan-v5.js": "cf7b6ca0b8a2ab06088dc28e8dabab43c1855e6aec9639ee11de7a0a70b47889",
+    "tests/fastbus-investment-v5.test.js": "f044098c67ba24162ef049976cfe177682214d09383ca09da2d0ec1321cc4f91"
   },
   "counts": {
     "requirements": {
