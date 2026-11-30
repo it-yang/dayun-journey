@@ -5401,7 +5401,7 @@
     "evidence/audit-v5/rc440-structured-transfer.log": "0b21e15d1a41c4fa64f60e37ae8c1e465eb714a0d541d5eb797a3d879aa4e1fe",
     "evidence/audit-v5/rc440-structured-transferShares.log": "0b21e15d1a41c4fa64f60e37ae8c1e465eb714a0d541d5eb797a3d879aa4e1fe",
     "evidence/audit-v5/workshop-rehearsal-440.json": "6d047b8ccea573900066370a7f9195659e329e008ab1856cf3ab64e532c95ff4",
-    "public/workspace.js": "ba3ce1d01c07c8ae0d6eaf2ac1541f8f70c14c703f5143546477a00db682acc8",
+    "public/workspace.js": "a70a87cf4b70f276c6991ce969c34cfa70520b2c1d69cbecd05db9d87936d76b",
     "src/advisors.js": "c53ec29c930a5bd6151d7bc9d40b96fcbe0aced8c17db477b8685aef0c253b45",
     "src/ai-investment.js": "9df7662f006ca18d6cdb91c489b68209e41c833b7e6529b04d7c12f4499efb8f",
     "src/assets.js": "79a4c6952f58e2a5df736519e825bc1cabe83e3c7ab813cc0e77a6580ce665c3",
@@ -5712,7 +5712,7 @@
     "public/talent.html": "a90543457148f3ef5b77e524599b7f89b6feb0cc3d52ec40aca49011382159af",
     "docs/PK05-talent.md": "e4c33acef0f0a64a89748b037b4557b741d5017fb7570679117f547446f653f5",
     "src/talent-v5.js": "b7f14ed64547a3cc39fff83ef26fce7cf8ec4322ee848ba13ace5d03428ccfea",
-    "governance-server.js": "263658dbfde83bf9e58510e008c0ac1a1c8fd251e0b7e27e940944934dba98f8",
+    "governance-server.js": "2442abfecdbdb05b03f47fcd955a59068728530e1fc7dca4209d76b68d468bd2",
     "evidence/pk05-talent/special.log": "b83bb0ff00d80cb60ce44c77a5ad80018ea44d70c927c3e08e3256f3e4c3ee95",
     "tests/talent-v5.test.js": "3203a71b35f44faa7be8d4be8ef092cd0fd133dc09922aa34fea1e1260a911d3",
     "config/organization-policy.example.json": "b464b07c04c775187b76ea725bab506cdb0f261f3a53dbbfff1b348512bff7fa",
@@ -6101,7 +6101,7 @@
     "docs/AUD03-innovation-retention-stage4.md": "72b83876c1e9e621a38f3efd4ab7b25220f0453a318ae103363302dc4bb25186",
     "tests/innovation-retention-ui-v5.test.js": "569974c93bbffd3b6dc208c649ce8a3839d36e44bba82533f89aaaa49e5564d2",
     "docs/AUD07-native-representative-evidence.md": "92b7f48e33cfea92ff158ae27b55a97d844dd9f09806d32f073efc44e9b859b5",
-    "src/audit-v5.js": "f123e3a227608c1904051e5fec0251d36539fd3ef3ae7793721c281dd541f4d5",
+    "src/audit-v5.js": "b1c8480f5bee8e82fe3404ba976cd662120c379838fae0c50539fd22d2f3104e",
     "tests/audit-v5.test.js": "10f7ec1c96733b94faaa19065211305c2dfee03be04ef14299937c3343c36502",
     "src/classroom-clock-v5.js": "76ba34da6f675def7124d4563bcf83847ce2479e1dbf38009da306f90d3875b5",
     "tests/classroom-clock-v5.test.js": "65788a317d188e6698e889ad3ff3a90df30a7f3ce654d2f44ddb05be8be1cea0",
@@ -6256,7 +6256,12 @@
     "src/auth-failure-limit-v5.js": "ddf267efe881c4f86a4ef914b21a0b822a926ac5d38659209e4580e296ff51da",
     "src/named-tender-evidence-v5.js": "55d130a1d84c4e1f39917d699f5d72ee2dd3a3d0bc3bbd55d2713d15bd000984",
     "tests/auth-failure-limit-v5.test.js": "61bd09140d9e4272979eb495b80d29bb6693d1138bb2e765fea56c9ab05e828c",
-    "tests/named-tender-evidence-v5.test.js": "82f096a885c8fa3b748daf803f90302b6ac84dc134953903ca3141a2e99a7f42"
+    "tests/named-tender-evidence-v5.test.js": "82f096a885c8fa3b748daf803f90302b6ac84dc134953903ca3141a2e99a7f42",
+    "public/workspace.html": "6873b8988e7510490226675bbc6368d7e8af382f1545248c889a22615fd8d7cd",
+    "public/workspace.css": "f3ffa5a62ced1815ad30b280f16a486d099490aa205675c1c79865599d3dd6d7",
+    "public/workspace-guide-v5.js": "713416df575592fb2781ed1960ef255a9dc6b2d7cbf24425e2ebf61e707f2bd3",
+    "tests/workspace-guide-v5.test.js": "db5b13f6ac12addabfc161ccf2ae5971ed56ed51080011f615ed431887489adb",
+    "tests/fastbus-quarter-parameter-chain-v5.test.js": "027465ec93587d0382e0693b154bd3b59b939c6d8705449f6e81e7700195ef1e"
   },
   "counts": {
     "requirements": {
@@ -6347,6 +6352,50 @@
     "AUD-03第二批985/985通过，第三批创新经营页面与可选冻结配置候选，未验收、不关单。",
     "AUD-07三批代表性原生浏览器16/16，996项回归基线；新增台账证据字段及防提前关单校验。正式发布门禁保持pending。",
     "AUD-04 软件范围关单候选，5→6项关闭、31→30项未关闭；待本台账CI及合并；正式发布门禁不变。",
-    "AUD-07 枚举教学软件范围关单候选：7项关闭、29项未关闭；保留16类代表性及pending_full_matrix边界、实际CI汇总证据；正式发布门禁不变。"
-  ]
+    "AUD-07 枚举教学软件范围关单候选：7项关闭、29项未关闭；保留16类代表性及pending_full_matrix边界、实际CI汇总证据；正式发布门禁不变。",
+    "AUD-37为用户新增任务，独立扩展台账；原始36项历史任务及129条追溯记录不修改。总体37任务：19软件关闭、10部分完成、5外部、3确认。"
+  ],
+  "extensionTasks": [
+    {
+      "id": "AUD-37",
+      "title": "游戏可玩性、新手引导与主持人/参赛人员参数说明",
+      "priority": "P0",
+      "status": "partial",
+      "source": "2026-11-30 用户追加任务",
+      "scope": "open",
+      "relatedRequirements": [
+        "Q01",
+        "Q02",
+        "Q06",
+        "Q15",
+        "Q16",
+        "Q19",
+        "Q25",
+        "Q32",
+        "Q42",
+        "Q46"
+      ],
+      "acceptance": [
+        "首次登录分角色四步引导，可关闭并重新打开，不阻塞操作",
+        "按岗位、提交状态及赛季阶段提供行动提醒",
+        "统一工作台各模块的参数含义、单位、操作边界及风险提示",
+        "嵌入治理/AI/教学/调度等操作表单逐字段说明及错误反馈",
+        "新手独立完成首个季度、主持人完整流程、桌面与移动端原生浏览器和实际工作坊验收"
+      ],
+      "evidenceSummary": "首批统一工作台引导、角色状态提醒、13个模块上下文帮助已接入候选源码，专项测试候选待执行。",
+      "remaining": "逐字段说明、嵌入模块内引导、浏览器及首次玩家教学验收；未关闭。",
+      "evidence": [
+        "public/workspace-guide-v5.js",
+        "tests/workspace-guide-v5.test.js",
+        "public/workspace.js",
+        "public/workspace.html",
+        "public/workspace.css",
+        "governance-server.js"
+      ],
+      "closure": null
+    }
+  ],
+  "extensionCounts": {
+    "partial": 1
+  }
 }

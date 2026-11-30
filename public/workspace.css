@@ -11,3 +11,6 @@
 .builder-check input{width:auto;min-width:0}
 .builder-help{font-size:11px;margin:10px 0 0}
 @media(max-width:560px){.builder-grid{grid-template-columns:1fr}}
+
+/* AUD-37 nonmodal contextual help: no action or API side effects. */
+.guide-panel{margin:12px 0;border-left:3px solid #60d9c9}.guide-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.guide-heading h2{margin:0}.guide-next{font-weight:500}.guide-panel summary{cursor:pointer;font-weight:600}.guide-panel li{margin:6px 0}.guide-panel[hidden],.projecting #guidePanel,.projecting #guideToggle{display:none!important}

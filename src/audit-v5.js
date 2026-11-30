@@ -84,6 +84,7 @@ function validate(d,{checkFiles=true}={}){
   }
   require(d.tasks.find(x=>x.id==='AUD-29')?.status==='external',id+' live workshop gate must remain open');
  }
+ const ext=d.extensionTasks||[];require(ext.length===1&&ext[0].id==='AUD-37','AUD-37 extension task missing');for(const t of ext){require(t.priority==='P0'&&t.status==='partial'&&t.acceptance?.length>=5&&t.remaining&&t.relatedRequirements?.every(id=>sets.requirements.includes(id))&&t.evidence?.every(p=>Object.hasOwn(d.evidenceSha256,p)),t.id+' extension trace incomplete');}require(same(Object.entries(count(ext)).map(x=>x.join(':')),Object.entries(d.extensionCounts||{}).map(x=>x.join(':'))),'extension counts');
  require(d.releaseStatus==='candidate_only','candidate audit cannot authorize formal release');
  require(same((d.releaseGates||[]).map(g=>g.id),['G-01','G-02','G-03'])&&d.releaseGates.every(g=>g.status==='pending'),'external gates cannot be closed by this audit');
  const hist=['config/requirements-audit-17e.json','config/release-backlog-17e.json','config/fastbus-regression-matrix.json','config/transaction-coverage-17e.json','config/transaction-coverage-17j.json','docs/17J-融合验收状态.json'];
