@@ -1,0 +1,45 @@
+{
+  "scope": "isolated JS source assertions, not browser, native node, external AI or workshop acceptance",
+  "frozenHead": "653cad7170e8a42d8084712ed4f1a8ed57758c6f",
+  "ux": {
+    "oldFailures": 4,
+    "newPass": 18,
+    "total": 18,
+    "sourceBlob": "58a56c1519124d0ff105268f8cc5c30a7baa2b3a",
+    "testBlob": "f552350eb9547dd0c2f7d286d19b570332bb8bde"
+  },
+  "ai": {
+    "sourceBlob": "49f969d61fa5d8ebe1301244760b3a9394a65273",
+    "checks": [
+      {
+        "name": "no history is unavailable",
+        "pass": true
+      },
+      {
+        "name": "six businesses retained",
+        "pass": true
+      },
+      {
+        "name": "missing contributions remain null",
+        "pass": true
+      },
+      {
+        "name": "negative fastbus contribution includes depreciation",
+        "pass": true
+      },
+      {
+        "name": "zero demand zero indices",
+        "pass": true
+      },
+      {
+        "name": "input unchanged",
+        "pass": true
+      },
+      {
+        "name": "nonpositive savings no payback",
+        "pass": true
+      }
+    ]
+  },
+  "auditCommit": "887eb41c086f6d9f7cfcf1b929cb72d1ab3f0c3a"
+}
