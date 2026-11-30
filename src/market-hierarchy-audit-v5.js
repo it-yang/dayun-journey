@@ -6,6 +6,13 @@ const sum=(rows,key)=>rows.reduce((n,r)=>n+BigInt(r[key]),0n);
 const totals=(rows,keys,parent)=>rows.every(r=>keys.every(k=>units(r[k])))&&keys.every(k=>units(parent[k])&&sum(rows,k)===BigInt(parent[k]));
 const partition=(r,total,parts)=>[total,...parts].every(k=>units(r[k]))&&BigInt(r[total])===parts.reduce((n,k)=>n+BigInt(r[k]),0n);
 const unique=(rows,key)=>new Set(rows.map(r=>r[key])).size===rows.length;
+// Compare the same market-pool equivalent units by team and business across allocation layers.
+function byParty(rows){
+ const out=new Map();
+ for(const r of rows){if(!r||typeof r.teamId!=='string'||!r.teamId||typeof r.businessId!=='string'||!r.businessId||!units(r.servedUnits))return null;if(!r.servedUnits)continue;const k=JSON.stringify([r.teamId,r.businessId]);out.set(k,(out.get(k)||0n)+BigInt(r.servedUnits));}
+ return out;
+}
+function sameParty(left,right){const a=byParty(left),b=byParty(right);return !!a&&!!b&&a.size===b.size&&[...a].every(([k,n])=>b.get(k)===n);}
 function auditPool(pool){
  const issues=[],flag=(ok,code,lineId)=>{if(!ok)issues.push({code,poolId:pool.poolId,...(lineId===undefined?{}:{lineId})});};
  const auditCustomers=(rows,parent,lineId)=>{
@@ -22,8 +29,9 @@ function auditPool(pool){
    flag(partition(line,'gross',['external','served','unmet'])&&partition(line,'available',['served','unmet']),'LINE_PARTITION',line.id);
    if(line.offers!==undefined)flag(Array.isArray(line.offers)&&line.offers.every(o=>units(o.servedUnits)&&units(o.capacityUnits)&&o.servedUnits<=o.capacityUnits)&&units(line.served)&&sum(line.offers,'servedUnits')===BigInt(line.served),'LINE_OFFER_TOTAL',line.id);
    if(line.customerResults!==undefined)auditCustomers(line.customerResults,line,line.id);
+   if(Array.isArray(line.customerResults)&&Array.isArray(line.offers)&&line.customerResults.every(x=>Array.isArray(x.byBusiness))&&line.offers.every(x=>typeof x.teamId==='string'))flag(sameParty(line.customerResults.flatMap(x=>x.byBusiness),line.offers),'COHORT_OFFER_PARTY_TOTAL',line.id);
    if(line.externalByMode!==undefined){const modes=Object.values(line.externalByMode);flag(modes.every(units)&&units(line.external)&&modes.reduce((n,v)=>n+BigInt(v),0n)===BigInt(line.external),'EXTERNAL_MODE_TOTAL',line.id);}
-   if(line.cohortAvailable!==undefined){const cs=line.cohortAvailable;flag(Array.isArray(cs)&&unique(cs,'id')&&totals(cs,['gross','external','available'],line)&&cs.every(c=>partition(c,'gross',['external','available'])),'EXTERNAL_COHORT_TOTAL',line.id);if(Array.isArray(cs)&&Array.isArray(line.customerResults)){const actual=new Map(line.customerResults.map(c=>[c.customer,c.available]));flag(actual.size===cs.length&&cs.every(c=>actual.get(c.id)===c.available),'COHORT_EXTERNAL_TO_SALES',line.id);}}
+   if(line.cohortAvailable!==undefined){const cs=line.cohortAvailable;flag(Array.isArray(cs)&&unique(cs,'id')&&totals(cs,['gross','external','available'],line)&&cs.every(c=>partition(c,'gross',['external','available'])),'EXTERNAL_COHORT_TOTAL',line.id);if(Array.isArray(cs)&&line.externalByMode&&cs.some(c=>c.externalByMode!==undefined)){const modes=Object.keys(line.externalByMode);flag(cs.every(c=>c.externalByMode&&Object.keys(c.externalByMode).length===modes.length&&modes.every(k=>units(c.externalByMode[k]))&&units(c.external)&&Object.values(c.externalByMode).reduce((n,v)=>n+BigInt(v),0n)===BigInt(c.external))&&modes.every(k=>units(line.externalByMode[k])&&cs.reduce((n,x)=>n+BigInt(x.externalByMode[k]),0n)===BigInt(line.externalByMode[k])),'EXTERNAL_COHORT_MODE_TOTAL',line.id);}if(Array.isArray(cs)&&Array.isArray(line.customerResults)){const actual=new Map(line.customerResults.map(c=>[c.customer,c.available]));flag(actual.size===cs.length&&cs.every(c=>actual.get(c.id)===c.available),'COHORT_EXTERNAL_TO_SALES',line.id);}}
   }
  }
  return issues;
