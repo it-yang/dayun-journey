@@ -8,6 +8,16 @@ function canonical(x){
  return x;
 }
 const fingerprint=x=>createHash('sha256').update(JSON.stringify(canonical(x))).digest('hex');
+// The strategy adapter reads events by numeric quarter and defaults each omitted multiplier to 1.
+function scenarioIdentity({years,events,parameterHash,scoringHash,engineHash}){
+ const activeEvents={};
+ for(const [period,event] of Object.entries(events)){
+  if(String(Number(period))!==period)continue;
+  const active=Object.entries(event).filter(([,value])=>value!==1);
+  if(active.length)activeEvents[period]=Object.fromEntries(active);
+ }
+ return {years,events:canonical(activeEvents),parameterHash,scoringHash,engineHash};
+}
 function coverage(documents,analyze){
  if(!Array.isArray(documents)||!documents.length||typeof analyze!=='function')throw Error('documents and fairness validator required');
  const unique=new Map(),blocks=new Map(),versions=new Map();let received=0,duplicates=0;
@@ -20,7 +30,7 @@ function coverage(documents,analyze){
    analyze(g.plan,g.results);
    const planned=new Map();
    for(const run of g.plan.runs){
-    const identity={years:run.years,events:run.events,parameterHash:run.parameterHash,scoringHash:run.scoringHash,engineHash:run.engineHash};
+    const identity=scenarioIdentity(run);
     const blockId=fingerprint(identity);
     if(!blocks.has(blockId))blocks.set(blockId,{...identity,rotations:new Set(),runs:0});
     if(!versions.has(run.engineHash))versions.set(run.engineHash,{uniqueRuns:0,completeRotationBlocks:0});
@@ -53,4 +63,4 @@ if(require.main===module){
  const {analyze}=require('../src/fairness-v5');
  console.log(JSON.stringify(coverage(paths.map(p=>JSON.parse(fs.readFileSync(p,'utf8'))),analyze),null,2));
 }
-module.exports={coverage};
+module.exports={coverage,scenarioIdentity};

@@ -978,8 +978,9 @@
         "PK-05"
       ],
       "evidenceSummary": "固定角色及字段权限已有；教学评价已有",
-      "remaining": "自由/均衡组队",
+      "remaining": "PR87原生浏览器已验证48个合成席位的自由/均衡名单保存和授权撤回；真人组队、测评效度及现场联动仍待。",
       "evidence": [
+        "evidence/audit-v5/aud17-formative-closure-verification.json",
         "tests/governance.test.js",
         "tests/teaching-eight-team.test.js",
         "tests/teaching.test.js"
@@ -1000,8 +1001,8 @@
       "packets": [
         "PK-06"
       ],
-      "evidenceSummary": "主持人治理存在；AI自主主持未形成闭环；已有AI投资及本地顾问；新增本地只读四情景引擎推演，真实对手私有数据隔离。；PK06自适应AI读取本企业贡献和公开市场未满足需求，四种策略切换、六票审批八年专项通过。；RC14 情报采购、费用化、预算及使用观察已实现。；新增自由文本假设与结构化经营参数只读对照，待CI。",
-      "remaining": "受控沙盒首轮946/947，负零输出修复待复验；自由新业务独立损益归AUD-03，真实外部模型归AUD-19。",
+      "evidenceSummary": "主持人治理存在；AI自主主持未形成闭环；已有AI投资及本地顾问；新增本地只读四情景引擎推演，真实对手私有数据隔离。；PK06自适应AI读取本企业贡献和公开市场未满足需求，四种策略切换、六票审批八年专项通过。；RC14 情报采购、费用化、预算及使用观察已实现。；自由文本假设与结构化经营参数已接入本地只读沙盒。",
+      "remaining": "受控沙盒首轮946/947，负零输出修复后独立947/947并随PR33合入；自由新业务独立损益归AUD-03，真实外部模型归AUD-19。",
       "evidence": [
         "src/advisors.js",
         "src/ai-investment.js",
@@ -1069,8 +1070,9 @@
         "PK-04"
       ],
       "evidenceSummary": "RC6赛前线路拓扑编辑器可增删线路、导入导出、正式引擎校验；实际十线三赛制联算。",
-      "remaining": "可配置省域真实地理节点、站点、实际里程与班次成本，原生浏览器验收。",
+      "remaining": "代表性教学线路已通过PR62原生浏览器；真实省域地理节点、站点、实际里程、班次成本及现场性能仍待。",
       "evidence": [
+        "docs/V5-bounded-line-takeover-closure.md",
         "public/workspace.js",
         "src/line-config-v5.js",
         "public/line-config-editor-v5.html",
@@ -1189,9 +1191,10 @@
       "packets": [
         "PK-07"
       ],
-      "evidenceSummary": "RC1已接入真实开局体检、CEO接管计划及两个独立岗位评审；默认开局仍为对称企业。",
-      "remaining": "问题企业混合资产与经营状态注入、历史证据、计划执行跟踪及完整赛制验收。",
+      "evidenceSummary": "已有合成混合开局、CEO接管计划、至少两岗位审批及结算后独立复盘；PR87原生浏览器验证实际一季度。默认对称开局保留。",
+      "remaining": "真实企业开局历史财务、线路实绩、完整赛制接管复盘及真人教学仍待。",
       "evidence": [
+        "docs/V5-bounded-line-takeover-closure.md",
         "src/workspace.js",
         "src/season-teaching-v5.js",
         "src/takeover-plan-v5.js",
@@ -3115,7 +3118,7 @@
       "packet": "PK-07",
       "status": "partial",
       "evidenceSummary": "综合冠军与权重已有；统一主工程RC1实际运行时融合及专项证据已补，保留原验收范围。；RC7真实治理引擎五年20季度、需求/柴油冲击单场景八座次轮换8/8，原冠军经营分、逐季舍入对账及11业务记录；同策略座次分差0，服务差异化8/8胜，触发WIN_CONCENTRATION及NO_OBSERVED_WIN_PATH。；RC8五/八/十年代表场景均为服务差异化领先；可选成本领先贡献导向使同场景经营分0→21.43，未解决胜率集中。 RC8纠偏后完整八座次轮换8/8，评分差0但服务差异化仍8胜。；新增5/8/10年三情景24场完整八座次回放工具及失败/缺失门禁测试，待CI及实际回放。；PR68实际24/24完整回放，三情景服务差异化均8/8胜，所有策略快巴平均累计贡献为负，REVIEW_REQUIRED。新增5年2×2教学对照32场计划，待实测。；PR69 32/32对照实验完成，服务差异化32胜，成本领先组合快巴累计贡献-673.77万（基准-1271.67），集中度仍不通过。；新增最新引擎5/8/10年同情景基准/组合配对48场、1472联盟季度计划；6个独立CI作业，保留公平性待核验信号，执行结果尚待。；PR79实际48/48、1472联盟季度、11776企业季度，成本领先减亏597.90/992.21/1170.11万元；全部快巴策略均值负，服务差异化48胜，REVIEW_REQUIRED。新增按真实结算拆分收入、直接成本、能源、折旧、可售运力利用和缺口诊断，6场代表回放待CI。；PR80实际1093/1093、六个代表性诊断通过；成本领先组合单客收入17.95/17.97/17.98，直接成本加折旧35.57/33.30/35.21元，仍未扭亏。；新增本组快巴已结算逐季及累计诊断接入工作台，缺失证据不汇总，待CI。；新增外部供给控制对照，不改变正式评分或默认参数，不能视作公平性通过。；PR85/86实际全量1106/1112全部通过，新增专项已验收并融合；不代表真实参数或公平性通过。；快巴票务政策、重复业务行和能耗字段完整性拒绝测试2/2；实际公平性和盈利诊断仍开放。",
-      "remaining": "既有48场跨赛制配对及6场诊断已完成，胜率集中与快巴平均亏损仍待；本批新增按真实场景/冻结三指纹去重后逐块公平性筛查，拒绝空结果与不完整轮换、保留快巴亏损警报，PR98本地三个八座次情景全部执行，三个情景均出现胜率集中，各情景八种策略快巴平均贡献均为负，待评审。360场原计划、真实线路及行业参数仍待，不改评分。 增加完全无结果的计划场景不能从汇总消失的回归。 本地新增四配置各八座次、共32场逐季快巴财务对照。成本领先情景平均直接贡献由基线-1271.67万元改善至组合-673.77万元；四配置均由服务差异化包揽胜场，所有策略的平均快巴贡献仍为负。 两份本地轮换证据56条去重为48场、6组；另有12场固定座次服务/营销敏感性及108项快巴单季度试算，未计入轮换。",
+      "remaining": "既有48场跨赛制配对及6场诊断已完成，胜率集中与快巴平均亏损仍待；本批新增按真实场景/冻结三指纹去重后逐块公平性筛查，拒绝空结果与不完整轮换、保留快巴亏损警报，PR98本地三个八座次情景全部执行，三个情景均出现胜率集中，各情景八种策略快巴平均贡献均为负，待评审。360场原计划、真实线路及行业参数仍待，不改评分。 增加完全无结果的计划场景不能从汇总消失的回归。 本地新增四配置各八座次、共32场逐季快巴财务对照。成本领先情景平均直接贡献由基线-1271.67万元改善至组合-673.77万元；四配置均由服务差异化包揽胜场，所有策略的平均快巴贡献仍为负。 两份本地轮换证据56条去重为48场、6组；另有12场固定座次服务/营销敏感性及108项快巴单季度试算，未计入轮换。覆盖统计和场景诊断按实际生效的季度倍率归并，显式单位倍率、空事件及引擎未读取的前导零键不增加独立实验数。",
       "evidence": [
         "evidence/audit-v5/pr98-local-fairness.json",
         "evidence/audit-v5/pr98-fastbus-factorial-local.json",
@@ -3894,7 +3897,7 @@
       "packet": "PK-03",
       "status": "partial",
       "evidenceSummary": "主季度资本交易首次控股冻结账面价值PPA；单层稳定范围合并三表、NCI及投资抵销；32季度专项；内部租赁应收应付、押金及联营往来抵销（快巴32季度专项）；单次内部车辆及线路资产转让收益抵销、折旧滚动、上游NCI调整专项通过；稳定控股范围集团权益变动表由当期来源凭证驱动，八年及外部增资、内部车辆折旧场景对账通过；PK03新增车辆全额提前清偿、首次外部股权收购及商誉情景减值、分业务平均经营资本回报专项7项通过（详见PK03-close.md）。 企业间借款、独立本金、现金利息、部分及全额还本、单层收购后借款抵销及未清偿退出保护通过专项4项。 欠息非现金确认、恢复支付、合并抵销、旧底稿兼容及车辆融资部分提前还款专项通过。 双方决议批准的内部借款本金减免及后续利息、集团权益勾稽、32季度专项通过。；新增稳定控制范围且权益与现金流勾稽通过的集团季度经营现金回报，收购当季/异常不提供，待CI。；PR76集团经营现金回报实际专项通过，1087/1087并合并。；新增稳定集团无内部抵销的分业务经营资本加总及正式报表核验，复杂交易仍拒绝，待CI。；集团内部资产抵销源边界隔离测试历史Node 6/6联合专项已纳入融合候选，整体验收仍待。",
-      "remaining": "PR97正式回归及原生资本/合同通过；PR98本地双方利息源凭证及正式三季度篡改专项通过；发放、还本及经批准本金减免也核对双方主账原始凭证；持续持有的内部车辆及线路权转让抵销核对原转让期双方主账凭证；车辆租金、押金及联营往来也核对双方原始分录；分步及多层控股、资产再次转让、低价/组件变化、跨收购内部借款、欠息减免、完整CGU/PPA公允价值及递延税和原生合并财务仍待。 内部利息源凭证独立模块Node22.16.0实测2/2，Git blob与候选一致，正式三季度联算测试未执行。",
+      "remaining": "PR97正式回归及原生资本/合同通过；PR98本地双方利息源凭证及正式三季度篡改专项通过；发放、还本及经批准本金减免也核对双方主账原始凭证；持续持有的内部车辆及线路权转让抵销核对原转让期双方主账凭证；车辆租金、押金及联营往来也核对双方原始分录；分步及多层控股、资产再次转让、低价/组件变化、跨收购内部借款、欠息减免、完整CGU/PPA公允价值及递延税和原生合并财务仍待。",
       "evidence": [
         "src/finance.js",
         "tests/finance.test.js",
@@ -5397,7 +5400,7 @@
     "tools/browser-aud33-dispatch.py": "19bfd1e3ff48165e10ecc35872e643409d9be0deaf204e338dfedcea5681998a",
     "evidence/audit-v5/pr98-fastbus-factorial-local.json": "1801ea3386733af265b1903e87677131c3d4080dd344056bc322ba9b8bb21a77",
     "tests/aud22-evidence-coverage.test.js": "92155f2e0a842700f466dad041231cc41056e0ffb74e0cdfdc562e29467c309d",
-    "tools/aud22-evidence-coverage.js": "e7ea64acf390f63f7945df5caf1fbae06659ed513a9c839af40d2522bb18e662",
+    "tools/aud22-evidence-coverage.js": "675e73223e2b16d578c20102ed1e431e3f05e7e5de6d6fcf2a8bc2f11d2129ed",
     "evidence/audit-v5/pr98-local-fairness.json": "7a61074fb2cb7daa830a74cbdad59d2db2b9ab234d3621ac0bc5be1b68d10a2e",
     "evidence/audit-v5/pr98-local-transactions.json": "82d8690931b1b3180a83e12da21898b01d1ff90a7a7ef4ce865af9c6d1678da2",
     "config/business-catalog.json": "09d172cba09edd66be5fe7308527aa8f639e6f24f3c5e03e429e424a8fbda965",
@@ -6276,8 +6279,8 @@
     "src/crisis-exit-projection-v5.js": "4b6656c94a4a17fb1324e7ddd99ceb178a23c6f17e65770aa44a73c7ed2ba4d6",
     "tests/crisis-exit-projection-v5.test.js": "c77c1e36bf9412c9bb05e08c57e95a29f8818a32ad7cffd72abfe2be30ab78ee",
     "tests/aud12-natural-liquidation.test.js": "5ef2f904c0d3ccda22aa9ce465135fed05f7575249f2d3c31412481ed400cb5d",
-    "tools/aud22-distinct-blocks.js": "7a9380fe5fb7222d897b5b1f24d5923ba9fb2d92a20cc1c693c161fa3cf539ea",
-    "tests/aud22-distinct-blocks.test.js": "6bd8c7fbeb182445e0035b1b080d7b46bcdb06c6e63c99fbb96a9096c714bad4",
+    "tools/aud22-distinct-blocks.js": "9a08b9d2c6e497713c6fe97e4f4f06dbf9b56b69a220fa902851b68f62cf61ea",
+    "tests/aud22-distinct-blocks.test.js": "dbd8391ff9ad590fef77a6553dc9a792a43d86edabb6f24c0fd5f94ffabd0d8a",
     "src/group-interest-source-v5.js": "8ec34ab9d1a25ddc8e989329a8f82b6b3323ec7730e40172900e4702a29f6333",
     "tests/group-interest-source-v5.test.js": "947785f7e76e675ecb5a19ea5f15f648b405ec9adfd363b4d507fc946eb7041d",
     "tests/aud35-interest-journal-integrity.test.js": "d3f4d4c12b8bd94d82cdd973e57c0f9cbf5f7433691e850b22a8b5fcffd48c43",

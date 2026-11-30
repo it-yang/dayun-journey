@@ -1,13 +1,12 @@
 'use strict';
 // Read-only deterministic fairness screening, grouped by actual events and frozen engine/parameter/scoring hashes.
-const F=require('../src/fairness-v5'),{coverage}=require('./aud22-evidence-coverage');
-const canonical=x=>Array.isArray(x)?x.map(canonical):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;
+const F=require('../src/fairness-v5'),{coverage,scenarioIdentity}=require('./aud22-evidence-coverage');
 function diagnose(documents,{seatGapLimit=.5,maxWinShare=.65}={}){
  const counts=coverage(documents,F.analyze),blocks=new Map();
  for(const doc of documents)for(const g of Array.isArray(doc.groups)?doc.groups:[doc]){
   const plans=new Map();
   for(const r of g.plan.runs){
-   const settings={years:r.years,events:canonical(r.events),parameterHash:r.parameterHash,scoringHash:r.scoringHash,engineHash:r.engineHash},key=JSON.stringify(settings);
+   const settings=scenarioIdentity(r),key=JSON.stringify(settings);
    if(!blocks.has(key))blocks.set(key,{settings,results:new Map()});
    plans.set(r.id,{run:r,block:blocks.get(key)});
   }

@@ -9,3 +9,15 @@ test('AUD-22 distinct-block diagnosis combines complementary rotations and dedup
 test('AUD-22 dominant strategy and loss flags remain visible within each scenario',()=>{const r=D.diagnose([fixture(),fixture({events:{5:{demand:.85}},loss:true,dominant:true})]);a.equal(r.reports.length,2);a.equal(r.status,'REVIEW_REQUIRED');a.ok(r.reports[1].report.issues.includes('WIN_CONCENTRATION'));a.equal(r.reports[1].negativeFastbusStrategies.length,8);});
 test('AUD-22 missing rotations never masquerade as complete; contradictory duplicate fails',()=>{a.equal(D.diagnose([fixture({rotations:[0,1]})]).status,'INCOMPLETE');a.throws(()=>D.diagnose([fixture(),fixture({seed:43,loss:true})]),/conflicting outcome/);});
 test('AUD-22 entirely missing planned scenario cannot disappear behind a passing block',()=>{const r=D.diagnose([fixture(),fixture({events:{5:{demand:.5}},rotations:[]})]);a.equal(r.reports.length,2);a.equal(r.reports[1].completedRotations,0);a.equal(r.status,'INCOMPLETE');});
+
+test('AUD-22 neutral multipliers and ignored padded quarter keys do not create independent blocks',()=>{
+ const normal=fixture({events:{5:{demand:.85}}});
+ const equivalent=fixture({seed:43,events:{3:{},5:{demand:.85,diesel:1},'05':{demand:.5}}});
+ const distinct=fixture({events:{5:{demand:.85,diesel:1.1}}});
+ const evidence=D.diagnose([normal,equivalent,distinct]);
+ a.equal(evidence.counts.uniqueRuns,16);
+ a.equal(evidence.counts.duplicates,8);
+ a.equal(evidence.counts.completeRotationBlocks,2);
+ a.equal(evidence.reports.length,2);
+ a.deepEqual(evidence.reports[0].settings.events,{5:{demand:.85}});
+});
