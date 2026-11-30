@@ -15,3 +15,21 @@ test('AUD-10 bank debt conversion preserves lender investment and borrower equit
  a.equal(tx.ledger.journals.filter(j=>j.id==='CAP:BANK-CONVERT:debtor').length,1);
  a.equal(l.period,3);
 });
+
+test('AUD-10 repeated bank conversion uses current shareholder revision and preserves both posted books',()=>{
+ const cfg=structuredClone(require('../config/league.json'));cfg.gates.fastbus=1;
+ let l=L.initial(cfg),tx=Q.create(l);
+ const approve=id=>{let x=C.proposeResolution(tx.capitalState,{id,companyId:'T1',type:'debt_restructure',proposedBy:'T1'});for(const h of x.capTables.T1.holders)x=C.castVote(x,{resolutionId:id,holderId:h.holderId,vote:'yes'});tx.capitalState=C.closeResolution(x,id);};
+ const payload=(id,resolutionId,amount)=>({id,debtId:'BANK-DEBT-T1',debtToEquity:amount,preMoneyValuation:1000,resolutionId,creditorConsent:true,hostApproved:true});
+ const step=()=>{({league:l,transactions:tx}=Q.settle(tx,l,L.plans(l,l.period+1,'equal'),{}));for(const team of l.teams){Book.verify(tx.cumulativeBook.ledger,team.id,team.balance);const r=l.history.at(-1).rows.find(x=>x.teamId===team.id);a.equal(r.financialCloseAudit.status,'reconciled');a.equal(r.byBusiness.filter(b=>b.id==='fastbus').length,1);}a.ok(C.auditState(tx.capitalState).ok);};
+ approve('R1');Q.stageCapitalAction(tx,'debtRestructure',payload('CONVERT-1','R1',100),'Y1Q1');step();
+ const share=l.teams[0].balance.shareCapital,rev=tx.capTables.T1.revision;
+ const rejected=structuredClone(tx);Q.stageCapitalAction(rejected,'debtRestructure',payload('STALE-2','R1',50),'Y1Q2');
+ const before=L.hash({l,rejected});a.throws(()=>Q.settle(rejected,l,L.plans(l,2,'equal'),{}),/股权结构已变化/);a.equal(L.hash({l,rejected}),before);
+ approve('R2');Q.stageCapitalAction(tx,'debtRestructure',payload('CONVERT-2','R2',50),'Y1Q2');step();
+ const after=JSON.stringify(tx.capTables.T1.holders);
+ const verify=()=>{const b=tx.capitalState.companies.BANK,t=tx.capitalState.capTables.T1;a.equal(b.investmentsIn.T1,150);a.equal(b.investments,150);a.equal(cents(b.totalAssets),cents(b.cash+b.loansReceivable+b.investments+b.receivables));a.equal(l.teams[0].balance.shareCapital,cents(share+50)/100);a.equal(t.revision,rev+1);a.equal(tx.capTables.T1.revision,t.revision);a.deepEqual(t.holders.map(h=>({teamId:h.holderId,sharesPct:h.sharesPct})),tx.capTables.T1.holders);a.equal(JSON.stringify(tx.capTables.T1.holders),after);};
+ verify();step();verify();
+ for(const id of ['CONVERT-1','CONVERT-2'])a.equal(tx.ledger.journals.filter(j=>j.id==='CAP:'+id+':debtor').length,1);
+ a.ok(!tx.ledger.journals.some(j=>j.id.includes('STALE-2')));
+});
