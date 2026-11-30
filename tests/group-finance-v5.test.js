@@ -8,6 +8,46 @@ function initialControl(){const {state,credentials}=G.create();const l=state.lea
 test('PK03 majority capital transaction automatically freezes PPA and reconciles acquisition-date group balance, but does not merge pre-control profit',()=>{const {league,transactions:tx}=initialControl(),r=tx.groupFinanceV5.latest[0],p=league.teams.find(t=>t.id==='T2').balance,s=league.teams.find(t=>t.id==='T1').balance;assert.equal(r.status,'balance_sheet_only');assert.equal(r.parentId,'T2');assert.equal(r.subsidiaries[0].ownershipPct,66.67);assert.equal(r.subsidiaries[0].acquisition.ppa.bookNetAssets,s.totalEquity);assert.equal(r.investmentElimination,2000);assert.equal(r.balanceSheet.totalAssets,round(p.totalAssets+s.totalAssets-2000+r.goodwill));assert.equal(r.balanceSheet.totalAssets,round(r.balanceSheet.totalLiabilities+r.totalNci+r.equityAttributableToParent));assert.equal(r.incomeStatement,undefined);assert.equal(r.cashFlow,undefined);assert.ok(league.history.at(-1).rows.every(x=>x.financialCloseAudit.status==='reconciled'));});
 test('PK03 stable full quarter merges actual income and cash without changing standalone books; PPA frozen',()=>{const a=initialControl(),b=step(a.league,a.transactions),r=b.transactions.groupFinanceV5.latest[0],prior=a.transactions.groupFinanceV5.latest[0],rows=b.league.history.at(-1).rows.filter(x=>['T1','T2'].includes(x.teamId));assert.equal(r.status,'teaching_three_statements',JSON.stringify(r));assert.deepEqual(r.subsidiaries[0].acquisition,prior.subsidiaries[0].acquisition);assert.equal(r.incomeStatement.netProfit,round(rows.reduce((n,x)=>n+x.statements.incomeStatement.netProfit,0)));assert.equal(r.cashFlow.openingCash,prior.balanceSheet.cash);assert.equal(r.cashFlow.closingCash,r.balanceSheet.cash);assert.equal(r.incomeStatement.profitAttributableToParent,round(r.incomeStatement.netProfit-r.incomeStatement.profitAttributableToNci));assert.equal(b.transactions.groupFinanceV5.history.length,2);});
 test('PK03 prior unsupported control is not backfilled with fabricated PPA',()=>{const a=initialControl();delete a.transactions.groupFinanceV5;const b=step(a.league,a.transactions),r=b.transactions.groupFinanceV5.latest[0];assert.equal(r.status,'review_required');assert.ok(r.reasons.includes('ACQUISITION_BASIS_UNAVAILABLE'));assert.equal(r.balanceSheet,undefined);});
+test('AUD-35 frozen acquisition basis and original subscription journal are checked on a later quarter',()=>{
+ const acquired=initialControl(),{league,transactions:tx}=step(acquired.league,acquired.transactions);
+ const {close}=require('../src/group-finance-v5'),basis=tx.groupFinanceV5.basis.T1,before=L.hash({league,tx});
+ assert.equal(tx.groupFinanceV5.latest[0].status,'teaching_three_statements');
+ for(const change of [
+  copy=>copy.groupFinanceV5.basis.T1.ppa.goodwill++,
+  copy=>{delete copy.groupFinanceV5.basis.T1.ppa;},
+  copy=>copy.capitalState.operations.find(o=>o.id===basis.operationId).detail.amount++,
+  copy=>copy.capitalState.operations.find(o=>o.id===basis.operationId).detail.newSharesPct--,
+  copy=>{copy.ledger.journals=copy.ledger.journals.filter(j=>j.id!==`CAP:${basis.operationId}:capital-increase`);}
+ ]){
+  const altered=structuredClone(tx);change(altered);
+  close(altered,league,'Y1Q2');
+  assert.equal(altered.groupFinanceV5.latest[0].status,'review_required');
+  assert.ok(altered.groupFinanceV5.latest[0].reasons.includes('ACQUISITION_SOURCE_UNVERIFIED'));
+  assert.equal(altered.groupFinanceV5.latest[0].balanceSheet,undefined);
+ }
+ assert.equal(L.hash({league,tx}),before);
+});
+test('AUD-35 supported first-time share purchases and transfers bind buyer journals to the capital operation',()=>{
+ const {close}=require('../src/group-finance-v5');
+ const opening=L.initial(),openingTx=Tx.create(opening);
+ approve(openingTx,'SUB-SHARES','T1','capital_increase');
+ Tx.stageCapitalAction(openingTx,'capitalIncrease',{id:'SELLER-SUB',companyId:'T1',investorId:'T3',amount:2000,preMoneyValuation:1000,resolutionId:'SUB-SHARES'},'Y1Q1');
+ const first=step(opening,openingTx);
+ for(const [method,resolutionType] of [['acquireShares','share_acquisition'],['transferShares','share_transfer']]){
+  const pending=structuredClone(first.transactions);
+  approve(pending,'BUY-SHARES','T1',resolutionType,'T3');
+  Tx.stageCapitalAction(pending,method,{id:'BUY-CONTROL',targetCompanyId:'T1',sellerId:'T3',buyerId:'T2',sharesPct:66.67,price:2100,carryingValue:2000,resolutionId:'BUY-SHARES',sellerConsent:true,buyerConsent:true,hostApproved:true},'Y1Q2');
+  const {league,transactions:tx}=step(first.league,pending);
+  assert.equal(tx.groupFinanceV5.latest[0].status,'balance_sheet_only');
+  assert.equal(step(league,tx).transactions.groupFinanceV5.latest[0].status,'teaching_three_statements');
+  const wrongPeriod=structuredClone(tx);
+  wrongPeriod.ledger.journals.find(j=>j.id==='CAP:BUY-CONTROL:buyer').periodId='Y1Q1';
+  close(wrongPeriod,league,'Y1Q2');
+  assert.equal(wrongPeriod.groupFinanceV5.latest[0].status,'review_required');
+  assert.ok(wrongPeriod.groupFinanceV5.latest[0].reasons.includes('ACQUISITION_SOURCE_UNVERIFIED'));
+  assert.equal(wrongPeriod.groupFinanceV5.latest[0].balanceSheet,undefined);
+ }
+});
 test('PK03 internal lease eliminates matched rent and keeps host-only group disclosure',()=>{const a=initialControl(),tx=a.transactions;const input={id:'GRP-LEASE',type:'vehicle_lease',proposerId:'T1',counterpartyId:'T2',startPeriod:'Y1Q2',endPeriod:'Y2Q4',terms:{lessorTeamId:'T1',lesseeTeamId:'T2',vehicleId:'T1-diesel-1',rentPerPeriod:8,deposit:0}};Tx.addContract(tx,input);for(const [action,actor] of [['offer','T1'],['accept','T2'],['approve','host'],['activate','host']])Tx.updateContract(tx,input.id,action,actor);Tx.stageContractSettlement(tx,input.id,{},'Y1Q2');const b=step(a.league,tx),r=b.transactions.groupFinanceV5.latest[0];assert.equal(r.status,'teaching_three_statements');assert.equal(r.internalEliminations.rent,8);assert.equal(r.internalEliminations.otherBalance,0);const state={...a.state,league:b.league,transactions:b.transactions};assert.equal(W.view(state,a.credentials.host).groupFinance[0].status,'teaching_three_statements');for(const t of a.credentials.teams)assert.equal(W.view(state,t.members[0].token).groupFinance,undefined);});
 test('PK03 single-layer group runs 32 quarters, with NCI and frozen acquisition basis, six core businesses including fastbus',()=>{let a=initialControl();const basis=a.transactions.groupFinanceV5.latest[0].subsidiaries[0].acquisition,active=new Set();let fastbus=0;for(let i=1;i<=32;i++){if(i>1)a=step(a.league,a.transactions);const report=a.transactions.groupFinanceV5.latest[0];assert.equal(report.status,i===1?'balance_sheet_only':'teaching_three_statements',JSON.stringify({i,report}));assert.deepEqual(report.subsidiaries[0].acquisition,basis);assert.equal(report.balanceSheet.totalAssets,round(report.balanceSheet.totalLiabilities+report.totalNci+report.equityAttributableToParent));for(const row of a.league.history.at(-1).rows){assert.equal(row.financialCloseAudit.status,'reconciled');for(const b of row.byBusiness||[]){if(b.revenueWan>0)active.add(b.id);if(b.id==='fastbus')fastbus=round(fastbus+b.revenueWan);}}}assert.equal(active.size,11);assert.ok(fastbus>0);assert.equal(a.transactions.groupFinanceV5.history.length,32);console.log('PK03-season-summary',JSON.stringify({periods:a.league.period,groupReports:a.transactions.groupFinanceV5.history.length,activeBusinesses:[...active],fastbusRevenueWan:fastbus,acquisition:basis,closing:a.transactions.groupFinanceV5.latest[0]}));});
 test('PK03 nested control is detected and not double-counted',()=>{const a=initialControl();approve(a.transactions,'RES-GRP2','T3','capital_increase');Tx.stageCapitalAction(a.transactions,'capitalIncrease',{id:'GRP-2',companyId:'T3',investorId:'T1',amount:2000,preMoneyValuation:1000,resolutionId:'RES-GRP2'},'Y1Q2');const b=step(a.league,a.transactions);assert.equal(b.transactions.groupFinanceV5.latest.length,2);for(const r of b.transactions.groupFinanceV5.latest){assert.equal(r.status,'review_required');assert.ok(r.reasons.includes('NESTED_OR_CYCLIC_CONTROL'));assert.equal(r.balanceSheet,undefined);}});

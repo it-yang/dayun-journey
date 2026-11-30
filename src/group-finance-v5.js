@@ -5,6 +5,7 @@ const F=require('./finance');
 const E=require('./group-elimination-v5');
 const EQ=require('./group-equity-v5');
 const GW=require('./group-goodwill-v5');
+const {matchesJournal}=require('./group-interest-source-v5');
 const round=n=>Math.round((n+Number.EPSILON)*100)/100;
 const holding=(cap,sub,parent)=>cap.capTables[sub]?.holders.find(h=>h.holderId===parent)?.sharesPct||0;
 const controls=(cap,ids)=>Object.entries(cap.capTables).flatMap(([sub,t])=>ids.has(sub)&&cap.companies[sub]?.status==='active'?t.holders.filter(h=>h.holderId!==sub&&ids.has(h.holderId)&&cap.companies[h.holderId]?.status==='active'&&h.sharesPct>50).map(h=>({parentId:h.holderId,companyId:sub,ownershipPct:h.sharesPct})):[]);
@@ -25,6 +26,30 @@ function capture(tx,league,before,after,staged,periodId){
  const equity=team(league,sub).balance.totalEquity;
  g.basis[sub]={...record,status:'supported',investmentCarrying:investment,ppa:F.purchasePriceAllocation({consideration:price,ownershipPct:own,bookNetAssets:equity}),basis:'post-transaction book net assets as fair value proxy; proportional NCI'};
 }
+function acquisitionSourceVerified(tx,b){
+ const {operationId,method,parentId,companyId,periodId,investmentCarrying,ownershipPct,ppa}=b;
+ if(!Number.isFinite(investmentCarrying)||investmentCarrying<=0||investmentCarrying>1e12||
+    !Number.isFinite(ownershipPct)||ownershipPct<=50||ownershipPct>100||
+    !Number.isFinite(ppa?.bookNetAssets)||Math.abs(ppa.bookNetAssets)>1e12)return false;
+ const expected=F.purchasePriceAllocation({consideration:investmentCarrying,ownershipPct,bookNetAssets:ppa.bookNetAssets});
+ if(!Object.keys(expected).every(k=>k==='note'||ppa[k]===expected[k]))return false;
+ const operations=(tx.capitalState.operations||[]).filter(o=>o.id===operationId);
+ const op=operations[0],detail=op?.detail;
+ if(operations.length!==1||!detail)return false;
+ const entry=(teamId,account,side)=>({teamId,account,side,amount:investmentCarrying});
+ const buyerEntries=[entry(parentId,'EquityInvestment','debit'),entry(parentId,'Cash','credit')];
+ if(method==='capitalIncrease'){
+  return op.type==='capital_increase'&&detail.companyId===companyId&&detail.investorId===parentId&&detail.amount===investmentCarrying&&
+   detail.newSharesPct===ownershipPct&&
+   matchesJournal(tx.ledger?.journals,`CAP:${operationId}:capital-increase`,periodId,[
+    entry(companyId,'Cash','debit'),entry(companyId,'PaidInCapital','credit'),...buyerEntries
+   ]);
+ }
+ const type={acquireShares:'share_acquisition',transferShares:'share_transfer'}[method];
+ return Boolean(type)&&op.type===type&&detail.targetCompanyId===companyId&&detail.buyerId===parentId&&detail.price===investmentCarrying&&
+  detail.periodId===periodId&&detail.postDealBuyerOwnershipPct===ownershipPct&&
+  matchesJournal(tx.ledger?.journals,`CAP:${operationId}:buyer`,periodId,buyerEntries);
+}
 function close(tx,league,periodId){
  const cap=tx.capitalState,ids=new Set(league.teams.map(t=>t.id)),edges=controls(cap,ids);
  if(!edges.length&&!tx.groupFinanceV5)return;
@@ -35,7 +60,12 @@ function close(tx,league,periodId){
   const record={parentId,periodId,subsidiaries:subs.map(e=>({...e,acquisition:g.basis[e.companyId]?.parentId===parentId?structuredClone(g.basis[e.companyId]):null}))};
   const basis=record.subsidiaries.map(e=>e.acquisition);
   if(edges.some(e=>e.companyId===parentId||subs.some(s=>s.companyId===e.parentId)))reasons.push('NESTED_OR_CYCLIC_CONTROL');
-  for(const e of record.subsidiaries){const b=e.acquisition;if(!b||b.status!=='supported')reasons.push('ACQUISITION_BASIS_UNAVAILABLE');else if(b.ownershipPct!==e.ownershipPct||cap.capTables[e.companyId].revision!==b.tableRevision||round((cap.companies[parentId].investmentsIn[e.companyId]||0)-b.investmentCarrying)!==0)reasons.push('OWNERSHIP_OR_INVESTMENT_CHANGED');}
+  for(const e of record.subsidiaries){
+   const b=e.acquisition;
+   if(!b||b.status!=='supported')reasons.push('ACQUISITION_BASIS_UNAVAILABLE');
+   else if(b.companyId!==e.companyId||b.ownershipPct!==e.ownershipPct||cap.capTables[e.companyId].revision!==b.tableRevision||round((cap.companies[parentId].investmentsIn[e.companyId]||0)-b.investmentCarrying)!==0)reasons.push('OWNERSHIP_OR_INVESTMENT_CHANGED');
+   else if(!acquisitionSourceVerified(tx,b))reasons.push('ACQUISITION_SOURCE_UNVERIFIED');
+  }
   const rows=league.history.at(-1).rows.filter(r=>members.has(r.teamId));
   const loans=require('./group-loan-v5').derive(tx,members,basis,periodId,rows);reasons.push(...loans.reasons);
   const basisIds=new Set(basis.filter(Boolean).map(b=>b.operationId));
