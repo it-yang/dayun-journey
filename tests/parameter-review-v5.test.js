@@ -99,3 +99,24 @@ test('AUD-06 cost fixture evidence pins the exact test source and carries no ind
   a.equal(r.currentValueIndependentlyVerified,false);
  }
 });
+
+test('AUD-06 metadata and season rules remain distinct from unknown inputs and runtime fixtures',()=>{
+ const {state:s}=G.create(),before=L.hash(s),inv=P.inventory(s),p=P.preview(s);
+ const at=path=>p.rows.find(r=>r.path===path);
+ for(const path of ['/league/models/electric/name','/snapshot/name','/snapshot/businesses/fastbus/parameterStatus']){
+  const r=at(path);
+  a.equal(r.runtimeEvidenceStatus,'metadata');a.equal(r.provenanceStatus,'metadata');
+ }
+ for(const path of ['/league/years','/league/teams','/league/gates/fastbus']){
+  const r=at(path);
+  a.equal(r.modelUsage,'season_rule');a.equal(r.ruleSource,'src/league.js');
+  a.equal(r.runtimeEvidenceStatus,'not_current_quarter');a.equal(r.runtimeEvidence,null);
+  a.equal(r.currentValueIndependentlyVerified,false);
+ }
+ a.equal(at('/snapshot/game/decisionPeriodsPerYear').runtimeEvidenceStatus,'unclassified');
+ a.equal(at('/snapshot/businesses/fastbus/revenuePolicy').runtimeEvidenceStatus,'unclassified');
+ a.equal(p.unknownUsage,inv.unknownUsage-35);
+ a.equal(p.runtimeCoverage.counts.metadata,1281);
+ a.equal(p.fingerprint,L.hash(inv));
+ a.equal(L.hash(s),before);
+});

@@ -19,10 +19,24 @@ function inventory(s){
  const core=Object.fromEntries(Object.entries(snapshot.businesses||{}).filter(([k])=>['custom_mobility_brokerage','enterprise_commute','tourism_charter','study_tourism','airport_shuttle','fastbus'].includes(k)).map(([k,b])=>[k,{businessId:k,marketPoolId:b.marketPoolId,parameterRows:rows.filter(x=>x.path.startsWith('/snapshot/businesses/'+k+'/')).length}]));
  return {parameterHash,rows,core,unclassified:rows.filter(r=>r.sourceType==='unclassified').length,unknownUnit:rows.filter(r=>r.modelUsage!=='metadata'&&r.unit===null).length,unknownUsage:rows.filter(r=>r.modelUsage==='not_yet_verified').length};
 }
+const businessIds=require('./business-economics').CATALOG.businesses.map(b=>b.id);
+const descriptiveMetadata=new Set([
+ '/league/source','/league/version',
+ ...['diesel','gasoline','electric'].map(type=>'/league/models/'+type+'/name'),
+ ...['configId','coverageMode','name','revision','schemaVersion','status'].map(key=>'/snapshot/'+key),
+ ...businessIds.map(id=>'/snapshot/businesses/'+id+'/parameterStatus')
+]);
+const seasonRuleUnits=new Map([
+ ['/league/teams','组'],['/league/years','年'],
+ ...businessIds.map(id=>['/league/gates/'+id,'阶段'])
+]);
 // Keep the original inventory fingerprint stable for existing saved acknowledgements.
 function rangeReview(inv){
  const fields=new Map(Calibration.fields().map(f=>[f.path,f]));
  return inv.rows.map(r=>{
+  if(descriptiveMetadata.has(r.path))return {...r,unit:null,modelUsage:'metadata',sourceType:'metadata',sourceRef:null,declaredReviewer:null,sourceVersion:null,verification:'not_applicable',bounds:null,rangeStatus:'not_catalogued',rangeLabel:'描述性元数据'};
+  const ruleUnit=seasonRuleUnits.get(r.path);
+  if(ruleUnit)return {...r,unit:ruleUnit,modelUsage:'season_rule',ruleSource:'src/league.js',bounds:null,rangeStatus:'not_editable_in_current_quarter',rangeLabel:'赛前冻结的赛制规则'};
   const path=Provenance.fieldPathForPointer(r.path);
   const f=fields.get(path);
   if(!f||r.modelUsage==='metadata')return {...r,...(!f&&r.modelUsage!=='metadata'?{unit:null,modelUsage:'not_yet_verified'}:{}),bounds:null,rangeStatus:'not_catalogued',rangeLabel:'未登记'};
@@ -82,7 +96,7 @@ function runtimeReview(rows,core){
  const mapped=rows.map(r=>{
   const fixture=runtimeEvidenceFor(r.path);
   const status=r.modelUsage==='metadata'?'metadata':r.modelUsage==='quarter_model_candidate'?(fixture?'controlled_fixture_pass':'candidate_unverified'):r.modelUsage==='not_yet_verified'?'unclassified':'not_current_quarter';
-  return {...r,runtimeEvidenceStatus:status,runtimeEvidenceLabel:labels[status],runtimeEvidence:status==='controlled_fixture_pass'?fixture:null};
+  return {...r,runtimeEvidenceStatus:status,runtimeEvidenceLabel:r.modelUsage==='season_rule'?'赛前冻结规则，按正式入口校验':labels[status],runtimeEvidence:status==='controlled_fixture_pass'?fixture:null};
  });
  const counts=Object.fromEntries(Object.keys(labels).map(k=>[k,mapped.filter(r=>r.runtimeEvidenceStatus===k).length]));
  const businesses=Object.values(core).map(b=>{const prefix='/snapshot/businesses/'+b.businessId+'/',poolPrefix='/snapshot/marketPools/'+b.marketPoolId+'/';const own=mapped.filter(r=>r.path.startsWith(prefix)),pool=mapped.filter(r=>r.path.startsWith(poolPrefix));return {businessId:b.businessId,marketPoolId:b.marketPoolId,directFixtureCount:own.filter(r=>r.runtimeEvidenceStatus==='controlled_fixture_pass').length,directCandidateUnverified:own.filter(r=>r.runtimeEvidenceStatus==='candidate_unverified').length,sharedPoolFixtureCount:pool.filter(r=>r.runtimeEvidenceStatus==='controlled_fixture_pass').length,sharedPoolEvidenceNotAdditive:true};});
@@ -95,7 +109,9 @@ function preview(s){
  const provenance=Provenance.review(runtime.rows,Calibration.fields(),calibration,Array.isArray(calibration?.changes)&&L.hash(calibration.changes)===calibration.changesHash),rows=provenance.rows;
  const cross=Calibration.reviewCrossFields(s.league.config,s.league.snapshot);
  const crossFieldReview={ok:cross.ok,scope:cross.scope,checks:cross.checks,productionReady:false,independentApproval:false,notice:'仅为冻结教学配置的跨字段静态校验，不代表实际运营数据或独立签署；不改变主持人审阅指纹。'};
- return {...inv,rows,provenanceCoverage:provenance.coverage,runtimeCoverage:runtime.coverage,crossFieldReview,rangeCoverage:{catalogued:rows.filter(r=>r.bounds!==null).length,outside:rows.filter(r=>r.rangeStatus==='outside_single_value_bounds').length,notCatalogued:rows.filter(r=>r.rangeStatus==='not_catalogued').length,notEditable:rows.filter(r=>r.rangeStatus==='not_editable_in_current_quarter').length,scope:'single_value_only',crossFieldNotice:'单值范围不表示真实行业范围或运行时生效验证；业务票价排序、便民快巴8—28元教学票价等跨字段静态校验结果另列。'},fingerprint,eligible,review:s.v5ParameterReview??null,notice:'配置叶节点清单，不等于运行时有效字段或真实来源验证；未分类、单位未核验明确列出。主持人确认仅为教学参数快照审阅，不是独立审批或行业数据签署。'};
+ return {...inv,rows,unclassified:rows.filter(r=>r.sourceType==='unclassified').length,
+  unknownUnit:rows.filter(r=>r.modelUsage!=='metadata'&&r.unit===null).length,
+  unknownUsage:runtime.coverage.counts.unclassified,provenanceCoverage:provenance.coverage,runtimeCoverage:runtime.coverage,crossFieldReview,rangeCoverage:{catalogued:rows.filter(r=>r.bounds!==null).length,outside:rows.filter(r=>r.rangeStatus==='outside_single_value_bounds').length,notCatalogued:rows.filter(r=>r.rangeStatus==='not_catalogued').length,notEditable:rows.filter(r=>r.rangeStatus==='not_editable_in_current_quarter').length,scope:'single_value_only',crossFieldNotice:'单值范围不表示真实行业范围或运行时生效验证；业务票价排序、便民快巴8—28元教学票价等跨字段静态校验结果另列。'},fingerprint,eligible,review:s.v5ParameterReview??null,notice:'配置叶节点清单，不等于运行时有效字段或真实来源验证；未分类、单位未核验明确列出。主持人确认仅为教学参数快照审阅，不是独立审批或行业数据签署。'};
 }
 function confirm(s,b,actor){
  const p=preview(s);
