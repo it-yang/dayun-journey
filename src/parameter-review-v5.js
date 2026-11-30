@@ -1,11 +1,13 @@
 'use strict';
-const L=require('./league'),Calibration=require('./calibration-440');
+const L=require('./league'),Calibration=require('./calibration-440'),Provenance=require('./parameter-provenance-v5');
 const fail=(ok,msg,code='INVALID')=>{if(!ok)throw Object.assign(Error(msg),{code})};
 const ptr=parts=>'/'+parts.map(x=>String(x).replace(/~/g,'~0').replace(/\//g,'~1')).join('/');
 function inventory(s){
  const {config,snapshot,parameterHash}=s.league;
  fail(L.hash({config,snapshot})===parameterHash,'赛季参数指纹不一致','CONFLICT');
- const fields=new Map(Calibration.fields().map(x=>[x.path,x])),changes=new Map((config.calibration?.changes||[]).map(x=>[x.path,x])),rows=[];
+ const declared=config.calibration?.changes;
+ const fields=new Map(Calibration.fields().map(x=>[x.path,x]));
+ const changes=new Map((Array.isArray(declared)?declared:[]).filter(x=>typeof x?.path==='string').map(x=>[x.path,x])),rows=[];
  function walk(value,parts){
   if(value!==null&&typeof value==='object'&&Object.keys(value).length){for(const k of Object.keys(value).sort())walk(value[k],[...parts,k]);return}
   const path=parts.join('.'),field=fields.get(path),decl=changes.get(path),source=parts[0]==='snapshot'?snapshot.sourceRegistry?.[parts.slice(1).join('.')]:null;
@@ -21,9 +23,9 @@ function inventory(s){
 function rangeReview(inv){
  const fields=new Map(Calibration.fields().map(f=>[f.path,f]));
  return inv.rows.map(r=>{
-  const path=r.path.slice(1).split('/').map(k=>k.replace(/~1/g,'/').replace(/~0/g,'~')).join('.');
+  const path=Provenance.fieldPathForPointer(r.path);
   const f=fields.get(path);
-  if(!f||r.modelUsage==='metadata')return {...r,bounds:null,rangeStatus:'not_catalogued',rangeLabel:'未登记'};
+  if(!f||r.modelUsage==='metadata')return {...r,...(!f&&r.modelUsage!=='metadata'?{unit:null,modelUsage:'not_yet_verified'}:{}),bounds:null,rangeStatus:'not_catalogued',rangeLabel:'未登记'};
   if(f.modelUsage!=='quarter_model_candidate')return {...r,bounds:null,rangeStatus:'not_editable_in_current_quarter',rangeLabel:'当前季度引擎不可直接校准'};
   const b=Calibration.valueBounds(path),v=r.value,valid=Number.isFinite(v)&&v>=b.min&&v<=b.max&&(!b.minExclusive||v>b.min)&&(!b.integer||Number.isInteger(v));
   return {...r,bounds:b,rangeStatus:valid?'within_single_value_bounds':'outside_single_value_bounds',rangeLabel:(b.minExclusive?'(':'[')+b.min+', '+b.max+']'+(b.integer?' 整数':'')};
@@ -78,7 +80,7 @@ function preview(s){
  const inv=inventory(s),fingerprint=L.hash(inv);
  const eligible=s.league.period===0&&!s.v5ParameterReview&&!Object.values(s.teams).some(t=>t.proposal||t.submitted)&&!s.audit.some(x=>x.action==='propose');
  const runtime=runtimeReview(rangeReview(inv),inv.core),calibration=s.league.config.calibration;
- const provenance=require('./parameter-provenance-v5').review(runtime.rows,Calibration.fields(),calibration,Array.isArray(calibration?.changes)&&L.hash(calibration.changes)===calibration.changesHash),rows=provenance.rows;
+ const provenance=Provenance.review(runtime.rows,Calibration.fields(),calibration,Array.isArray(calibration?.changes)&&L.hash(calibration.changes)===calibration.changesHash),rows=provenance.rows;
  const cross=Calibration.reviewCrossFields(s.league.config,s.league.snapshot);
  const crossFieldReview={ok:cross.ok,scope:cross.scope,checks:cross.checks,productionReady:false,independentApproval:false,notice:'仅为冻结教学配置的跨字段静态校验，不代表实际运营数据或独立签署；不改变主持人审阅指纹。'};
  return {...inv,rows,provenanceCoverage:provenance.coverage,runtimeCoverage:runtime.coverage,crossFieldReview,rangeCoverage:{catalogued:rows.filter(r=>r.bounds!==null).length,outside:rows.filter(r=>r.rangeStatus==='outside_single_value_bounds').length,notCatalogued:rows.filter(r=>r.rangeStatus==='not_catalogued').length,notEditable:rows.filter(r=>r.rangeStatus==='not_editable_in_current_quarter').length,scope:'single_value_only',crossFieldNotice:'单值范围不表示真实行业范围或运行时生效验证；业务票价排序、便民快巴8—28元教学票价等跨字段静态校验结果另列。'},fingerprint,eligible,review:s.v5ParameterReview??null,notice:'配置叶节点清单，不等于运行时有效字段或真实来源验证；未分类、单位未核验明确列出。主持人确认仅为教学参数快照审阅，不是独立审批或行业数据签署。'};
