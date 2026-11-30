@@ -1,0 +1,4177 @@
+{
+  "scope": "repository default teaching baseline",
+  "parameterHash": "61572b3c0546190ba81cb47d26a7edb4ca86fe17d9da198c0e9d84716cd147d5",
+  "inventoryFingerprint": "ec261d625e22274a5a14177e47b11fb19c96ef677582336c85d3a2206fdcac9f",
+  "totalLeaves": 1753,
+  "runtimeCounts": {
+    "controlled_fixture_pass": 21,
+    "candidate_unverified": 197,
+    "not_current_quarter": 29,
+    "unclassified": 247,
+    "metadata": 1259
+  },
+  "provenanceCounts": {
+    "metadata": 1259,
+    "teaching_default": 247,
+    "declared_value_bound": 0,
+    "declaration_invalid": 0,
+    "unbound_source": 43,
+    "unclassified": 204
+  },
+  "closureStatus": "partial",
+  "independentApproval": false,
+  "gaps": {
+    "unclassifiedUsage": [
+      {
+        "path": "/league/gates/airport_shuttle",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/league/gates/county_route",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/league/gates/custom_mobility_brokerage",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/league/gates/digital_mobility_platform",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/league/gates/enterprise_commute",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/league/gates/fastbus",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/league/gates/intercity_express",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/league/gates/provincial_route",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/league/gates/study_tourism",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/league/gates/tourism_charter",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/league/gates/tourism_route",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/league/models/diesel/name",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/league/models/electric/name",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/league/models/gasoline/name",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/league/source",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/league/teams",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/league/version",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/league/years",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/contract/maxTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/contract/minTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/contract/penaltyRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/cost/deliveryCostPerUnit",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/cost/supplierPayoutRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/enabled",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/fleet/mode",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/fleet/powertrain",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/fleet/seats",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/investment/annualCapabilityInvestment",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/marketPoolId",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/parameterStatus",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/pricing/commissionRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/revenuePolicy",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/unlock/minDigital",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/unlock/minOrganization",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/unlock/stage",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/contract/maxTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/contract/minTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/contract/penaltyRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/cost/deliveryCostPerUnit",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/cost/supplierPayoutRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/enabled",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/fleet/mode",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/fleet/powertrain",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/fleet/seats",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/investment/annualCapabilityInvestment",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/marketPoolId",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/parameterStatus",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/pricing/commissionRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/revenuePolicy",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/unlock/minDigital",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/unlock/minOrganization",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/unlock/stage",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/contract/maxTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/contract/minTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/contract/penaltyRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/cost/deliveryCostPerUnit",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/cost/fuelPerVehicleKm",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/cost/insurancePerVehicleYear",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/cost/laborPerVehicleYear",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/cost/maintenancePerVehicleYear",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/cost/stationFeePerVehicleYear",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/cost/tollPerVehicleKm",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/enabled",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/fleet/averageDistanceKm",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/fleet/initialVehicles",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/fleet/mode",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/fleet/operatingDays",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/fleet/seats",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/fleet/tripsPerVehiclePerDay",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/investment/annualCapabilityInvestment",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/marketPoolId",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/parameterStatus",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/revenuePolicy",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/unlock/minDigital",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/unlock/minOrganization",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/unlock/stage",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/contract/maxTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/contract/minTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/contract/penaltyRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/cost/deliveryCostPerUnit",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/cost/fuelPerVehicleKm",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/cost/insurancePerVehicleYear",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/cost/laborPerVehicleYear",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/cost/maintenancePerVehicleYear",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/cost/stationFeePerVehicleYear",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/cost/tollPerVehicleKm",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/enabled",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/fleet/averageDistanceKm",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/fleet/initialVehicles",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/fleet/mode",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/fleet/operatingDays",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/fleet/seats",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/fleet/tripsPerVehiclePerDay",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/investment/annualCapabilityInvestment",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/marketPoolId",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/parameterStatus",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/revenuePolicy",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/unlock/minDigital",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/unlock/minOrganization",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/unlock/stage",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/contract/maxTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/contract/minTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/contract/penaltyRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/cost/deliveryCostPerUnit",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/cost/fuelPerVehicleKm",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/cost/insurancePerVehicleYear",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/cost/laborPerVehicleYear",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/cost/maintenancePerVehicleYear",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/cost/stationFeePerVehicleYear",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/cost/supplierPayoutRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/cost/tollPerVehicleKm",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/enabled",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/fleet/averageDistanceKm",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/fleet/initialVehicles",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/fleet/mode",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/fleet/operatingDays",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/fleet/seats",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/fleet/tripsPerVehiclePerDay",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/investment/annualCapabilityInvestment",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/marketPoolId",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/parameterStatus",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/pricing/commissionRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/revenuePolicy",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/unlock/minDigital",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/unlock/minOrganization",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/unlock/stage",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/contract/maxTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/contract/minTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/contract/penaltyRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/cost/deliveryCostPerUnit",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/cost/supplierPayoutRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/enabled",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/fleet/mode",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/fleet/powertrain",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/fleet/seats",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/investment/annualCapabilityInvestment",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/marketPoolId",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/parameterStatus",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/pricing/commissionRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/revenuePolicy",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/unlock/minDigital",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/unlock/minOrganization",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/unlock/stage",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/contract/maxTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/contract/minTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/contract/penaltyRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/cost/deliveryCostPerUnit",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/cost/supplierPayoutRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/enabled",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/fleet/mode",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/fleet/powertrain",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/fleet/seats",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/investment/annualCapabilityInvestment",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/marketPoolId",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/parameterStatus",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/pricing/commissionRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/revenuePolicy",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/unlock/minDigital",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/unlock/minOrganization",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/unlock/stage",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/contract/maxTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/contract/minTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/contract/penaltyRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/cost/deliveryCostPerUnit",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/cost/supplierPayoutRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/enabled",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/fleet/mode",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/fleet/powertrain",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/fleet/seats",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/investment/annualCapabilityInvestment",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/marketPoolId",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/parameterStatus",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/pricing/commissionRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/revenuePolicy",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/unlock/minDigital",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/unlock/minOrganization",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/unlock/stage",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/contract/maxTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/contract/minTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/contract/penaltyRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/cost/fuelPerVehicleKm",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/cost/insurancePerVehicleYear",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/cost/laborPerVehicleYear",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/cost/maintenancePerVehicleYear",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/cost/stationFeePerVehicleYear",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/cost/supplierPayoutRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/cost/tollPerVehicleKm",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/cost/variableCostPerUnit",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/enabled",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/fleet/averageDistanceKm",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/fleet/initialVehicles",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/fleet/mode",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/fleet/operatingDays",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/fleet/seats",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/fleet/tripsPerVehiclePerDay",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/investment/annualCapabilityInvestment",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/marketPoolId",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/parameterStatus",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/pricing/commissionRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/revenuePolicy",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/unlock/minDigital",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/unlock/minOrganization",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/unlock/stage",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/contract/maxTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/contract/minTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/contract/penaltyRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/cost/deliveryCostPerUnit",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/enabled",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/fleet/mode",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/fleet/powertrain",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/fleet/seats",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/investment/annualCapabilityInvestment",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/marketPoolId",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/parameterStatus",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/revenuePolicy",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/unlock/minDigital",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/unlock/minOrganization",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/unlock/stage",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/contract/maxTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/contract/minTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/contract/penaltyRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/cost/deliveryCostPerUnit",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/cost/supplierPayoutRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/enabled",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/fleet/mode",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/fleet/powertrain",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/fleet/seats",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/investment/annualCapabilityInvestment",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/marketPoolId",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/parameterStatus",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/pricing/commissionRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/revenuePolicy",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/unlock/minDigital",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/unlock/minOrganization",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/unlock/stage",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/configId",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/coverageMode",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/game/decisionPeriodsPerYear",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/game/maxTeamSize",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/game/minTeamSize",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/game/phaseCount",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/game/teamCount",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/game/years",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/name",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/revision",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/schemaVersion",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/status",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      }
+    ],
+    "candidateWithoutRuntimeFixture": [
+      {
+        "path": "/league/creditLimitWan",
+        "unit": "万元",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/league/customPassengersPerOrder",
+        "unit": "模型系数",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/league/headquartersAnnualWan",
+        "unit": "万元",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/league/initialCashWan",
+        "unit": "万元",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/league/initialDebtWan",
+        "unit": "万元",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/league/initialVehicles/diesel",
+        "unit": "辆（业务初始值为调度权重）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/league/initialVehicles/electric",
+        "unit": "辆（业务初始值为调度权重）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/league/initialVehicles/gasoline",
+        "unit": "辆（业务初始值为调度权重）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/league/marketScale",
+        "unit": "模型系数",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/league/marketingAnnualWan",
+        "unit": "万元",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/league/models/diesel/insuranceAnnualYuan",
+        "unit": "元/车/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/league/models/diesel/lifeYears",
+        "unit": "年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/league/models/diesel/litresPer100Km",
+        "unit": "升/百公里",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/league/models/diesel/maintenanceAnnualYuan",
+        "unit": "元/车/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/league/models/diesel/purchaseWan",
+        "unit": "万元",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/league/models/diesel/residualRate",
+        "unit": "比例（0—1；增长率可为负）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/league/models/diesel/seats",
+        "unit": "座",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/league/models/electric/energyKwhPerKm",
+        "unit": "千瓦时/公里",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/league/models/electric/insuranceAnnualYuan",
+        "unit": "元/车/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/league/models/electric/lifeYears",
+        "unit": "年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/league/models/electric/maintenanceAnnualYuan",
+        "unit": "元/车/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/league/models/electric/purchaseWan",
+        "unit": "万元",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/league/models/electric/residualRate",
+        "unit": "比例（0—1；增长率可为负）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/league/models/electric/seats",
+        "unit": "座",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/league/models/gasoline/insuranceAnnualYuan",
+        "unit": "元/车/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/league/models/gasoline/lifeYears",
+        "unit": "年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/league/models/gasoline/litresPer100Km",
+        "unit": "升/百公里",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/league/models/gasoline/maintenanceAnnualYuan",
+        "unit": "元/车/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/league/models/gasoline/purchaseWan",
+        "unit": "万元",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/league/models/gasoline/residualRate",
+        "unit": "比例（0—1；增长率可为负）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/league/models/gasoline/seats",
+        "unit": "座",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/league/quarterlyChargeKwhPerTeam",
+        "unit": "千瓦时/季度/组",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/capacity/annualMaxUnits",
+        "unit": "对应市场池或业务单位/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/cost/fixedAnnualCost",
+        "unit": "元/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/cost/laborPerVehicleYear",
+        "unit": "元/车/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/cost/stationFeePerVehicleYear",
+        "unit": "元/车/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/cost/tollPerVehicleKm",
+        "unit": "元/车公里",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/cost/variableCostPerUnit",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/fleet/averageDistanceKm",
+        "unit": "公里/班",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/fleet/initialVehicles",
+        "unit": "辆（业务初始值为调度权重）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/fleet/operatingDays",
+        "unit": "天/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/fleet/tripsPerVehiclePerDay",
+        "unit": "班/车/日",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/marketShare",
+        "unit": "比例（0—1；增长率可为负）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/price/basePrice",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/price/maxPrice",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/price/minPrice",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/capacity/annualMaxUnits",
+        "unit": "对应市场池或业务单位/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/cost/fixedAnnualCost",
+        "unit": "元/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/cost/laborPerVehicleYear",
+        "unit": "元/车/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/cost/stationFeePerVehicleYear",
+        "unit": "元/车/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/cost/tollPerVehicleKm",
+        "unit": "元/车公里",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/cost/variableCostPerUnit",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/fleet/averageDistanceKm",
+        "unit": "公里/班",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/fleet/initialVehicles",
+        "unit": "辆（业务初始值为调度权重）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/fleet/operatingDays",
+        "unit": "天/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/fleet/tripsPerVehiclePerDay",
+        "unit": "班/车/日",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/marketShare",
+        "unit": "比例（0—1；增长率可为负）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/price/basePrice",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/price/maxPrice",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/price/minPrice",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/capacity/annualMaxUnits",
+        "unit": "对应市场池或业务单位/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/cost/fixedAnnualCost",
+        "unit": "元/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/cost/supplierPayoutRate",
+        "unit": "比例（0—1；增长率可为负）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/cost/variableCostPerUnit",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/marketShare",
+        "unit": "比例（0—1；增长率可为负）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/price/basePrice",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/price/maxPrice",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/price/minPrice",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/pricing/commissionRate",
+        "unit": "比例（0—1；增长率可为负）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/capacity/annualMaxUnits",
+        "unit": "对应市场池或业务单位/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/cost/fixedAnnualCost",
+        "unit": "元/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/cost/supplierPayoutRate",
+        "unit": "比例（0—1；增长率可为负）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/cost/variableCostPerUnit",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/marketShare",
+        "unit": "比例（0—1；增长率可为负）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/price/basePrice",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/price/maxPrice",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/price/minPrice",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/pricing/commissionRate",
+        "unit": "比例（0—1；增长率可为负）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/capacity/annualMaxUnits",
+        "unit": "对应市场池或业务单位/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/cost/fixedAnnualCost",
+        "unit": "元/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/cost/variableCostPerUnit",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/marketShare",
+        "unit": "比例（0—1；增长率可为负）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/price/basePrice",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/price/maxPrice",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/price/minPrice",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/capacity/annualMaxUnits",
+        "unit": "对应市场池或业务单位/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/fleet/averageDistanceKm",
+        "unit": "公里/班",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/fleet/initialVehicles",
+        "unit": "辆（业务初始值为调度权重）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/fleet/operatingDays",
+        "unit": "天/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/fleet/tripsPerVehiclePerDay",
+        "unit": "班/车/日",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/marketShare",
+        "unit": "比例（0—1；增长率可为负）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/price/maxPrice",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/price/minPrice",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/capacity/annualMaxUnits",
+        "unit": "对应市场池或业务单位/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/cost/fixedAnnualCost",
+        "unit": "元/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/cost/laborPerVehicleYear",
+        "unit": "元/车/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/cost/stationFeePerVehicleYear",
+        "unit": "元/车/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/cost/tollPerVehicleKm",
+        "unit": "元/车公里",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/cost/variableCostPerUnit",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/fleet/averageDistanceKm",
+        "unit": "公里/班",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/fleet/initialVehicles",
+        "unit": "辆（业务初始值为调度权重）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/fleet/operatingDays",
+        "unit": "天/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/fleet/tripsPerVehiclePerDay",
+        "unit": "班/车/日",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/marketShare",
+        "unit": "比例（0—1；增长率可为负）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/price/basePrice",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/price/maxPrice",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/price/minPrice",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/capacity/annualMaxUnits",
+        "unit": "对应市场池或业务单位/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/cost/fixedAnnualCost",
+        "unit": "元/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/cost/laborPerVehicleYear",
+        "unit": "元/车/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/cost/stationFeePerVehicleYear",
+        "unit": "元/车/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/cost/tollPerVehicleKm",
+        "unit": "元/车公里",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/cost/variableCostPerUnit",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/fleet/averageDistanceKm",
+        "unit": "公里/班",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/fleet/initialVehicles",
+        "unit": "辆（业务初始值为调度权重）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/fleet/operatingDays",
+        "unit": "天/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/fleet/tripsPerVehiclePerDay",
+        "unit": "班/车/日",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/marketShare",
+        "unit": "比例（0—1；增长率可为负）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/price/basePrice",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/price/maxPrice",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/price/minPrice",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/capacity/annualMaxUnits",
+        "unit": "对应市场池或业务单位/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/cost/deliveryCostPerUnit",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/cost/fixedAnnualCost",
+        "unit": "元/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/marketShare",
+        "unit": "比例（0—1；增长率可为负）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/price/basePrice",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/price/maxPrice",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/price/minPrice",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/capacity/annualMaxUnits",
+        "unit": "对应市场池或业务单位/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/cost/fixedAnnualCost",
+        "unit": "元/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/cost/laborPerVehicleYear",
+        "unit": "元/车/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/cost/stationFeePerVehicleYear",
+        "unit": "元/车/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/cost/supplierPayoutRate",
+        "unit": "比例（0—1；增长率可为负）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/cost/tollPerVehicleKm",
+        "unit": "元/车公里",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/cost/variableCostPerUnit",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/fleet/averageDistanceKm",
+        "unit": "公里/班",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/fleet/initialVehicles",
+        "unit": "辆（业务初始值为调度权重）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/fleet/operatingDays",
+        "unit": "天/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/fleet/tripsPerVehiclePerDay",
+        "unit": "班/车/日",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/marketShare",
+        "unit": "比例（0—1；增长率可为负）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/price/basePrice",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/price/maxPrice",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/price/minPrice",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/capacity/annualMaxUnits",
+        "unit": "对应市场池或业务单位/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/cost/fixedAnnualCost",
+        "unit": "元/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/cost/laborPerVehicleYear",
+        "unit": "元/车/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/cost/stationFeePerVehicleYear",
+        "unit": "元/车/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/cost/tollPerVehicleKm",
+        "unit": "元/车公里",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/cost/variableCostPerUnit",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/fleet/averageDistanceKm",
+        "unit": "公里/班",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/fleet/initialVehicles",
+        "unit": "辆（业务初始值为调度权重）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/fleet/operatingDays",
+        "unit": "天/年",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/fleet/tripsPerVehiclePerDay",
+        "unit": "班/车/日",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/marketShare",
+        "unit": "比例（0—1；增长率可为负）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/price/basePrice",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/price/maxPrice",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/price/minPrice",
+        "unit": "元/业务计量单位",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/airport_custom_shared/annualGrowthRate",
+        "unit": "比例（0—1；增长率可为负）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/airport_custom_shared/externalChoiceShare",
+        "unit": "比例（0—1；增长率可为负）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/airport_custom_shared/h1DemandMultiplier",
+        "unit": "模型系数",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/airport_custom_shared/h2DemandMultiplier",
+        "unit": "模型系数",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/airport_custom_shared/priceElasticity",
+        "unit": "模型系数",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/charter_service/annualGrowthRate",
+        "unit": "比例（0—1；增长率可为负）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/charter_service/externalChoiceShare",
+        "unit": "比例（0—1；增长率可为负）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/charter_service/h1DemandMultiplier",
+        "unit": "模型系数",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/charter_service/h2DemandMultiplier",
+        "unit": "模型系数",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/charter_service/priceElasticity",
+        "unit": "模型系数",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/digital_platform/annualGrowthRate",
+        "unit": "比例（0—1；增长率可为负）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/digital_platform/externalChoiceShare",
+        "unit": "比例（0—1；增长率可为负）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/digital_platform/h1DemandMultiplier",
+        "unit": "模型系数",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/digital_platform/h2DemandMultiplier",
+        "unit": "模型系数",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/digital_platform/priceElasticity",
+        "unit": "模型系数",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/enterprise_commute/annualGrowthRate",
+        "unit": "比例（0—1；增长率可为负）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/enterprise_commute/externalChoiceShare",
+        "unit": "比例（0—1；增长率可为负）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/enterprise_commute/h1DemandMultiplier",
+        "unit": "模型系数",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/enterprise_commute/h2DemandMultiplier",
+        "unit": "模型系数",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/enterprise_commute/priceElasticity",
+        "unit": "模型系数",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/provincial_network/annualGrowthRate",
+        "unit": "比例（0—1；增长率可为负）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/provincial_network/externalChoiceShare",
+        "unit": "比例（0—1；增长率可为负）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/provincial_network/h1DemandMultiplier",
+        "unit": "模型系数",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/provincial_network/h2DemandMultiplier",
+        "unit": "模型系数",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/provincial_network/priceElasticity",
+        "unit": "模型系数",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/short_trip_shared/annualGrowthRate",
+        "unit": "比例（0—1；增长率可为负）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/short_trip_shared/externalChoiceShare",
+        "unit": "比例（0—1；增长率可为负）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/short_trip_shared/h1DemandMultiplier",
+        "unit": "模型系数",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/short_trip_shared/h2DemandMultiplier",
+        "unit": "模型系数",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/short_trip_shared/priceElasticity",
+        "unit": "模型系数",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/study_product/annualGrowthRate",
+        "unit": "比例（0—1；增长率可为负）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/study_product/externalChoiceShare",
+        "unit": "比例（0—1；增长率可为负）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/study_product/h1DemandMultiplier",
+        "unit": "模型系数",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/study_product/h2DemandMultiplier",
+        "unit": "模型系数",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/study_product/priceElasticity",
+        "unit": "模型系数",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/tourism_route/annualGrowthRate",
+        "unit": "比例（0—1；增长率可为负）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/tourism_route/externalChoiceShare",
+        "unit": "比例（0—1；增长率可为负）",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/tourism_route/h1DemandMultiplier",
+        "unit": "模型系数",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/tourism_route/h2DemandMultiplier",
+        "unit": "模型系数",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      },
+      {
+        "path": "/snapshot/marketPools/tourism_route/priceElasticity",
+        "unit": "模型系数",
+        "runtimeStatus": "candidate_unverified",
+        "provenanceStatus": "teaching_default"
+      }
+    ],
+    "unclassifiedOrUnboundProvenance": [
+      {
+        "path": "/league/gates/airport_shuttle",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/league/gates/county_route",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/league/gates/custom_mobility_brokerage",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/league/gates/digital_mobility_platform",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/league/gates/enterprise_commute",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/league/gates/fastbus",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/league/gates/intercity_express",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/league/gates/provincial_route",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/league/gates/study_tourism",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/league/gates/tourism_charter",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/league/gates/tourism_route",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/league/models/diesel/name",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/league/models/electric/name",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/league/models/gasoline/name",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/league/source",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/league/teams",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/league/version",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/league/years",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/contract/maxTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/contract/minTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/contract/penaltyRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/cost/deliveryCostPerUnit",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/cost/supplierPayoutRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/enabled",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/fleet/mode",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/fleet/powertrain",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/fleet/seats",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/investment/annualCapabilityInvestment",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/marketPoolId",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/parameterStatus",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/pricing/commissionRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/revenuePolicy",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/unlock/minDigital",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/unlock/minOrganization",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/airport_shuttle/unlock/stage",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/contract/maxTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/contract/minTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/contract/penaltyRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/cost/deliveryCostPerUnit",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/cost/supplierPayoutRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/enabled",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/fleet/mode",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/fleet/powertrain",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/fleet/seats",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/investment/annualCapabilityInvestment",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/marketPoolId",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/parameterStatus",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/pricing/commissionRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/revenuePolicy",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/unlock/minDigital",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/unlock/minOrganization",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/county_route/unlock/stage",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/contract/maxTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/contract/minTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/contract/penaltyRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/cost/deliveryCostPerUnit",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/cost/fuelPerVehicleKm",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/cost/insurancePerVehicleYear",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/cost/laborPerVehicleYear",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/cost/maintenancePerVehicleYear",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/cost/stationFeePerVehicleYear",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/cost/tollPerVehicleKm",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/enabled",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/fleet/averageDistanceKm",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/fleet/initialVehicles",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/fleet/mode",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/fleet/operatingDays",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/fleet/seats",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/fleet/tripsPerVehiclePerDay",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/investment/annualCapabilityInvestment",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/marketPoolId",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/parameterStatus",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/revenuePolicy",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/unlock/minDigital",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/unlock/minOrganization",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/custom_mobility_brokerage/unlock/stage",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/contract/maxTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/contract/minTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/contract/penaltyRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/cost/deliveryCostPerUnit",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/cost/fuelPerVehicleKm",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/cost/insurancePerVehicleYear",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/cost/laborPerVehicleYear",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/cost/maintenancePerVehicleYear",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/cost/stationFeePerVehicleYear",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/cost/tollPerVehicleKm",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/enabled",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/fleet/averageDistanceKm",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/fleet/initialVehicles",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/fleet/mode",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/fleet/operatingDays",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/fleet/seats",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/fleet/tripsPerVehiclePerDay",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/investment/annualCapabilityInvestment",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/marketPoolId",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/parameterStatus",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/revenuePolicy",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/unlock/minDigital",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/unlock/minOrganization",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/digital_mobility_platform/unlock/stage",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/contract/maxTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/contract/minTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/contract/penaltyRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/cost/deliveryCostPerUnit",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/cost/fuelPerVehicleKm",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/cost/insurancePerVehicleYear",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/cost/laborPerVehicleYear",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/cost/maintenancePerVehicleYear",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/cost/stationFeePerVehicleYear",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/cost/supplierPayoutRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/cost/tollPerVehicleKm",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/enabled",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/fleet/averageDistanceKm",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/fleet/initialVehicles",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/fleet/mode",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/fleet/operatingDays",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/fleet/seats",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/fleet/tripsPerVehiclePerDay",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/investment/annualCapabilityInvestment",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/marketPoolId",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/parameterStatus",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/pricing/commissionRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/revenuePolicy",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/unlock/minDigital",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/unlock/minOrganization",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/enterprise_commute/unlock/stage",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/contract/maxTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/contract/minTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/contract/penaltyRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/cost/deliveryCostPerUnit",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/cost/supplierPayoutRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/enabled",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/fleet/mode",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/fleet/powertrain",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/fleet/seats",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/investment/annualCapabilityInvestment",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/marketPoolId",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/parameterStatus",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/pricing/commissionRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/revenuePolicy",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/unlock/minDigital",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/unlock/minOrganization",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/fastbus/unlock/stage",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/contract/maxTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/contract/minTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/contract/penaltyRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/cost/deliveryCostPerUnit",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/cost/supplierPayoutRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/enabled",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/fleet/mode",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/fleet/powertrain",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/fleet/seats",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/investment/annualCapabilityInvestment",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/marketPoolId",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/parameterStatus",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/pricing/commissionRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/revenuePolicy",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/unlock/minDigital",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/unlock/minOrganization",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/intercity_express/unlock/stage",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/contract/maxTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/contract/minTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/contract/penaltyRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/cost/deliveryCostPerUnit",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/cost/supplierPayoutRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/enabled",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/fleet/mode",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/fleet/powertrain",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/fleet/seats",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/investment/annualCapabilityInvestment",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/marketPoolId",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/parameterStatus",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/pricing/commissionRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/revenuePolicy",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/unlock/minDigital",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/unlock/minOrganization",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/provincial_route/unlock/stage",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/contract/maxTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/contract/minTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/contract/penaltyRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/cost/fuelPerVehicleKm",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/cost/insurancePerVehicleYear",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/cost/laborPerVehicleYear",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/cost/maintenancePerVehicleYear",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/cost/stationFeePerVehicleYear",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/cost/supplierPayoutRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/cost/tollPerVehicleKm",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/cost/variableCostPerUnit",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/enabled",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/fleet/averageDistanceKm",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/fleet/initialVehicles",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/fleet/mode",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/fleet/operatingDays",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/fleet/seats",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/fleet/tripsPerVehiclePerDay",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/investment/annualCapabilityInvestment",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/marketPoolId",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/parameterStatus",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/pricing/commissionRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/revenuePolicy",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/unlock/minDigital",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/unlock/minOrganization",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/study_tourism/unlock/stage",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/contract/maxTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/contract/minTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/contract/penaltyRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/cost/deliveryCostPerUnit",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/enabled",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/fleet/mode",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/fleet/powertrain",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/fleet/seats",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/investment/annualCapabilityInvestment",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/marketPoolId",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/parameterStatus",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/revenuePolicy",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/unlock/minDigital",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/unlock/minOrganization",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_charter/unlock/stage",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/contract/maxTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/contract/minTermYears",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/contract/penaltyRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/cost/deliveryCostPerUnit",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/cost/supplierPayoutRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/enabled",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/fleet/mode",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/fleet/powertrain",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/fleet/seats",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/investment/annualCapabilityInvestment",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/marketPoolId",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/parameterStatus",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/pricing/commissionRate",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/revenuePolicy",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/unlock/minDigital",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/unlock/minOrganization",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/businesses/tourism_route/unlock/stage",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unbound_source"
+      },
+      {
+        "path": "/snapshot/configId",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/coverageMode",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/game/decisionPeriodsPerYear",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/game/maxTeamSize",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/game/minTeamSize",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/game/phaseCount",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/game/teamCount",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/game/years",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/name",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/revision",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/schemaVersion",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      },
+      {
+        "path": "/snapshot/status",
+        "unit": null,
+        "runtimeStatus": "unclassified",
+        "provenanceStatus": "unclassified"
+      }
+    ]
+  }
+}

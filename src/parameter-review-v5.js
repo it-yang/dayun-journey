@@ -55,7 +55,19 @@ const localPoolFixtures=Object.freeze({
  '/snapshot/marketPools/tourism_route/annualDemand':'景区专线需求池单变量回归',
  '/snapshot/marketPools/digital_platform/annualDemand':'数字平台需求池单变量回归'
 });
+const localFastbusCostFixtures=Object.freeze({
+ '/snapshot/businesses/fastbus/cost/laborPerVehicleYear':'快巴人工成本',
+ '/snapshot/businesses/fastbus/cost/tollPerVehicleKm':'快巴通行成本',
+ '/snapshot/businesses/fastbus/cost/stationFeePerVehicleYear':'快巴站点成本',
+ '/snapshot/businesses/fastbus/cost/fixedAnnualCost':'快巴固定成本',
+ '/snapshot/businesses/fastbus/cost/variableCostPerUnit':'快巴单位变动成本'
+});
 function runtimeEvidenceFor(path){
+ if(Object.hasOwn(localFastbusCostFixtures,path))return {
+  fixture:localFastbusCostFixtures[path]+'单变量正式季度关账',source:'tests/aud06-runtime-sensitivity.test.js',
+  sourceSha256:'3d6dc31077e1108e110cb5ba3986298d1458aa631a01783e715b9315764abed5',verificationEnvironment:'local_node_v26.4.0',
+  scope:'controlled_teaching_fixture_only',currentFrozenValueVerified:false
+ };
  if(Object.hasOwn(runtimeFixtures,path))return {fixture:runtimeFixtures[path],source:'tests/aud06-runtime-sensitivity.test.js',verifiedCommit:'ab4faeae4850912e34893ffee7fa815a2f5dce82',workflowRunId:46231173276,scope:'controlled_teaching_fixture_only',currentFrozenValueVerified:false};
  if(Object.hasOwn(localPoolFixtures,path))return {
   fixture:localPoolFixtures[path],source:'tests/aud06-all-pool-demand.test.js',

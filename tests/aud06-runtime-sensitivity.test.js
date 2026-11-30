@@ -68,3 +68,46 @@ test('AUD-06 shared demand parameter changes only the single short-trip pool, no
  for(const other of base.pools.filter(p=>p.poolId!=='short_trip_shared'))a.equal(pool(changed,other.poolId).gross,other.gross);
  a.equal(snapshot.marketPools.short_trip_shared.annualDemand,d);
 });
+
+const fastbusCostCases=[
+ ['laborPerVehicleYear','labor',2],
+ ['tollPerVehicleKm','toll',2],
+ ['stationFeePerVehicleYear','station',2],
+ ['fixedAnnualCost','fixed',20000],
+ ['variableCostPerUnit','variable',1]
+];
+function firstQuarterFastbusCost(changes){
+ const b=C.build({schema:1,profileId:'AUD06-fastbus-cost',changes});
+ const config=structuredClone(b.config);
+ config.gates.fastbus=1; // Test-only access in the first official quarter.
+ return settleFirst(L.initial(config,b.snapshot));
+}
+for(const [field,component,valueOrMultiplier] of fastbusCostCases){
+ test('AUD-06 official quarter posts fastbus '+component+' once without affecting ticket revenue',()=>{
+  const path='snapshot.businesses.fastbus.cost.'+field,original=snapshot.businesses.fastbus.cost[field];
+  const before=firstQuarterFastbusCost([]);
+  const after=firstQuarterFastbusCost([change(path,original?original*valueOrMultiplier:valueOrMultiplier)]);
+  a.deepEqual(before.pools,after.pools);a.deepEqual(before.assignments,after.assignments);
+  a.deepEqual(before.results.filter(r=>r.businessId!=='fastbus'),after.results.filter(r=>r.businessId!=='fastbus'));
+  assertPool(before);assertPool(after);
+  const originalBus=fastbus(before),changedBus=fastbus(after),costDelta=new Map();
+  a.equal(originalBus.length,changedBus.length);
+  for(const [i,row] of originalBus.entries()){
+   const updated=changedBus[i];
+   a.deepEqual([updated.teamId,updated.propulsion,updated.servedUnits,updated.recognizedRevenue],[row.teamId,row.propulsion,row.servedUnits,row.recognizedRevenue]);
+   const delta=round(updated.costBreakdown[component]-row.costBreakdown[component]);
+   a.ok(delta>=0);
+   for(const [key,value] of Object.entries(row.costBreakdown))if(key!==component)a.equal(updated.costBreakdown[key],value);
+   a.equal(round(updated.directCost-row.directCost),delta);
+   costDelta.set(row.teamId,(costDelta.get(row.teamId)||0)+delta);
+  }
+  a.ok([...costDelta.values()].some(n=>n>0));
+  for(const row of before.rows){
+   const updated=after.rows.find(r=>r.teamId===row.teamId);
+   const delta=(costDelta.get(row.teamId)||0)/10000;
+   a.equal(updated.statements.incomeStatement.revenue,row.statements.incomeStatement.revenue);
+   a.ok(Math.abs(updated.statements.incomeStatement.directCost-row.statements.incomeStatement.directCost-delta)<=.010001);
+  }
+  a.equal(snapshot.businesses.fastbus.cost[field],original);
+ });
+}
