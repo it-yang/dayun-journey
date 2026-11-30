@@ -1837,7 +1837,8 @@
         "src/liquidation-claims-v5.js",
         "tests/liquidation-claims-v5.test.js",
         "src/crisis-exit-projection-v5.js",
-        "tests/crisis-exit-projection-v5.test.js"
+        "tests/crisis-exit-projection-v5.test.js",
+        "tests/aud12-natural-liquidation.test.js"
       ],
       "scope": "open",
       "closure": null
@@ -3110,7 +3111,7 @@
       "packet": "PK-07",
       "status": "partial",
       "evidenceSummary": "综合冠军与权重已有；统一主工程RC1实际运行时融合及专项证据已补，保留原验收范围。；RC7真实治理引擎五年20季度、需求/柴油冲击单场景八座次轮换8/8，原冠军经营分、逐季舍入对账及11业务记录；同策略座次分差0，服务差异化8/8胜，触发WIN_CONCENTRATION及NO_OBSERVED_WIN_PATH。；RC8五/八/十年代表场景均为服务差异化领先；可选成本领先贡献导向使同场景经营分0→21.43，未解决胜率集中。 RC8纠偏后完整八座次轮换8/8，评分差0但服务差异化仍8胜。；新增5/8/10年三情景24场完整八座次回放工具及失败/缺失门禁测试，待CI及实际回放。；PR68实际24/24完整回放，三情景服务差异化均8/8胜，所有策略快巴平均累计贡献为负，REVIEW_REQUIRED。新增5年2×2教学对照32场计划，待实测。；PR69 32/32对照实验完成，服务差异化32胜，成本领先组合快巴累计贡献-673.77万（基准-1271.67），集中度仍不通过。；新增最新引擎5/8/10年同情景基准/组合配对48场、1472联盟季度计划；6个独立CI作业，保留公平性待核验信号，执行结果尚待。；PR79实际48/48、1472联盟季度、11776企业季度，成本领先减亏597.90/992.21/1170.11万元；全部快巴策略均值负，服务差异化48胜，REVIEW_REQUIRED。新增按真实结算拆分收入、直接成本、能源、折旧、可售运力利用和缺口诊断，6场代表回放待CI。；PR80实际1093/1093、六个代表性诊断通过；成本领先组合单客收入17.95/17.97/17.98，直接成本加折旧35.57/33.30/35.21元，仍未扭亏。；新增本组快巴已结算逐季及累计诊断接入工作台，缺失证据不汇总，待CI。；新增外部供给控制对照，不改变正式评分或默认参数，不能视作公平性通过。；PR85/86实际全量1106/1112全部通过，新增专项已验收并融合；不代表真实参数或公平性通过。；快巴票务政策、重复业务行和能耗字段完整性拒绝测试2/2；实际公平性和盈利诊断仍开放。",
-      "remaining": "跨赛制48场配对、六场诊断及学员诊断专项已完成；策略胜率集中和快巴平均贡献为负仍未解决，真实线路及行业成本校准、360场原计划仍待。种子仅标识，未接入随机引擎；不修改评分强制冠军。；本批候选待主工程集成复验。",
+      "remaining": "既有48场跨赛制配对及6场诊断已完成，胜率集中与快巴平均亏损仍待；本批新增按真实场景/冻结三指纹去重后逐块公平性筛查，拒绝空结果与不完整轮换、保留快巴亏损警报，候选未运行。360场原计划、真实线路及行业参数仍待，不改评分。",
       "evidence": [
         "src/championship.js",
         "tests/natural-season-430.test.js",
@@ -3167,7 +3168,9 @@
         "tests/p0-market-coverage-sensitivity.test.js",
         "evidence/audit-v5/pr85-86-verified.json",
         "tests/aud22-fastbus-integrity.test.js",
-        "evidence/audit-v5/parallel-market-fastbus-governance-local-verification.json"
+        "evidence/audit-v5/parallel-market-fastbus-governance-local-verification.json",
+        "tools/aud22-distinct-blocks.js",
+        "tests/aud22-distinct-blocks.test.js"
       ],
       "scope": "open",
       "closure": null
@@ -6244,7 +6247,10 @@
     "tests/liquidation-claims-v5.test.js": "a36b8ef00384aaff5aa83d8dd68cb07d32af5c8c3c09602f8fdd4993a0f18ce5",
     "tests/aud10-bank-conversion-continuity.test.js": "932a260969720a215761f16afcb85f3967ac55cc692436a01ccf4dee242ee57f",
     "src/crisis-exit-projection-v5.js": "4b6656c94a4a17fb1324e7ddd99ceb178a23c6f17e65770aa44a73c7ed2ba4d6",
-    "tests/crisis-exit-projection-v5.test.js": "c77c1e36bf9412c9bb05e08c57e95a29f8818a32ad7cffd72abfe2be30ab78ee"
+    "tests/crisis-exit-projection-v5.test.js": "c77c1e36bf9412c9bb05e08c57e95a29f8818a32ad7cffd72abfe2be30ab78ee",
+    "tests/aud12-natural-liquidation.test.js": "5da9fabd54b86105f5ea51dd9f55d358243a53d071a0b822164a1947ef324725",
+    "tools/aud22-distinct-blocks.js": "a6cf0e6c9c5a5458734fc5d5075195b312198709e5da06cadd2cb298393db78a",
+    "tests/aud22-distinct-blocks.test.js": "74898f155170bada079ef3f25e4909a150d52d4cdf38c3f244b4b46ad9595fa0"
   },
   "counts": {
     "requirements": {
