@@ -3126,7 +3126,7 @@
       "packet": "PK-07",
       "status": "partial",
       "evidenceSummary": "综合冠军与权重已有；统一主工程RC1实际运行时融合及专项证据已补，保留原验收范围。；RC7真实治理引擎五年20季度、需求/柴油冲击单场景八座次轮换8/8，原冠军经营分、逐季舍入对账及11业务记录；同策略座次分差0，服务差异化8/8胜，触发WIN_CONCENTRATION及NO_OBSERVED_WIN_PATH。；RC8五/八/十年代表场景均为服务差异化领先；可选成本领先贡献导向使同场景经营分0→21.43，未解决胜率集中。 RC8纠偏后完整八座次轮换8/8，评分差0但服务差异化仍8胜。；新增5/8/10年三情景24场完整八座次回放工具及失败/缺失门禁测试，待CI及实际回放。；PR68实际24/24完整回放，三情景服务差异化均8/8胜，所有策略快巴平均累计贡献为负，REVIEW_REQUIRED。新增5年2×2教学对照32场计划，待实测。；PR69 32/32对照实验完成，服务差异化32胜，成本领先组合快巴累计贡献-673.77万（基准-1271.67），集中度仍不通过。；新增最新引擎5/8/10年同情景基准/组合配对48场、1472联盟季度计划；6个独立CI作业，保留公平性待核验信号，执行结果尚待。；PR79实际48/48、1472联盟季度、11776企业季度，成本领先减亏597.90/992.21/1170.11万元；全部快巴策略均值负，服务差异化48胜，REVIEW_REQUIRED。新增按真实结算拆分收入、直接成本、能源、折旧、可售运力利用和缺口诊断，6场代表回放待CI。；PR80实际1093/1093、六个代表性诊断通过；成本领先组合单客收入17.95/17.97/17.98，直接成本加折旧35.57/33.30/35.21元，仍未扭亏。；新增本组快巴已结算逐季及累计诊断接入工作台，缺失证据不汇总，待CI。；新增外部供给控制对照，不改变正式评分或默认参数，不能视作公平性通过。；PR85/86实际全量1106/1112全部通过，新增专项已验收并融合；不代表真实参数或公平性通过。；快巴票务政策、重复业务行和能耗字段完整性拒绝测试2/2；实际公平性和盈利诊断仍开放。",
-      "remaining": "既有48场跨赛制配对及6场诊断已完成，胜率集中与快巴平均亏损仍待；本批新增按真实场景/冻结三指纹去重后逐块公平性筛查，拒绝空结果与不完整轮换、保留快巴亏损警报，PR98本地三个八座次情景全部执行，三个情景均出现胜率集中，各情景八种策略快巴平均贡献均为负，待评审。360场原计划、真实线路及行业参数仍待，不改评分。 增加完全无结果的计划场景不能从汇总消失的回归。 本地新增四配置各八座次、共32场逐季快巴财务对照。成本领先情景平均直接贡献由基线-1271.67万元改善至组合-673.77万元；四配置均由服务差异化包揽胜场，所有策略的平均快巴贡献仍为负。 两份本地轮换证据56条去重为48场、6组；另有12场固定座次服务/营销敏感性及108项快巴单季度试算，未计入轮换。覆盖统计和场景诊断按实际生效的季度倍率归并，显式单位倍率、空事件及引擎未读取的前导零键不增加独立实验数。；新增11业务票务/非票务分类精确勾稽候选，按权威业务目录核对各类收入而非仅核对总额；以相同核验函数读取历史两份本地证据448条企业赛季记录全部匹配，5项独立JS检查通过，完整Node回归待执行。",
+      "remaining": "既有48场跨赛制配对及6场诊断已完成，胜率集中与快巴平均亏损仍待；本批新增按真实场景/冻结三指纹去重后逐块公平性筛查，拒绝空结果与不完整轮换、保留快巴亏损警报，PR98本地三个八座次情景全部执行，三个情景均出现胜率集中，各情景八种策略快巴平均贡献均为负，待评审。360场原计划、真实线路及行业参数仍待，不改评分。 增加完全无结果的计划场景不能从汇总消失的回归。 本地新增四配置各八座次、共32场逐季快巴财务对照。成本领先情景平均直接贡献由基线-1271.67万元改善至组合-673.77万元；四配置均由服务差异化包揽胜场，所有策略的平均快巴贡献仍为负。 两份本地轮换证据56条去重为48场、6组；另有12场固定座次服务/营销敏感性及108项快巴单季度试算，未计入轮换。覆盖统计和场景诊断按实际生效的季度倍率归并，显式单位倍率、空事件及引擎未读取的前导零键不增加独立实验数。；新增11业务票务/非票务分类精确勾稽候选，按权威业务目录核对各类收入而非仅核对总额；以相同核验函数读取历史两份本地证据448条企业赛季记录全部匹配，5项独立JS检查通过，完整Node回归待执行。；108项历史单季试算配对筛出6个正常及七成需求均正贡献组合，优先18元/权重2/4班；新增隔离策略实验的逐轮配对工具，经真实CEO编辑及原审批路径应用教学决策，补丁独立JS检查10/10；正式8轮配对及全量回归仍待，未改默认策略/冠军评分。",
       "evidence": [
         "evidence/audit-v5/pr98-local-fairness.json",
         "evidence/audit-v5/pr98-fastbus-factorial-local.json",
@@ -5403,6 +5403,9 @@
     }
   ],
   "evidenceSha256": {
+    "src/fastbus-teaching-trial-v5.js": "0e6e0f828a01e150025a22da8cdf1161fd377e3a9aa69af03357f9950350cfba",
+    "tools/fastbus-paired-trial-v5.js": "9bc7f3eada8a314a52ac1444de37b8e83d0a1a49e82fd2164a20839de81add2b",
+    "evidence/audit-v5/aud22-fastbus-paired-trial-chatgpt.json": "1ffeb87b64c78ee756ae2e71b9f6ec7593ef36a4872c671938792494c26a4204",
     "evidence/audit-v5/aud03-named-tender-chain-chatgpt.json": "ba14d8ba55f4f4b5352ef9502556aae5527a286518d176d8da5d6df90711a1d9",
     "evidence/audit-v5/aud22-revenue-class-check-chatgpt.json": "cddfff1942a95cc0250cdadb401737781f00f587f29fa894b5658ff27acbe0b8",
     "src/service-contract-source-v5.js": "10b27a097ecadf66e2d92ab1435644907e7a863256a2b4c29012715ea79fec25",
@@ -5489,7 +5492,7 @@
     "tests/quarterly-transaction-integration.test.js": "b491485b5dae189d6e186494b2deb6a8888b38d54d683191b253ac967853b6a6",
     "tests/season-format.test.js": "e9c0eb8b196525c99fe3296c68bfb6a082b0140fb3da45283806500cce020c40",
     "tests/season-integration-430.test.js": "b192b2fabbe4f2086914fbf1086b73d941ef88fb1b9caf26934a80d193bd4258",
-    "tests/strategy-league.test.js": "49212813e36d6e595c5a402ec3be86dbb353f930c3a55a1884714cce44e8db4a",
+    "tests/strategy-league.test.js": "9e702785017783f3aeaffdf6f396fe411be1d44c4e4fe59cd2f8ba278c5fd43d",
     "tests/teaching-eight-team.test.js": "9af00e298f8057025602be867ca35fb6972d9838aa9df40ed4eb07516071b643",
     "tests/teaching.test.js": "524f2a5c50d3ac978965bbfc73a728c3ea0c9fcf2e0d4db0aec6c24d05907150",
     "tests/transaction-http-coverage-r5.test.js": "2377b620474e43b33025d0ad5cf9d35a5dfc2b71d09c405f8808971ba3bf82bf",
@@ -5739,7 +5742,7 @@
     "evidence/pk04-customers/customer-choice.json": "f15bfd123f62696dc467a1bc2724af37c304ac7d571e209f91401ba3eb61f4ea",
     "evidence/pk04-customers/customer-season.json": "6f6bcb1136501706e922d295cf271eeb3da65530b3ba43863ad6094086a4afde",
     "src/quarter-ai.js": "c99dd7a6ac65553cd2aec7b23a2a919e01d5bc4f7baca5db5e288d692c9e4f5a",
-    "src/strategy-league.js": "b48bfe2a8e6982ea2ea4daceab401bdd6e73bef1c82d3e9b08877999ea673216",
+    "src/strategy-league.js": "251e25fc4b1da2c9220fbd5acaf71754aeb7d250e065f2e230c69ef8cab7cd45",
     "config/customer-commercial-policy.example.json": "7ee54745f982432165aa256777b305882b3484f252d41547ed39b3cf4aa52070",
     "tests/customer-commercial-v5.test.js": "88202e44c862e219e9017087ebfb22570b31a4d787bad515e5eb7a8dcbe34307",
     "docs/PK04-growth.md": "c8c6916fa57198c34a8c58affc13ef97d81c6788c2312e161cd6061a6facb316",

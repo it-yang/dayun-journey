@@ -1,0 +1,81 @@
+{
+  "baselineCommit": "63ade1f17e1b8ba476cc7732b4933d78daf93fb7",
+  "source": "evidence/audit-v5/local-aud22-sensitivity-and-coverage.json",
+  "sourceSha256": "6d1cbe8f358579691ba6e1f63ba42e8e01ca059f3d3bbcdc874e4c5cc9faba0b",
+  "scope": "Read-only reanalysis of 108 prior single-quarter results and isolated JavaScript patch checks; no new season execution",
+  "positiveAcrossBothDemandStates": [
+    {
+      "price": 18,
+      "weight": 2,
+      "trips": 4,
+      "normalWan": 16.46,
+      "shockWan": 4.89,
+      "worstWan": 4.89,
+      "normalEnterpriseProfitWan": 103.93,
+      "shockEnterpriseProfitWan": -205.43
+    },
+    {
+      "price": 22,
+      "weight": 2,
+      "trips": 4,
+      "normalWan": 17,
+      "shockWan": 3.35,
+      "worstWan": 3.35,
+      "normalEnterpriseProfitWan": 105.43,
+      "shockEnterpriseProfitWan": -205.56
+    },
+    {
+      "price": 22,
+      "weight": 2,
+      "trips": 2,
+      "normalWan": 2.02,
+      "shockWan": 2.02,
+      "worstWan": 2.02,
+      "normalEnterpriseProfitWan": 96.5,
+      "shockEnterpriseProfitWan": -206.13
+    },
+    {
+      "price": 18,
+      "weight": 2,
+      "trips": 6,
+      "normalWan": 16.17,
+      "shockWan": 1.87,
+      "worstWan": 1.87,
+      "normalEnterpriseProfitWan": 103.29,
+      "shockEnterpriseProfitWan": -208.45
+    },
+    {
+      "price": 28,
+      "weight": 2,
+      "trips": 2,
+      "normalWan": 9.5,
+      "shockWan": 1.53,
+      "worstWan": 1.53,
+      "normalEnterpriseProfitWan": 102.01,
+      "shockEnterpriseProfitWan": -205.66
+    },
+    {
+      "price": 22,
+      "weight": 2,
+      "trips": 6,
+      "normalWan": 13.9,
+      "shockWan": 0.28,
+      "worstWan": 0.28,
+      "normalEnterpriseProfitWan": 103.09,
+      "shockEnterpriseProfitWan": -208.65
+    }
+  ],
+  "trial": {
+    "strategy": "cost-leadership",
+    "routeId": "TEACH-LOCAL-35",
+    "price": 18,
+    "weight": 2,
+    "trips": 4
+  },
+  "patchChecks": {
+    "passed": 10,
+    "total": 10
+  },
+  "formalPairedSeasonStatus": "pending",
+  "productionApproval": false
+}
