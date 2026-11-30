@@ -1324,7 +1324,7 @@
       "packet": "PK-09",
       "status": "partial",
       "evidenceSummary": "11业务、8市场池及季度主账已联算；六关键版本路径核验与原年度金样本恢复，旧网络投资与客户竞标尚未等价迁移。；RC3恢复40/30/30网络投资、资源衰减维护、下一季度供给/吸引力，八组32季度审批联算专项通过。；95文件887/887统一回归、5/10年网络专项、HTTP与WAL复验通过。；RC4具名企业通勤客户竞标迁移：真实季度市场共享需求和容量、锁价履约、违约费用及团队审批专项通过；其他业务具名竞标、真实留存、行业参数及发布验收仍开放。；首批独立创新市场试算CI 46220050300实测981/981；第二批候选源码接入CEO草稿、原审批、真实季度共享需求及统一三表、独立贡献，4项新增专项待CI。；第二批CI 46220615077 全量985/985、创新9/9；第三批创新工作台及赛季冻结配置源码、2项HTTP专项待综合CI。；前三批已合并（987/987、创新浏览器11/11）；第四批可选跨期复购代理候选，3项专项待实际CI。；第四批增加管理端可选冻结复购比例及学员历史复购/竞争成交展示，2项UI渲染专项待CI。；新增两企业三季度共享创新市场、复购与存档恢复综合专项，待CI。；PR68候选实际1071/1071，创新跨期两企业三季度、恢复及快巴独立核算专项通过，已合并25475a8。；PR70修复后1077/1077通过，已合并95a4647。PR71两浏览器通过，1077/1078，旧创新页面测试夹具缺开局字段，已补齐并增加接管确认拒绝/接受断言，待复验。；新增具名通勤中标、跨季履约、锁价收入与散客收入复盘，复核原市场成交，不重计。；新增主持人11类业务/8个市场池逐项结算核验，六核心独立、锁定及开放零成交区分、异常不认定通过，待CI。；PR85/86实际全量1106/1112全部通过，新增专项已验收并融合；不代表真实参数或公平性通过。",
-      "remaining": "旧网络投资及具名通勤竞标已融合；其他业务具名客户、任意创新业态与供应资源、历史全业务语义对照、真实校准和发布验收仍待。PR83具名履约自动化已通过，原生操作专项仍待。",
+      "remaining": "11业务8池、旧网络投资、具名通勤竞标、独立创新及快巴票务已融合；新增按组/业务成交层级核对和外部方式客群分流核对候选，未执行。其他业务具名客户、任意创新业态与供应资源、历史全业务语义对照及实际校准、发布验收仍待。",
       "evidence": [
         "tests/season-integration-430.test.js",
         "tests/full-business.test.js",
@@ -1378,7 +1378,10 @@
         "evidence/audit-v5/pr82-verified.json",
         "src/market-release-review-v5.js",
         "tests/p0-market-coverage-sensitivity.test.js",
-        "evidence/audit-v5/pr85-86-verified.json"
+        "evidence/audit-v5/pr85-86-verified.json",
+        "src/market-hierarchy-audit-v5.js",
+        "tests/market-hierarchy-audit-v5.test.js",
+        "tests/aud03-party-hierarchy.test.js"
       ],
       "scope": "open",
       "closure": null
@@ -3283,7 +3286,7 @@
       "packet": "PK-10",
       "status": "partial",
       "evidenceSummary": "权限、预检及凭证测试已有；新增预检真实路径及WAL/审计文件私有性检查、拒绝审计不安全文件拒读候选；目标部署未验。",
-      "remaining": "目标环境TLS、原生及嵌入登录、凭证生命周期与审计；Q31讨论录音与保存期限安全机制待范围确认",
+      "remaining": "现有凭证撤销与权限审计已验；新增单进程、单赛季认证失败限流持久化（私有原子文件、有界窗口，正常凭证不受影响）；仓库源码及HTTP重启专项尚待集中验收。主持人凭证轮换、目标HTTPS/TLS、生产代理、备份加密、独立安全评估及Q31录音隐私仍待。",
       "evidence": [
         "tests/deployment-preflight-440.test.js",
         "tests/governance.test.js",
@@ -3291,7 +3294,11 @@
         "deployment/preflight-440.js",
         "src/transaction-rejection-v5.js",
         "tests/aud09-rejection-audit.test.js",
-        "evidence/audit-v5/pr87-88-and-finance-closure.json"
+        "evidence/audit-v5/pr87-88-and-finance-closure.json",
+        "governance-server.js",
+        "src/auth-rate-v5.js",
+        "tests/auth-rate-v5.test.js",
+        "tests/aud25-auth-rate-http.test.js"
       ],
       "scope": "open",
       "closure": null
@@ -5711,7 +5718,7 @@
     "public/talent.html": "a90543457148f3ef5b77e524599b7f89b6feb0cc3d52ec40aca49011382159af",
     "docs/PK05-talent.md": "e4c33acef0f0a64a89748b037b4557b741d5017fb7570679117f547446f653f5",
     "src/talent-v5.js": "b7f14ed64547a3cc39fff83ef26fce7cf8ec4322ee848ba13ace5d03428ccfea",
-    "governance-server.js": "a62376d9e2234b74f2b6810a91918be06990eab3ea86ea2f8b863d56309545ff",
+    "governance-server.js": "a93eb3adc639293ae6435bbbba629a103260af4b86a66a29a60f3f683eb7883b",
     "evidence/pk05-talent/special.log": "b83bb0ff00d80cb60ce44c77a5ad80018ea44d70c927c3e08e3256f3e4c3ee95",
     "tests/talent-v5.test.js": "3203a71b35f44faa7be8d4be8ef092cd0fd133dc09922aa34fea1e1260a911d3",
     "config/organization-policy.example.json": "b464b07c04c775187b76ea725bab506cdb0f261f3a53dbbfff1b348512bff7fa",
@@ -6236,7 +6243,7 @@
     ".github/workflows/aud13-14-market-browser.yml": "e0238aa19e00405ef8742c0aeb535e9c26145d6bf2830268c55135ea78181e90",
     "tests/market-host-hierarchy-v5.test.js": "8e020aacc9e822d7239c26bf1a7bb44661c942953b798db1c9e2f2dd20aa4e41",
     "tests/market-hierarchy-settlement-v5.test.js": "a21b16521bd25b3996c0800222d6c069e793180ed0bddcef2819c044df999ab2",
-    "src/market-hierarchy-audit-v5.js": "779fc936895edee020e9d7529df340782fe66a75d3c9d574d3f4295d1b4913b6",
+    "src/market-hierarchy-audit-v5.js": "47fdb68496a77df27f9ee41b282d315a93689a45f9eee50b99bab3d8fd0adae2",
     "evidence/audit-v5/aud16-26-bounded-closure-verification.json": "1511f9fe67fc41737f2171f219642a2484439c274879db7e8f7b3258a7388b35",
     "src/parameter-provenance-v5.js": "212c1dba7468cd698db2d5dc5fd0c00e13b3addc0def72caa2b975a8a86e072e",
     "tests/parameter-provenance-v5.test.js": "c6ed75634a1b5b346f612a09250c858d212ea39f8c7159d258224f7bf8b844fb",
@@ -6258,7 +6265,12 @@
     "src/group-interest-source-v5.js": "47cfb52a3f4ebb75624c535961e75ab7b10b7f851a12dd86f6b22d7e9910a137",
     "tests/group-interest-source-v5.test.js": "947785f7e76e675ecb5a19ea5f15f648b405ec9adfd363b4d507fc946eb7041d",
     "tests/aud35-interest-journal-integrity.test.js": "8b6bea4b23a6200eed9469292b0505f5b31c0b331aae89b02f66beeff52edf1a",
-    "tests/aud34-claim-chain-disclosure.test.js": "822872d43eeeb2594594f9561b97717cefcec7bb538d353360426c9bde8a3d3c"
+    "tests/aud34-claim-chain-disclosure.test.js": "822872d43eeeb2594594f9561b97717cefcec7bb538d353360426c9bde8a3d3c",
+    "src/auth-rate-v5.js": "7a9449e7f9ab618338de9a2bcec8ba40dd773a6db0d36599fc17718ec65f377c",
+    "tests/auth-rate-v5.test.js": "41a6c414df477a099b65b2c1af9a99fa1635d26b02e0ae448092ea00e910c3bc",
+    "tests/aud25-auth-rate-http.test.js": "db6000595b8e057f16e44b9ea5994f20104b4bdc5f3fc81d1c4fedd5031b0f6b",
+    "tests/market-hierarchy-audit-v5.test.js": "07a075870902e3002f52aa6076d929d1a6ec412d0bbaf1b5f973e89a976ee3d4",
+    "tests/aud03-party-hierarchy.test.js": "50e03e8d18771923e89b57f2fdec21f21e101f17db69ac07a89d5ae88145d1b7"
   },
   "counts": {
     "requirements": {
