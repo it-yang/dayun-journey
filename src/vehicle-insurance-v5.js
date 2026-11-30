@@ -47,8 +47,13 @@ function disclosure(league,teamId,journals){
  const periods=[];let prior=null,chainValid=true;
  const claimKey=x=>JSON.stringify(x.map(c=>[c.vehicleId,c.originPeriod,c.duePeriod,c.amountWan]).sort((a,b)=>a[0].localeCompare(b[0])));
  for(const [index,h] of league.history.entries()){
-  const row=h.rows.find(r=>r.teamId===teamId),v=row?.lifecycleSummary?.insurance?.timing;
-  if(!row||!v){if(row?.exited&&chainValid&&prior?.closingClaimReceivableWan===0)continue;chainValid=false;periods.push({periodId:h.periodId,status:'review_required'});continue;}
+  const periodId=`Y${Math.floor(index/4)+1}Q${index%4+1}`;
+  const companyRows=Array.isArray(h?.rows)?h.rows.filter(r=>r?.teamId===teamId):[];
+  if(h?.periodId!==periodId||index>=league.config.years*4||companyRows.length!==1){
+   chainValid=false;periods.push({periodId,status:'review_required'});continue;
+  }
+  const row=companyRows[0],v=row.lifecycleSummary?.insurance?.timing;
+  if(!v){if(row.exited&&chainValid&&prior?.closingClaimReceivableWan===0)continue;chainValid=false;periods.push({periodId,status:'review_required'});continue;}
   const verified=row.financialCloseAudit?.status==='reconciled'&&[v.openingClaimReceivableWan,v.recognizedRecoveryWan,v.cashCollectedWan,v.closingClaimReceivableWan].every(n=>Number.isFinite(n)&&n>=0)&&cents(v.openingClaimReceivableWan)+cents(v.recognizedRecoveryWan)-cents(v.cashCollectedWan)===cents(v.closingClaimReceivableWan)&&v.period===index+1;
   let sourceVerified=false;
   if(verified&&chainValid)try{const expected=timing(row.lifecycleSummary.insurance,league.config.lifecyclePolicy.insurance,prior,v.openingClaimReceivableWan,index+1);sourceVerified=['openingClaimReceivableWan','recognizedRecoveryWan','cashCollectedWan','closingClaimReceivableWan'].every(k=>expected[k]===v[k])&&claimKey(expected.outstandingClaims)===claimKey(v.outstandingClaims)&&claimKey(expected.collectedClaims)===claimKey(v.collectedClaims);}catch{/* Missing or inconsistent claim-level history cannot certify collection. */}

@@ -38,3 +38,17 @@ test('AUD-34 disclosure requires unique same-company operating journals and hide
  }
  a.equal(I.disclosure(season,'T1').periods[0].status,'review_required');
 });
+
+test('AUD-34 duplicate company rows and wrong quarter labels invalidate the claim chain',()=>{
+ const duplicate=fixture();
+ duplicate.history[1].rows.push(structuredClone(duplicate.history[1].rows[0]));
+ const d=I.disclosure(duplicate,'T1',ledger());
+ a.deepEqual(d.periods.map(x=>x.status),['awaiting_next_quarter','review_required','review_required']);
+ a.equal(d.periods[1].collectedWan,undefined);
+ const wrongQuarter=fixture();
+ wrongQuarter.history[2].periodId='Y1Q4';
+ const q=I.disclosure(wrongQuarter,'T1',ledger());
+ a.deepEqual(q.periods.map(x=>x.periodId),['Y1Q1','Y1Q2','Y1Q3']);
+ a.equal(q.periods[2].status,'review_required');
+ a.equal(q.periods[2].collectedWan,undefined);
+});
