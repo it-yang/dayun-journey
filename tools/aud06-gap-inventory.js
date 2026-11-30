@@ -6,7 +6,7 @@ const {preview}=require('../src/parameter-review-v5');
 const p=preview(create().state);
 function select(predicate){
  return p.rows.filter(predicate).map(r=>({
-  path:r.path,unit:r.unit,runtimeStatus:r.runtimeEvidenceStatus,provenanceStatus:r.provenanceStatus
+  path:r.path,unit:r.unit,runtimeStatus:r.runtimeEvidenceStatus,provenanceStatus:r.provenanceStatus,repositoryBaselineStatus:r.repositoryBaselineStatus
  }));
 }
 console.log(JSON.stringify({
@@ -16,6 +16,7 @@ console.log(JSON.stringify({
  totalLeaves:p.rows.length,
  runtimeCounts:p.runtimeCoverage.counts,
  provenanceCounts:p.provenanceCoverage.counts,
+ repositoryBaselineCoverage:p.repositoryBaselineCoverage,
  closureStatus:'partial',
  independentApproval:p.provenanceCoverage.independentApproval,
  gaps:{

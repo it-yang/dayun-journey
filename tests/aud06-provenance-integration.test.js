@@ -39,3 +39,12 @@ test('AUD-06 malformed stored declaration containers keep parameter review avail
   a.equal(p.provenanceCoverage.independentApproval,false);
  }
 });
+
+test('AUD-06 default and changed fastbus parameters expose separate teaching baseline comparison without source promotion',()=>{
+ const ptr='/snapshot/businesses/fastbus/price/basePrice',path='snapshot.businesses.fastbus.price.basePrice';
+ const {state:s}=G.create(),p=P.preview(s),original=p.rows.find(r=>r.path===ptr);
+ a.equal(original.repositoryBaselineStatus,'matching_teaching_baseline');a.equal(Object.values(p.repositoryBaselineCoverage.counts).reduce((n,v)=>n+v,0),p.rows.length);
+ const b=Cal.build({schema:1,profileId:'baseline-comparison-fixture',changes:[{path,value:18,sourceType:'teaching_assumption',sourceRef:'fixture',reason:'test'}]});
+ const {state:n}=G.create({config:b.config,snapshot:b.snapshot}),before=L.hash(n),q=P.preview(n),r=q.rows.find(r=>r.path===ptr);
+ a.equal(r.repositoryBaselineStatus,'changed_from_teaching_baseline');a.equal(r.repositoryBaselineValue,original.value);a.equal(r.provenanceStatus,'declared_value_bound');a.equal(q.repositoryBaselineCoverage.independentApproval,false);a.equal(q.fingerprint,L.hash(P.inventory(n)));a.equal(L.hash(n),before);
+});
