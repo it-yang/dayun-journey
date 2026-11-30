@@ -1762,7 +1762,7 @@
       "packet": "PK-03",
       "status": "partial",
       "evidenceSummary": "危机交易与清算已融合；PK03新增车辆全额提前清偿、首次外部股权收购及商誉情景减值、分业务平均经营资本回报专项7项通过（详见PK03-close.md）。 企业间借款、独立本金、现金利息、部分及全额还本、单层收购后借款抵销及未清偿退出保护通过专项4项。 欠息非现金确认、恢复支付、合并抵销、旧底稿兼容及车辆融资部分提前还款专项通过。 双方决议批准的内部借款本金减免及后续利息、集团权益勾稽、32季度专项通过。；新增自然亏损触发保护、禁止新增采购、次年批准救助后恢复经营及正式账务专项候选。；PR85/86实际全量1106/1112全部通过，新增专项已验收并融合；不代表真实参数或公平性通过。；资本源模块隔离执行修复前2/6、修复后6/6，股权版本失效及清算股东剩余金额精确分配；Node全量与季度集成仍待。",
-      "remaining": "PR96实际复验自然经营亏损触发保护、经批准救助后下一年恢复经营（无直接余额注入）；授信耗尽拒绝、自然清算及内部欠息减免、债转股等剩余复杂联算仍待；原现场验收不变。",
+      "remaining": "PR96实际复验自然经营亏损触发保护、经批准救助后下一年恢复经营（无直接余额注入）；授信耗尽拒绝、自然清算及内部欠息减免、债转股等剩余复杂联算仍待；原现场验收不变。；同优先级债权整数分配候选本地4/4通过，正式资本模块联算待验。",
       "evidence": [
         "tests/crisis-bridge.test.js",
         "tests/quarterly-transaction-integration.test.js",
@@ -1832,7 +1832,9 @@
         "docs/V5-necessary-release-backlog.md",
         "evidence/audit-v5/pr85-86-verified.json",
         "tests/aud10-12-capital-resolution-liquidation.test.js",
-        "evidence/audit-v5/aud10-12-capital-isolated-verification.json"
+        "evidence/audit-v5/aud10-12-capital-isolated-verification.json",
+        "src/liquidation-claims-v5.js",
+        "tests/liquidation-claims-v5.test.js"
       ],
       "scope": "open",
       "closure": null
@@ -5539,7 +5541,7 @@
     "evidence/pk03-loans/special.log": "7ada09bcb58503abef4aece6dc41eb74eda23b2d382fb1e4667ce5d278c4f952",
     "src/group-loan-v5.js": "3fcf2f58ed73803366e442a796d89130de9c475dd37a4c449785702123e15106",
     "docs/PK03-loans.md": "28e13ad380461539ed671ca46d3dec8ceb957dd9a5e64695135ebc5d93e08275",
-    "src/capital.js": "1a073f057cf1574b0018aa352d680e071d5e166d2942837e017174be822be9f9",
+    "src/capital.js": "341b0101449c6355686841e5cb4c5f6542d93098a5c4464b15b0d7cc4adaa1f1",
     "tests/intercompany-loan-v5.test.js": "7c9d9c75aac184c7ccaab4e8dfe71300040b95f26ea0f29e1dbbe8b5a4dfb96b",
     "evidence/pk03-loans/report.md": "9c22a955150a3fd28d0308eafaa9fa728f45422d80ad532e9b69582b9b481d90",
     "evidence/pk03-loans/compatibility.log": "1b5099fc9c6764ec5b4919d31708b171030dd9c5c7d13c4de2482bd05a8becca",
@@ -6234,7 +6236,9 @@
     "src/segment-fixed-assets-v5.js": "0f76fcac625a64017cc250ceb178f7a567d8461158cab9f3345089e36191a607",
     "tests/segment-fixed-assets-v5.test.js": "7c55f23d2fae02470bada6407e47e091a9b4bf79a82630a71c6a007f45b036bc",
     "tests/aud06-all-pool-demand.test.js": "dc306cf2080375246a9b64d590188986e15bfa5b5efe1b50c14b051482c95485",
-    "tests/aud36-unallocated-fixed-capital.test.js": "f43733292dd6e437b54c1af85c76ef52a94cac7af452777c47f35303c56515da"
+    "tests/aud36-unallocated-fixed-capital.test.js": "f43733292dd6e437b54c1af85c76ef52a94cac7af452777c47f35303c56515da",
+    "src/liquidation-claims-v5.js": "a7967348ffb268a8063c06d9f0f32072e3f6a3e9050ed3a9cc3676c68d77c1bf",
+    "tests/liquidation-claims-v5.test.js": "a36b8ef00384aaff5aa83d8dd68cb07d32af5c8c3c09602f8fdd4993a0f18ce5"
   },
   "counts": {
     "requirements": {
