@@ -246,10 +246,11 @@ function liquidateCompany(stateInput,{id,companyId,assetProceeds=0,assetBookValu
   const normalized=claims.map(cl=>({id:requiredString(cl.id,'claim.id'),creditorId:requiredString(cl.creditorId,'claim.creditorId'),claimClass:cl.claimClass,amount:amount(cl.amount,'claim.amount',false)}));
   if(normalized.some(cl=>cl.creditorId===companyId)) fail('SELF_CLAIM_FORBIDDEN','企业不得将自身列为自身清算债权人');
   if(normalized.some(cl=>!CLAIM_CLASSES.includes(cl.claimClass))) fail('CLAIM_CLASS_INVALID','债权类别非法');
-  const claimsTotal=round(normalized.reduce((s,x)=>s+x.amount,0)); if(Math.abs(claimsTotal-c.totalLiabilities)>0.01) fail('CLAIMS_RECONCILIATION_FAILED','债权清册合计必须与企业账面负债一致',{claimsTotal,bookLiabilities:c.totalLiabilities});
+  const cent=n=>Math.round(n*100);
+  const claimsTotal=round(normalized.reduce((s,x)=>s+x.amount,0)); if(cent(claimsTotal)!==cent(c.totalLiabilities)) fail('CLAIMS_RECONCILIATION_FAILED','债权清册合计必须与企业账面负债一致',{claimsTotal,bookLiabilities:c.totalLiabilities});
   if(!Array.isArray(priorityOrder)||priorityOrder.length!==CLAIM_CLASSES.length||new Set(priorityOrder).size!==CLAIM_CLASSES.length||priorityOrder.some(x=>!CLAIM_CLASSES.includes(x))) fail('LIQUIDATION_PRIORITY_INVALID','清算教学顺序必须完整且不得重复');
   const proceeds=amount(assetProceeds,'assetProceeds'),book=amount(assetBookValue,'assetBookValue'),fees=amount(administrationFees,'administrationFees');
-  if(Math.abs(book-Math.max(0,c.totalAssets-c.cash))>0.01) fail('LIQUIDATION_ASSET_BOOK_RECONCILIATION_FAILED','清算处置资产账面价值必须与企业非现金资产账面余额一致',{assetBookValue:book,nonCashAssets:round(Math.max(0,c.totalAssets-c.cash))});
+  if(cent(book)!==Math.max(0,cent(c.totalAssets)-cent(c.cash))) fail('LIQUIDATION_ASSET_BOOK_RECONCILIATION_FAILED','清算处置资产账面价值必须与企业非现金资产账面余额一致',{assetBookValue:book,nonCashAssets:round(Math.max(0,c.totalAssets-c.cash))});
   const available=round(c.cash+proceeds-fees); if(available<0) fail('LIQUIDATION_FEES_EXCEED_FUNDS','清算费用超过可用资金');
   let remaining=available; const allocations=[];
   for(const cls of priorityOrder){const group=normalized.filter(x=>x.claimClass===cls).sort((a,b)=>a.id.localeCompare(b.id)); if(!group.length)continue; const rows=allocateCents(group,remaining); allocations.push(...rows); remaining=round(remaining-rows.reduce((s,x)=>s+x.paid,0));}
@@ -266,7 +267,7 @@ function liquidateCompany(stateInput,{id,companyId,assetProceeds=0,assetBookValu
     const holder=s.companies[distribution.holderId];
     if(holder&&holder.id!==companyId){
       const carrying=holder.id===companyId?0:round(holder.investmentsIn?.[companyId]||0);
-      if(carrying>holder.investments+0.01)fail('LIQUIDATION_SHAREHOLDER_BOOK_MISMATCH','股东对清算企业的投资明细超过投资总账',{holderId:holder.id,carrying,investments:holder.investments});
+      if(cent(carrying)>cent(holder.investments))fail('LIQUIDATION_SHAREHOLDER_BOOK_MISMATCH','股东对清算企业的投资明细超过投资总账',{holderId:holder.id,carrying,investments:holder.investments});
       holder.cash=round(holder.cash+distribution.amount);
       holder.totalAssets=round(holder.totalAssets+distribution.amount-carrying);
       if(carrying>0){holder.investments=round(holder.investments-carrying);holder.investmentsIn[companyId]=round(Math.max(0,(holder.investmentsIn[companyId]||0)-carrying));}
@@ -281,8 +282,8 @@ function liquidateCompany(stateInput,{id,companyId,assetProceeds=0,assetBookValu
     const payee=s.companies[allocation.creditorId];
     if(payee){
       let receivableAccount;
-      if(payee.loansReceivable+0.01>=allocation.amount){payee.loansReceivable=round(payee.loansReceivable-allocation.amount);receivableAccount='LoanReceivable';}
-      else if(payee.receivables+0.01>=allocation.amount){payee.receivables=round(payee.receivables-allocation.amount);receivableAccount='AccountsReceivable';}
+      if(cent(payee.loansReceivable)>=cent(allocation.amount)){payee.loansReceivable=round(payee.loansReceivable-allocation.amount);receivableAccount='LoanReceivable';}
+      else if(cent(payee.receivables)>=cent(allocation.amount)){payee.receivables=round(payee.receivables-allocation.amount);receivableAccount='AccountsReceivable';}
       else fail('CREDITOR_RECEIVABLE_RECONCILIATION_FAILED','内部债权人应收账款与申报债权不一致',{creditorId:allocation.creditorId,claimId:allocation.id,amount:allocation.amount,loansReceivable:payee.loansReceivable,receivables:payee.receivables});
       payee.cash=round(payee.cash+allocation.paid);
       // Collection replaces the full receivable with cash; only the unpaid shortfall reduces total assets.

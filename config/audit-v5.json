@@ -1647,7 +1647,7 @@
       "packet": "PK-03",
       "status": "partial",
       "evidenceSummary": "资本交易和累计账已对账；稳定控股范围集团权益变动表由当期来源凭证驱动，八年及外部增资、内部车辆折旧场景对账通过；PK03新增车辆全额提前清偿、首次外部股权收购及商誉情景减值、分业务平均经营资本回报专项7项通过（详见PK03-close.md）。 企业间借款、独立本金、现金利息、部分及全额还本、单层收购后借款抵销及未清偿退出保护通过专项4项。 欠息非现金确认、恢复支付、合并抵销、旧底稿兼容及车辆融资部分提前还款专项通过。；新增真实增资控股→跨季度全额转让→第三季度权益延续及双方主账、累积账对账，待CI。；PR88实际1114/1114及审计11/11已融合744546e。；资本源模块隔离执行修复前2/6、修复后6/6，股权版本失效及清算股东剩余金额精确分配；Node全量与季度集成仍待。",
-      "remaining": "PR97银行债转股后跨三季度的股权、投资及累计总账连续性正式通过；PR98本地复验银行债转股跨季连续性通过，原生增资、转让、债转股、清算已有历史通过，股利实际交易与复杂控制口径仍待。",
+      "remaining": "PR97银行债转股后跨三季度的股权、投资及累计总账连续性正式通过；PR98本地复验银行债转股跨季连续性通过，原生增资、转让、债转股、清算已有历史通过，股利实际交易与复杂控制口径仍待。；清算资产、债权清册、内部应收余额及股东投资核销改为整数金额精确勾稽，四项新增异常/正路径测试原版失败4项、候选修复后14/14隔离JS通过（含10项原测试）；正式Node/主赛局回归待验，原顺位和欠息规则不变。",
       "evidence": [
         "tests/cumulative-ledger.test.js",
         "tests/quarterly-transaction-integration.test.js",
@@ -1778,7 +1778,7 @@
       "packet": "PK-03",
       "status": "partial",
       "evidenceSummary": "危机交易与清算已融合；PK03新增车辆全额提前清偿、首次外部股权收购及商誉情景减值、分业务平均经营资本回报专项7项通过（详见PK03-close.md）。 企业间借款、独立本金、现金利息、部分及全额还本、单层收购后借款抵销及未清偿退出保护通过专项4项。 欠息非现金确认、恢复支付、合并抵销、旧底稿兼容及车辆融资部分提前还款专项通过。 双方决议批准的内部借款本金减免及后续利息、集团权益勾稽、32季度专项通过。；新增自然亏损触发保护、禁止新增采购、次年批准救助后恢复经营及正式账务专项候选。；PR85/86实际全量1106/1112全部通过，新增专项已验收并融合；不代表真实参数或公平性通过。；资本源模块隔离执行修复前2/6、修复后6/6，股权版本失效及清算股东剩余金额精确分配；Node全量与季度集成仍待。",
-      "remaining": "PR97正式全量及原生清算通过；同级债权整数分配4项已验收。发现主赛局退出后独立危机状态未同步为adviser，本候选以已过账清算记录投影退出身份并阻止重复重整，PR98本地自然亏损、保护、批准清算、顾问身份与分录唯一专项通过；真实现金不足产生欠息后，借贷双方清算均按原规则拒绝，联算输入状态保持不变，后续可正常清偿；清算兼容内部欠息分配及债转股仍待。 已退出重整拒绝在待结算季度绑定之前完成，新增原状态不变断言。",
+      "remaining": "PR97正式全量及原生清算通过；同级债权整数分配4项已验收。发现主赛局退出后独立危机状态未同步为adviser，本候选以已过账清算记录投影退出身份并阻止重复重整，PR98本地自然亏损、保护、批准清算、顾问身份与分录唯一专项通过；真实现金不足产生欠息后，借贷双方清算均按原规则拒绝，联算输入状态保持不变，后续可正常清偿；清算兼容内部欠息分配及债转股仍待。 已退出重整拒绝在待结算季度绑定之前完成，新增原状态不变断言。；清算资产、债权清册、内部应收余额及股东投资核销改为整数金额精确勾稽，四项新增异常/正路径测试原版失败4项、候选修复后14/14隔离JS通过（含10项原测试）；正式Node/主赛局回归待验，原顺位和欠息规则不变。",
       "evidence": [
         "tests/crisis-bridge.test.js",
         "tests/quarterly-transaction-integration.test.js",
@@ -5403,6 +5403,7 @@
     }
   ],
   "evidenceSha256": {
+    "evidence/audit-v5/aud10-12-liquidation-exact-cents-chatgpt.json": "d216bd430b994150e83a9d4887db48c029b46bf425788fa01028a12e29398ce4",
     "tests/named-tender-chain-v5.test.js": "e185d3286dd7ef2ca8dcd7d5e945644441870be6382df6318d2700ce77d9feb6",
     "evidence/audit-v5/chatgpt-round9-node-regression.json": "c78a7840620ccaded92b512b2688ac8f8e69fc37e4e14d63ccd3a2cfd574fd37",
     "evidence/audit-v5/aud22-chatgpt-node-regression-360f4ea.json": "ae702dafecc40adc574795ca7c271702859a17ac1e113434e3b8b3322f40494c",
@@ -5607,7 +5608,7 @@
     "evidence/pk03-loans/special.log": "7ada09bcb58503abef4aece6dc41eb74eda23b2d382fb1e4667ce5d278c4f952",
     "src/group-loan-v5.js": "8b61fb81c156c8de501d0b398911f96bdfc812189ff8fb56cfe3b2d1da86fb2d",
     "docs/PK03-loans.md": "28e13ad380461539ed671ca46d3dec8ceb957dd9a5e64695135ebc5d93e08275",
-    "src/capital.js": "341b0101449c6355686841e5cb4c5f6542d93098a5c4464b15b0d7cc4adaa1f1",
+    "src/capital.js": "466f82c069a246020dc09a19727787fafd0e454e1a9b81726eee6fac68048307",
     "tests/intercompany-loan-v5.test.js": "c793fd3d268d7575616fca1c1e5fa469308e80d2f3774fa688b8d943a3b490fd",
     "evidence/pk03-loans/report.md": "9c22a955150a3fd28d0308eafaa9fa728f45422d80ad532e9b69582b9b481d90",
     "evidence/pk03-loans/compatibility.log": "1b5099fc9c6764ec5b4919d31708b171030dd9c5c7d13c4de2482bd05a8becca",
@@ -6276,7 +6277,7 @@
     "tests/aud22-fastbus-integrity.test.js": "18167010afd4b1541aa849f9f40b04916bb6cb44178c52b9ac91b44427d779c3",
     "tests/aud16-delegation-boundaries.test.js": "5d34f2603e52336bba0f79970af023924337942cfc9a0af447965cd626715f18",
     "evidence/audit-v5/parallel-market-fastbus-governance-local-verification.json": "0f2a7c0625255df018687ac2bfa755fc1d05586f5edddca42cadefd9a1cd72e4",
-    "tests/aud10-12-capital-resolution-liquidation.test.js": "a43164a74a5c0372a9170563f77c7c91d355326bb641901edd7b3a26c7dac6a4",
+    "tests/aud10-12-capital-resolution-liquidation.test.js": "b9137466f24f8993e1d4a9edc4a9727a55f3736ca0ef1e503abff3324fce909f",
     "evidence/audit-v5/aud10-12-capital-isolated-verification.json": "7a14575573337c73151025f022f7d2e0acfc3f9e1b7ffa353324a0e53cf0a23e",
     "docs/AUD06-six-core-pool-regression-candidate.md": "b62643b7d855079f105432f0f41a6a1d4cd3b3c412c1ff80adb69a0cbea7444b",
     "evidence/audit-v5/aud17-case-scoring-local-verification.json": "76011ef215c87411a074e0298200ed72def1d879838a0853bef74e92d21bab75",
