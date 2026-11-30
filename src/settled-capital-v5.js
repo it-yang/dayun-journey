@@ -5,8 +5,10 @@ function project(row,journals,taxRate){
  const unavailable=reason=>({status:'review_required',reason,metrics:null});
  try{
  const audit=row?.financialCloseAudit;if(audit?.status!=='reconciled'||!Array.isArray(audit.openingJournal?.entries)||!Array.isArray(journals))return unavailable('CLOSE_EVIDENCE_MISSING');
+ const openingJournal=audit.openingJournal;
+ if(audit.teamId!==row.teamId||!/^Y(?:[1-9]|10)Q[1-4]$/.test(audit.periodId)||openingJournal.periodId!==audit.periodId||openingJournal.id!==`OPEN:${audit.periodId}:${row.teamId}`||openingJournal.source!=='period-opening-snapshot-not-posted'||new Set(openingJournal.entries.map(e=>e?.account)).size!==openingJournal.entries.length)return unavailable('OPENING_IDENTITY_INVALID');
  const signs=A.balanceSigns,opening=Object.fromEntries(Object.keys(signs).map(k=>[k,0])),cents=n=>Math.round(n*100);
- for(const e of audit.openingJournal.entries){if(e.teamId!==row.teamId||!Object.hasOwn(signs,e.account)||!['debit','credit'].includes(e.side)||!Number.isFinite(e.amount)||e.amount<=0)return unavailable('OPENING_EVIDENCE_INVALID');opening[e.account]+=signs[e.account]*(e.side==='debit'?1:-1)*cents(e.amount);}
+ for(const e of audit.openingJournal.entries){if(e.teamId!==row.teamId||!Object.hasOwn(signs,e.account)||!['debit','credit'].includes(e.side)||!Number.isFinite(e.amount)||e.amount<=0||!Number.isSafeInteger(cents(e.amount))||Math.abs(e.amount*100-cents(e.amount))>1e-5)return unavailable('OPENING_EVIDENCE_INVALID');opening[e.account]+=signs[e.account]*(e.side==='debit'?1:-1)*cents(e.amount);}
  for(const k of Object.keys(opening))opening[k]/=100;
  const o=F.normalizeBS(opening),b=row.statements.balanceSheet,i=row.statements.incomeStatement,cf=row.statements.cashFlow;
  if(o.balanceDifference!==0||!Object.keys(signs).every(k=>Number.isFinite(b[k]))||![i.revenue,i.operatingProfit,i.netProfit,cf.operatingCashFlow].every(Number.isFinite)||Object.entries(F.normalizeBS(b)).some(([k,v])=>!Number.isFinite(b[k])||cents(b[k])!==cents(v)))return unavailable('BALANCE_INVALID');
