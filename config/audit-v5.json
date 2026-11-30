@@ -1767,7 +1767,7 @@
       "packet": "PK-03",
       "status": "partial",
       "evidenceSummary": "危机交易与清算已融合；PK03新增车辆全额提前清偿、首次外部股权收购及商誉情景减值、分业务平均经营资本回报专项7项通过（详见PK03-close.md）。 企业间借款、独立本金、现金利息、部分及全额还本、单层收购后借款抵销及未清偿退出保护通过专项4项。 欠息非现金确认、恢复支付、合并抵销、旧底稿兼容及车辆融资部分提前还款专项通过。 双方决议批准的内部借款本金减免及后续利息、集团权益勾稽、32季度专项通过。；新增自然亏损触发保护、禁止新增采购、次年批准救助后恢复经营及正式账务专项候选。；PR85/86实际全量1106/1112全部通过，新增专项已验收并融合；不代表真实参数或公平性通过。；资本源模块隔离执行修复前2/6、修复后6/6，股权版本失效及清算股东剩余金额精确分配；Node全量与季度集成仍待。",
-      "remaining": "PR97正式全量及原生清算通过；同级债权整数分配4项已验收。发现主赛局退出后独立危机状态未同步为adviser，本候选以已过账清算记录投影退出身份并阻止重复重整，PR98本地自然亏损、保护、批准清算、顾问身份与分录唯一专项通过；复杂内部欠息及债转股仍待。 已退出重整拒绝在待结算季度绑定之前完成，新增原状态不变断言。",
+      "remaining": "PR97正式全量及原生清算通过；同级债权整数分配4项已验收。发现主赛局退出后独立危机状态未同步为adviser，本候选以已过账清算记录投影退出身份并阻止重复重整，PR98本地自然亏损、保护、批准清算、顾问身份与分录唯一专项通过；真实现金不足产生欠息后，借贷双方清算均按原规则拒绝，联算输入状态保持不变，后续可正常清偿；清算兼容内部欠息分配及债转股仍待。 已退出重整拒绝在待结算季度绑定之前完成，新增原状态不变断言。",
       "evidence": [
         "tests/crisis-bridge.test.js",
         "tests/quarterly-transaction-integration.test.js",
@@ -5569,7 +5569,7 @@
     "src/group-loan-v5.js": "094d00f775ae6893504be23ffe2f174a24f1926a15a519e41b402eaafc2a4a49",
     "docs/PK03-loans.md": "28e13ad380461539ed671ca46d3dec8ceb957dd9a5e64695135ebc5d93e08275",
     "src/capital.js": "341b0101449c6355686841e5cb4c5f6542d93098a5c4464b15b0d7cc4adaa1f1",
-    "tests/intercompany-loan-v5.test.js": "7c9d9c75aac184c7ccaab4e8dfe71300040b95f26ea0f29e1dbbe8b5a4dfb96b",
+    "tests/intercompany-loan-v5.test.js": "c793fd3d268d7575616fca1c1e5fa469308e80d2f3774fa688b8d943a3b490fd",
     "evidence/pk03-loans/report.md": "9c22a955150a3fd28d0308eafaa9fa728f45422d80ad532e9b69582b9b481d90",
     "evidence/pk03-loans/compatibility.log": "1b5099fc9c6764ec5b4919d31708b171030dd9c5c7d13c4de2482bd05a8becca",
     "evidence/pk03-loans/batch-1-retry.log": "fbde85e5a314f7b6da04c1eb28842d05347ec743017497f9d14bbce08f8725bc",
