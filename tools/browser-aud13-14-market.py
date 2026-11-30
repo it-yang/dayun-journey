@@ -19,7 +19,9 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as pw:
             except urllib.error.HTTPError as e:code=e.code;v=json.load(e)
             assert code==status,(path,code,status,v.get('error'))
             return v
-        browser=pw.chromium.launch(args=['--no-sandbox','--disable-dev-shm-usage']);page=browser.new_page(viewport={'width':1440,'height':1000});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+        executable=os.environ.get('CHROMIUM_PATH')
+        browser=pw.chromium.launch(executable_path=executable,args=['--no-sandbox','--disable-dev-shm-usage'])
+        page=browser.new_page(viewport={'width':1440,'height':1000});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
         def login(path,key):
             assert page.goto(base+path).ok
             page.locator('#credential' if path=='/' else '#key').fill(key);page.locator('#enter').click();expect(page.locator('#login')).to_be_hidden()

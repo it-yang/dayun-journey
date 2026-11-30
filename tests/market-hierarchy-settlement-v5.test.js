@@ -16,13 +16,47 @@ function run(demand,zeroExternal){
  const p=h.pools.find(p=>p.poolId==='short_trip_shared');
  a.ok(p.lines.length>0&&p.lines.every(line=>Array.isArray(line.customerResults)&&Array.isArray(line.cohortAvailable)));
  for(const r of h.results.filter(x=>x.businessId==='fastbus')){a.equal(r.revenuePolicy,'ticket_gross');a.equal(r.supplierSettlement,0);a.equal(r.gmv,r.recognizedRevenue);}
- return p;
+ return {pool:p,league:result.league};
 }
 test('AUD-03/13/14 official settlement market hierarchy: shared demand, external capacity and fastbus revenue',()=>{
- const p=run(1,false),q=run(1,true);a.equal(p.gross,q.gross);a.ok(p.external>0);a.equal(q.external,0);
+ const {pool:p}=run(1,false),{pool:q}=run(1,true);a.equal(p.gross,q.gross);a.ok(p.external>0);a.equal(q.external,0);
  const bad=structuredClone(p);bad.lines[0].gross++;bad.lines[0].unmet++;bad.lines[0].available++;
  a.ok(H.auditPool(bad).some(x=>x.code==='LINE_POOL_TOTAL'));
 });
 test('AUD-03/13/14 zero-demand quarter retains hierarchy and no manufactured sales',()=>{
- const p=run(0,false);a.equal(p.gross,0);a.equal(p.served,0);
+ const {pool:p}=run(0,false);a.equal(p.gross,0);a.equal(p.served,0);
+});
+
+test('AUD-03 settled review rejects a balanced line and cohort misattributed to another party',()=>{
+ const {league,pool}=run(1,false);
+ const line=pool.lines.find(l=>l.offers.some(o=>o.businessId==='fastbus'&&o.servedUnits>0));
+ a.ok(line);
+ const offer=line.offers.find(o=>o.businessId==='fastbus'&&o.servedUnits>0);
+ const originalTeam=offer.teamId,otherTeam='T99';
+ // Alter both allocation layers so their own per-line and pool totals still agree.
+ for(const r of [...line.offers,...line.customerResults.flatMap(c=>c.byBusiness)]){
+  if(r.teamId===originalTeam&&r.businessId==='fastbus')r.teamId=otherTeam;
+ }
+ a.deepEqual(H.auditPool(pool),[]);
+ const before=L.hash(league),report=M.review(league);
+ a.deepEqual(report.issues,[{code:'LINE_POSTED_PARTY_TOTAL',poolId:'short_trip_shared',businessId:'fastbus'}]);
+ a.equal(report.status,'review_required');
+ a.equal(report.pools.find(p=>p.poolId==='short_trip_shared').status,'review_required');
+ a.equal(report.businesses.find(b=>b.id==='fastbus').status,'review_required');
+ a.equal(report.businesses.find(b=>b.id==='county_route').status,'settled_sales');
+ a.equal(L.hash(league),before);
+});
+
+test('AUD-03 pool-level customer allocation is tied to settled parties without line evidence',()=>{
+ const {league}=run(1,false),h=league.history.at(-1);
+ const pool=h.pools.find(p=>p.poolId==='provincial_network');
+ a.equal(pool.lines,undefined);
+ const row=pool.customerResults.flatMap(c=>c.byBusiness).find(r=>r.servedUnits>0);
+ a.ok(row);
+ row.teamId='T99';
+ a.deepEqual(H.auditPool(pool),[]);
+ const report=M.review(league);
+ a.deepEqual(report.issues,[{code:'COHORT_POSTED_PARTY_TOTAL',poolId:'provincial_network',businessId:row.businessId}]);
+ a.equal(report.businesses.find(b=>b.id===row.businessId).status,'review_required');
+ a.equal(report.businesses.find(b=>b.id==='fastbus').status,'settled_sales');
 });
