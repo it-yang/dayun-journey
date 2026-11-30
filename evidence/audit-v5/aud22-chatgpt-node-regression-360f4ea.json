@@ -1,0 +1,73 @@
+{
+  "testedCommit": "360f4eafc75ff7a33c8e7c8739946268bb6cda66",
+  "runtime": "v22.16.0",
+  "method": "Local isolated copy of six exact repository JS files, verified by git hash-object and SHA256; only id and revenuePolicy of the full business catalog are consumed by the validator and projected without changes. Full repository clone failed DNS resolution.",
+  "files": [
+    {
+      "path": "tools/aud22-distinct-blocks.js",
+      "gitBlob": "33ed4fe92d7839be794db5eb14f1859293a144e8",
+      "sha256": "9a08b9d2c6e497713c6fe97e4f4f06dbf9b56b69a220fa902851b68f62cf61ea"
+    },
+    {
+      "path": "tools/aud22-evidence-coverage.js",
+      "gitBlob": "ff40e6495d1d6e4387e12a0f62da8350a855acea",
+      "sha256": "675e73223e2b16d578c20102ed1e431e3f05e7e5de6d6fcf2a8bc2f11d2129ed"
+    },
+    {
+      "path": "tests/aud22-distinct-blocks.test.js",
+      "gitBlob": "4c3ab2163bd6593ea9bf60e374898eb7719f3b12",
+      "sha256": "dbd8391ff9ad590fef77a6553dc9a792a43d86edabb6f24c0fd5f94ffabd0d8a"
+    },
+    {
+      "path": "tests/aud22-evidence-coverage.test.js",
+      "gitBlob": "bddb680ad3c744e8cb0aee1f9c6045d7771b9641",
+      "sha256": "92155f2e0a842700f466dad041231cc41056e0ffb74e0cdfdc562e29467c309d"
+    },
+    {
+      "path": "tests/increment-fairness.test.js",
+      "gitBlob": "c894df94b3348538c7737bbffc0835770e8a3d5a",
+      "sha256": "707c8d9caaa4e7be408d82105122df08300627ab4b6dc2dd932828b61111f168"
+    },
+    {
+      "path": "src/fairness-v5.js",
+      "gitBlob": "0164587b4e4b527cad74f286479a822b89ed3e27",
+      "sha256": "b45ca87307e1f00cc4c6fb5ffe5a0e688fed47f9135f7cb53fc0b44edca721ba"
+    }
+  ],
+  "catalog": {
+    "path": "config/business-catalog.json",
+    "originalGitBlob": "95831e40eb99651b3ac2b16370a3ffc215ef9628",
+    "projectionSha256": "0a25bb2f5b0620886a356e6878c3ac459f19d09d544c64348b7f33a073f8b7a1",
+    "fields": [
+      "id",
+      "revenuePolicy"
+    ],
+    "businessCount": 11
+  },
+  "command": "node --test tests/*.test.js (isolated directory, exactly 3 test files)",
+  "tests": [
+    {
+      "file": "tests/increment-fairness.test.js",
+      "passed": 24
+    },
+    {
+      "file": "tests/aud22-distinct-blocks.test.js",
+      "passed": 5
+    },
+    {
+      "file": "tests/aud22-evidence-coverage.test.js",
+      "passed": 6
+    }
+  ],
+  "result": {
+    "tests": 35,
+    "passed": 35,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "fullRepositoryRegression": false,
+  "newSeasonSimulations": 0,
+  "productionApproval": false
+}

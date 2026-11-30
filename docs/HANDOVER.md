@@ -428,3 +428,10 @@ AUD-26第三批综合962/962，PR #35合并main dfb0752。AUD-33首批独立958/
 - 在独立 Node v22.16.0 环境实际 node --check 两文件及 node --test tests/auth-rate-v5.test.js，4/4（原2项、新增2项，失败/跳过/取消0）；本地 blob 5ba4a306d9ec4f1ce93bbc9ab9cf59188ba2dacf 与 966dacb3559ea01eb12ef1083259a8bac6377a86，提交前核对。新增正式预检集成测试未执行；本地容器无法解析 github.com，无法直接拉完整工程；不宣称新整仓成绩。TLS、备份加密、独立安全评估等仍待。
 - 联合验收顺序：固定本分支最新SHA，先 npm run check，定向 node --test tests/auth-rate-v5.test.js tests/deployment-preflight-440.test.js tests/parameter-baseline-v5.test.js tests/aud06-provenance-integration.test.js tests/maintenance-evidence-v5.test.js tests/aud17-34-36-evidence-close.test.js tests/service-contract-source-v5.test.js tests/aud35-36-contract-cash-return.test.js tests/increment-fairness.test.js tests/named-tender-v5.test.js tests/strategy-league.test.js；再 npm test、npm run audit:v5；快巴独立配对实验轮次0至7，每轮新文件。原生浏览器合同与维修历史页面、权限、31–32季度等按原门禁复验，记录实测后才关单。1237/1237保留为Codex历史成绩；19/9/5/3不变。
 - 不修改开放PR98，不合并main，不手动触发CI；仅交接分支[skip ci]。
+
+
+## ChatGPT 接续第八批：AUD-22 正式专项回归收敛
+
+- 固定360f4ea，尝试完整工程git ls-remote再次因github.com DNS无法解析而失败；改用六个原仓库JS文件精确重建隔离Node测试目录，逐一核对Git blob和审计SHA256。业务目录只投影校验器实际读取的11条id/revenuePolicy，顺序和值与原仓一致，投影SHA256复核通过。
+- Node v22.16.0 实际运行三个原测试文件：increment-fairness 24/24、aud22-distinct-blocks 5/5、aud22-evidence-coverage 6/6，总计35/35，失败/跳过/取消0。包括第四批新增票务/非票务错分断言，以及既有轮换、去重、版本指纹、缺失/冲突证据、快巴独立核算和赢家判定。未修改经营源码、评分或参数。实测结构化证据 evidence/audit-v5/aud22-chatgpt-node-regression-360f4ea.json。
+- 不将既有35项回归重复计为新增测试或模拟；未执行全量npm test、16场快巴配对或360场矩阵。保留Codex 1237/1237历史成绩。任务19/9/5/3不变。当前提交仅验收证据与台账，[skip ci]，不创建PR、不合并main、不派发CI。
