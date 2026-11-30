@@ -16,16 +16,17 @@ function sameParty(left,right){const a=byParty(left),b=byParty(right);return !!a
 function auditPool(pool,settledResults){
  const issues=[],flag=(ok,code,lineId)=>{if(!ok)issues.push({code,poolId:pool.poolId,...(lineId===undefined?{}:{lineId})});};
  // Both line offers and cohort allocations use pool equivalents, including orders converted to seats.
- const posted=settledResults===undefined?undefined:byParty(settledResults.map(r=>({...r,servedUnits:r.poolUnits})));
- function auditPostedParties(groups,key,code){
-  if(posted===undefined||!groups.some(group=>group[key]!==undefined))return;
+ const postedRows=settledResults?.map(r=>({...r,servedUnits:r.poolUnits}));
+ const posted=postedRows===undefined?undefined:byParty(postedRows);
+ function auditPostedParties(groups,key,code,expected=posted,lineId){
+  if(expected===undefined||!groups.some(group=>group[key]!==undefined))return;
   const allocated=groups.every(group=>Array.isArray(group[key]))?byParty(groups.flatMap(group=>group[key])):null;
-  if(!posted||!allocated){flag(false,code);return;}
+  if(!expected||!allocated){flag(false,code,lineId);return;}
   const businesses=new Set();
-  for(const party of new Set([...posted.keys(),...allocated.keys()])){
-   if(posted.get(party)!==allocated.get(party))businesses.add(JSON.parse(party)[1]);
+  for(const party of new Set([...expected.keys(),...allocated.keys()])){
+   if(expected.get(party)!==allocated.get(party))businesses.add(JSON.parse(party)[1]);
   }
-  for(const businessId of businesses)issues.push({code,poolId:pool.poolId,businessId});
+  for(const businessId of businesses)issues.push({code,poolId:pool.poolId,businessId,...(lineId===undefined?{}:{lineId})});
  }
  const auditCustomers=(rows,parent,lineId)=>{
   if(!Array.isArray(rows)){flag(false,'COHORT_SHAPE',lineId);return;}
@@ -41,7 +42,11 @@ function auditPool(pool,settledResults){
   if(!Array.isArray(pool.lines)||!pool.lines.length){flag(false,'LINE_SHAPE');return issues;}
   flag(unique(pool.lines,'id'),'LINE_DUPLICATE');flag(totals(pool.lines,fields,pool),'LINE_POOL_TOTAL');
   auditPostedParties(pool.lines,'offers','LINE_POSTED_PARTY_TOTAL');
+  // Legacy aggregate offers can be allocated across several lines without posting a line ID.
+  const postedByLine=posted&&postedRows.every(r=>r.servedUnits===0||(typeof r.lineId==='string'&&r.lineId))
+   ?Map.groupBy(postedRows.filter(r=>r.servedUnits>0),r=>r.lineId):null;
   for(const line of pool.lines){
+   if(postedByLine)auditPostedParties([line],'offers','LINE_POSTED_LINE_PARTY_TOTAL',byParty(postedByLine.get(line.id)||[]),line.id);
    flag(partition(line,'gross',['external','served','unmet'])&&partition(line,'available',['served','unmet']),'LINE_PARTITION',line.id);
    if(line.offers!==undefined)flag(Array.isArray(line.offers)&&line.offers.every(o=>units(o.servedUnits)&&units(o.capacityUnits)&&o.servedUnits<=o.capacityUnits)&&units(line.served)&&sum(line.offers,'servedUnits')===BigInt(line.served),'LINE_OFFER_TOTAL',line.id);
    if(line.customerResults!==undefined)auditCustomers(line.customerResults,line,line.id);

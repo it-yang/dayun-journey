@@ -39,7 +39,7 @@ test('AUD-03 settled review rejects a balanced line and cohort misattributed to 
  }
  a.deepEqual(H.auditPool(pool),[]);
  const before=L.hash(league),report=M.review(league);
- a.deepEqual(report.issues,[{code:'LINE_POSTED_PARTY_TOTAL',poolId:'short_trip_shared',businessId:'fastbus'}]);
+ a.ok(report.issues.some(x=>x.code==='LINE_POSTED_PARTY_TOTAL'&&x.poolId==='short_trip_shared'&&x.businessId==='fastbus'));
  a.equal(report.status,'review_required');
  a.equal(report.pools.find(p=>p.poolId==='short_trip_shared').status,'review_required');
  a.equal(report.businesses.find(b=>b.id==='fastbus').status,'review_required');
@@ -59,4 +59,19 @@ test('AUD-03 pool-level customer allocation is tied to settled parties without l
  a.deepEqual(report.issues,[{code:'COHORT_POSTED_PARTY_TOTAL',poolId:'provincial_network',businessId:row.businessId}]);
  a.equal(report.businesses.find(b=>b.id===row.businessId).status,'review_required');
  a.equal(report.businesses.find(b=>b.id==='fastbus').status,'settled_sales');
+});
+
+test('AUD-03 reported line swap cannot pass with unchanged pool-level totals',()=>{
+ const {league,pool}=run(1,false);
+ const posted=league.history.at(-1).results.filter(r=>r.marketPoolId===pool.poolId&&r.poolUnits>0);
+ const [first,second]=pool.lines.filter(l=>posted.some(r=>r.lineId===l.id&&r.businessId==='fastbus'));
+ a.ok(first&&second);
+ const ids=[first.id,second.id];
+ [first.id,second.id]=[second.id,first.id];
+ a.deepEqual(H.auditPool(pool),[]);
+ const report=M.review(league);
+ a.equal(report.status,'review_required');
+ a.equal(report.issues.some(x=>x.code==='LINE_POSTED_PARTY_TOTAL'),false);
+ for(const lineId of ids)a.ok(report.issues.some(x=>x.code==='LINE_POSTED_LINE_PARTY_TOTAL'&&x.lineId===lineId&&x.businessId==='fastbus'));
+ a.equal(report.businesses.find(b=>b.id==='fastbus').status,'review_required');
 });
