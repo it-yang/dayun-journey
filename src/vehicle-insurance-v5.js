@@ -33,12 +33,13 @@ function timing(insurance,policy,prior,openingReceivableWan,period){
 function disclosure(league,teamId){
  const team=league.teams.find(t=>t.id===teamId);
  if(!team||league.config.lifecyclePolicy?.insurance?.payoutLagQuarters!==1)return null;
- const periods=[];
+ const periods=[];let previous=null;
  for(const [index,h] of league.history.entries()){
   const row=h.rows.find(r=>r.teamId===teamId),v=row?.lifecycleSummary?.insurance?.timing;
-  if(!row||!v){if(row?.exited)continue;periods.push({periodId:h.periodId,status:'review_required'});continue;}
-  const verified=row.financialCloseAudit?.status==='reconciled'&&[v.openingClaimReceivableWan,v.recognizedRecoveryWan,v.cashCollectedWan,v.closingClaimReceivableWan].every(n=>Number.isFinite(n)&&n>=0)&&cents(v.openingClaimReceivableWan)+cents(v.recognizedRecoveryWan)-cents(v.cashCollectedWan)===cents(v.closingClaimReceivableWan)&&v.period===index+1;
-  if(!verified){periods.push({periodId:h.periodId,status:'review_required'});continue;}
+  if(!row||!v){previous=null;if(row?.exited)continue;periods.push({periodId:h.periodId,status:'review_required'});continue;}
+  const verified=require('./financial-evidence-guard-v5').insuranceTiming(v,previous,index+1)&&row.financialCloseAudit?.status==='reconciled'&&[v.openingClaimReceivableWan,v.recognizedRecoveryWan,v.cashCollectedWan,v.closingClaimReceivableWan].every(n=>Number.isFinite(n)&&n>=0)&&cents(v.openingClaimReceivableWan)+cents(v.recognizedRecoveryWan)-cents(v.cashCollectedWan)===cents(v.closingClaimReceivableWan)&&v.period===index+1;
+  if(!verified){previous=null;periods.push({periodId:h.periodId,status:'review_required'});continue;}
+  previous=v;
   const disposed=row.exited===true&&v.closingClaimReceivableWan>0;
   const status=disposed?'aggregate_disposal_unverified':v.closingClaimReceivableWan>row.statements.balanceSheet.accountsReceivable?'review_required':v.closingClaimReceivableWan===0?'no_pending_claim':index+1===league.config.years*4?'pending_after_season':'awaiting_next_quarter';
   periods.push({periodId:h.periodId,status,openingWan:v.openingClaimReceivableWan,recognizedWan:v.recognizedRecoveryWan,collectedWan:v.cashCollectedWan,preLiquidationClaimWan:v.closingClaimReceivableWan,closingWan:disposed||status==='review_required'?null:v.closingClaimReceivableWan});
