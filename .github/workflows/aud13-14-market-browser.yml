@@ -1,0 +1,42 @@
+name: AUD-13/14 native market acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/browser-aud13-14-fixture.js'
+      - 'tools/browser-aud13-14-market.py'
+      - '.github/workflows/aud13-14-market-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: aud13-14-market-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium
+      - name: Native market and external choice
+        shell: bash
+        run: |
+          set -o pipefail
+          python tools/browser-aud13-14-market.py 2>&1 | tee "${RUNNER_TEMP}/aud13-14-market.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aud13-14-market-evidence
+          path: ${{ runner.temp }}/aud13-14-market.log
+          if-no-files-found: warn
