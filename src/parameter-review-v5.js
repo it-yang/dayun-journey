@@ -30,6 +30,15 @@ const seasonRuleUnits=new Map([
  ['/league/teams','组'],['/league/years','年'],
  ...businessIds.map(id=>['/league/gates/'+id,'阶段'])
 ]);
+const catalogRuleUnits=new Map(businessIds.flatMap(id=>[
+ ['/snapshot/businesses/'+id+'/enabled','布尔值'],
+ ['/snapshot/businesses/'+id+'/marketPoolId','市场池编号'],
+ ['/snapshot/businesses/'+id+'/revenuePolicy','收入规则枚举']
+]));
+const compatibilityUnits=new Map([
+ ['decisionPeriodsPerYear','期/年'],['phaseCount','阶段'],['teamCount','组'],
+ ['minTeamSize','人/组'],['maxTeamSize','人/组'],['years','年']
+].map(([key,unit])=>['/snapshot/game/'+key,unit]));
 // Keep the original inventory fingerprint stable for existing saved acknowledgements.
 function rangeReview(inv){
  const fields=new Map(Calibration.fields().map(f=>[f.path,f]));
@@ -37,6 +46,10 @@ function rangeReview(inv){
   if(descriptiveMetadata.has(r.path))return {...r,unit:null,modelUsage:'metadata',sourceType:'metadata',sourceRef:null,declaredReviewer:null,sourceVersion:null,verification:'not_applicable',bounds:null,rangeStatus:'not_catalogued',rangeLabel:'描述性元数据'};
   const ruleUnit=seasonRuleUnits.get(r.path);
   if(ruleUnit)return {...r,unit:ruleUnit,modelUsage:'season_rule',ruleSource:'src/league.js',bounds:null,rangeStatus:'not_editable_in_current_quarter',rangeLabel:'赛前冻结的赛制规则'};
+  const catalogUnit=catalogRuleUnits.get(r.path);
+  if(catalogUnit)return {...r,unit:catalogUnit,modelUsage:'business_catalog_rule',ruleSource:'src/business-economics.js',bounds:null,rangeStatus:'not_editable_in_current_quarter',rangeLabel:'正式业务目录与整合模式校验'};
+  const compatibilityUnit=compatibilityUnits.get(r.path);
+  if(compatibilityUnit)return {...r,unit:compatibilityUnit,modelUsage:'snapshot_compatibility',ruleSource:'src/season-format.js',bounds:null,rangeStatus:'not_editable_in_current_quarter',rangeLabel:'历史快照声明；正式季度赛制以 league 配置为准'};
   const path=Provenance.fieldPathForPointer(r.path);
   const f=fields.get(path);
   if(!f||r.modelUsage==='metadata')return {...r,...(!f&&r.modelUsage!=='metadata'?{unit:null,modelUsage:'not_yet_verified'}:{}),bounds:null,rangeStatus:'not_catalogued',rangeLabel:'未登记'};
@@ -93,10 +106,11 @@ function runtimeEvidenceFor(path){
 }
 function runtimeReview(rows,core){
  const labels={controlled_fixture_pass:'已验证受控软件夹具',candidate_unverified:'候选字段，未登记独立运行时证据',not_current_quarter:'当前季度引擎不可直接校准',unclassified:'使用未核验',metadata:'元数据，不适用'};
+ const ruleLabels={season_rule:'赛前冻结规则，按正式入口校验',business_catalog_rule:'业务目录规则，按正式快照入口校验',snapshot_compatibility:'保留历史声明，不作为正式季度赛制依据'};
  const mapped=rows.map(r=>{
   const fixture=runtimeEvidenceFor(r.path);
   const status=r.modelUsage==='metadata'?'metadata':r.modelUsage==='quarter_model_candidate'?(fixture?'controlled_fixture_pass':'candidate_unverified'):r.modelUsage==='not_yet_verified'?'unclassified':'not_current_quarter';
-  return {...r,runtimeEvidenceStatus:status,runtimeEvidenceLabel:r.modelUsage==='season_rule'?'赛前冻结规则，按正式入口校验':labels[status],runtimeEvidence:status==='controlled_fixture_pass'?fixture:null};
+  return {...r,runtimeEvidenceStatus:status,runtimeEvidenceLabel:ruleLabels[r.modelUsage]??labels[status],runtimeEvidence:status==='controlled_fixture_pass'?fixture:null};
  });
  const counts=Object.fromEntries(Object.keys(labels).map(k=>[k,mapped.filter(r=>r.runtimeEvidenceStatus===k).length]));
  const businesses=Object.values(core).map(b=>{const prefix='/snapshot/businesses/'+b.businessId+'/',poolPrefix='/snapshot/marketPools/'+b.marketPoolId+'/';const own=mapped.filter(r=>r.path.startsWith(prefix)),pool=mapped.filter(r=>r.path.startsWith(poolPrefix));return {businessId:b.businessId,marketPoolId:b.marketPoolId,directFixtureCount:own.filter(r=>r.runtimeEvidenceStatus==='controlled_fixture_pass').length,directCandidateUnverified:own.filter(r=>r.runtimeEvidenceStatus==='candidate_unverified').length,sharedPoolFixtureCount:pool.filter(r=>r.runtimeEvidenceStatus==='controlled_fixture_pass').length,sharedPoolEvidenceNotAdditive:true};});

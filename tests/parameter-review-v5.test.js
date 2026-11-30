@@ -113,10 +113,36 @@ test('AUD-06 metadata and season rules remain distinct from unknown inputs and r
   a.equal(r.runtimeEvidenceStatus,'not_current_quarter');a.equal(r.runtimeEvidence,null);
   a.equal(r.currentValueIndependentlyVerified,false);
  }
- a.equal(at('/snapshot/game/decisionPeriodsPerYear').runtimeEvidenceStatus,'unclassified');
- a.equal(at('/snapshot/businesses/fastbus/revenuePolicy').runtimeEvidenceStatus,'unclassified');
- a.equal(p.unknownUsage,inv.unknownUsage-35);
+ a.equal(at('/snapshot/businesses/fastbus/contract/penaltyRate').runtimeEvidenceStatus,'unclassified');
+ a.equal(p.unknownUsage,inv.unknownUsage-74);
  a.equal(p.runtimeCoverage.counts.metadata,1281);
  a.equal(p.fingerprint,L.hash(inv));
  a.equal(L.hash(s),before);
+});
+
+test('AUD-06 official calendar ignores historical snapshot declarations and the catalog enforces fastbus ticketing',()=>{
+ const Q=require('../src/quarterly-transactions');
+ const defaults=structuredClone(require('../config/league.json'));
+ const snapshot=structuredClone(require('../config/full-business-teaching-scenario.json'));
+ defaults.years=5;defaults.gates.fastbus=1;
+ a.equal(snapshot.game.years,8);a.equal(snapshot.game.decisionPeriodsPerYear,2);
+ const {state:s}=G.create({config:defaults,snapshot}),p=P.preview(s);
+ const byPath=new Map(p.rows.map(r=>[r.path,r]));
+ for(const path of ['/snapshot/game/years','/snapshot/game/decisionPeriodsPerYear']){
+  const r=byPath.get(path);
+  a.equal(r.modelUsage,'snapshot_compatibility');a.equal(r.runtimeEvidence,null);
+ }
+ const r=byPath.get('/snapshot/businesses/fastbus/revenuePolicy');
+ a.equal(r.modelUsage,'business_catalog_rule');a.equal(r.value,'ticket_gross');
+ a.equal(r.runtimeEvidence,null);a.equal(r.currentValueIndependentlyVerified,false);
+ const out=Q.settle(s.transactions,s.league,L.plans(s.league,1,'equal'),{});
+ const h=out.league.history[0],fastbus=h.results.filter(x=>x.businessId==='fastbus'&&x.servedUnits>0);
+ a.equal(out.league.config.years,5);a.equal(h.periodId,'Y1Q1');a.ok(fastbus.length);
+ a.ok(fastbus.every(x=>x.revenuePolicy==='ticket_gross'&&x.gmv===x.recognizedRevenue&&x.supplierSettlement===0));
+ a.ok(h.rows.every(x=>x.financialCloseAudit.status==='reconciled'));
+ for(const [key,value] of [['revenuePolicy','net_commission'],['marketPoolId','provincial_network'],['enabled',false]]){
+  const changed=structuredClone(snapshot);changed.businesses.fastbus[key]=value;
+  a.throws(()=>L.initial(defaults,changed),/业务配置无效/);
+ }
+ a.equal(p.fingerprint,L.hash(P.inventory(s)));
 });
