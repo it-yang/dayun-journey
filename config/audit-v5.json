@@ -3905,7 +3905,7 @@
       "packet": "PK-03",
       "status": "partial",
       "evidenceSummary": "主季度资本交易首次控股冻结账面价值PPA；单层稳定范围合并三表、NCI及投资抵销；32季度专项；内部租赁应收应付、押金及联营往来抵销（快巴32季度专项）；单次内部车辆及线路资产转让收益抵销、折旧滚动、上游NCI调整专项通过；稳定控股范围集团权益变动表由当期来源凭证驱动，八年及外部增资、内部车辆折旧场景对账通过；PK03新增车辆全额提前清偿、首次外部股权收购及商誉情景减值、分业务平均经营资本回报专项7项通过（详见PK03-close.md）。 企业间借款、独立本金、现金利息、部分及全额还本、单层收购后借款抵销及未清偿退出保护通过专项4项。 欠息非现金确认、恢复支付、合并抵销、旧底稿兼容及车辆融资部分提前还款专项通过。 双方决议批准的内部借款本金减免及后续利息、集团权益勾稽、32季度专项通过。；新增稳定控制范围且权益与现金流勾稽通过的集团季度经营现金回报，收购当季/异常不提供，待CI。；PR76集团经营现金回报实际专项通过，1087/1087并合并。；新增稳定集团无内部抵销的分业务经营资本加总及正式报表核验，复杂交易仍拒绝，待CI。；集团内部资产抵销源边界隔离测试历史Node 6/6联合专项已纳入融合候选，整体验收仍待。",
-      "remaining": "PR97正式回归及原生资本/合同通过；PR98本地双方利息源凭证及正式三季度篡改专项通过；发放、还本及经批准本金减免也核对双方主账原始凭证；持续持有的内部车辆及线路权转让抵销核对原转让期双方主账凭证；车辆租金、押金及联营往来也核对双方原始分录；首次取得控制权的集团报表重算冻结教学PPA，并核对资本操作、持股、对价与原始入账；分步及多层控股、资产再次转让、低价/组件变化、跨收购内部借款、欠息减免、完整CGU/PPA公允价值及递延税和原生合并财务仍待。",
+      "remaining": "PR97正式回归及原生资本/合同通过；PR98本地双方利息源凭证及正式三季度篡改专项通过；发放、还本及经批准本金减免也核对双方主账原始凭证；持续持有的内部车辆及线路权转让抵销核对原转让期双方主账凭证；车辆租金、押金及联营往来也核对双方原始分录；首次取得控制权的集团报表重算冻结教学PPA，并核对资本操作、持股、对价与原始入账；分步及多层控股、资产再次转让、低价/组件变化、跨收购内部借款、欠息减免、完整CGU/PPA公允价值及递延税和原生合并财务仍待。；集团内部租金、押金、车辆身份、合同期间、联营签约方及约定分成按冻结合同和原始凭证三方勾稽，原版6项专项2通过4失败，候选隔离JS6/6通过；Node及真实季度回归待验。",
       "evidence": [
         "src/finance.js",
         "tests/finance.test.js",
@@ -5403,6 +5403,8 @@
     }
   ],
   "evidenceSha256": {
+    "tests/group-contract-terms-v5.test.js": "313999063efe9eac1afb61134721e3e0325d9111e98bac0b3ecd69406a5cd199",
+    "evidence/audit-v5/aud35-contract-terms-chatgpt.json": "160fd738347ea017b5b6d9f033164d16033ab4882aec59fb2947de6775de3722",
     "evidence/audit-v5/aud10-12-liquidation-exact-cents-chatgpt.json": "d216bd430b994150e83a9d4887db48c029b46bf425788fa01028a12e29398ce4",
     "tests/named-tender-chain-v5.test.js": "e185d3286dd7ef2ca8dcd7d5e945644441870be6382df6318d2700ce77d9feb6",
     "evidence/audit-v5/chatgpt-round9-node-regression.json": "c78a7840620ccaded92b512b2688ac8f8e69fc37e4e14d63ccd3a2cfd574fd37",
@@ -5555,7 +5557,7 @@
     "evidence/pk03/full.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
     "evidence/pk03/check.log": "2b1f7e1dc63a9d397d8d16ad0e83a20c1bcff1d0725f42a77c85a64565c273eb",
     "evidence/pk03/season-summary.json": "bc17e0e1d0af9c50f9f16c286f7e5316dc2d0a17e2b5a5a66bf60e83f2fc3da6",
-    "src/group-elimination-v5.js": "10b9d14eacd8bd9d33bfaf2d6eb44d816b718b73e406a1d42c8224a763875f24",
+    "src/group-elimination-v5.js": "7542984fa870751d9b8305e38f8c46896f54e55ff85877ee8eeb2d06c3b8ffef",
     "docs/PK03-elimination.md": "b580eb6c817c798f9166d900b847ced6876a5e4b6d3fe87a3f2b50abe361206d",
     "evidence/pk03-elimination/special.log": "470e14e8981aa4193760bacbd9d4db0fc03591401f302a5ad298e9312ab68a0c",
     "evidence/pk03-elimination/season-summary.json": "85ddf5ba877cf63db330ad3a5d0c214c90bcbb7df9690ce7731116dff428c76c",
