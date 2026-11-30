@@ -8,6 +8,21 @@ function canonical(x){
  return x;
 }
 const fingerprint=x=>createHash('sha256').update(JSON.stringify(canonical(x))).digest('hex');
+// Current quarter engine treats absent event multipliers as 1. Canonicalize only
+// the five supported multipliers, and refuse ambiguous quarter-key spellings.
+function effectiveEvents(events){
+ const normalized={};
+ for(const [q,e] of Object.entries(events)){
+  if(!/^[1-9][0-9]*$/.test(q)||String(Number(q))!==q)throw Error('noncanonical event quarter: '+q);
+  const row={};
+  for(const [k,v] of Object.entries(e)){
+   if(!['demand','diesel','gasoline','electric','operatingCost'].includes(k)||typeof v!=='number'||!Number.isFinite(v))throw Error('invalid event multiplier');
+   if(v!==1)row[k]=v;
+  }
+  if(Object.keys(row).length)normalized[q]=row;
+ }
+ return normalized;
+}
 function coverage(documents,analyze){
  if(!Array.isArray(documents)||!documents.length||typeof analyze!=='function')throw Error('documents and fairness validator required');
  const unique=new Map(),blocks=new Map(),versions=new Map();let received=0,duplicates=0;
@@ -22,7 +37,7 @@ function coverage(documents,analyze){
    for(const result of g.results){
     const run=planned.get(result.runId);if(!run)throw Error('unknown run');
     received++;
-    const identity={years:run.years,events:run.events,parameterHash:run.parameterHash,scoringHash:run.scoringHash,engineHash:run.engineHash};
+    const identity={years:run.years,events:effectiveEvents(run.events),parameterHash:run.parameterHash,scoringHash:run.scoringHash,engineHash:run.engineHash};
     const blockId=fingerprint(identity),runId=fingerprint({...identity,assignment:run.assignment});
     const outcome=fingerprint({completedPeriods:result.completedPeriods,teams:[...result.teams].sort((a,b)=>a.seat.localeCompare(b.seat))});
     const previous=unique.get(runId);
