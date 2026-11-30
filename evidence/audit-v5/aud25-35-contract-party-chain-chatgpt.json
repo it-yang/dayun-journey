@@ -1,0 +1,158 @@
+{
+  "baselineCommit": "6407a70f3a8187d87c45df3d3aa7402c1c2ad9bb",
+  "scope": "Exact original contract, ledger and elimination modules with actual module-level contract approval, settlement and postBatch; synthetic entity balance rows and market source amounts; isolated V8 synchronous test/assert and plain-data clone adapter, not Node or full league quarter execution.",
+  "sourceHashes": {
+    "src/contracts.js": "7ef941132efd5362bef51c5abe1f9558cce5da865a49de0f65c6963f3ce0246c",
+    "src/ledger.js": "46cfd7a40a9307c6e8b5521ff533f3e6671f9cdd1dcbcb14e65572c7d98e3715",
+    "src/group-elimination-v5.js": "7542984fa870751d9b8305e38f8c46896f54e55ff85877ee8eeb2d06c3b8ffef",
+    "src/group-asset-elimination-v5.js": "12e800a51346f71b370050ae405a92db11faaa2d5d3e75f0db538d92f9e6d522",
+    "src/group-interest-source-v5.js": "8ec34ab9d1a25ddc8e989329a8f82b6b3323ec7730e40172900e4702a29f6333",
+    "tests/group-contract-terms-v5.test.js": "313999063efe9eac1afb61134721e3e0325d9111e98bac0b3ecd69406a5cd199",
+    "tests/contract-party-chain-v5.test.js": "707021939fd3fd8c4f0150dda417755e477fcda53e3aa72c53d0891dbbed468f"
+  },
+  "before": [
+    {
+      "name": "AUD-35 correct lease retains single deposit and current rent without mutation",
+      "pass": true
+    },
+    {
+      "name": "AUD-35 coordinated wrong rent or deposit journal cannot validate contract terms",
+      "pass": true
+    },
+    {
+      "name": "AUD-35 repeated deposit or wrong vehicle cannot validate contract terms",
+      "pass": true
+    },
+    {
+      "name": "AUD-35 settlement outside signed period fails closed",
+      "pass": true
+    },
+    {
+      "name": "AUD-35 fastbus joint operation keeps existing revenue/cost reallocation",
+      "pass": true
+    },
+    {
+      "name": "AUD-35 coordinated wrong joint shares, amounts or recipient cannot validate",
+      "pass": true
+    },
+    {
+      "name": "AUD-25 counter cannot replace a signed operating party: customer_service",
+      "pass": false,
+      "error": "expected throw"
+    },
+    {
+      "name": "AUD-25 counter cannot replace a signed operating party: vehicle_lease",
+      "pass": false,
+      "error": "expected throw"
+    },
+    {
+      "name": "AUD-25 counter cannot replace a signed operating party: vehicle_sale",
+      "pass": false,
+      "error": "expected throw"
+    },
+    {
+      "name": "AUD-25 counter cannot replace a signed operating party: route_right_transfer",
+      "pass": false,
+      "error": "expected throw"
+    },
+    {
+      "name": "AUD-25 counter cannot replace a signed operating party: joint_operation",
+      "pass": false,
+      "error": "expected throw"
+    },
+    {
+      "name": "AUD-25 counter cannot replace a signed operating party: equity_transfer",
+      "pass": false,
+      "error": "expected throw"
+    },
+    {
+      "name": "AUD-25 valid commercial counter preserves parties and revised terms through approval",
+      "pass": true
+    },
+    {
+      "name": "AUD-25 existing wrong-party snapshots fail closed at acceptance, approval, activation and settlement",
+      "pass": false,
+      "error": "expected throw"
+    },
+    {
+      "name": "AUD-35 real approved lease and ledger chain across two quarters retains one deposit",
+      "pass": true
+    },
+    {
+      "name": "AUD-35 actual fastbus joint allocation and posting across quarters honors fractions and zero cost",
+      "pass": true
+    }
+  ],
+  "after": [
+    {
+      "name": "AUD-35 correct lease retains single deposit and current rent without mutation",
+      "pass": true
+    },
+    {
+      "name": "AUD-35 coordinated wrong rent or deposit journal cannot validate contract terms",
+      "pass": true
+    },
+    {
+      "name": "AUD-35 repeated deposit or wrong vehicle cannot validate contract terms",
+      "pass": true
+    },
+    {
+      "name": "AUD-35 settlement outside signed period fails closed",
+      "pass": true
+    },
+    {
+      "name": "AUD-35 fastbus joint operation keeps existing revenue/cost reallocation",
+      "pass": true
+    },
+    {
+      "name": "AUD-35 coordinated wrong joint shares, amounts or recipient cannot validate",
+      "pass": true
+    },
+    {
+      "name": "AUD-25 counter cannot replace a signed operating party: customer_service",
+      "pass": true
+    },
+    {
+      "name": "AUD-25 counter cannot replace a signed operating party: vehicle_lease",
+      "pass": true
+    },
+    {
+      "name": "AUD-25 counter cannot replace a signed operating party: vehicle_sale",
+      "pass": true
+    },
+    {
+      "name": "AUD-25 counter cannot replace a signed operating party: route_right_transfer",
+      "pass": true
+    },
+    {
+      "name": "AUD-25 counter cannot replace a signed operating party: joint_operation",
+      "pass": true
+    },
+    {
+      "name": "AUD-25 counter cannot replace a signed operating party: equity_transfer",
+      "pass": true
+    },
+    {
+      "name": "AUD-25 valid commercial counter preserves parties and revised terms through approval",
+      "pass": true
+    },
+    {
+      "name": "AUD-25 existing wrong-party snapshots fail closed at acceptance, approval, activation and settlement",
+      "pass": true
+    },
+    {
+      "name": "AUD-35 real approved lease and ledger chain across two quarters retains one deposit",
+      "pass": true
+    },
+    {
+      "name": "AUD-35 actual fastbus joint allocation and posting across quarters honors fractions and zero cost",
+      "pass": true
+    }
+  ],
+  "passed": 16,
+  "failed": 0,
+  "newTests": 10,
+  "fullRepositoryRegression": false,
+  "newSeasonSimulations": 0,
+  "productionApproval": false
+}
