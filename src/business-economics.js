@@ -58,7 +58,8 @@ function calculateBusinessEconomics({businessId,config,decision={},allocatedDema
   const distance=num(decision.averageDistanceKm??fleet.averageDistanceKm??0,`${businessId}.averageDistanceKm`);
   const powertrain=decision.powertrain||fleet.powertrain||'diesel';if(!['diesel','gasoline','fuel_mix','electric'].includes(powertrain))fail('FUEL_CONFIG_INVALID','动力类型不支持');
   const groups=fuelGroups(fleet,decision,vehicles.total);if(!groups&&['gasoline','fuel_mix'].includes(powertrain))fail('FUEL_CONFIG_INVALID','汽油或混合燃油车必须配置车型油耗和油价');
-  let fleetCapacity=groups?0:maxUnits,vehicleKm=0,energySupply={requiredKwh:0,availableKwh:null,capacityLimited:false};
+  // Ticket operations require actual vehicles; a configured annual ceiling is not physical capacity.
+  let fleetCapacity=(groups||meta.revenuePolicy==='ticket_gross')?0:maxUnits,vehicleKm=0,energySupply={requiredKwh:0,availableKwh:null,capacityLimited:false};
   if(vehicles.total>0){const tripsForCapacity=meta.unit==='订单/车日'?1:trips;const tripCapacity=vehicles.total*tripsForCapacity*days;fleetCapacity=meta.unit==='人次'?Math.floor(groups?groups.reduce((sum,g)=>sum+g.count*g.seats,0)*tripsForCapacity*days:tripCapacity*seats):Math.floor(tripCapacity);fleetCapacity=Math.min(maxUnits,fleetCapacity);vehicleKm=round(vehicles.total*(trips>0?trips:tripsForCapacity)*days*distance);}
   if((decision.powertrain||fleet.powertrain)==='electric'){
     const kwhPerKm=num(decision.energyKwhPerKm??fleet.energyKwhPerKm,`${businessId}.energyKwhPerKm`),supply=decision.energySupply||fleet.energySupply;if(!supply)fail('EV_ENERGY_SUPPLY_MISSING','新能源车辆必须配置充电或换电能力',{businessId});
