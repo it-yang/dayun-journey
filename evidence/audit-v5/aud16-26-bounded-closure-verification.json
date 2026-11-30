@@ -1,0 +1,221 @@
+{
+  "sourceHead": "d9820d78721b012f1d7e2cd10988dd5c7c8dd232",
+  "mergedCommit": "2e2e17d894a6d111ef01aa2da2524cea3623d785",
+  "sourceRunId": 46340822603,
+  "sourceJobId": 141591792479,
+  "sourceConclusion": "success",
+  "tests": 1165,
+  "passed": 1165,
+  "failed": 0,
+  "cancelled": 0,
+  "skipped": 0,
+  "auditPassed": 15,
+  "identicalTree": "fdc2e75e1d5202e152a0728ab9e48ad2aa72686e",
+  "organization": {
+    "scope": "fixed_teaching_seat_templates_and_draft_authority",
+    "sourceChecks": [
+      {
+        "number": 164,
+        "label": "AUD-16 credential stop preserves quorum, rejects stale and frozen changes, survives restart and reissue"
+      },
+      {
+        "number": 165,
+        "label": "AUD-16 edit delegation only grants original fields; no chain, stale revision or foreign recipient"
+      },
+      {
+        "number": 166,
+        "label": "AUD-16 prior role delegation becomes inactive on credential stop, rotation, quarter advance and revocation"
+      },
+      {
+        "number": 167,
+        "label": "AUD-16 already recused actor cannot grant new edit authority; no change to voting policy"
+      },
+      {
+        "number": 168,
+        "label": "AUD-16 rotate-back does not revive an affected authorization; unrelated grant survives"
+      },
+      {
+        "number": 169,
+        "label": "AUD-16 rotating the receiving member revokes authority, preserving old-quarter history"
+      },
+      {
+        "number": 567,
+        "label": "八年32季度治理驱动真实联算、轮岗、快巴及汽柴油电、三表"
+      },
+      {
+        "number": 864,
+        "label": "必签岗位存在校验，未获CFO和COO批准不得仅凭多数提交；默认配置不启用回避"
+      },
+      {
+        "number": 865,
+        "label": "回避撤销原票、不可重投、跨提案仍有效、不得降低门槛；下季度恢复"
+      },
+      {
+        "number": 868,
+        "label": "不同意达到无法取得多数时保留未获认可结果；必签随年度轮岗变更"
+      },
+      {
+        "number": 964,
+        "label": "岗位别名只继承固定岗位，限制字段仍生效；不增加身份或表决权"
+      },
+      {
+        "number": 965,
+        "label": "只授予明确字段，不允许跨组、重复、转授、代签或提升CEO身份"
+      },
+      {
+        "number": 966,
+        "label": "撤销即时生效、版本冲突、草稿保留、下季度过期、默认关闭"
+      },
+      {
+        "number": 967,
+        "label": "代理不替代必签、回避不降低门槛、提案后禁止增加授权"
+      },
+      {
+        "number": 968,
+        "label": "真实HTTP授权、代理修改、主持人即时撤权、WAL恢复及跨组隔离"
+      },
+      {
+        "number": 969,
+        "label": "AUD-16 annual rotation permanently revokes affected edit delegations, including rotate-back"
+      },
+      {
+        "number": 1045,
+        "label": "赛季组织模板仅收缩权限、审批门槛，默认兼容"
+      }
+    ],
+    "browserRunId": 46256821806,
+    "browserJobId": 141327198220,
+    "browser": {
+      "status": "PASS",
+      "nativeBrowser": true,
+      "consentingFixtureMembers": 48,
+      "nativeGroupSave": true,
+      "nativeGroupWithdrawal": true,
+      "actualQuarterSettled": 1,
+      "nativeTakeoverReview": true,
+      "nativeCredentialStop": true,
+      "reissueAPI": true,
+      "pageErrors": 0
+    },
+    "arbitraryHierarchyVerified": false,
+    "ceoSubstituteSignatureVerified": false,
+    "liveWorkshopVerified": false,
+    "notice": "Original configurable canonical seat template, field restriction, quorum, required approvers, recusal, rotation and authorization audit; no arbitrary hierarchy or CEO substitute approval. Native evidence covers credential stop and reissue, not every delegation UI path. Additional CEO-specific integration candidate is not yet executed."
+  },
+  "recovery": {
+    "scope": "local_compatible_season_recovery_and_readonly_historical_archive",
+    "sourceChecks": [
+      {
+        "number": 192,
+        "label": "AUD-33/26 opt-in approved roster persists in official quarter and offline migration without financial duplication"
+      },
+      {
+        "number": 194,
+        "label": "AUD-33/26 actual full five-year governance season preserves first and terminal approved rosters and archive identity"
+      },
+      {
+        "number": 218,
+        "label": "AUD-26 private snapshot and WAL inputs accepted; public snapshot rejected"
+      },
+      {
+        "number": 219,
+        "label": "AUD-26 source symlink, WAL symlink and nonregular entries fail closed"
+      },
+      {
+        "number": 220,
+        "label": "AUD-26 previous checkpoint scope and dangling destination detection"
+      },
+      {
+        "number": 752,
+        "label": "WAL upgrades legacy snapshot, syncs operations, replays without duplicate audit, and protects old mode"
+      },
+      {
+        "number": 753,
+        "label": "WAL refuses corruption, reordered records and incomplete tail"
+      },
+      {
+        "number": 754,
+        "label": "WAL quarter checkpoint keeps historical journal and recovers exact settled state"
+      },
+      {
+        "number": 755,
+        "label": "WAL durable head detects deleted journal, missing head and complete-record truncation; legacy restore refuses WAL"
+      },
+      {
+        "number": 757,
+        "label": "offline recovery to separate directory includes latest committed WAL; source untouched"
+      },
+      {
+        "number": 758,
+        "label": "HTTP acknowledged vote survives restart before quarter checkpoint"
+      },
+      {
+        "number": 759,
+        "label": "missing source snapshot with WAL fails closed rather than creating new season"
+      },
+      {
+        "number": 760,
+        "label": "confirmed HTTP operation replays after abrupt worker SIGKILL (no power-loss simulation)"
+      },
+      {
+        "number": 960,
+        "label": "存档主文件、上一版恢复点、损坏拒绝和参数快照检查"
+      },
+      {
+        "number": 963,
+        "label": "离线恢复工具保留有效上一版并归档损坏主文件"
+      },
+      {
+        "number": 972,
+        "label": "多版本离线备份保留实际八组结算、便民快巴、WAL及原身份，损坏主档不覆盖恢复"
+      },
+      {
+        "number": 973,
+        "label": "篡改备份、错误赛季指纹、路径越界、运行锁及恢复失败保护原目录"
+      },
+      {
+        "number": 974,
+        "label": "AUD-26 latest backup carries bounded rejection audit; previous and legacy backups do not invent evidence"
+      },
+      {
+        "number": 975,
+        "label": "AUD-26 offline backup refuses unsafe snapshot, WAL and checkpoint before publication"
+      },
+      {
+        "number": 976,
+        "label": "成功结算自动备份、两赛季隔离及恢复后真实连续经营，保留快巴财务与原档"
+      },
+      {
+        "number": 977,
+        "label": "备份库锁冲突明确告警，已完成结算不回滚，停止后可补备份"
+      },
+      {
+        "number": 978,
+        "label": "真实管理HTTP备份查询、校验和隔离恢复，拒绝未认证、错误指纹及路径"
+      },
+      {
+        "number": 993,
+        "label": "真实八组季度结算后模板仅复制参数，归档恢复保留WAL及快巴独立收入"
+      },
+      {
+        "number": 995,
+        "label": "兼容季度存档预演、WAL状态指纹、八组财务快巴及原身份完整迁移"
+      },
+      {
+        "number": 996,
+        "label": "实际历史32季度回放原件只读保留，不虚构快巴数据或生成可写赛局"
+      },
+      {
+        "number": 997,
+        "label": "未知年度JSON只归档，损坏及不支持schema拒绝，预演过期和锁保护不产生目标"
+      }
+    ],
+    "processKillVerified": true,
+    "physicalPowerLossVerified": false,
+    "actualLegacyAnnualArchiveVerified": false,
+    "offsiteDisasterRecoveryVerified": false,
+    "longTermCapacityVerified": false,
+    "liveWorkshopVerified": false,
+    "notice": "SIGKILL and local WAL recovery, safe private backup, explicit isolated restore, compatible quarter archive continuation and read-only legacy archive are verified; physical failure, original annual archive and offsite operations are not."
+  }
+}
