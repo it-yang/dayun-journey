@@ -41,3 +41,7 @@ test('AUD-12 natural zero-demand credit exhaustion rejects a quarter atomically 
  }
  a.ok(rejected,'natural zero-demand operations must reach the frozen credit limit');
 });
+
+test('AUD12 cross-enterprise crisis debt rejected before staging, without touching pending state',()=>{
+ const l=L.initial(),tx=Q.create(l),before=L.hash({l,tx});for(const type of ['repay','convert','haircut'])a.throws(()=>Q.stageCrisisAction(tx,'T1',type,{id:'OTHER-DEBT',debtId:'BANK-DEBT-T2',amount:10},'Y1Q4'),{code:'CRISIS_DEBT_SCOPE'});a.equal(L.hash({l,tx}),before);
+});

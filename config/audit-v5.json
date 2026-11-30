@@ -1638,7 +1638,7 @@
       "packet": "PK-03",
       "status": "partial",
       "evidenceSummary": "资本交易和累计账已对账；稳定控股范围集团权益变动表由当期来源凭证驱动，八年及外部增资、内部车辆折旧场景对账通过；PK03新增车辆全额提前清偿、首次外部股权收购及商誉情景减值、分业务平均经营资本回报专项7项通过（详见PK03-close.md）。 企业间借款、独立本金、现金利息、部分及全额还本、单层收购后借款抵销及未清偿退出保护通过专项4项。 欠息非现金确认、恢复支付、合并抵销、旧底稿兼容及车辆融资部分提前还款专项通过。；新增真实增资控股→跨季度全额转让→第三季度权益延续及双方主账、累积账对账，待CI。；PR88实际1114/1114及审计11/11已融合744546e。；资本源模块隔离执行修复前2/6、修复后6/6，股权版本失效及清算股东剩余金额精确分配；Node全量与季度集成仍待。；PR97源CI 46344121987/job141602339693实测#156/#157/#162/#888通过：旧决议失效、银行债转股跨季度投资及借方权益、实际入股与全额转让双账延续。",
-      "remaining": "实际增资、取得控股、跨季度全额股权转让、银行债转股后跨季保留投资与借方权益的专项均已通过。其他债转股（企业间借款债转股当前不支持）、清算、股利及复杂控制范围仍待。",
+      "remaining": "实际增资、取得控股、跨季度全额股权转让、银行债转股后跨季保留投资与借方权益的专项均已通过。其他债转股（企业间借款债转股当前不支持）、清算、股利及复杂控制范围仍待。；修复危机动作债务主体与银行冻结利率边界，候选待集成回归。",
       "evidence": [
         "tests/cumulative-ledger.test.js",
         "tests/quarterly-transaction-integration.test.js",
@@ -1707,7 +1707,9 @@
         "evidence/audit-v5/pr87-88-and-finance-closure.json",
         "tests/aud10-12-capital-resolution-liquidation.test.js",
         "evidence/audit-v5/aud10-12-capital-isolated-verification.json",
-        "tests/aud10-bank-conversion-continuity.test.js"
+        "tests/aud10-bank-conversion-continuity.test.js",
+        "src/debt-action-guard-v5.js",
+        "tests/debt-action-guard-v5.test.js"
       ],
       "scope": "open",
       "closure": null
@@ -1769,7 +1771,7 @@
       "packet": "PK-03",
       "status": "partial",
       "evidenceSummary": "危机交易与清算已融合；PK03新增车辆全额提前清偿、首次外部股权收购及商誉情景减值、分业务平均经营资本回报专项7项通过（详见PK03-close.md）。 企业间借款、独立本金、现金利息、部分及全额还本、单层收购后借款抵销及未清偿退出保护通过专项4项。 欠息非现金确认、恢复支付、合并抵销、旧底稿兼容及车辆融资部分提前还款专项通过。 双方决议批准的内部借款本金减免及后续利息、集团权益勾稽、32季度专项通过。；新增自然亏损触发保护、禁止新增采购、次年批准救助后恢复经营及正式账务专项候选。；PR85/86实际全量1106/1112全部通过，新增专项已验收并融合；不代表真实参数或公平性通过。；资本源模块隔离执行修复前2/6、修复后6/6，股权版本失效及清算股东剩余金额精确分配；Node全量与季度集成仍待。；PR97源CI 46344121987/job141602339693实测#158–161债权/股东整数分配及优先级、#348–356资本清算回归、#880自然亏损保护救助均通过；原生清算job141602339989 success，不代表自然清算全周期。",
-      "remaining": "自然经营亏损触发保护、经批准救助后下一年恢复经营（无直接余额注入）已复验；同优先级整数分配及现有资本清算专项已通过PR97源CI，原生清算任务成功。授信耗尽拒绝、自然清算及内部欠息减免、债转股等复杂联算仍待；原现场验收不变。",
+      "remaining": "自然经营亏损触发保护、经批准救助后下一年恢复经营（无直接余额注入）已复验；同优先级整数分配及现有资本清算专项已通过PR97源CI，原生清算任务成功。授信耗尽拒绝、自然清算及内部欠息减免、债转股等复杂联算仍待；原现场验收不变。；修复危机动作债务主体与银行冻结利率边界，候选待集成回归。",
       "evidence": [
         "tests/crisis-bridge.test.js",
         "tests/quarterly-transaction-integration.test.js",
@@ -1841,7 +1843,9 @@
         "tests/aud10-12-capital-resolution-liquidation.test.js",
         "evidence/audit-v5/aud10-12-capital-isolated-verification.json",
         "src/liquidation-claims-v5.js",
-        "tests/liquidation-claims-v5.test.js"
+        "tests/liquidation-claims-v5.test.js",
+        "src/debt-action-guard-v5.js",
+        "tests/debt-action-guard-v5.test.js"
       ],
       "scope": "open",
       "closure": null
@@ -5430,7 +5434,7 @@
     "src/league.js": "66a74c79691b641e8e8c8466d73f094653d19f1765d2a25a9cf454b34b5bc1c6",
     "src/model-provider.js": "76a15a28f87061fe8d4e84218d93ccc9725fb36b63281001b4f270f0168cb628",
     "src/quarter-energy-ledger.js": "13eca44002585829eba8af70cfbb53423a18362710721f85e362b3bd800d434e",
-    "src/quarterly-transactions.js": "1be7329ee3f9abce2418d876d97fc1bc6f1ee26d1b56af793f8c5b11f2e4e2a9",
+    "src/quarterly-transactions.js": "852715b50e11fbfae9e20eb9940d9b38cdf67e6a319cde32d6046b493b593689",
     "src/teaching.js": "1a99c10eb072f53b31ce59d649198d40595f0812d6aa3a55c314642d251c414d",
     "src/vehicle-ledger-adapter.js": "b1fa008b4d34bf6c9af8d45b01f536e1e1c70adaa1b5cc3e28397fea8baf2314",
     "src/workspace.js": "e3e38d774634558effb45bfd819a0880978ec0f93e927823464a5bca337ad8a9",
@@ -6210,7 +6214,7 @@
     "evidence/audit-v5/pr82-verified.json": "79daff90319a3b4d76fa65e5225f8e7143cdd8a58ea9c929d5db30b81532fa4b",
     "tests/aud35-36-group-segment-bridge.test.js": "270222e81e9cb5fa19093eef8d9b9bb74e35dc3628ba2b20bf1713c433885092",
     "src/settled-finance-v5.js": "39c00002678b88303cd1576e2014a3461e01caf35d681322f08e093209572054",
-    "tests/p0-crisis-cashflow-release.test.js": "4370d6ee9dd737ccdd9b2cefa088498f1d59ef62f404776db64bf7acf8fe430b",
+    "tests/p0-crisis-cashflow-release.test.js": "d4bcfcce7eb3b951e7aee9b8fb3b673bf5a60f55418064ee15dab8f996af4c52",
     "evidence/audit-v5/pr84-verified.json": "c601870faaacf0f3724691b7b5478a105ba5e885102437f84872eab0ae096f76",
     "docs/V5-necessary-release-backlog.md": "7794a3dcbf9e185c438fdc206a26f5a024329a465bdad6991ee252a66db9f432",
     "src/market-release-review-v5.js": "f68abaee7422efe5f0414eb58ad047e436db84cd320de029ca74114ca8af2fb7",
@@ -6267,7 +6271,7 @@
     "tests/aud36-unallocated-fixed-capital.test.js": "f43733292dd6e437b54c1af85c76ef52a94cac7af452777c47f35303c56515da",
     "src/liquidation-claims-v5.js": "a7967348ffb268a8063c06d9f0f32072e3f6a3e9050ed3a9cc3676c68d77c1bf",
     "tests/liquidation-claims-v5.test.js": "a36b8ef00384aaff5aa83d8dd68cb07d32af5c8c3c09602f8fdd4993a0f18ce5",
-    "tests/aud10-bank-conversion-continuity.test.js": "194ded57f66a1c7902174b54ccf6bc22b2773a562b96fdbce3d1ee377b57b65e",
+    "tests/aud10-bank-conversion-continuity.test.js": "eb47a4f12fb9184c7bc4fe210cbb7065913282378c4790466f1bf2e741b5b343",
     "src/financial-evidence-guard-v5.js": "ed763f510d40755770da512493bef78e78fe848bccfc42a9aa0f4f7e3c0c61ed",
     "tests/financial-evidence-guard-v5.test.js": "86282a03f5737315882a485ceaacd8060941d54bb39c52fa464b42733fe31d88",
     "src/auth-failure-limit-v5.js": "ddf267efe881c4f86a4ef914b21a0b822a926ac5d38659209e4580e296ff51da",
@@ -6287,7 +6291,9 @@
     "tests/fastbus-investment-v5.test.js": "2ba7a5df265fd9ed3d2d5c043f3430f07eb99eb7dc75d2b46fb28b31759e1ba8",
     "tools/aud22-batch-core-v5.js": "2d1d8c42eac455ee492c72317201d4326b7eda7bb3ffdf809b9a0d727093d1cd",
     "tools/aud22-batch-run-v5.js": "afe19281e089b3232b86d1b666f7d87de9c559ffd3995e7a0f5276eacfcb0767",
-    "tests/aud22-batch-v5.test.js": "e2a33404f53d116f7ccd5e7221e9f9b55cc58095f180bfbbdaaddbd39bf1da35"
+    "tests/aud22-batch-v5.test.js": "e2a33404f53d116f7ccd5e7221e9f9b55cc58095f180bfbbdaaddbd39bf1da35",
+    "src/debt-action-guard-v5.js": "6f0f80a36a7e1d0d736d3b0f105385aea7f670a53c87d4de5549603748baf8e2",
+    "tests/debt-action-guard-v5.test.js": "f5f3a50a885e695dc4ca8e8abc9993995eb0715d1e09212a7fbdeea7cedaa310"
   },
   "counts": {
     "requirements": {

@@ -33,3 +33,11 @@ test('AUD-10 repeated bank conversion uses current shareholder revision and pres
  for(const id of ['CONVERT-1','CONVERT-2'])a.equal(tx.ledger.journals.filter(j=>j.id==='CAP:'+id+':debtor').length,1);
  a.ok(!tx.ledger.journals.some(j=>j.id.includes('STALE-2')));
 });
+
+test('AUD10 frozen bank terms cannot be changed through staging or persisted pending bypass',()=>{
+ const l=L.initial(),tx=Q.create(l),before=L.hash({l,tx});const input={id:'RATE',debtId:'BANK-DEBT-T1',cashRepayment:10,newRate:0};
+ a.throws(()=>Q.stageCapitalAction(tx,'debtRestructure',input,'Y1Q1'),{code:'BANK_TERMS_RESTRUCTURE_UNSUPPORTED'});a.equal(L.hash({l,tx}),before);
+ const n=structuredClone(tx);Q.stageCapitalAction(n,'debtRestructure',{id:'RATE',debtId:'BANK-DEBT-T1',cashRepayment:10},'Y1Q1');n.pending.capitalActions[0].input.newRate=0;const h=L.hash({l,n});
+ a.throws(()=>Q.settle(n,l,L.plans(l,1,'equal'),{}),{code:'BANK_TERMS_RESTRUCTURE_UNSUPPORTED'});a.equal(L.hash({l,n}),h);
+});
+test('AUD10 newly drawn bank principal uses the frozen interest rate in capital metadata',()=>{const cfg=structuredClone(require('../config/league.json'));cfg.initialDebtWan=0;const l=L.initial(cfg),tx=Q.create(l),n=structuredClone(l);n.teams[0].balance.debt=100;const updated=Q.syncCapitalState(tx.capitalState,n);a.equal(updated.debts['BANK-DEBT-T1'].rate,cfg.annualInterestRate*100);a.equal(updated.debts['BANK-DEBT-T1'].principal,100);a.equal(tx.capitalState.debts['BANK-DEBT-T1'],undefined);});
