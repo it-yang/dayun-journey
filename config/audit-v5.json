@@ -4042,7 +4042,8 @@
         "tests/finance-source-boundaries.test.js",
         "evidence/audit-v5/finance-source-boundaries-local.json",
         "src/segment-fixed-assets-v5.js",
-        "tests/segment-fixed-assets-v5.test.js"
+        "tests/segment-fixed-assets-v5.test.js",
+        "tests/aud36-unallocated-fixed-capital.test.js"
       ],
       "scope": "open",
       "closure": null
@@ -5387,7 +5388,7 @@
     "evidence/audit-v5/rc440-structured-transfer.log": "0b21e15d1a41c4fa64f60e37ae8c1e465eb714a0d541d5eb797a3d879aa4e1fe",
     "evidence/audit-v5/rc440-structured-transferShares.log": "0b21e15d1a41c4fa64f60e37ae8c1e465eb714a0d541d5eb797a3d879aa4e1fe",
     "evidence/audit-v5/workshop-rehearsal-440.json": "6d047b8ccea573900066370a7f9195659e329e008ab1856cf3ab64e532c95ff4",
-    "public/workspace.js": "f03477b5a6336db2f6404a3670d81c95e921a331d215dbcab5fda4687075185b",
+    "public/workspace.js": "ba3ce1d01c07c8ae0d6eaf2ac1541f8f70c14c703f5143546477a00db682acc8",
     "src/advisors.js": "c53ec29c930a5bd6151d7bc9d40b96fcbe0aced8c17db477b8685aef0c253b45",
     "src/ai-investment.js": "9df7662f006ca18d6cdb91c489b68209e41c833b7e6529b04d7c12f4499efb8f",
     "src/assets.js": "79a4c6952f58e2a5df736519e825bc1cabe83e3c7ab813cc0e77a6580ce665c3",
@@ -5477,7 +5478,7 @@
     "tools/mixed-fleet-season-v5.js": "ae51ba02b78b5702b0561cba0ddaa671317d60c07ed7afce1b2a25051fc513e7",
     "evidence/pk02-perf/mixed-season.json": "a63b9b621889f2c79a4ed24641ea5ae2fac1a5db0e6d2cfd692fd9e8907f5cdb",
     "evidence/pk02-perf/mixed-season.log": "ccf2dc6e9f28b45c4dc4c3f98aa91dd11a1e1267fe1a9e417b9c44518e509bc2",
-    "src/group-finance-v5.js": "afcca0c19e95b55c2143f88813bc1617cab3992d247fd1f03844ffec443be202",
+    "src/group-finance-v5.js": "a36fd5b53245b60e98b6a6203173810998682c7c1ed2979ed0f31770ab5926f4",
     "tests/group-finance-v5.test.js": "d08bd17f5e1accbd6a472a2545d4bd13cd425ac3a4cc0bedab0ff57975e386a4",
     "docs/PK03-group-finance.md": "7dd29dae5cf9c5b6494b14b51b2164dd895ce0c72cadbe590d4a6b0fa91963ea",
     "evidence/pk03/group-special.log": "41778fe1639b44434907ce7ba8ed66fda80bf3a7e4bb588272ee70c36f80be39",
@@ -6232,7 +6233,8 @@
     "tests/aud16-rotation-revocation.test.js": "03558b6f8bbdfdb536930b38945839b083c3d64e86fae9fb242933fdba99b0fb",
     "src/segment-fixed-assets-v5.js": "0f76fcac625a64017cc250ceb178f7a567d8461158cab9f3345089e36191a607",
     "tests/segment-fixed-assets-v5.test.js": "7c55f23d2fae02470bada6407e47e091a9b4bf79a82630a71c6a007f45b036bc",
-    "tests/aud06-all-pool-demand.test.js": "dc306cf2080375246a9b64d590188986e15bfa5b5efe1b50c14b051482c95485"
+    "tests/aud06-all-pool-demand.test.js": "dc306cf2080375246a9b64d590188986e15bfa5b5efe1b50c14b051482c95485",
+    "tests/aud36-unallocated-fixed-capital.test.js": "f43733292dd6e437b54c1af85c76ef52a94cac7af452777c47f35303c56515da"
   },
   "counts": {
     "requirements": {
