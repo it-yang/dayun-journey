@@ -18,7 +18,7 @@ function diagnose(documents,{seatGapLimit=.5,maxWinShare=.65}={}){
   const report=F.analyze(plan,results),fastbus=report.metrics.filter(m=>m.fastbusContributionWan!==null&&m.fastbusContributionWan<0).map(m=>m.strategy);
   return {settings:b.settings,completedRotations:results.length,report,negativeFastbusStrategies:fastbus,status:report.status==='INCOMPLETE'?'INCOMPLETE':report.status!=='SCREEN_PASS'||fastbus.length?'REVIEW_REQUIRED':'SCREEN_PASS'};
  });
- return {counts,thresholds:{seatGapLimit,maxWinShare},reports,status:reports.some(x=>x.status==='INCOMPLETE')?'INCOMPLETE':reports.some(x=>x.status!=='SCREEN_PASS')?'REVIEW_REQUIRED':'SCREEN_PASS',notice:'A unique deterministic scenario with eight seat rotations is one block, not eight random experiments. Negative fastbus contributions are separately flagged. No scoring modification or production approval.'};
+ return {counts,thresholds:{seatGapLimit,maxWinShare},reports,status:!reports.length||reports.some(x=>x.status==='INCOMPLETE')?'INCOMPLETE':reports.some(x=>x.status!=='SCREEN_PASS')?'REVIEW_REQUIRED':'SCREEN_PASS',notice:'A unique deterministic scenario with eight seat rotations is one block, not eight random experiments. Negative fastbus contributions are separately flagged. No scoring modification or production approval.'};
 }
 if(require.main===module){const fs=require('node:fs'),paths=process.argv.slice(2);if(!paths.length)throw Error('Supply fairness evidence documents');const v=diagnose(paths.map(p=>JSON.parse(fs.readFileSync(p,'utf8'))));console.log(JSON.stringify(v,null,2));if(v.status!=='SCREEN_PASS')process.exitCode=1;}
 module.exports={diagnose};
