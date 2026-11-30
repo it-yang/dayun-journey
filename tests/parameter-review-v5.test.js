@@ -82,3 +82,9 @@ test('AUD-06 PR97 exact three additional pools complete eight unique demand fixt
 });
 
 test('AUD06 execution applicability explains constraints without changing original inventory fingerprint',()=>{const {state:s}=G.create(),p=P.preview(s),at=path=>p.rows.find(r=>r.path===path);a.equal(at('/snapshot/businesses/tourism_charter/cost/supplierPayoutRate').executionApplicability,'inactive');a.equal(at('/snapshot/businesses/custom_mobility_brokerage/cost/supplierPayoutRate').executionApplicability,'constraint');a.equal(at('/snapshot/businesses/fastbus/fleet/initialVehicles').executionApplicability,'conditional');a.equal(at('/snapshot/businesses/fastbus/price/basePrice').executionApplicability,'candidate');a.equal(p.fingerprint,L.hash(P.inventory(s)));a.equal(p.runtimeCoverage.counts.controlled_fixture_pass,16);});
+
+test('AUD06 import, range and provenance agree on unused self-operated charter payout without changing historical inventory',()=>{
+ const path='snapshot.businesses.tourism_charter.cost.supplierPayoutRate',ptr='/snapshot/businesses/tourism_charter/cost/supplierPayoutRate',field=Cal.fields().find(f=>f.path===path);
+ a.equal(field.editable,false);const {state:s}=G.create(),p=P.preview(s),row=p.rows.find(r=>r.path===ptr);a.equal(row.rangeStatus,'not_editable_in_current_quarter');a.equal(row.runtimeEvidenceStatus,'not_current_quarter');a.equal(p.fingerprint,L.hash(P.inventory(s)));a.equal(p.runtimeCoverage.counts.controlled_fixture_pass,16);
+ const n=structuredClone(s),changes=[{path,value:n.league.snapshot.businesses.tourism_charter.cost.supplierPayoutRate,sourceType:'teaching_assumption',sourceRef:'fixture',reason:'unsupported current mode'}];n.league.config.calibration={profileId:'legacy-unsupported',changes,changesHash:L.hash(changes)};n.league.parameterHash=L.hash({config:n.league.config,snapshot:n.league.snapshot});a.equal(P.preview(n).rows.find(r=>r.path===ptr).provenanceStatus,'declaration_invalid');
+});

@@ -24,7 +24,7 @@ function rangeReview(inv){
   const path=r.path.slice(1).split('/').map(k=>k.replace(/~1/g,'/').replace(/~0/g,'~')).join('.');
   const f=fields.get(path);
   if(!f||r.modelUsage==='metadata')return {...r,bounds:null,rangeStatus:'not_catalogued',rangeLabel:'未登记'};
-  if(f.modelUsage!=='quarter_model_candidate')return {...r,bounds:null,rangeStatus:'not_editable_in_current_quarter',rangeLabel:'当前季度引擎不可直接校准'};
+  if(f.editable===false||f.modelUsage!=='quarter_model_candidate')return {...r,bounds:null,rangeStatus:'not_editable_in_current_quarter',rangeLabel:'当前季度引擎不可直接校准'};
   const b=Calibration.valueBounds(path),v=r.value,valid=Number.isFinite(v)&&v>=b.min&&v<=b.max&&(!b.minExclusive||v>b.min)&&(!b.integer||Number.isInteger(v));
   return {...r,bounds:b,rangeStatus:valid?'within_single_value_bounds':'outside_single_value_bounds',rangeLabel:(b.minExclusive?'(':'[')+b.min+', '+b.max+']'+(b.integer?' 整数':'')};
  });
@@ -64,7 +64,7 @@ function runtimeReview(rows,core){
  const labels={controlled_fixture_pass:'已验证受控软件夹具',candidate_unverified:'候选字段，未登记独立运行时证据',not_current_quarter:'当前季度引擎不可直接校准',unclassified:'使用未核验',metadata:'元数据，不适用'};
  const mapped=rows.map(r=>{
   const fixture=runtimeEvidenceFor(r.path);
-  const status=r.modelUsage==='metadata'?'metadata':r.modelUsage==='quarter_model_candidate'?(fixture?'controlled_fixture_pass':'candidate_unverified'):r.modelUsage==='not_yet_verified'?'unclassified':'not_current_quarter';
+  const status=r.modelUsage==='metadata'?'metadata':r.rangeStatus==='not_editable_in_current_quarter'?'not_current_quarter':r.modelUsage==='quarter_model_candidate'?(fixture?'controlled_fixture_pass':'candidate_unverified'):r.modelUsage==='not_yet_verified'?'unclassified':'not_current_quarter';
   return {...r,runtimeEvidenceStatus:status,runtimeEvidenceLabel:labels[status],runtimeEvidence:status==='controlled_fixture_pass'?fixture:null};
  });
  const counts=Object.fromEntries(Object.keys(labels).map(k=>[k,mapped.filter(r=>r.runtimeEvidenceStatus===k).length]));

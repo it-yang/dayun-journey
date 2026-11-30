@@ -14,7 +14,7 @@ function review(rows,fields,calibration,changesHashMatches){
   let status='unclassified',effectiveSourceType=null,sourceRef=null,effectiveDate=null,reviewer=null,sourceVersion=null;
   if(r.modelUsage==='metadata')status='metadata';
   else if(cs.length){
-   const valid=cs.length===1&&changesHashMatches===true&&nonempty(calibration?.profileId)&&field&&field.modelUsage==='quarter_model_candidate'&&c.value===r.value&&types.includes(c.sourceType)&&nonempty(c.sourceRef)&&nonempty(c.reason)&&(!['industry_observed','user_confirmed'].includes(c.sourceType)||(dateOK(c.effectiveDate)&&nonempty(c.approvedBy)));
+   const valid=cs.length===1&&changesHashMatches===true&&nonempty(calibration?.profileId)&&field&&field.editable!==false&&field.modelUsage==='quarter_model_candidate'&&c.value===r.value&&types.includes(c.sourceType)&&nonempty(c.sourceRef)&&nonempty(c.reason)&&(!['industry_observed','user_confirmed'].includes(c.sourceType)||(dateOK(c.effectiveDate)&&nonempty(c.approvedBy)));
    status=valid?'declared_value_bound':'declaration_invalid';
    if(valid){effectiveSourceType=c.sourceType;sourceRef=c.sourceRef;effectiveDate=c.effectiveDate??null;reviewer=c.approvedBy??null;sourceVersion=calibration.profileId;}
   }else if(field&&field.defaultValue===r.value){status='teaching_default';effectiveSourceType='teaching_assumption';sourceRef='repository teaching baseline';sourceVersion='frozen parameter catalog default';}

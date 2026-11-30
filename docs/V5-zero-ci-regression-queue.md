@@ -21,3 +21,5 @@ FB24：已有通用NPV/IRR/回收期数学函数，尚缺基于可追溯增量�
 第7批补充：FB24只读车型比较及AUD22 45情景×8轮换计划已接入候选；优先执行node --test tests/fastbus-investment-v5.test.js。360场为计划不是已运行；必须使用同一冻结引擎与评分、真实结果去重后再判公平性。车型比较不含实际充电容量、税费、融资及终值，不用于直接批准购车。
 
 第8批：公平性本地执行入口 `node tools/aud22-batch-run-v5.js /tmp/dayun-aud22-v5 0 8`；下一批 `... 8 8`，同目录可重跑失败场次；`node tools/aud22-batch-run-v5.js /tmp/dayun-aud22-v5 --report` 汇总完整计划及实际结果。每8场完整轮换为一个批次，共45批；先实跑第一批验证引擎兼容及成本，再决定后续规模。保存输出为独立证据，不使用正式比赛存档。当前仅执行批次控制纯逻辑，0场真实引擎新增。
+
+第12批预检：追加AUD36上期利润表独立勾稽、AUD06实际可编辑性与来源一致性回归。独立模块队列补充 `node --test tests/debt-action-guard-v5.test.js tests/aud22-batch-v5.test.js tests/named-tender-evidence-v5.test.js tests/parameter-applicability-v5.test.js`，完整运行再执行参数、财务、快巴、权限集成。仓库本地克隆仍因DNS不可用，新增完整季度测试没有执行。

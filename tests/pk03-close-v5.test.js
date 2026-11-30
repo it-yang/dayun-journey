@@ -20,3 +20,14 @@ test('AUD-36 corrupted historical segment reconciliation cannot certify next-qua
 });
 
 test('AUD-36 historical row EBIT arithmetic cannot certify the next average capital return',()=>{let l=L.initial();l=L.runQuarter(l,L.plans(l,1));const damaged=structuredClone(l);const r=damaged.history.at(-1).rows[0].managementMetrics.businessCapitalReturn.rows.find(r=>r.id==='fastbus');r.ebitWan+=1;const next=L.runQuarter(damaged,L.plans(damaged,2));const seg=next.history.at(-1).rows[0].managementMetrics.businessCapitalReturn;a.ok(seg.rows.every(r=>r.averageOperatingCapitalWan===null&&r.averageCapitalReturnPct===null));});
+
+test('AUD36 prior entity income independently rejects offsetting segment cost changes without invalidating genuine history',()=>{
+ let l=L.initial();l=L.runQuarter(l,L.plans(l,1,'equal'));
+ const good=L.runQuarter(l,L.plans(l,2,'equal')).history.at(-1).rows[0].managementMetrics.businessCapitalReturn;
+ a.ok(good.rows.some(r=>r.averageOperatingCapitalWan!==null));
+ const damaged=structuredClone(l),old=damaged.history[0].rows[0].managementMetrics.businessCapitalReturn;
+ const row=old.rows.find(r=>r.allocatedOpexWan>=1&&r.directCostWan>0);a.ok(row);
+ const ebit=row.ebitWan;row.directCostWan=Math.round((row.directCostWan+1)*100)/100;row.allocatedOpexWan=Math.round((row.allocatedOpexWan-1)*100)/100;a.equal(row.ebitWan,ebit);
+ const next=L.runQuarter(damaged,L.plans(damaged,2,'equal')).history.at(-1).rows[0].managementMetrics.businessCapitalReturn;
+ a.ok(next.rows.every(r=>r.averageOperatingCapitalWan===null&&r.averageCapitalReturnPct===null));a.equal(next.rows.filter(r=>r.id==='fastbus').length,1);
+});
