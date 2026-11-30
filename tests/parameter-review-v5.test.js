@@ -42,9 +42,9 @@ test('AUD-06 range declarations match calibration boundary rejection and keep fa
 
 test('AUD-06 runtime evidence classification is exact, bounded and keeps original fingerprint',()=>{
  const {state:s}=G.create(),h=L.hash(s),p=P.preview(s),c=p.runtimeCoverage;
- a.equal(p.fingerprint,L.hash(P.inventory(s)));a.equal(L.hash(s),h);a.equal(c.counts.controlled_fixture_pass,13);
+ a.equal(p.fingerprint,L.hash(P.inventory(s)));a.equal(L.hash(s),h);a.equal(c.counts.controlled_fixture_pass,16);
  a.equal(Object.values(c.counts).reduce((a,b)=>a+b,0),p.rows.length);a.ok(c.counts.candidate_unverified>0);
- a.deepEqual(p.rows.filter(r=>r.runtimeEvidence).map(r=>r.path).sort(),['/league/models/diesel/pricePerLitre','/league/models/gasoline/pricePerLitre','/league/models/electric/pricePerKwh','/snapshot/businesses/fastbus/price/basePrice','/snapshot/marketPools/short_trip_shared/annualDemand',"/league/receivableRatio","/league/payableRatio","/league/annualInterestRate","/league/taxRate","/snapshot/marketPools/airport_custom_shared/annualDemand","/snapshot/marketPools/enterprise_commute/annualDemand","/snapshot/marketPools/charter_service/annualDemand","/snapshot/marketPools/study_product/annualDemand"].sort());
+ a.deepEqual(p.rows.filter(r=>r.runtimeEvidence).map(r=>r.path).sort(),['/league/models/diesel/pricePerLitre','/league/models/gasoline/pricePerLitre','/league/models/electric/pricePerKwh','/snapshot/businesses/fastbus/price/basePrice','/snapshot/marketPools/short_trip_shared/annualDemand',"/league/receivableRatio","/league/payableRatio","/league/annualInterestRate","/league/taxRate","/snapshot/marketPools/airport_custom_shared/annualDemand","/snapshot/marketPools/enterprise_commute/annualDemand","/snapshot/marketPools/charter_service/annualDemand","/snapshot/marketPools/study_product/annualDemand","/snapshot/marketPools/provincial_network/annualDemand","/snapshot/marketPools/tourism_route/annualDemand","/snapshot/marketPools/digital_platform/annualDemand"].sort());
  a.ok(p.rows.filter(r=>r.runtimeEvidence).every(r=>r.runtimeEvidence.currentFrozenValueVerified===false&&r.verification==='not_independently_verified'));
  a.equal(c.businesses.length,6);const fb=c.businesses.find(b=>b.businessId==='fastbus');a.equal(fb.directFixtureCount,1);a.equal(fb.sharedPoolFixtureCount,1);a.ok(c.businesses.every(b=>b.sharedPoolEvidenceNotAdditive));
  a.equal(c.independentApproval,false);a.equal(c.productionReady,false);a.equal(c.currentFrozenValueVerified,false);
@@ -68,4 +68,21 @@ test('AUD-06 additional evidence uses exact successful source, independent pools
  a.equal(core.length,6);a.equal(new Set(core.map(b=>b.marketPoolId)).size,5);
  a.ok(core.every(b=>b.sharedPoolFixtureCount===1&&b.sharedPoolEvidenceNotAdditive));
  a.equal(p.runtimeCoverage.independentApproval,false);a.equal(p.runtimeCoverage.productionReady,false);
+});
+
+test('AUD-06 local evidence for the remaining market pools stays tied to its fixture and source head',()=>{
+ const {state:s}=G.create(),p=P.preview(s);
+ const pools=p.rows.filter(r=>r.path.startsWith('/snapshot/marketPools/')&&r.path.endsWith('/annualDemand')&&r.runtimeEvidence);
+ a.equal(pools.length,8);
+ const local=pools.filter(r=>r.runtimeEvidence.verificationEnvironment==='local_node_v26.4.0');
+ a.equal(local.length,3);
+ for(const r of local){
+  const e=r.runtimeEvidence;
+  a.equal(e.source,'tests/aud06-all-pool-demand.test.js');
+  a.equal(e.verifiedCommit,'a3cc9cb72166dc0905f36a14f722d27f902d6447');
+  a.equal(e.currentFrozenValueVerified,false);
+  a.equal(e.workflowRunId,undefined);
+ }
+ a.equal(p.runtimeCoverage.independentApproval,false);
+ a.equal(p.runtimeCoverage.productionReady,false);
 });
