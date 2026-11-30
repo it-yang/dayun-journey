@@ -69,3 +69,10 @@ AUD-26第三批综合962/962，PR #35合并main dfb0752。AUD-33首批独立958/
 - 独立合成夹具测试 `tests/market-hierarchy-audit-v5.test.js` 在 Node v22.16.0 实际通过5/5，0失败/跳过，源码语法检查通过；本地 Git blob 与分支两文件分别一致（6db4a9789006c98e21da6bdaf4f868089f684098、f89c49e6c10269d251b09770a0516623c1a4d0b6）。
 - 新增 `tests/market-hierarchy-settlement-v5.test.js` 两个正式季度引擎集成测试候选（外部容量对照、零需求），尚未执行。当前未将新审计接入主持人工作台；须先验证真实季度输出兼容性及异常路径，再接入既有 market-release-review-v5.js 并精确更新相应审计指纹。不将合成夹具通过说成正式引擎通过。
 - 继续沿用原主线14项软件关闭、14项partial、5项external、3项confirm。未关单、未合并、未触发Actions；与上一批公平性工具合并为同一候选分支，后续集中验收。
+
+## 收官第三批：AUD-16 轮岗永久撤权
+
+- 源码检查发现年度边界同季度重复轮岗会使未撤销的草稿代理在岗位轮回时重新满足 active 条件。本批候选在治理 rotate 入口调用 revokeOnRotation：永久撤销当季涉及轮岗成员的双向草稿授权；不影响其他成员授权、已结束季度记录、审批门槛或CEO规则。允许按原流程重新授权。
+- 2026-11-30 Node v22.16.0 实际执行 node --check src/role-delegation-v5.js 与 node --test tests/aud16-rotation-revocation.test.js：2/2通过，0失败/取消/跳过。实测 Git blob 9dbd89f6afb30dab1d8dad2b5630af8811b364f4（模块）、0cd6205b0ee92b322974c27941060ead04a3aad0（测试），与分支完全一致。
+- tests/role-delegation-rc10.test.js 增加实际4季度结算后的轮岗/轮回/重授权/无关授权保留集成回归，尚未执行。仅更新3个已修改文件的SHA256指纹，原先指纹已逐一核实，无批量重算。权威36项状态不变；未执行综合审计或全量CI，未合并。
+- AUD-17 已复核既有前后测穷举评分校验源码，本轮未新增实现。下一批优先实际集成验收（市场层级、轮岗、真实公平性校验器），再推进客群及人才评价缺口。外部真人测评与行业参数仍不以合成测试代替。
