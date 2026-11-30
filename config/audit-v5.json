@@ -239,6 +239,7 @@
       "status": "partial",
       "relatedTasks": [
         "AUD-04",
+        "AUD-22",
         "AUD-28"
       ],
       "packets": [
@@ -994,11 +995,14 @@
       "historicalStatus": "not_implemented",
       "status": "partial",
       "relatedTasks": [
+        "AUD-03",
+        "AUD-19",
         "AUD-20",
         "AUD-21"
       ],
       "packets": [
-        "PK-06"
+        "PK-06",
+        "PK-09"
       ],
       "evidenceSummary": "主持人治理存在；AI自主主持未形成闭环；已有AI投资及本地顾问；新增本地只读四情景引擎推演，真实对手私有数据隔离。；PK06自适应AI读取本企业贡献和公开市场未满足需求，四种策略切换、六票审批八年专项通过。；RC14 情报采购、费用化、预算及使用观察已实现。；新增自由文本假设与结构化经营参数只读对照，待CI。",
       "remaining": "受控沙盒首轮946/947，负零输出修复待复验；自由新业务独立损益归AUD-03，真实外部模型归AUD-19。",
@@ -1109,10 +1113,12 @@
       "status": "partial",
       "relatedTasks": [
         "AUD-07",
+        "AUD-08",
         "AUD-09"
       ],
       "packets": [
         "PK-03",
+        "PK-07",
         "PK-09"
       ],
       "evidenceSummary": "16类代表性HTTP与Chromium桥接流程通过；已有交易台账与状态追踪",
@@ -5274,6 +5280,7 @@
         "Q25",
         "Q26",
         "Q41",
+        "Q42",
         "Q45",
         "Q47"
       ],
@@ -5317,6 +5324,7 @@
         "Q28",
         "Q29",
         "Q30",
+        "Q38",
         "Q42",
         "Q43"
       ],
@@ -6093,8 +6101,8 @@
     "docs/AUD03-innovation-retention-stage4.md": "72b83876c1e9e621a38f3efd4ab7b25220f0453a318ae103363302dc4bb25186",
     "tests/innovation-retention-ui-v5.test.js": "569974c93bbffd3b6dc208c649ce8a3839d36e44bba82533f89aaaa49e5564d2",
     "docs/AUD07-native-representative-evidence.md": "92b7f48e33cfea92ff158ae27b55a97d844dd9f09806d32f073efc44e9b859b5",
-    "src/audit-v5.js": "e1bd7647b5d48799bbb7222046c3831bc10aa91aa5bf79885c0f65cadbfc1eec",
-    "tests/audit-v5.test.js": "262ecb31535c72e131b096cf6b3ff73eb777eaaef293f282d42a4e8d8d849522",
+    "src/audit-v5.js": "f123e3a227608c1904051e5fec0251d36539fd3ef3ae7793721c281dd541f4d5",
+    "tests/audit-v5.test.js": "10f7ec1c96733b94faaa19065211305c2dfee03be04ef14299937c3343c36502",
     "src/classroom-clock-v5.js": "76ba34da6f675def7124d4563bcf83847ce2479e1dbf38009da306f90d3875b5",
     "tests/classroom-clock-v5.test.js": "65788a317d188e6698e889ad3ff3a90df30a7f3ce654d2f44ddb05be8be1cea0",
     "docs/AUD04-classroom-clock.md": "4031830ac43a7503f450e313e7d26c5e6b294c9dc89e345e6d57a3c22fb958ad",
