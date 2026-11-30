@@ -1,0 +1,36 @@
+{
+  "baselineCommit": "b94742fece9f025d5b5b8cd2f1156a1946735f5e",
+  "scope": "Isolated V8 execution of new evidence validator and exact existing fastbus diagnostics aggregate on synthetic two-quarter fixture. No Node runner, strategy engine or new season simulation.",
+  "sourceHashes": {
+    "src/fastbus-paired-evidence-v5.js": "d404c5e9445d4c793f9d4c925bc32e9417bf86f927e900c8b227915b0ec2c5a6",
+    "tests/fastbus-paired-evidence-v5.test.js": "5e14b10a4ee3afd4c1f4c2746c9b3559edada1d45286870d5275631f08c5a34e",
+    "tools/fastbus-paired-trial-v5.js": "9e828690cb5b66dec147137ba8b6388c2f8063024bc6fd6781e7e46181d4925d",
+    "src/fastbus-diagnostics-v5.js": "0950c9f90cc42b62fd43294bd980a97b13018d9fd4d16a5e71f02f3f1e6f10bd"
+  },
+  "results": [
+    {
+      "name": "AUD-22 paired evidence exposes actual marker periods and diagnostic deltas",
+      "pass": true
+    },
+    {
+      "name": "AUD-22 incomplete or duplicate quarter and team evidence is rejected",
+      "pass": true
+    },
+    {
+      "name": "AUD-22 wrong seat, control exposure, absent intervention and mismatched assignment are rejected",
+      "pass": true
+    },
+    {
+      "name": "AUD-22 quarter and final diagnostics cannot disagree with settled business amounts",
+      "pass": true
+    },
+    {
+      "name": "AUD-22 frozen basis and trial metadata must agree",
+      "pass": true
+    }
+  ],
+  "passed": 5,
+  "failed": 0,
+  "formalPairedSeasonStatus": "pending",
+  "productionApproval": false
+}

@@ -12,7 +12,8 @@ function execute(rotation){
  if(other.strategy!==trial.strategy||!candidate.records.some(h=>h.choices.some(c=>c.teamId===focal.seat&&c.chosen.endsWith(':fastbus-teaching-trial'))))throw Error('trial not applied');
  for(const x of [control,candidate])for(const h of x.records){if(h.pools.some(p=>p.gross!==p.external+p.served+p.unmet)||h.teams.some(t=>t.closeStatus!=='reconciled'))throw Error('market or financial mismatch');}
  const summarize=t=>({seat:t.seat,strategy:t.strategy,score:t.score,profitWan:t.profitWan,cashWan:t.cashWan,status:t.status,fastbus:t.businesses.fastbus});
- return {rotation,trial,parameterHash:a.parameterHash,scoringHash:a.scoringHash,control:{teams:a.teams.map(summarize),focal:summarize(focal)},candidate:{teams:b.teams.map(summarize),focal:summarize(other)},notice:'Paired decision intervention on synthetic local corridor; not an independent stochastic season or fairness approval. Original score policy and demand pool unchanged.'};
+ const pairedEvidence=require('../src/fastbus-paired-evidence-v5').review({control,candidate,modes,trial,periods:20});
+ return {rotation,trial,pairedEvidence,parameterHash:a.parameterHash,scoringHash:a.scoringHash,control:{teams:a.teams.map(summarize),focal:summarize(focal)},candidate:{teams:b.teams.map(summarize),focal:summarize(other)},notice:'Paired decision intervention on synthetic local corridor; not an independent stochastic season or fairness approval. Original score policy and demand pool unchanged.'};
 }
 if(require.main===module){const [rotation,out]=process.argv.slice(2);if(!out?.endsWith('.json')||fs.existsSync(out))throw Error('rotation and NEW.json required');const x=execute(Number(rotation));fs.writeFileSync(out,JSON.stringify(x,null,2),{flag:'wx'});console.log(JSON.stringify(x));}
 module.exports={execute,trial};
