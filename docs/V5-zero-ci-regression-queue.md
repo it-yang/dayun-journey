@@ -25,3 +25,5 @@ FB24：已有通用NPV/IRR/回收期数学函数，尚缺基于可追溯增量�
 第12批预检：追加AUD36上期利润表独立勾稽、AUD06实际可编辑性与来源一致性回归。独立模块队列补充 `node --test tests/debt-action-guard-v5.test.js tests/aud22-batch-v5.test.js tests/named-tender-evidence-v5.test.js tests/parameter-applicability-v5.test.js`，完整运行再执行参数、财务、快巴、权限集成。仓库本地克隆仍因DNS不可用，新增完整季度测试没有执行。
 
 第13批：已在隔离Node v22.16.0环境实跑财务守卫7项、凭证失败限流4项、保险历史披露3项，14/14通过；源码和测试逐一匹配Git blob。正式HTTP、季度、浏览器、360场真实引擎实验均未执行；完整仓库DNS限制仍存在。追加 `node --test tests/insurance-history-chain-v5.test.js tests/financial-evidence-guard-v5.test.js tests/auth-failure-limit-v5.test.js` 至专项回归。
+
+第14批：精确源码指南模块6/6通过（原4、新2），快巴投资比较采用冻结配置子树隔离复现3/3通过（不是整份tests/fastbus-investment-v5.test.js执行），AUD22执行器接口静态复核，不计入真实赛季。继续优先完整源码回归；字段帮助及练习、真实浏览器、360场仍待。
