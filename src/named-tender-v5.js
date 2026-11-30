@@ -15,13 +15,14 @@ function assertSeparate(contract,policy){if(!policy||contract?.type!=='customer_
 // Private historic named-customer evidence; contract price replaces spot revenue, never adds demand.
 function history(league,teamId){
  if(!league.config.namedTenderPolicy)return null;
- const periods=[];
- for(const h of league.history){
+ const periods=[],evidence=require('./named-tender-evidence-v5');let prior=[],chainValid=true;
+ for(const [index,h] of league.history.entries()){
   const row=h.rows.find(r=>r.teamId===teamId),m=row?.managementMetrics?.namedTender;
-  if(row?.exited&&!m){periods.push({periodId:h.periodId,status:'exited',awards:[],deliveries:[]});continue;}
+  if(row?.exited&&!m){if(prior.some(x=>x.end>=index+1))chainValid=false;prior=[];periods.push({periodId:h.periodId,status:chainValid?'exited':'review_required',awards:[],deliveries:[]});continue;}
   const rs=h.results.filter(r=>r.teamId===teamId&&r.businessId===ID),b=row?.byBusiness?.find(b=>b.id===ID);
-  const valid=m&&row.financialCloseAudit?.status==='reconciled'&&b&&require('./named-tender-evidence-v5').valid(league.config.namedTenderPolicy,league.config.years,h.periodId,teamId,m.awards,m.deliveries)&&m.deliveries.every(d=>d.teamId===teamId&&Number.isSafeInteger(d.delivered)&&d.delivered>=0&&d.delivered<=d.units&&d.shortfall===d.units-d.delivered&&round(d.delivered*d.price)===d.revenueYuan)&&m.awards.every(d=>d.teamId===teamId)&&round(sum(m.deliveries.map(d=>d.penaltyWan)))===m.penaltyWan&&rs.every(r=>r.namedTender&&r.namedTender.namedUnits+r.namedTender.spotUnits===r.servedUnits&&round(r.namedTender.namedRevenueYuan+r.namedTender.spotRevenueYuan)===r.recognizedRevenue)&&sum(rs.map(r=>r.namedTender.namedUnits))===sum(m.deliveries.map(d=>d.delivered))&&round(sum(rs.map(r=>r.namedTender.namedRevenueYuan)))===round(sum(m.deliveries.map(d=>d.revenueYuan)))&&round(sum(rs.map(r=>r.recognizedRevenue))/10000)===b.revenueWan;
-  if(!valid){periods.push({periodId:h.periodId,status:'review_required',awards:[],deliveries:[]});continue;}
+  const valid=chainValid&&m&&row.financialCloseAudit?.status==='reconciled'&&b&&evidence.valid(league.config.namedTenderPolicy,league.config.years,h.periodId,teamId,m.awards,m.deliveries)&&evidence.continuity(prior,index+1,m.awards,m.deliveries)&&m.deliveries.every(d=>d.teamId===teamId&&Number.isSafeInteger(d.delivered)&&d.delivered>=0&&d.delivered<=d.units&&d.shortfall===d.units-d.delivered&&round(d.delivered*d.price)===d.revenueYuan)&&m.awards.every(d=>d.teamId===teamId)&&round(sum(m.deliveries.map(d=>d.penaltyWan)))===m.penaltyWan&&rs.every(r=>r.namedTender&&r.namedTender.namedUnits+r.namedTender.spotUnits===r.servedUnits&&round(r.namedTender.namedRevenueYuan+r.namedTender.spotRevenueYuan)===r.recognizedRevenue)&&sum(rs.map(r=>r.namedTender.namedUnits))===sum(m.deliveries.map(d=>d.delivered))&&round(sum(rs.map(r=>r.namedTender.namedRevenueYuan)))===round(sum(m.deliveries.map(d=>d.revenueYuan)))&&round(sum(rs.map(r=>r.recognizedRevenue))/10000)===b.revenueWan;
+  if(!valid){chainValid=false;periods.push({periodId:h.periodId,status:'review_required',awards:[],deliveries:[]});continue;}
+  prior=row.exited?[]:prior.filter(x=>x.end>index+1).concat(structuredClone(m.awards));
   periods.push({periodId:h.periodId,status:'verified',awards:structuredClone(m.awards),deliveries:structuredClone(m.deliveries),namedUnits:sum(m.deliveries.map(d=>d.delivered)),namedRevenueWan:round(sum(m.deliveries.map(d=>d.revenueYuan))/10000),spotRevenueWan:round(sum(rs.map(r=>r.namedTender.spotRevenueYuan))/10000),penaltyWan:m.penaltyWan});
  }
  return {teamId,periods,status:periods.some(p=>p.status==='review_required')?'review_required':'verified',notice:'具名企业通勤履约已包含于同一市场成交和营业收入；违约费已入原账，不重复记账。'};

@@ -31,4 +31,12 @@ function segmentSource(segment,balance,income){
  if(!profitSource(rows,income))return false;
  return true;
 }
-module.exports={insuranceTiming,segmentSource};
+function claimSource(source,timing,period){
+ if(!source||!timing||!Array.isArray(source.claims)||!Array.isArray(timing.outstandingClaims)||!['lossWan','recoveryWan','netLossWan'].every(k=>nonnegative(source[k])))return false;
+ const claims=source.claims;
+ if(new Set(claims.map(x=>x?.vehicleId)).size!==claims.length||claims.some(x=>!x||typeof x.vehicleId!=='string'||!x.vehicleId.trim()||x.period!==period||typeof x.covered!=='boolean'||!['lossWan','recoveryWan','netLossWan'].every(k=>nonnegative(x[k]))||x.recoveryWan>x.lossWan||(!x.covered&&x.recoveryWan!==0)||cents(x.lossWan)-cents(x.recoveryWan)!==cents(x.netLossWan)))return false;
+ if(!['lossWan','recoveryWan','netLossWan'].every(k=>claims.reduce((n,x)=>n+cents(x[k]),0)===cents(source[k]))||cents(source.lossWan)-cents(source.recoveryWan)!==cents(source.netLossWan)||cents(source.recoveryWan)!==cents(timing.recognizedRecoveryWan))return false;
+ const expected=new Map(claims.filter(x=>x.recoveryWan>0).map(x=>[x.vehicleId,cents(x.recoveryWan)]));
+ return expected.size===timing.outstandingClaims.length&&new Set(timing.outstandingClaims.map(x=>x?.vehicleId)).size===expected.size&&timing.outstandingClaims.every(x=>x&&expected.has(x.vehicleId)&&expected.get(x.vehicleId)===cents(x.amountWan)&&x.originPeriod===period&&x.duePeriod===period+1);
+}
+module.exports={insuranceTiming,segmentSource,claimSource};

@@ -14,3 +14,12 @@ test('AUD-35 equal and opposite entity misallocation cannot be accepted solely b
 test('AUD-36 rejects missing reconciliation, invalid historical row, or unsupported asset attribution',()=>{for(const s of [{...seg,reconciliation:{}},{...seg,rows:[{...row,closingOperatingCapitalWan:12}]},{...seg,fixedAssetAttribution:{returnsSupported:false}},{...seg,rows:[{...row,fixedNetWan:10.001}]}])a.equal(G.segmentSource(s,balance),false);});
 
 test('AUD-35/36 refuses offsetting cost-category errors even if total EBIT and capital agree',()=>{a.equal(G.segmentSource({...seg,rows:[{...row,directCostWan:2,allocatedOpexWan:0}]},balance,income),false);a.equal(G.segmentSource({...seg,rows:[{...row,directCostWan:2,ebitWan:1}]},balance),false);a.equal(G.segmentSource({...seg,rows:[{...row,depreciationWan:undefined}]},balance),false);});
+
+test('AUD34 current accident source and claim identities reconcile even when totals match',()=>{
+ const source={lossWan:3,recoveryWan:2,netLossWan:1,claims:[{vehicleId:'V1',period:1,covered:true,lossWan:3,recoveryWan:2,netLossWan:1}]};
+ a.equal(G.claimSource(source,q1,1),true);
+ a.equal(G.claimSource(source,{...q1,outstandingClaims:[{...claim,vehicleId:'V2'}]},1),false);
+ a.equal(G.claimSource({...source,claims:[{...source.claims[0],covered:false}]},q1,1),false);
+ a.equal(G.claimSource({...source,claims:[{...source.claims[0],netLossWan:0}]},q1,1),false);
+ a.equal(G.claimSource({...source,claims:[]},q1,1),false);
+});

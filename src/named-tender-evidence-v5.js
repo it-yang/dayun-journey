@@ -17,4 +17,13 @@ function valid(policy,years,periodId,teamId,awards,deliveries){
   return x.status===(x.shortfall===0?'fulfilled':'shortfall')&&x.penaltyWan===round(x.shortfall*x.price*policy.penaltyRate/10000);
  });
 }
-module.exports={valid};
+function continuity(prior,p,awards,deliveries){
+ if(!Array.isArray(prior)||!Array.isArray(awards)||!Array.isArray(deliveries)||!Number.isSafeInteger(p)||p<1)return false;
+ const active=prior.filter(x=>x.start<=p&&x.end>=p),keys=['id','customerId','customerName','teamId','start','end','units','price','requestedYears'];
+ if(active.length!==deliveries.length||new Set(active.map(x=>x.id)).size!==active.length||new Set(deliveries.map(x=>x.id)).size!==deliveries.length)return false;
+ const byId=new Map(active.map(x=>[x.id,x]));
+ if(!deliveries.every(x=>x.status!=='exited'&&byId.has(x.id)&&keys.every(k=>byId.get(x.id)[k]===x[k])))return false;
+ const next=active.filter(x=>x.end>p).concat(awards);
+ return new Set(next.map(x=>x.customerId)).size===next.length&&new Set(next.map(x=>x.id)).size===next.length;
+}
+module.exports={valid,continuity};

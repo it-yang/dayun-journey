@@ -12,6 +12,8 @@ test('AUD-03/13 named tender history ties actual award and next-quarter delivery
  const bad=structuredClone(l);bad.history[1].rows[0].managementMetrics.namedTender.deliveries[0].revenueYuan++;a.equal(T.history(bad,'T1').periods[1].status,'review_required');
  const fake=structuredClone(l),m=fake.history[1].rows[0].managementMetrics.namedTender;m.deliveries[0].penaltyWan=1;m.penaltyWan=1;a.equal(T.history(fake,'T1').periods[1].status,'review_required');a.equal(T.history(fake,'T2').status,'verified');
  const terms=structuredClone(l);terms.history[1].rows[0].managementMetrics.namedTender.deliveries[0].customerName='伪造客户';a.equal(T.history(terms,'T1').periods[1].status,'review_required');a.equal(T.history(l,'T1').status,'verified');
+ const missing=structuredClone(l);missing.history[0].rows[0].managementMetrics.namedTender.awards=[];a.equal(T.history(missing,'T1').periods[1].status,'review_required');a.equal(T.history(missing,'T2').status,'verified');
+ const wrong=structuredClone(l);wrong.history[0].rows[0].managementMetrics.namedTender.awards[0].price=2100;a.equal(T.history(wrong,'T1').periods[1].status,'review_required');
 });
 test('AUD-36 first quarter opening capital remains explicitly unallocated with no fabricated average segment return',()=>{
  const l=L.initial(),p=L.plans(l,1,'equal'),n=L.runQuarter(l,p,{});for(const [i,row] of n.history[0].rows.entries()){const m=row.managementMetrics.businessCapitalReturn,o=l.teams[i].balance,d=m.openingDisclosure;a.equal(d.fixedNetWan,o.fixedAssetsGross-o.accumulatedDepreciation);a.equal(d.unallocatedOperatingCapitalWan,Math.round((o.fixedAssetsGross-o.accumulatedDepreciation+o.accountsReceivable-o.accountsPayable)*100)/100);a.ok(m.rows.every(r=>r.averageCapitalReturnPct===null));}

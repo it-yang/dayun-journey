@@ -17,3 +17,13 @@ test('AUD-03 rejects duplicated records and out-of-period awards; accepts legiti
  a.equal(valid(policy,8,'Y1Q2','T1',[award],[]),false);
  a.equal(valid(policy,8,'Y8Q3','T1',[{...award,id:'TENDER:east:32',start:32,end:32}],[]),true);
 });
+
+test('AUD03 continuity rejects missing prior awards, forged locked terms, missing delivery and fake exit',()=>{
+ const {continuity}=require('../src/named-tender-evidence-v5');
+ a.equal(continuity([],1,[award],[]),true);a.equal(continuity([award],2,[],[delivery]),true);
+ a.equal(continuity([],2,[],[delivery]),false);a.equal(continuity([award],2,[],[]),false);
+ a.equal(continuity([award],2,[],[{...delivery,price:2100,revenueYuan:21000,penaltyWan:.11}]),false);
+ a.equal(continuity([award],2,[],[{...delivery,status:'exited',delivered:0,shortfall:15,revenueYuan:0,penaltyWan:0}]),false);
+ a.equal(continuity([award],2,[{...award,id:'TENDER:east:3',start:3,end:10}], [delivery]),false);
+ a.equal(continuity([award],10,[],[]),true);
+});

@@ -14,7 +14,7 @@ function close(vehicles,p,ledger,prepared){if(!p)return null;const byId=new Map(
 // Claim entitlement belongs to the company at the accident date, never to a transferred vehicle.
 function timing(insurance,policy,prior,openingReceivableWan,period){
  if(policy?.payoutLagQuarters!==1)return null;
- const validAmount=x=>Number.isFinite(x)&&x>=0&&Number.isSafeInteger(cents(x));
+ const validAmount=x=>Number.isFinite(x)&&x>=0&&Number.isSafeInteger(cents(x))&&Math.abs(x*100-cents(x))<1e-6;
  if(!Number.isSafeInteger(period)||period<1||period>=Number.MAX_SAFE_INTEGER)throw Error('insurance timing period invalid');
  if(!insurance||!validAmount(insurance.recoveryWan)||!Array.isArray(insurance.claims)||insurance.claims.some(c=>!c||!validAmount(c.recoveryWan)||typeof c.vehicleId!=='string'||!c.vehicleId.trim()))throw Error('insurance timing source missing or invalid');
  if(new Set(insurance.claims.map(c=>c.vehicleId)).size!==insurance.claims.length)throw Error('insurance duplicate claim');
@@ -37,7 +37,8 @@ function disclosure(league,teamId){
  for(const [index,h] of league.history.entries()){
   const row=h.rows.find(r=>r.teamId===teamId),v=row?.lifecycleSummary?.insurance?.timing;
   if(!row||!v){previous=null;if(row?.exited)continue;periods.push({periodId:h.periodId,status:'review_required'});continue;}
-  const verified=require('./financial-evidence-guard-v5').insuranceTiming(v,previous,index+1)&&row.financialCloseAudit?.status==='reconciled'&&[v.openingClaimReceivableWan,v.recognizedRecoveryWan,v.cashCollectedWan,v.closingClaimReceivableWan].every(n=>Number.isFinite(n)&&n>=0)&&cents(v.openingClaimReceivableWan)+cents(v.recognizedRecoveryWan)-cents(v.cashCollectedWan)===cents(v.closingClaimReceivableWan)&&v.period===index+1;
+  const guard=require('./financial-evidence-guard-v5');
+  const verified=guard.insuranceTiming(v,previous,index+1)&&guard.claimSource(row.lifecycleSummary.insurance,v,index+1)&&row.financialCloseAudit?.status==='reconciled'&&[v.openingClaimReceivableWan,v.recognizedRecoveryWan,v.cashCollectedWan,v.closingClaimReceivableWan].every(n=>Number.isFinite(n)&&n>=0)&&cents(v.openingClaimReceivableWan)+cents(v.recognizedRecoveryWan)-cents(v.cashCollectedWan)===cents(v.closingClaimReceivableWan)&&v.period===index+1;
   if(!verified){previous=null;periods.push({periodId:h.periodId,status:'review_required'});continue;}
   previous=v;
   const disposed=row.exited===true&&v.closingClaimReceivableWan>0;
