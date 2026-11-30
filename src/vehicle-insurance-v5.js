@@ -36,15 +36,18 @@ function disclosure(league,teamId){
  const periods=[];let prior=null,chainValid=true;
  const claimKey=x=>JSON.stringify(x.map(c=>[c.vehicleId,c.originPeriod,c.duePeriod,c.amountWan]).sort((a,b)=>a[0].localeCompare(b[0])));
  for(const [index,h] of league.history.entries()){
-  const row=h.rows.find(r=>r.teamId===teamId),v=row?.lifecycleSummary?.insurance?.timing;
+  const matches=Array.isArray(h.rows)?h.rows.filter(r=>r?.teamId===teamId):[],row=matches.length===1?matches[0]:null,v=row?.lifecycleSummary?.insurance?.timing;
+  if(h.periodId!==`Y${Math.floor(index/4)+1}Q${index%4+1}`||matches.length!==1){chainValid=false;periods.push({periodId:h.periodId,status:'review_required'});continue;}
   if(!row||!v){if(row?.exited&&chainValid&&prior?.closingClaimReceivableWan===0)continue;chainValid=false;periods.push({periodId:h.periodId,status:'review_required'});continue;}
   const verified=row.financialCloseAudit?.status==='reconciled'&&[v.openingClaimReceivableWan,v.recognizedRecoveryWan,v.cashCollectedWan,v.closingClaimReceivableWan].every(n=>Number.isFinite(n)&&n>=0)&&cents(v.openingClaimReceivableWan)+cents(v.recognizedRecoveryWan)-cents(v.cashCollectedWan)===cents(v.closingClaimReceivableWan)&&v.period===index+1;
   let sourceVerified=false;
   if(verified&&chainValid)try{const expected=timing(row.lifecycleSummary.insurance,league.config.lifecyclePolicy.insurance,prior,v.openingClaimReceivableWan,index+1);sourceVerified=['openingClaimReceivableWan','recognizedRecoveryWan','cashCollectedWan','closingClaimReceivableWan'].every(k=>expected[k]===v[k])&&claimKey(expected.outstandingClaims)===claimKey(v.outstandingClaims)&&claimKey(expected.collectedClaims)===claimKey(v.collectedClaims);}catch{/* Missing or inconsistent claim-level history cannot certify collection. */}
   if(!sourceVerified){chainValid=false;periods.push({periodId:h.periodId,status:'review_required'});continue;}
-  prior=v;
   const disposed=row.exited===true&&v.closingClaimReceivableWan>0;
-  const status=disposed?'aggregate_disposal_unverified':v.closingClaimReceivableWan>row.statements.balanceSheet.accountsReceivable?'review_required':v.closingClaimReceivableWan===0?'no_pending_claim':index+1===league.config.years*4?'pending_after_season':'awaiting_next_quarter';
+  const ar=row.statements?.balanceSheet?.accountsReceivable;
+  if(!Number.isFinite(ar)||ar<0||(!disposed&&cents(v.closingClaimReceivableWan)>cents(ar))){chainValid=false;periods.push({periodId:h.periodId,status:'review_required'});continue;}
+  prior=v;
+  const status=disposed?'aggregate_disposal_unverified':v.closingClaimReceivableWan===0?'no_pending_claim':index+1===league.config.years*4?'pending_after_season':'awaiting_next_quarter';
   if(disposed||status==='review_required')chainValid=false;
   periods.push({periodId:h.periodId,status,openingWan:v.openingClaimReceivableWan,recognizedWan:v.recognizedRecoveryWan,collectedWan:v.cashCollectedWan,preLiquidationClaimWan:v.closingClaimReceivableWan,closingWan:disposed||status==='review_required'?null:v.closingClaimReceivableWan});
  }
