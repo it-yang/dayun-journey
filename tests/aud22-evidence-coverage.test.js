@@ -42,3 +42,13 @@ test('AUD-22 authoritative plans deduplicate renamed scenarios and seed labels b
  const x=coverage([authoritativeFixture(),authoritativeFixture({seed:43,scenario:'renamed'}),authoritativeFixture({events:{5:{demand:.85}}}),authoritativeFixture({years:8})],F.analyze);
  a.equal(x.received,32);a.equal(x.duplicates,8);a.equal(x.balancedUniqueRuns,24);a.equal(x.completeRotationBlocks,3);
 });
+
+test('AUD-22 coverage lists planned blocks even when no rotation produced a result',()=>{
+ const empty=authoritativeFixture({events:{5:{demand:.85}}});
+ const x=coverage([authoritativeFixture(),{...empty,results:[]}],F.analyze);
+ a.equal(x.uniqueRuns,8);
+ a.equal(x.completeRotationBlocks,1);
+ a.equal(x.blocks.length,2);
+ a.deepEqual(x.blocks[1].rotations,[]);
+ a.equal(x.blocks[1].complete,false);
+});
