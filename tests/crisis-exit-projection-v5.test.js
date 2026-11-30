@@ -1,0 +1,7 @@
+'use strict';
+const test=require('node:test'),a=require('node:assert/strict'),E=require('../src/crisis-exit-projection-v5');
+const prior={id:'T1',phase:'review',teamRole:'operator',cash:10,asset:30,debt:50,assets:{fastBus:30},audit:[{id:'prior'}],scorePenalty:10,protectedYears:2};
+const record={id:'LQ1',companyId:'T1',periodId:'Y3Q1',completed:true,claimsTotal:60,claimsPaid:10,creditorLoss:50,allocations:[{id:'C1',paid:10}]};
+const opening={cash:10,totalAssets:40,debt:50},closing={cash:0,totalAssets:0,totalLiabilities:0,debt:0,totalEquity:0};
+test('AUD-12 posted liquidation projects adviser status and source exactly once without mutating prior',()=>{const p=JSON.stringify(prior),r=JSON.stringify(record),x=E.project(prior,record,opening,closing);a.equal(x.phase,'exited');a.equal(x.teamRole,'adviser');a.equal(x.assets.fastBus,0);a.equal(x.scorePenalty,10);a.equal(x.exit.operationId,'LQ1');a.deepEqual(x.exit.capitalRecord,record);a.equal(x.audit.at(-1).id,'LQ1:liquidation-state');a.equal(JSON.stringify(prior),p);a.equal(JSON.stringify(record),r);a.throws(()=>E.project(x,record,opening,closing));});
+test('AUD-12 unposted, foreign or nonzero closing evidence cannot project exit',()=>{for(const r of [{...record,completed:false},{...record,companyId:'T2'},{...record,periodId:'Y11Q1'}])a.throws(()=>E.project(prior,r,opening,closing));a.throws(()=>E.project(prior,record,opening,{...closing,totalLiabilities:1}));});
