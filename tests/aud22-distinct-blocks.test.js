@@ -1,0 +1,10 @@
+'use strict';
+const test=require('node:test'),a=require('node:assert/strict'),F=require('../src/fairness-v5'),D=require('../tools/aud22-distinct-blocks');
+const hashes={parameterHash:'a'.repeat(64),scoringHash:'b'.repeat(64),engineHash:'c'.repeat(64)},ids=[...F.core,'provincial_route','intercity_express','county_route','tourism_route','digital_mobility_platform'];
+function fixture({seed=17,events={},rotations=[0,1,2,3,4,5,6,7],loss=false,dominant=false}={}){
+ const plan=F.makePlan({years:5,scenarios:[{id:'fixture',events}],seeds:[seed],...hashes});
+ const results=plan.runs.filter(r=>rotations.includes(r.rotation)).map(run=>({runId:run.id,...hashes,planHash:run.planHash,completedPeriods:20,teams:run.assignment.map(t=>({...t,score:dominant&&t.strategy==='service-differentiation'?90:80,profitWan:10,cashWan:100,status:'active',businesses:Object.fromEntries(ids.map(id=>[id,{revenueWan:10,contributionWan:id==='fastbus'&&loss?-2:2,servedUnits:100}])),ticketRevenueWan:60,newBusinessRevenueWan:50,revenueWan:110,fastbusIncludedInNewBusiness:false}))}));return {plan,results};
+}
+test('AUD-22 distinct-block diagnosis combines complementary rotations and deduplicates seed labels',()=>{const r=D.diagnose([fixture({rotations:[0,1,2,3]}),fixture({seed:43,rotations:[4,5,6,7]}),fixture()]);a.equal(r.counts.uniqueRuns,8);a.equal(r.reports.length,1);a.equal(r.reports[0].report.balancedRuns,8);a.equal(r.status,'SCREEN_PASS');});
+test('AUD-22 dominant strategy and loss flags remain visible within each scenario',()=>{const r=D.diagnose([fixture(),fixture({events:{5:{demand:.85}},loss:true,dominant:true})]);a.equal(r.reports.length,2);a.equal(r.status,'REVIEW_REQUIRED');a.ok(r.reports[1].report.issues.includes('WIN_CONCENTRATION'));a.equal(r.reports[1].negativeFastbusStrategies.length,8);});
+test('AUD-22 missing rotations never masquerade as complete; contradictory duplicate fails',()=>{a.equal(D.diagnose([fixture({rotations:[0,1]})]).status,'INCOMPLETE');a.throws(()=>D.diagnose([fixture(),fixture({seed:43,loss:true})]),/conflicting outcome/);});
