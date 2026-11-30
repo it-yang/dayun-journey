@@ -3804,7 +3804,7 @@
       "packet": "PK-02",
       "status": "partial",
       "evidenceSummary": "维护保险成本和基础租赁已存在；主季度新增逐车教学成本、闲置成本及固定资产折旧勾稽（PK-02第一批）；第三批里程触发整季度保养停运、电池健康度与费用化更换服务，已实际接入季度引擎，车辆出售保留生命周期信息；启用策略的32季度专项通过。；第四批可选里程风险、四季度自动续保、事故停运、总额理赔与损失正式入账；32季度专项通过。等本金融资报价工具仅用于决策比较，未入账。；重建分期购车主工程，独立债权人、按季还本付息、混合全款与融资选择、CFO授权和原32季度联算已复验。；期满产权转移教学租赁非现金初始确认及子账、独立电池组件折旧/更换/回收和三种32季度专项通过。；PK02本地64身份末段压力测试通过；三种采购方式同季财务及岗位权限专项通过。；三方式独立32季度直接引擎联算通过，资产负债及累计账全部勾稽。；PK03新增车辆全额提前清偿、首次外部股权收购及商誉情景减值、分业务平均经营资本回报专项7项通过（详见PK03-close.md）。；新增本组已结算季度维修、保险原始模型证据查询，非新工单或实际赔付。；新增可选一季度理赔到账滞后：原事故公司当期确认保险收入及应收，次季独立收款凭证，原票务及损失不变；三个实际季度及异常证据专项候选，待CI。；PR77实际1089/1089、跨期理赔专项通过；新增管理端白名单冻结预设、学员本组历史披露及清算整体处置不虚构赔付，待CI。；PR78首次1090/1091，原清算引擎拒绝未结清应收；保留规则，新增原子拒绝、次季收款后清算及不重复收款专项，待复验。；PR78实际1091/1091，未收应收拒绝清算、次季收款后退出专项通过，已合并。；新增已审批归档日期级维修计划窗口及季度生命周期证据并列查询，不重复入账。；PR82维修窗口归档专项实际通过。；候选修正保险应收不摊入业务，以及最终法人关账资本指标重新核对；待CI。；保险应收源边界隔离测试历史Node 6/6联合专项已纳入融合候选，整体验收仍待。",
-      "remaining": "季度生命周期、可选跨季理赔及应收后清算、已审批日期维修窗口历史均通过自动化；实际维修工单完成与日期停运联算、真实核损拒赔逾期、通用租赁合同/展期/电池独立租赁及实际浏览器专项仍待。；本批新增跨期证据来源校验，待完整季度回归。",
+      "remaining": "季度生命周期、可选跨季理赔及应收后清算、已审批日期维修窗口历史均通过自动化；实际维修工单完成与日期停运联算、真实核损拒赔逾期、通用租赁合同/展期/电池独立租赁及实际浏览器专项仍待。；本批新增跨期证据来源校验，待完整季度回归。；第13批修复异常理赔应收继续认证，新增3项独立历史披露测试已通过，完整季度与其他生命周期功能仍待。",
       "evidence": [
         "src/assets.js",
         "tests/assets.test.js",
@@ -3880,7 +3880,8 @@
         "tests/finance-source-boundaries.test.js",
         "evidence/audit-v5/finance-source-boundaries-local.json",
         "src/financial-evidence-guard-v5.js",
-        "tests/financial-evidence-guard-v5.test.js"
+        "tests/financial-evidence-guard-v5.test.js",
+        "tests/insurance-history-chain-v5.test.js"
       ],
       "scope": "open",
       "closure": null
@@ -5489,7 +5490,7 @@
     "src/vehicle-finance-quote-v5.js": "609c0a21a16275611ce28466b25b8610672fd658fcff9b53f61f4aa394e5b039",
     "tools/vehicle-finance-quote-v5.js": "7e7de86376e2a5b7d64cab7d5a91bdeceffd1410b1cf5a8bc2b60d6490807991",
     "evidence/pk02-insurance/finance-quote.log": "52db6ab755e318376ecde6b080af9da470f9ef3e155f5c3786d105c10bc61fc3",
-    "src/vehicle-insurance-v5.js": "14244352ff79944b107d5e1650ed59743e1277ab76d8ce13dd841ad506f58ef7",
+    "src/vehicle-insurance-v5.js": "43f3edd8dcb023a9e4e144d5c0cf5980ac9e9027fee6845f99d891f0e40c1fe0",
     "evidence/pk02-insurance/special.log": "be15bec56ca261226d7296ab1e4728ef248e664ae54be04df24f797e4a3d6291",
     "config/insurance-policy.example.json": "98ed2cd594f3fd190a8463ba3f39aba6382b1e239a9419094eb5c7103c654094",
     "docs/PK02-finance.md": "6374bee23df1accfa0094ac2debac2b692e625141ed7af862ce7d59845ccc013",
@@ -6292,7 +6293,7 @@
     "tests/fastbus-quarter-parameter-chain-v5.test.js": "920da67c250af6a0dd46a11b244766359efcf68c38ce382353c5b4b70bd9f6ff",
     "public/field-help-v5.js": "5c175939ae9dbceca56bed3722e0a59c0f354d5082acf25522c50ae40a83f937",
     "tests/field-help-v5.test.js": "6d80bc4386b924aefae7aa5f40114457ee1dcbc53bdf7f477ed515b3df976cf8",
-    "docs/V5-zero-ci-regression-queue.md": "8d6bc270a351ce7daf41dcdb330c0f93ad3e33fbc32ab6253810cdd15050fec6",
+    "docs/V5-zero-ci-regression-queue.md": "8633c426085212f4e1ab09a164f7d9b045ece1865c531096cbb4aa8a88057303",
     "public/fastbus-investment-v5.js": "b1b6e84f5cce678e478f7c3465c680b39d7466708108f25b1cee6aa6c9beed50",
     "tools/aud22-scenario-plan-v5.js": "cf7b6ca0b8a2ab06088dc28e8dabab43c1855e6aec9639ee11de7a0a70b47889",
     "tests/fastbus-investment-v5.test.js": "2ba7a5df265fd9ed3d2d5c043f3430f07eb99eb7dc75d2b46fb28b31759e1ba8",
@@ -6302,7 +6303,8 @@
     "src/debt-action-guard-v5.js": "6f0f80a36a7e1d0d736d3b0f105385aea7f670a53c87d4de5549603748baf8e2",
     "tests/debt-action-guard-v5.test.js": "f5f3a50a885e695dc4ca8e8abc9993995eb0715d1e09212a7fbdeea7cedaa310",
     "src/parameter-applicability-v5.js": "af89b63c8d5249c2d274795a0772492504bb87dfc989fb7f48dd1a44102a4671",
-    "tests/parameter-applicability-v5.test.js": "b700663c5e2135b7affc76d4ba815c3468af8f21d838a3a7e6055eb9021ebd17"
+    "tests/parameter-applicability-v5.test.js": "b700663c5e2135b7affc76d4ba815c3468af8f21d838a3a7e6055eb9021ebd17",
+    "tests/insurance-history-chain-v5.test.js": "0dfac5097cf5e654fdd5737a3feff057d93d679b6dfa671e03c83aa01b7482b3"
   },
   "counts": {
     "requirements": {

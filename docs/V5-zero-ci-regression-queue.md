@@ -23,3 +23,5 @@ FB24：已有通用NPV/IRR/回收期数学函数，尚缺基于可追溯增量�
 第8批：公平性本地执行入口 `node tools/aud22-batch-run-v5.js /tmp/dayun-aud22-v5 0 8`；下一批 `... 8 8`，同目录可重跑失败场次；`node tools/aud22-batch-run-v5.js /tmp/dayun-aud22-v5 --report` 汇总完整计划及实际结果。每8场完整轮换为一个批次，共45批；先实跑第一批验证引擎兼容及成本，再决定后续规模。保存输出为独立证据，不使用正式比赛存档。当前仅执行批次控制纯逻辑，0场真实引擎新增。
 
 第12批预检：追加AUD36上期利润表独立勾稽、AUD06实际可编辑性与来源一致性回归。独立模块队列补充 `node --test tests/debt-action-guard-v5.test.js tests/aud22-batch-v5.test.js tests/named-tender-evidence-v5.test.js tests/parameter-applicability-v5.test.js`，完整运行再执行参数、财务、快巴、权限集成。仓库本地克隆仍因DNS不可用，新增完整季度测试没有执行。
+
+第13批：已在隔离Node v22.16.0环境实跑财务守卫7项、凭证失败限流4项、保险历史披露3项，14/14通过；源码和测试逐一匹配Git blob。正式HTTP、季度、浏览器、360场真实引擎实验均未执行；完整仓库DNS限制仍存在。追加 `node --test tests/insurance-history-chain-v5.test.js tests/financial-evidence-guard-v5.test.js tests/auth-failure-limit-v5.test.js` 至专项回归。
