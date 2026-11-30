@@ -5,11 +5,14 @@ const canonical=x=>Array.isArray(x)?x.map(canonical):x&&typeof x==='object'?Obje
 function diagnose(documents,{seatGapLimit=.5,maxWinShare=.65}={}){
  const counts=coverage(documents,F.analyze),blocks=new Map();
  for(const doc of documents)for(const g of Array.isArray(doc.groups)?doc.groups:[doc]){
-  const plans=new Map(g.plan.runs.map(r=>[r.id,r]));
-  for(const result of g.results){
-   const r=plans.get(result.runId),settings={years:r.years,events:canonical(r.events),parameterHash:r.parameterHash,scoringHash:r.scoringHash,engineHash:r.engineHash},key=JSON.stringify(settings);
+  const plans=new Map();
+  for(const r of g.plan.runs){
+   const settings={years:r.years,events:canonical(r.events),parameterHash:r.parameterHash,scoringHash:r.scoringHash,engineHash:r.engineHash},key=JSON.stringify(settings);
    if(!blocks.has(key))blocks.set(key,{settings,results:new Map()});
-   const b=blocks.get(key);if(!b.results.has(r.rotation))b.results.set(r.rotation,result);
+   plans.set(r.id,{run:r,block:blocks.get(key)});
+  }
+  for(const result of g.results){
+   const {run:r,block:b}=plans.get(result.runId);if(!b.results.has(r.rotation))b.results.set(r.rotation,result);
   }
  }
  const reports=[...blocks.values()].map(b=>{
