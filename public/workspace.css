@@ -14,3 +14,6 @@
 
 /* AUD-37 nonmodal contextual help: no action or API side effects. */
 .guide-panel{margin:12px 0;border-left:3px solid #60d9c9}.guide-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.guide-heading h2{margin:0}.guide-next{font-weight:500}.guide-panel summary{cursor:pointer;font-weight:600}.guide-panel li{margin:6px 0}.guide-panel[hidden],.projecting #guidePanel,.projecting #guideToggle{display:none!important}
+
+/* AUD-37 practice cards and narrow-screen wrapping; no change to game controls. */
+.practice-extra{margin:12px 0;overflow-wrap:anywhere}.practice-extra summary,#practicePanel summary{cursor:pointer;font-weight:650}.practice-extra select,#practicePanel select{max-width:100%;min-height:40px;white-space:normal}.practice-extra output,#practicePanel output{display:block;line-height:1.7;padding:10px;border-left:3px solid #60d9c9;background:#0a1b2b}.practice-extra label{display:block;margin:8px 0 4px}@media(max-width:760px){.topright{flex-wrap:wrap;min-width:0}.topright button{min-height:40px}.guide-heading button{min-height:40px}.practice-extra select,#practicePanel select{width:100%}}

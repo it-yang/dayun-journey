@@ -4355,9 +4355,10 @@
       "status": "partial",
       "packet": "PK-02",
       "evidence": [
-        "tests/assets.test.js"
+        "tests/assets.test.js",
+        "tests/battery-asset-v5.test.js"
       ],
-      "remaining": "逐车充换电/租赁生命周期与季度财务主账联动尚待专项验收",
+      "remaining": "已有自有电池更换、处置损益、残值及32季度主账专项源码；快巴实际更换流水与跨动力分账待验证，本轮未重跑",
       "closure": null
     },
     {
@@ -4369,9 +4370,11 @@
       "packet": "PK-02",
       "evidence": [
         "tests/business-economics.test.js",
-        "tests/quarterly-transaction-integration.test.js"
+        "tests/quarterly-transaction-integration.test.js",
+        "tests/vehicle-lease-v5.test.js",
+        "tests/battery-asset-v5.test.js"
       ],
-      "remaining": "逐车充换电/租赁生命周期与季度财务主账联动尚待专项验收",
+      "remaining": "已有产权转移型教学租赁主账专项源码；普通经营租赁费用及不重复折旧、真实合同、快巴实际租赁成本仍待专项验收；不能以产权转移租赁代替普通租赁",
       "closure": null
     },
     {
@@ -6257,13 +6260,13 @@
     "src/named-tender-evidence-v5.js": "55d130a1d84c4e1f39917d699f5d72ee2dd3a3d0bc3bbd55d2713d15bd000984",
     "tests/auth-failure-limit-v5.test.js": "61bd09140d9e4272979eb495b80d29bb6693d1138bb2e765fea56c9ab05e828c",
     "tests/named-tender-evidence-v5.test.js": "82f096a885c8fa3b748daf803f90302b6ac84dc134953903ca3141a2e99a7f42",
-    "public/workspace.html": "efe942a44c5a20dc9ee899620488eea1ae29276cd7b2f672f4688b3175866663",
-    "public/workspace.css": "f3ffa5a62ced1815ad30b280f16a486d099490aa205675c1c79865599d3dd6d7",
+    "public/workspace.html": "d59e4b949ffd3f4e697683e2ebfb9057eb6ad81384f07a2fe62844333e457fe5",
+    "public/workspace.css": "7621be6e035d17800bd16f64015a0f7f3e590f9b07908d0c806fa8e1462fc528",
     "public/workspace-guide-v5.js": "713416df575592fb2781ed1960ef255a9dc6b2d7cbf24425e2ebf61e707f2bd3",
     "tests/workspace-guide-v5.test.js": "db5b13f6ac12addabfc161ccf2ae5971ed56ed51080011f615ed431887489adb",
     "tests/fastbus-quarter-parameter-chain-v5.test.js": "027465ec93587d0382e0693b154bd3b59b939c6d8705449f6e81e7700195ef1e",
-    "public/field-help-v5.js": "295adcdaa5ce0d0ad24458cfbefcbcc7d4193b96c5e712148a929351f74d7539",
-    "tests/field-help-v5.test.js": "2cfae6c30fcc181ee18090462dbc1d23eeb81a331c32f752e065e9928e59a4bf"
+    "public/field-help-v5.js": "5c175939ae9dbceca56bed3722e0a59c0f354d5082acf25522c50ae40a83f937",
+    "tests/field-help-v5.test.js": "6d80bc4386b924aefae7aa5f40114457ee1dcbc53bdf7f477ed515b3df976cf8"
   },
   "counts": {
     "requirements": {
@@ -6384,8 +6387,8 @@
         "嵌入治理/AI/教学/调度等操作表单逐字段说明及错误反馈",
         "新手独立完成首个季度、主持人完整流程、桌面与移动端原生浏览器和实际工作坊验收"
       ],
-      "evidenceSummary": "首批指南4项独立实测通过；原74项说明及独立快巴练习已接入，本批新增87项交易/创新/综合字段说明、主持人结算前只读检查与错误恢复建议。9项纯逻辑检查通过，新增3项Node测试候选待执行。",
-      "remaining": "全字段覆盖复核、完整浏览器及首次玩家/主持人实战验收、移动端体验，保持开放。",
+      "evidenceSummary": "13模块引导、161项字段说明、主持人结算前提醒及异常恢复建议已接入；修复购车总量与融资/租赁子集说明，新增购车融资与现金流教学练习各一组，共10种预设练习情景。7情景及2非法键直接计算通过，新增3项Node测试待执行。",
+      "remaining": "全字段覆盖复核、真实浏览器及首次玩家/主持人实战验收、移动端及实际工作坊体验；保持开放。",
       "evidence": [
         "public/workspace-guide-v5.js",
         "tests/workspace-guide-v5.test.js",
@@ -6400,7 +6403,8 @@
         "public/teaching.html",
         "public/minute-dispatch-v5.html",
         "public/innovation-v5.html",
-        "public/v5-center.html"
+        "public/v5-center.html",
+        "src/vehicle-finance-quote-v5.js"
       ],
       "closure": null
     }

@@ -22,9 +22,9 @@ const fieldMap={
     "prices": "元/对应业务交易单位；注意报价上下限，降价可能提高竞争力但压缩收益。",
     "weights": "业务运力分配权重（相对比例），不是实际车辆数量；0表示不分配。",
     "service": "服务指数，无量纲，0.5–1.5；1为基准，影响市场吸引力，并可能产生服务投入。",
-    "buy": "本季度全款购置数量（辆），非负整数；注意现金占用、折旧与闲置风险。",
-    "financeBuy": "本季度融资购置数量（辆），非负整数；仅启用时可用，核对首付、偿债与授信。",
-    "leaseBuy": "本季度租赁购置数量（辆），非负整数；仅启用时可用，核对租赁负债及合同条件。",
+    "buy": "本季度采购总数量（辆），包含全款、分期和租赁数量，非负整数；注意现金、折旧与闲置风险。",
+    "financeBuy": "采购总量中采用融资的数量（辆）；若赛局采用租赁合同则为其中租赁数量。不能额外增加采购总量；核对首付、偿债及授信。",
+    "leaseBuy": "混合模式下采购总量中采用租赁的数量（辆）；分期与租赁数量之和不得超过采购总量，剩余为全款。",
     "aiInvestment": "AI项目投资（万元）；当前表单每20万元一档，实际许可及效益以本场政策为准。",
     "customerBids:price": "具名客户合同报价（元/服务单位）；中标后按合同锁价，不能保证中标。",
     "customerBids:years": "申请合同年限（1–3年）；实际期限受赛季末截断及履约规则约束。",
@@ -195,7 +195,22 @@ function practice(choice){
 }
 function readiness(s){if(s?.actor?.host!==true)return null;const total=Number(s.seasonYears)*4,period=s.period,p=s.progress;if(![20,32,40].includes(total)||!Number.isInteger(period)||period<0||period>total||!Array.isArray(p)||p.length!==8||new Set(p.map(x=>x?.id)).size!==8||p.some(x=>!/^T[1-8]$/.test(x?.id)||typeof x.submitted!=='boolean'))return {status:'unknown',message:'提交状态不完整，请刷新；不可据此认定可结算。',pending:[]};if(period===total)return {status:'complete',message:'赛季经营已结束，请完成评价与榜单复盘。',pending:[]};const pending=p.filter(x=>!x.submitted).map(x=>x.id);return {status:pending.length?'waiting':'ready_for_review',message:pending.length?'尚有 '+pending.length+' 组待提交：'+pending.join('、')+'。':'八组均已提交，请核对事件、合同及暂存资本动作后再结算。',pending};}
 function recovery(message){const m=String(message??'');if(/版本冲突|版本无效|预览失效|版本.*状态|状态.*版本/.test(m))return '建议：刷新页面，核对最新状态及季度，重新发起本次操作。';if(/八组未全部完成审批|八组.*未.*提交/.test(m))return '建议：查看各组提交进度，提醒未完成组按审批流程处理。';if(/无岗位字段权限|禁止修改|无权限|仅主持人/.test(m))return '建议：检查岗位、提交状态及权限，不要借用他人凭证。';if(/现金缺口超过授信|授信不足|借款超过授信/.test(m))return '建议：核对现金与负债，调整投资、运力或资金安排；不得绕过授信限制。';if(/联营.*合计100%/.test(m))return '建议：收入分成与成本分摊分别使用0–1小数，各自合计1。';if(/危机保护/.test(m))return '建议：查看企业危机阶段与允许动作，按原规则制定救助或重整方案。';return '';}
-const api={explain,practice,readiness,recovery};
+function investmentPractice(choice){
+ const choices={defer:{buy:0,finance:0},cash:{buy:1,finance:0},finance:{buy:1,finance:1},expand:{buy:2,finance:1}};
+ if(!Object.hasOwn(choices,choice))return null;
+ const {buy,finance}=choices[choice],price=8500,down=1700,principal=(price-down)*finance,openingCash=10000,openingDebt=3000,creditLimit=10000,operatingCash=1000;
+ const initialCash=(buy-finance)*price+finance*down,remainingCash=openingCash-initialCash+operatingCash,closingDebt=openingDebt+principal;
+ const nextPrincipal=(Math.floor((price-down)/12)+((price-down)%12?1:0))*finance,nextInterest=Math.round((price-down)*.06/4)*finance;
+ return {buy,finance,assetWan:buy*price/100,cashPurchaseWan:initialCash/100,additionalDebtWan:principal/100,closingCashWan:remainingCash/100,closingDebtWan:closingDebt/100,nextDebtPaymentWan:(nextPrincipal+nextInterest)/100,withinCash:remainingCash>=0,withinCredit:closingDebt<=creditLimit};
+}
+function cashPractice(choice){
+ const cases={prompt:{collected:10000},delayed:{collected:4000},overdue:{collected:0}};
+ if(!Object.hasOwn(cases,choice))return null;
+ const {collected}=cases[choice],revenue=10000,cost=7000,openingCash=2000,openingDebt=9000,creditLimit=10000;
+ const before=openingCash+collected-cost,needed=Math.max(0,-before),available=creditLimit-openingDebt;
+ return {revenueWan:revenue/100,profitWan:(revenue-cost)/100,receivableWan:(revenue-collected)/100,cashBeforeFinanceWan:before/100,requiredLoanWan:needed/100,availableCreditWan:available/100,canSettle:needed<=available,closingCashWan:needed<=available?(before+needed)/100:null,closingDebtWan:needed<=available?(openingDebt+needed)/100:null};
+}
+const api={explain,practice,readiness,recovery,investmentPractice,cashPractice};
 if(typeof module!=='undefined'&&module.exports){module.exports=api;return;}
 root.DayunFieldHelp=api;
 const page={'/governance':'governance','/ai':'ai','/teaching':'teaching','/dispatch':'dispatch','/innovation':'innovation','/v5-center':'v5','/':'workspace'}[location.pathname];
@@ -208,6 +223,10 @@ if(page==='workspace'){
  select.addEventListener('change',update);update();
  document.addEventListener('dayun-workspace-logout',()=>{select.value='baseline';update();mount.open=false;});
  }
+}
+if(page==='workspace'){
+ const exercises=[['investmentPracticePanel',investmentPractice,r=>'采购 '+r.buy+' 辆（其中融资 '+r.finance+' 辆）；新增资产 '+r.assetWan+' 万元；首期购车现金 '+r.cashPurchaseWan+' 万元；期末现金 '+r.closingCashWan+' 万元；期末债务 '+r.closingDebtWan+' 万元；下季度新增融资本息 '+r.nextDebtPaymentWan+' 万元。'],['cashPracticePanel',cashPractice,r=>'利润 '+r.profitWan+' 万元；应收 '+r.receivableWan+' 万元；融资前现金 '+r.cashBeforeFinanceWan+' 万元；需借款 '+r.requiredLoanWan+' 万元；剩余授信 '+r.availableCreditWan+' 万元。'+(r.canSettle?'本例可结算；期末现金 '+r.closingCashWan+' 万元、债务 '+r.closingDebtWan+' 万元。':'授信不足：本例拒绝结算，不产生虚假借款或负现金。')]];
+ for(const [id,calculate,format] of exercises){const m=document.getElementById(id);if(!m)continue;const sel=m.querySelector('select'),out=m.querySelector('output'),initial=sel.value,update=()=>{const r=calculate(sel.value);out.textContent=r?format(r):'请选择练习情景。';};sel.addEventListener('change',update);update();document.addEventListener('dayun-workspace-logout',()=>{sel.value=initial;update();m.open=false;});}
 }
 const style=document.createElement('style');style.textContent='.field-help-v5{margin:6px 0 12px;padding:8px 10px;border-left:3px solid #55d9d1;background:#102b3b;color:#e0eff9;font:14px/1.55 system-ui,sans-serif;white-space:normal;overflow-wrap:anywhere}.field-help-v5[hidden]{display:none!important}';document.head.append(style);
 let active=null,previous=null;
