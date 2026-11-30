@@ -63,4 +63,4 @@ if(require.main===module){
  const {analyze}=require('../src/fairness-v5');
  console.log(JSON.stringify(coverage(paths.map(p=>JSON.parse(fs.readFileSync(p,'utf8'))),analyze),null,2));
 }
-module.exports={coverage};
+module.exports={coverage,effectiveEvents};
