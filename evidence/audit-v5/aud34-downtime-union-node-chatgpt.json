@@ -1,0 +1,60 @@
+{
+  "baselineCommit": "47955effd51b7f4658ef39bb109c2ecb101b0552",
+  "runtime": "v22.16.0",
+  "command": "node --test tests/maintenance-evidence-v5.test.js",
+  "scope": "Exact copied repository maintenance-evidence module and original five tests, with four added tests using synthetic lifecycle/insurance/ledger rows. Actual Node test runner, not full league or vehicle insurance settlement.",
+  "baselineFiles": [
+    {
+      "path": "src/maintenance-evidence-v5.js",
+      "gitBlob": "ccdf20aeea251841993f3487fb686f2919e38702",
+      "sha256": "27b176edbba28a3d83174a6adb3682ac3bef47c7c8843fda9884ca81ef905c81"
+    },
+    {
+      "path": "tests/maintenance-evidence-v5.test.js",
+      "gitBlob": "75cc88d56403f5816fbcf4e6adec4827811d2b8b",
+      "sha256": "9cb473ad0744430c1885a74ad658d4bcea1395c76b463c4748b69d2d14c2af43"
+    }
+  ],
+  "candidateFiles": [
+    {
+      "path": "src/maintenance-evidence-v5.js",
+      "gitBlob": "0dff74474cba8d36b6d89e2ea8343bc9a3d660c9",
+      "sha256": "5c063b28cf00a19573e5ee5e24922873592ceeba08732bede94602917b09d607"
+    },
+    {
+      "path": "tests/maintenance-evidence-v5.test.js",
+      "gitBlob": "e988e2391ec1eb89aba80382e825d703f6933ec5",
+      "sha256": "259307af6c9ac935ab7fb0fab90c39fba43f6865e28c1dfb2af6b4db8295bf77"
+    }
+  ],
+  "before": {
+    "tests": 9,
+    "passed": 6,
+    "failed": 3,
+    "skipped": 0,
+    "cancelled": 0,
+    "durationMs": 93.893722
+  },
+  "after": {
+    "tests": 9,
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0,
+    "durationMs": 59.903889
+  },
+  "syntaxChecks": 2,
+  "newTests": 4,
+  "checks": [
+    "overlapping preventive service, battery exchange and accident count distinct vehicles",
+    "unexplained downtime and overlapping double count rejected",
+    "duplicate/wrong-quarter accident and active/missing idle assignment rejected",
+    "missing/unexpected insurance evidence or invalid fleet count rejected"
+  ],
+  "fullRepositoryRegression": false,
+  "actualRepairCompletion": false,
+  "actualClaimApproval": false,
+  "productionApproval": false,
+  "blocker": "git ls-remote failed: Could not resolve host github.com"
+}

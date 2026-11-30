@@ -19,7 +19,17 @@ function review({period,teamId,history,row,policy,journals}){
   if(!amount(expected)||j.expenseWan!==expected||seen.has(key)||idleMatches.length!==1||active.some(v=>v?.vehicleId===j.vehicleId)||history.assignments.some(v=>v?.vehicleId===j.vehicleId)||j.kind==='battery-exchange-service'&&idleMatches[0].propulsion!=='electric')return pending();
   seen.add(key);vehicles.add(j.vehicleId);total+=j.expenseWan;
  }
- if(!amount(total)||round(total)!==life.expenseWan||!Number.isSafeInteger(life.blockedVehicles)||life.blockedVehicles<vehicles.size||life.blockedVehicles>ledger.fleetCostAudit.fleetCount)return pending();
+ // The lifecycle engine blocks the union of maintenance, exchange and modeled accident vehicles.
+ const insurance=life.insurance,accidents=new Set();
+ if(policy.insurance!==undefined){
+  if(!insurance||insurance.source!=='teaching-prior-quarter-exposure-not-actual-claims'||!Array.isArray(insurance.claims))return pending();
+  for(const c of insurance.claims){
+   if(!c||typeof c.vehicleId!=='string'||!c.vehicleId||c.period!==period||c.downtime!=='one-modeled-quarter'||accidents.has(c.vehicleId)||idle.filter(v=>v?.vehicleId===c.vehicleId).length!==1||active.some(v=>v?.vehicleId===c.vehicleId)||history.assignments.some(v=>v?.vehicleId===c.vehicleId))return pending();
+   accidents.add(c.vehicleId);vehicles.add(c.vehicleId);
+  }
+  if(insurance.blockedVehicles!==accidents.size)return pending();
+ }else if(insurance!==undefined)return pending();
+ if(!amount(total)||round(total)!==life.expenseWan||life.blockedVehicles!==vehicles.size||!Number.isSafeInteger(ledger.fleetCostAudit.fleetCount)||vehicles.size>ledger.fleetCostAudit.fleetCount)return pending();
  const id=`OP:${periodId}:${teamId}:operatingExpenses`,source=journals.filter(j=>j?.id===id);
  const refs=row.operatingJournalSummary;
  if(refs?.periodId!==periodId||refs.teamId!==teamId||refs.reconciled!==true||!Array.isArray(refs.journalIds))return pending();

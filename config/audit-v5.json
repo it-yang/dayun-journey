@@ -3813,7 +3813,7 @@
       "packet": "PK-02",
       "status": "partial",
       "evidenceSummary": "维护保险成本和基础租赁已存在；主季度新增逐车教学成本、闲置成本及固定资产折旧勾稽（PK-02第一批）；第三批里程触发整季度保养停运、电池健康度与费用化更换服务，已实际接入季度引擎，车辆出售保留生命周期信息；启用策略的32季度专项通过。；第四批可选里程风险、四季度自动续保、事故停运、总额理赔与损失正式入账；32季度专项通过。等本金融资报价工具仅用于决策比较，未入账。；重建分期购车主工程，独立债权人、按季还本付息、混合全款与融资选择、CFO授权和原32季度联算已复验。；期满产权转移教学租赁非现金初始确认及子账、独立电池组件折旧/更换/回收和三种32季度专项通过。；PK02本地64身份末段压力测试通过；三种采购方式同季财务及岗位权限专项通过。；三方式独立32季度直接引擎联算通过，资产负债及累计账全部勾稽。；PK03新增车辆全额提前清偿、首次外部股权收购及商誉情景减值、分业务平均经营资本回报专项7项通过（详见PK03-close.md）。；新增本组已结算季度维修、保险原始模型证据查询，非新工单或实际赔付。；新增可选一季度理赔到账滞后：原事故公司当期确认保险收入及应收，次季独立收款凭证，原票务及损失不变；三个实际季度及异常证据专项候选，待CI。；PR77实际1089/1089、跨期理赔专项通过；新增管理端白名单冻结预设、学员本组历史披露及清算整体处置不虚构赔付，待CI。；PR78首次1090/1091，原清算引擎拒绝未结清应收；保留规则，新增原子拒绝、次季收款后清算及不重复收款专项，待复验。；PR78实际1091/1091，未收应收拒绝清算、次季收款后退出专项通过，已合并。；新增已审批归档日期级维修计划窗口及季度生命周期证据并列查询，不重复入账。；PR82维修窗口归档专项实际通过。；候选修正保险应收不摊入业务，以及最终法人关账资本指标重新核对；待CI。；保险应收源边界隔离测试历史Node 6/6联合专项已纳入融合候选，整体验收仍待。",
-      "remaining": "本机Chrome验证可见日期级审批维修计划、独立显示季度维护费用且跨组隔离；已有季度生命周期、可选跨季理赔及清算前应收结清、审批维修窗口历史测试；PR98本地逐车身份和跨季来源拒绝专项、三季度理赔和财务专项通过，学员理赔披露逐季核验确认及到账主账原始分录，来源缺失、错属、企业行重复或季度编号错位时标记待复核；实际维修工单完成、日期停运、核损拒赔逾期、通用租赁及电池独立租赁和原生专项仍待。；新增季度维修作业逐车停运、冻结政策与汇总经营费用凭证核验候选，独立模块本地5/5，接入历史及真实季度集成待复验；不代表真实工单完工或新增费用。",
+      "remaining": "本机Chrome验证可见日期级审批维修计划、独立显示季度维护费用且跨组隔离；已有季度生命周期、可选跨季理赔及清算前应收结清、审批维修窗口历史测试；PR98本地逐车身份和跨季来源拒绝专项、三季度理赔和财务专项通过，学员理赔披露逐季核验确认及到账主账原始分录，来源缺失、错属、企业行重复或季度编号错位时标记待复核；实际维修工单完成、日期停运、核损拒赔逾期、通用租赁及电池独立租赁和原生专项仍待。；新增季度维修作业逐车停运、冻结政策与汇总经营费用凭证核验候选，独立模块本地5/5，接入历史及真实季度集成待复验；不代表真实工单完工或新增费用。；第十七批将维修/换电/模型事故车辆按唯一车辆并集核验季度停运总量，拒绝事故证据缺失、重复、跨期、仍派车及无依据的额外停运。原文件精确复制本地Node22.16.0实测原版6/9、修复9/9（原5项复验、新4项），语法2文件通过；合成证据底稿，正式季度与实际工单、保险核赔仍待。",
       "evidence": [
         "tools/browser-aud33-dispatch.py",
         "evidence/audit-v5/pr98-local-maintenance-browser.json",
@@ -5403,6 +5403,7 @@
     }
   ],
   "evidenceSha256": {
+    "evidence/audit-v5/aud34-downtime-union-node-chatgpt.json": "507a43e6cf5cead8c86a752151193d8b2d2e925b83db037408d820bd6aa850af",
     "evidence/audit-v5/aud36-service-terms-attribution-chatgpt.json": "bc842c6a29e8b578640580b41f283a691d020fb9f6a5d73195503f1b19f99099",
     "tests/service-contract-terms-attribution-v5.test.js": "d4d227a22f59865523017d24e8494eaee0f8310d7f646eeb2bc1de8f3a5af061",
     "tests/fastbus-teaching-line-integration-v5.test.js": "1ed552eaf71abf193114f195e67fd4602dc8ab10e496e66e1cb49ff127c72bf4",
@@ -5428,8 +5429,8 @@
     "evidence/audit-v5/aud22-revenue-class-check-chatgpt.json": "cddfff1942a95cc0250cdadb401737781f00f587f29fa894b5658ff27acbe0b8",
     "src/service-contract-source-v5.js": "4766ec10f4b81d907e59c4deeaf8b36c88940167e5d672258aec99002e6f23a9",
     "tests/service-contract-source-v5.test.js": "7a7fdd787c88ecaca1fd12541533fff5bbe5055ae980db6e39779875bc8bbd63",
-    "src/maintenance-evidence-v5.js": "27b176edbba28a3d83174a6adb3682ac3bef47c7c8843fda9884ca81ef905c81",
-    "tests/maintenance-evidence-v5.test.js": "9cb473ad0744430c1885a74ad658d4bcea1395c76b463c4748b69d2d14c2af43",
+    "src/maintenance-evidence-v5.js": "5c063b28cf00a19573e5ee5e24922873592ceeba08732bede94602917b09d607",
+    "tests/maintenance-evidence-v5.test.js": "259307af6c9ac935ab7fb0fab90c39fba43f6865e28c1dfb2af6b4db8295bf77",
     "src/parameter-baseline-v5.js": "fd63f654fae032a882bffaf726ddab615cebe3bdce0dd226578df4e85321cb07",
     "tests/parameter-baseline-v5.test.js": "d68c0e835ea3607bc743cea765e68af0574f149b466b2c5507137a761286b546",
     "evidence/audit-v5/aud06-local-classification-phase6.json": "198e782a32c4dba06f43d2498806415ecd5be61952922acf10d16efe21d33e7a",
