@@ -9,6 +9,7 @@ function compare(models,policy,assumptions){
   const m=models?.[id],electric=id==='electric',rate=electric?m?.energyKwhPerKm:m?.litresPer100Km/100,unit=electric?m?.pricePerKwh:m?.pricePerLitre;
   if(!Number.isSafeInteger(m?.seats)||!bounded(m.seats,1,100)||!bounded(m.purchaseWan,.01,1e6)||!bounded(m.lifeYears,years,100)||!bounded(m.maintenanceAnnualYuan,0,1e9)||!bounded(m.insuranceAnnualYuan,0,1e9)||!bounded(rate,0,100)||!bounded(unit,0,1000))throw Error('车型参数缺失或使用寿命不足：'+id);
   const vehicleCapacity=Math.floor(m.seats*f.tripsPerVehiclePerDay*f.operatingDays*occupancy);
+  if(!Number.isSafeInteger(vehicleCapacity)||vehicleCapacity<1)throw Error('单车年度可承运量不足1人次：'+id);
   const vehicles=Math.ceil(annualPassengers/vehicleCapacity),km=vehicles*f.tripsPerVehiclePerDay*f.operatingDays*f.averageDistanceKm;
   const initial=vehicles*m.purchaseWan,energy=km*rate*unit/10000,revenue=annualPassengers*price/10000;
   const other=(vehicles*(c.laborPerVehicleYear+m.maintenanceAnnualYuan+m.insuranceAnnualYuan+c.stationFeePerVehicleYear)+km*c.tollPerVehicleKm+annualPassengers*c.variableCostPerUnit+c.fixedAnnualCost)/10000;

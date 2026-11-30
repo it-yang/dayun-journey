@@ -6279,9 +6279,9 @@
     "public/field-help-v5.js": "5c175939ae9dbceca56bed3722e0a59c0f354d5082acf25522c50ae40a83f937",
     "tests/field-help-v5.test.js": "6d80bc4386b924aefae7aa5f40114457ee1dcbc53bdf7f477ed515b3df976cf8",
     "docs/V5-zero-ci-regression-queue.md": "9adf19b10f79164030c64a3d7dc9a6825463a28bf2dd4aa6b8a7131cf93e7ce3",
-    "public/fastbus-investment-v5.js": "b5f767d9333e50072cf482265a00402422790f2b83f7214febc011957031a580",
+    "public/fastbus-investment-v5.js": "b1b6e84f5cce678e478f7c3465c680b39d7466708108f25b1cee6aa6c9beed50",
     "tools/aud22-scenario-plan-v5.js": "cf7b6ca0b8a2ab06088dc28e8dabab43c1855e6aec9639ee11de7a0a70b47889",
-    "tests/fastbus-investment-v5.test.js": "f044098c67ba24162ef049976cfe177682214d09383ca09da2d0ec1321cc4f91"
+    "tests/fastbus-investment-v5.test.js": "2ba7a5df265fd9ed3d2d5c043f3430f07eb99eb7dc75d2b46fb28b31759e1ba8"
   },
   "counts": {
     "requirements": {
