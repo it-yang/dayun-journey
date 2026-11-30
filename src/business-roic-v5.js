@@ -56,13 +56,9 @@ function contractAttribution({row,periodId,contracts,results,refs,journals}){
   const c=contracts[x.contractId],v=x.settlement;if(c?.terms?.providerTeamId!==row.teamId)continue;
   const business=catalog.find(b=>b.id===c.terms.businessId),references=refs.filter(r=>r.contractId===c.id),ref=references[0];
   if(seen.has(c.id)||!business||business.marketPoolId!==c.terms.marketPoolId||v.periodId!==periodId||!segment.rows.some(r=>r.id===business.id)||references.length!==1||!Array.isArray(ref.journalIds)){issues.push(c.id);continue;}seen.add(c.id);
-  const source=journals.filter(j=>ref.journalIds.includes(j.id)&&j.periodId===periodId);
-  const entries=source.flatMap(j=>j.entries),amount=(account,side)=>sum(entries.filter(e=>e.teamId===row.teamId&&e.account===account&&e.side===side),e=>cents(e.amount));
+  if(![v.revenue,v.penalty].every(n=>Number.isFinite(n)&&n>=0)){issues.push(c.id);continue;}
   const revenue=cents(v.revenue/10000),penalty=cents(v.penalty/10000);
-  const expectedIds=[];
-  if(revenue>0)expectedIds.push(`${c.id}:${periodId}:revenue`);
-  if(penalty>0)expectedIds.push(`${c.id}:${periodId}:penalty`);
-  if(ref.journalIds.length!==expectedIds.length||!expectedIds.every(id=>ref.journalIds.includes(id))||source.length!==expectedIds.length||amount('ContractServiceRevenue','credit')!==revenue||amount('AccountsReceivable','debit')!==revenue||amount('ContractPenaltyExpense','debit')!==penalty||amount('CustomerCompensationPayable','credit')!==penalty){issues.push(c.id);continue;}
+  if(!require('./service-contract-source-v5').verify({contractId:c.id,periodId,teamId:row.teamId,revenueWan:money(revenue),penaltyWan:money(penalty),refs,journals})){issues.push(c.id);continue;}
   rows.push({contractId:c.id,businessId:business.id,marketPoolId:business.marketPoolId,revenueWan:money(revenue),penaltyWan:money(penalty),receivableDeltaWan:money(revenue),accruedLiabilityDeltaWan:money(penalty),ebitDeltaWan:money(revenue-penalty),journalIds:[...ref.journalIds],revenueClass:'separate_contract_service_not_ticket'});
  }
  const r=sum(rows,x=>cents(x.revenueWan)),e=sum(rows,x=>cents(x.ebitDeltaWan));

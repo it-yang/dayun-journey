@@ -4043,7 +4043,7 @@
       "packet": "PK-03",
       "status": "partial",
       "evidenceSummary": "企业级ROIC及交易前分业务期末经营资本回报已融合；32季度11类业务勾稽通过；PK03新增车辆全额提前清偿、首次外部股权收购及商誉情景减值、分业务平均经营资本回报专项7项通过（详见PK03-close.md）。；正式交易结算后新增法人级资本和EBIT/收入桥接，未归属交易变动单列，不改变分业务ROIC。；新增客户服务合同收入/应收/赔付明确业务归属补充，基于已过账凭证，不重写票务及分业务ROIC；其他调整保留剩余未归属。；PR76首次1086/1087，旧企业通勤市场池编号触发待核验；修正正向夹具并新增旧编号负向专项，过滤未实际过账零金额凭证引用，待复验。；PR76正负合同归属专项修复后实际通过，保留快巴独立票务。；新增真实联营收入成本双向重分配凭证归属补充及本组财务展示，原票务不重计，待CI。；PR81联营归属实际通过；新增车辆出售原业务/闲置归属及受让待分配资产凭证核对，候选。；PR82车辆资产归属专项通过；新增首期法人未分配经营资本披露，不虚构业务期初或平均资本回报。；PR83实际1102/1102，首期未分配资本通过；新增集团分业务桥接候选。；PR84稳定集团无内部抵销分业务资本桥接已通过。；候选修正保险应收不摊入业务，以及最终法人关账资本指标重新核对；待CI。；资本回报资产基础完整性隔离测试历史Node 6/6联合专项已纳入融合候选，整体验收仍待。",
-      "remaining": "PR97非车辆固定资产未归属、来源异常暂停回报及正式集成测试通过；PR98本地正式合同服务收入及快巴票务分离、集团资本桥接专项通过；同额跨合同错引凭证停止归属确认；联营及车辆买卖也按合同、期间及用途核验双方原始凭证；真实业务分账、复杂集团抵销与分业务完整法人口径KPI仍待。",
+      "remaining": "PR97非车辆固定资产未归属、来源异常暂停回报及正式集成测试通过；PR98本地正式合同服务收入及快巴票务分离、集团资本桥接专项通过；同额跨合同错引凭证停止归属确认；联营及车辆买卖也按合同、期间及用途核验双方原始凭证；真实业务分账、复杂集团抵销与分业务完整法人口径KPI仍待。；客户服务收入与赔付按每张原凭证用途、归属、科目、金额精确核验，防止同合计错用途，独立模块4/4通过，正式合同联算待复验。",
       "evidence": [
         "tests/finance-kpi-audit.test.js",
         "src/finance.js",
@@ -5403,6 +5403,8 @@
     }
   ],
   "evidenceSha256": {
+    "src/service-contract-source-v5.js": "10b27a097ecadf66e2d92ab1435644907e7a863256a2b4c29012715ea79fec25",
+    "tests/service-contract-source-v5.test.js": "7a7fdd787c88ecaca1fd12541533fff5bbe5055ae980db6e39779875bc8bbd63",
     "src/maintenance-evidence-v5.js": "27b176edbba28a3d83174a6adb3682ac3bef47c7c8843fda9884ca81ef905c81",
     "tests/maintenance-evidence-v5.test.js": "9cb473ad0744430c1885a74ad658d4bcea1395c76b463c4748b69d2d14c2af43",
     "src/parameter-baseline-v5.js": "fd63f654fae032a882bffaf726ddab615cebe3bdce0dd226578df4e85321cb07",
@@ -5586,7 +5588,7 @@
     "evidence/pk03-equity/audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
     "evidence/pk03-equity/audit-v5.log": "863f78bf775022559fcc000900271a282d6bedd72c0948eed18a3a815bbc83c8",
     "evidence/pk03-equity/audit-v5.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
-    "src/business-roic-v5.js": "276be5234215a719aadb8693d5205a161526d76977b9703ed891345858d716d6",
+    "src/business-roic-v5.js": "13eaef3544397d96437a4b87c6babb2d575cc1282b9b7461855a477015e99b4f",
     "tests/business-roic-v5.test.js": "e50da659aface7cfc9308d053c91e419b32242a31a3bed7f3695e45aa38b351f",
     "evidence/pk03-roic/special.log": "0a22cfaaa79e90c4d888a6ebe3299ef30e7659316712429b9808bedd68bc447c",
     "docs/PK03-close.md": "e682a74d80ac9ae6e79c35c7bab69472f0eb0045311325020f03c94b59092f79",
@@ -6215,7 +6217,7 @@
     "tests/aud28-action-review.test.js": "2a6ffde3ab2e9596cff288cdb4514523d3dd5b3516161caf6099bdffa5376814",
     "tests/aud16-33-history-credential.test.js": "c7042e519374ebcd0cc0ad2c01a4775105e569de1fe70debc03962f2dd6e8a53",
     "evidence/audit-v5/pr74-verified.json": "964248fcbf9fc566721f8cf7cb95dfeb35b01bb0427074d6be3aad3b23f37dc1",
-    "tests/aud35-36-contract-cash-return.test.js": "473a2ebd842b9bc637541f1282a5df85adc2308c20c2adbb04043a30b99358f3",
+    "tests/aud35-36-contract-cash-return.test.js": "1d9f8cd0060304e2fefc85a91843b88062764e44c4a9c6b43a433f9e43f94871",
     "evidence/audit-v5/pr75-verified.json": "8cc62d358096a6e4d5f1f2b825761106097f2480f4bb1fd9f074b3c1cba54a3b",
     "tests/aud34-insurance-accrual.test.js": "22168a6e21303e682f5897ea06cc8392763e1edb0b9ee75ead41967120b49cec",
     "config/insurance-accrual-policy.example.json": "8d5699600eb5d6be939dfbdf6168b6091743fc8e3949f7158e461c666f1b7cd4",

@@ -17,6 +17,10 @@ test('AUD-36 posted customer contracts attribute service revenue separately from
  a.deepEqual(wrong.issues,['FB']);
  a.deepEqual(wrong.rows.map(v=>v.contractId),['COMM']);
  a.equal(wrong.remainingUnattributed.revenueWan,9);
+ const swapped=structuredClone(r.transactions.ledger.journals),rev=swapped.find(j=>j.id==='FB:Y1Q1:revenue'),pen=swapped.find(j=>j.id==='FB:Y1Q1:penalty');
+ [rev.entries,pen.entries]=[pen.entries,rev.entries];
+ const wrongPurpose=S.contractAttribution({row,periodId:'Y1Q1',contracts:r.transactions.contracts,results,refs,journals:swapped});
+ a.equal(wrongPurpose.status,'review_required');a.deepEqual(wrongPurpose.issues,['FB']);a.deepEqual(wrongPurpose.rows.map(v=>v.contractId),['COMM']);a.equal(wrongPurpose.remainingUnattributed.revenueWan,9);
  const legacy=structuredClone(r.transactions.contracts);legacy.COMM.terms.marketPoolId='enterprise_mobility';const x2=S.contractAttribution({row,periodId:'Y1Q1',contracts:legacy,results,refs,journals:r.transactions.ledger.journals});a.equal(x2.status,'review_required');a.deepEqual(x2.issues,['COMM']);a.equal(x2.remainingUnattributed.revenueWan,9);
 });
 test('AUD-35/36 real stable group cash return after acquisition and explicit unavailable first quarter',()=>{
