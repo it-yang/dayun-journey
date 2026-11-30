@@ -3789,7 +3789,7 @@
       "packet": "PK-02",
       "status": "partial",
       "evidenceSummary": "维护保险成本和基础租赁已存在；主季度新增逐车教学成本、闲置成本及固定资产折旧勾稽（PK-02第一批）；第三批里程触发整季度保养停运、电池健康度与费用化更换服务，已实际接入季度引擎，车辆出售保留生命周期信息；启用策略的32季度专项通过。；第四批可选里程风险、四季度自动续保、事故停运、总额理赔与损失正式入账；32季度专项通过。等本金融资报价工具仅用于决策比较，未入账。；重建分期购车主工程，独立债权人、按季还本付息、混合全款与融资选择、CFO授权和原32季度联算已复验。；期满产权转移教学租赁非现金初始确认及子账、独立电池组件折旧/更换/回收和三种32季度专项通过。；PK02本地64身份末段压力测试通过；三种采购方式同季财务及岗位权限专项通过。；三方式独立32季度直接引擎联算通过，资产负债及累计账全部勾稽。；PK03新增车辆全额提前清偿、首次外部股权收购及商誉情景减值、分业务平均经营资本回报专项7项通过（详见PK03-close.md）。；新增本组已结算季度维修、保险原始模型证据查询，非新工单或实际赔付。；新增可选一季度理赔到账滞后：原事故公司当期确认保险收入及应收，次季独立收款凭证，原票务及损失不变；三个实际季度及异常证据专项候选，待CI。；PR77实际1089/1089、跨期理赔专项通过；新增管理端白名单冻结预设、学员本组历史披露及清算整体处置不虚构赔付，待CI。；PR78首次1090/1091，原清算引擎拒绝未结清应收；保留规则，新增原子拒绝、次季收款后清算及不重复收款专项，待复验。；PR78实际1091/1091，未收应收拒绝清算、次季收款后退出专项通过，已合并。；新增已审批归档日期级维修计划窗口及季度生命周期证据并列查询，不重复入账。；PR82维修窗口归档专项实际通过。；候选修正保险应收不摊入业务，以及最终法人关账资本指标重新核对；待CI。；保险应收源边界隔离测试历史Node 6/6联合专项已纳入融合候选，整体验收仍待。",
-      "remaining": "季度生命周期、可选跨季理赔及应收后清算、已审批日期维修窗口历史均通过自动化；实际维修工单完成与日期停运联算、真实核损拒赔逾期、通用租赁合同/展期/电池独立租赁及实际浏览器专项仍待。",
+      "remaining": "已有季度生命周期、可选跨季理赔及清算前应收结清、审批维修窗口历史测试；新增理赔逐车身份及跨季来源连续性披露候选待验；实际维修工单完成、日期停运、核损拒赔逾期、通用租赁及电池独立租赁和原生专项仍待。",
       "evidence": [
         "src/assets.js",
         "tests/assets.test.js",
@@ -3863,7 +3863,8 @@
         "src/settled-capital-v5.js",
         "tests/aud36-final-capital-v5.test.js",
         "tests/finance-source-boundaries.test.js",
-        "evidence/audit-v5/finance-source-boundaries-local.json"
+        "evidence/audit-v5/finance-source-boundaries-local.json",
+        "tests/aud34-claim-chain-disclosure.test.js"
       ],
       "scope": "open",
       "closure": null
@@ -3878,7 +3879,7 @@
       "packet": "PK-03",
       "status": "partial",
       "evidenceSummary": "主季度资本交易首次控股冻结账面价值PPA；单层稳定范围合并三表、NCI及投资抵销；32季度专项；内部租赁应收应付、押金及联营往来抵销（快巴32季度专项）；单次内部车辆及线路资产转让收益抵销、折旧滚动、上游NCI调整专项通过；稳定控股范围集团权益变动表由当期来源凭证驱动，八年及外部增资、内部车辆折旧场景对账通过；PK03新增车辆全额提前清偿、首次外部股权收购及商誉情景减值、分业务平均经营资本回报专项7项通过（详见PK03-close.md）。 企业间借款、独立本金、现金利息、部分及全额还本、单层收购后借款抵销及未清偿退出保护通过专项4项。 欠息非现金确认、恢复支付、合并抵销、旧底稿兼容及车辆融资部分提前还款专项通过。 双方决议批准的内部借款本金减免及后续利息、集团权益勾稽、32季度专项通过。；新增稳定控制范围且权益与现金流勾稽通过的集团季度经营现金回报，收购当季/异常不提供，待CI。；PR76集团经营现金回报实际专项通过，1087/1087并合并。；新增稳定集团无内部抵销的分业务经营资本加总及正式报表核验，复杂交易仍拒绝，待CI。；集团内部资产抵销源边界隔离测试历史Node 6/6联合专项已纳入融合候选，整体验收仍待。",
-      "remaining": "分步及多层控股、资产再次转让与退出集团、组件变化及低价转让、跨收购内部借款、欠息减免及重整、内部往来结清、完整CGU商誉减值、公允价值及递延税、实际浏览器验收；复杂控股与公允价值税务仍待。；复杂集团仍待。",
+      "remaining": "PR97正式回归及原生资本/合同通过；新增内部贷款计息、欠息支付的双方原始凭证核验及三季度篡改回归候选待验；分步及多层控股、资产再次转让、低价/组件变化、跨收购内部借款、欠息减免、完整CGU/PPA公允价值及递延税和原生合并财务仍待。",
       "evidence": [
         "src/finance.js",
         "tests/finance.test.js",
@@ -3998,7 +3999,10 @@
         "evidence/audit-v5/pr76-77-verified.json",
         "tests/aud35-36-group-segment-bridge.test.js",
         "tests/finance-source-boundaries.test.js",
-        "evidence/audit-v5/finance-source-boundaries-local.json"
+        "evidence/audit-v5/finance-source-boundaries-local.json",
+        "src/group-interest-source-v5.js",
+        "tests/group-interest-source-v5.test.js",
+        "tests/aud35-interest-journal-integrity.test.js"
       ],
       "scope": "open",
       "closure": null
@@ -5456,7 +5460,7 @@
     "src/vehicle-finance-quote-v5.js": "609c0a21a16275611ce28466b25b8610672fd658fcff9b53f61f4aa394e5b039",
     "tools/vehicle-finance-quote-v5.js": "7e7de86376e2a5b7d64cab7d5a91bdeceffd1410b1cf5a8bc2b60d6490807991",
     "evidence/pk02-insurance/finance-quote.log": "52db6ab755e318376ecde6b080af9da470f9ef3e155f5c3786d105c10bc61fc3",
-    "src/vehicle-insurance-v5.js": "315913730b2f60dc67475a7717fdd3d787b0d60fe3e6bc6cb2db47f586b6d9fb",
+    "src/vehicle-insurance-v5.js": "5e45c652404c6d247020a03c8693e75c17fa3065acc7d1e515593eeb74ae1f5c",
     "evidence/pk02-insurance/special.log": "be15bec56ca261226d7296ab1e4728ef248e664ae54be04df24f797e4a3d6291",
     "config/insurance-policy.example.json": "98ed2cd594f3fd190a8463ba3f39aba6382b1e239a9419094eb5c7103c654094",
     "docs/PK02-finance.md": "6374bee23df1accfa0094ac2debac2b692e625141ed7af862ce7d59845ccc013",
@@ -5545,7 +5549,7 @@
     "config/group-goodwill-assessments.example.json": "f5146286db6de0a9653dcb9ac448c131f50bd9a860de85041cad9f0363d8616d",
     "tests/pk03-close-v5.test.js": "3a140a6fce1933d36120b8697879b0b77c70073d4a48fe4224655b9f3f515c1e",
     "evidence/pk03-loans/special.log": "7ada09bcb58503abef4aece6dc41eb74eda23b2d382fb1e4667ce5d278c4f952",
-    "src/group-loan-v5.js": "3fcf2f58ed73803366e442a796d89130de9c475dd37a4c449785702123e15106",
+    "src/group-loan-v5.js": "094d00f775ae6893504be23ffe2f174a24f1926a15a519e41b402eaafc2a4a49",
     "docs/PK03-loans.md": "28e13ad380461539ed671ca46d3dec8ceb957dd9a5e64695135ebc5d93e08275",
     "src/capital.js": "341b0101449c6355686841e5cb4c5f6542d93098a5c4464b15b0d7cc4adaa1f1",
     "tests/intercompany-loan-v5.test.js": "7c9d9c75aac184c7ccaab4e8dfe71300040b95f26ea0f29e1dbbe8b5a4dfb96b",
@@ -6250,7 +6254,11 @@
     "tests/crisis-exit-projection-v5.test.js": "c77c1e36bf9412c9bb05e08c57e95a29f8818a32ad7cffd72abfe2be30ab78ee",
     "tests/aud12-natural-liquidation.test.js": "5da9fabd54b86105f5ea51dd9f55d358243a53d071a0b822164a1947ef324725",
     "tools/aud22-distinct-blocks.js": "a6cf0e6c9c5a5458734fc5d5075195b312198709e5da06cadd2cb298393db78a",
-    "tests/aud22-distinct-blocks.test.js": "74898f155170bada079ef3f25e4909a150d52d4cdf38c3f244b4b46ad9595fa0"
+    "tests/aud22-distinct-blocks.test.js": "74898f155170bada079ef3f25e4909a150d52d4cdf38c3f244b4b46ad9595fa0",
+    "src/group-interest-source-v5.js": "47cfb52a3f4ebb75624c535961e75ab7b10b7f851a12dd86f6b22d7e9910a137",
+    "tests/group-interest-source-v5.test.js": "947785f7e76e675ecb5a19ea5f15f648b405ec9adfd363b4d507fc946eb7041d",
+    "tests/aud35-interest-journal-integrity.test.js": "8b6bea4b23a6200eed9469292b0505f5b31c0b331aae89b02f66beeff52edf1a",
+    "tests/aud34-claim-chain-disclosure.test.js": "822872d43eeeb2594594f9561b97717cefcec7bb538d353360426c9bde8a3d3c"
   },
   "counts": {
     "requirements": {
