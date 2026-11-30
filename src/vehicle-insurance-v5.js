@@ -1,6 +1,6 @@
 'use strict';
 // Teaching-only prior-quarter exposure model; no actual claim data.
-const crypto=require('node:crypto');
+const crypto=require('node:crypto'),{matchesJournal}=require('./group-interest-source-v5');
 const cents=x=>Math.round(x*100), wan=x=>x/100;
 function validate(p){if(p===undefined)return;if(!p||typeof p!=='object'||Array.isArray(p)||typeof p.seed!=='string'||!p.seed||p.seed.length>100)throw Error('insurancePolicy seed invalid');if(p.payoutLagQuarters!==undefined&&![0,1].includes(p.payoutLagQuarters))throw Error('insurancePolicy.payoutLagQuarters invalid');
  for(const [k,min,max] of [['accidentProbabilityPer10000Km',0,1],['lossWan',0.01,500],['deductibleWan',0,500],['coverageRate',0,1],['claimLimitWan',0,500]])if(!Number.isFinite(p[k])||p[k]<min||p[k]>max)throw Error('insurancePolicy.'+k+' invalid');return p;}
@@ -28,11 +28,22 @@ function timing(insurance,policy,prior,openingReceivableWan,period){
  if(prior&&(!Array.isArray(prior.outstandingClaims)||prior.outstandingClaims.some(c=>!c||c.duePeriod!==period||c.originPeriod!==period-1||!validAmount(c.amountWan)||c.amountWan<=0||typeof c.vehicleId!=='string'||!c.vehicleId.trim())||new Set(prior.outstandingClaims.map(c=>c.vehicleId)).size!==prior.outstandingClaims.length||prior.outstandingClaims.reduce((n,c)=>n+cents(c.amountWan),0)!==cents(pending)))throw Error('insurance prior claim mismatch');
  return {period,openingClaimReceivableWan:pending,recognizedRecoveryWan:wan(recognized),cashCollectedWan:pending,closingClaimReceivableWan:wan(recognized),outstandingClaims:claims,collectedClaims:structuredClone(prior?.outstandingClaims??[]),postingPolicy:'one-quarter-lag; current accrual next-quarter cash; teaching only'};
 }
+function postedClaim(journals,teamId,periodId,kind,amount,debit,credit){
+ const id=`OP:${periodId}:${teamId}:insurance-${kind}`;
+ const rows=journals.filter(j=>j.id===id);
+ if(amount===0)return rows.length===0;
+ if(rows.length!==1||rows[0].source!=='modeled-operating-quarter'||rows[0].moneyUnit!=='万元')return false;
+ return matchesJournal(rows,id,periodId,[
+  {teamId,account:debit,side:'debit',amount},
+  {teamId,account:credit,side:'credit',amount}
+ ]);
+}
 // Read-only, company-scoped teaching disclosure. The current liquidation guard requires receivables to be collected first;
 // anomalous legacy exit evidence must never invent insurer cash collection.
-function disclosure(league,teamId){
+function disclosure(league,teamId,journals){
  const team=league.teams.find(t=>t.id===teamId);
  if(!team||league.config.lifecyclePolicy?.insurance?.payoutLagQuarters!==1)return null;
+ const insuranceJournals=Array.isArray(journals)?journals.filter(j=>typeof j?.id==='string'&&/^OP:[^:]+:[^:]+:insurance-(?:recovery|collection)$/.test(j.id)):null;
  const periods=[];let prior=null,chainValid=true;
  const claimKey=x=>JSON.stringify(x.map(c=>[c.vehicleId,c.originPeriod,c.duePeriod,c.amountWan]).sort((a,b)=>a[0].localeCompare(b[0])));
  for(const [index,h] of league.history.entries()){
@@ -41,13 +52,16 @@ function disclosure(league,teamId){
   const verified=row.financialCloseAudit?.status==='reconciled'&&[v.openingClaimReceivableWan,v.recognizedRecoveryWan,v.cashCollectedWan,v.closingClaimReceivableWan].every(n=>Number.isFinite(n)&&n>=0)&&cents(v.openingClaimReceivableWan)+cents(v.recognizedRecoveryWan)-cents(v.cashCollectedWan)===cents(v.closingClaimReceivableWan)&&v.period===index+1;
   let sourceVerified=false;
   if(verified&&chainValid)try{const expected=timing(row.lifecycleSummary.insurance,league.config.lifecyclePolicy.insurance,prior,v.openingClaimReceivableWan,index+1);sourceVerified=['openingClaimReceivableWan','recognizedRecoveryWan','cashCollectedWan','closingClaimReceivableWan'].every(k=>expected[k]===v[k])&&claimKey(expected.outstandingClaims)===claimKey(v.outstandingClaims)&&claimKey(expected.collectedClaims)===claimKey(v.collectedClaims);}catch{/* Missing or inconsistent claim-level history cannot certify collection. */}
-  if(!sourceVerified){chainValid=false;periods.push({periodId:h.periodId,status:'review_required'});continue;}
+  const posted=sourceVerified&&insuranceJournals
+   &&postedClaim(insuranceJournals,teamId,h.periodId,'recovery',v.recognizedRecoveryWan,'AccountsReceivable','InsuranceRecovery')
+   &&postedClaim(insuranceJournals,teamId,h.periodId,'collection',v.cashCollectedWan,'Cash','AccountsReceivable');
+  if(!posted){chainValid=false;periods.push({periodId:h.periodId,status:'review_required'});continue;}
   prior=v;
   const disposed=row.exited===true&&v.closingClaimReceivableWan>0;
   const status=disposed?'aggregate_disposal_unverified':v.closingClaimReceivableWan>row.statements.balanceSheet.accountsReceivable?'review_required':v.closingClaimReceivableWan===0?'no_pending_claim':index+1===league.config.years*4?'pending_after_season':'awaiting_next_quarter';
   if(disposed||status==='review_required')chainValid=false;
   periods.push({periodId:h.periodId,status,openingWan:v.openingClaimReceivableWan,recognizedWan:v.recognizedRecoveryWan,collectedWan:v.cashCollectedWan,preLiquidationClaimWan:v.closingClaimReceivableWan,closingWan:disposed||status==='review_required'?null:v.closingClaimReceivableWan});
  }
- return {teamId,periods,notice:'教学保险归属明细；清算前须先结清应收；异常旧退出记录的分项回款待核验；赛季结束不预记下一季到账。'};
+ return {teamId,periods,notice:'教学保险归属明细，按本组主账核对确认与到账；清算前须先结清应收；异常旧退出记录的分项回款待核验；赛季结束不预记下一季到账。'};
 }
 module.exports={validate,prepare,close,timing,disclosure};
