@@ -1,0 +1,18 @@
+{
+  "baselineCommit": "4a490516b239584a32bb3cc483b565221b024ada",
+  "scope": "Independent synthetic JavaScript checks of the exact committed tenderHistoryAudit function; not a formal league simulation or Node test run",
+  "functionSha256": "0271e317ef296ecbf48f980530f5f5ba77be48f2d0bbfec7cdf645933d3603d9",
+  "checks": [
+    "valid award and fulfillment",
+    "changed locked price",
+    "changed customer name",
+    "missing fulfillment",
+    "duplicate fulfillment",
+    "wrong penalty",
+    "wrong quarter",
+    "exited history"
+  ],
+  "passed": 8,
+  "total": 8,
+  "productionApproval": false
+}
