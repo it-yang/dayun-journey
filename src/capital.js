@@ -214,13 +214,7 @@ function executeDebtRestructure(stateInput,{id,debtId,cashRepayment=0,haircut=0,
   const detail={id,debtId,debtorId:d.debtorId,creditorId:d.creditorId,cashRepayment:repay,haircut:cut,debtToEquity:convert,remainingPrincipal:d.principal,periodId,...(d.debtKind==='intercompany-demand'&&cut>0?{resolutionId,creditorResolutionId}:{})}; addOperation(s,id,'debt_restructure',detail);
   return {state:s,detail,capTable:convert>0?clone(s.capTables[d.debtorId]):null};
 }
-function allocateCents(claims,available) {
-  const total=round(claims.reduce((s,c)=>s+c.amount,0)); if(total<=0||available<=0)return claims.map(c=>({...c,paid:0,loss:c.amount}));
-  const pool=round(Math.min(total,available)); const cents=Math.round(pool*100),totalCents=Math.round(total*100);
-  const rows=claims.map(c=>{const raw=cents*Math.round(c.amount*100)/totalCents;const base=Math.floor(raw);return {...c,paidCents:base,remainder:raw-base};});
-  let left=cents-rows.reduce((s,r)=>s+r.paidCents,0); rows.sort((a,b)=>b.remainder-a.remainder||a.id.localeCompare(b.id)); for(let i=0;i<left;i++)rows[i%rows.length].paidCents++;
-  return rows.map(r=>({id:r.id,creditorId:r.creditorId,claimClass:r.claimClass,amount:r.amount,paid:round(r.paidCents/100),loss:round(r.amount-r.paidCents/100)}));
-}
+function allocateCents(claims,available) { return require('./liquidation-claims-v5').allocate(claims,available); }
 // Allocate integer cents proportionally to exact decimal representations of shareholder percentages.
 // The original holder order is retained; equal remainders are resolved by holder id.
 function allocateShareholderCents(remaining,holders) {
