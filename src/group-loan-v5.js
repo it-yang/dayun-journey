@@ -15,7 +15,7 @@ function derive(tx,members,basis,periodId,rows){
    if(q>begin&&(balance>0||unpaid>0)){
     const amount=r(balance*d.rate/400),h=hs[0],paid=h?.paid??amount,opening=h?.openingArrears??0,closing=h?.closingArrears??0;
     if(hs.length!==1||h.openingPrincipal!==balance||h.interest!==amount||opening!==unpaid||!Number.isFinite(paid)||paid<0||paid>r(unpaid+amount)||closing!==r(unpaid+amount-paid))valid=false;
-    else{unpaid=closing;if(q===end)cur=amount;}seen.push(...hs);
+    else{if(!require('./group-interest-source-v5').verify(tx.ledger?.journals,d,h.periodId,amount,paid))valid=false;unpaid=closing;if(q===end)cur=amount;}seen.push(...hs);
    }else if(hs.length)valid=false;
    for(const h of (d.history||[]).filter(h=>num(h.periodId)===q)){
     const op=ops.find(x=>x.id===h.operationId&&x.type==='debt_restructure');
