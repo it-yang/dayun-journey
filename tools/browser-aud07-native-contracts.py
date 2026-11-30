@@ -81,6 +81,8 @@ with tempfile.TemporaryDirectory() as d:
             def login(key):
                 if page.locator('#logout').is_visible():page.locator('#logout').click()
                 page.locator('#credential').fill(key);page.locator('#enter').click();page.locator('#app').wait_for(state='visible');page.locator('nav [data-page="trade"]').click()
+                expect(page.locator('#refresh')).to_be_enabled(timeout=60000)
+                expect(page.locator('#content')).not_to_have_attribute('aria-busy','true')
             t1=c['teams'][0]['members'][0]['token'];t2=c['teams'][1]['members'][0]['token'];host=c['host'];id='UI-CONTRACT'
             def click(selector,expected=200,scope=page):
                 expect(page.locator('#refresh')).to_be_enabled(timeout=60000)
@@ -114,6 +116,7 @@ with tempfile.TemporaryDirectory() as d:
               'equity_transfer':{'targetCompanyId':'T3','sharesPct':10,'price':20,'carryingValue':10}
             }[kind]
             for key,value in fields.items():f.locator('[data-term-path="'+key+'"]').fill(str(value))
+            expect(f.locator('[name="contractId"]')).to_have_value(id)
             click('button[type="submit"]',scope=f)
             expect(page.locator('.tx-head').get_by_text(id,exact=True)).to_be_visible()
             expect(page.locator('.tx-timeline')).to_contain_text(id)
