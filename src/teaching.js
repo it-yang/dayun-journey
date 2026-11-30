@@ -25,8 +25,7 @@ const Season=require('./season-format');
 function available(s,t,p){return require('./season-compat-v5').available(s,t,p,Season.phaseForYear)}
 function proposed(s,period,teamId){return s.audit.some(x=>x.period===period&&x.action==='propose'&&(!teamId||x.teamId===teamId))}
 // The settlement engine inserts an empty system submission for exited teams; it is not a new human proposal.
-function isExitPlaceholder(s,id,t,p){return s.league.teams.find(x=>x.id===id)?.status==='exited'&&t.submitted?.period===p&&t.submitted?.proposal?.hash==='AUTO-EXITED';}
-function canAssignNext(s){const p=s.league.period+1;return p<=s.league.config.years*4&&!proposed(s,p)&&!Object.entries(s.teams).some(([id,t])=>t.proposal||(t.submitted&&!isExitPlaceholder(s,id,t,p)));}
+function canAssignNext(s){return require('./event-scenarios-v5').available(s);}
 function canRecordHypothesis(s,a){const p=s.league.period+1,t=s.teams[a.teamId];return a.role==='CEO'&&p<=s.league.config.years*4&&s.league.teams.find(x=>x.id===a.teamId)?.status!=='exited'&&!proposed(s,p,a.teamId)&&!t.proposal&&!t.submitted;}
 function slot(s,aId){const a=data(s).assignments.find(x=>x.id===aId);fail(a,'教学任务未发布');return a}
 function rkey(aId,teamId){return `${aId}:${teamId}`}
