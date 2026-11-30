@@ -6,6 +6,13 @@ test('AUD-36 vehicle sale verifies seller operating assignment and buyer unassig
  const r=Q.settle(tx,l,p,{}),rows=r.league.history[0].rows,x=rows[0].managementMetrics.businessVehicleSaleAttribution,y=rows[1].managementMetrics.businessVehicleSaleAttribution;
  a.equal(x.status,'source_verified');a.equal(y.status,'source_verified');a.equal(x.rows[0].businessId,assigned.businessId);a.equal(y.rows[0].businessId,'unassigned_acquired');a.equal(y.rows[0].fixedNetDeltaWan,30);a.equal(x.remainingUnattributedFixedNetWan,0);a.equal(y.remainingUnattributedFixedNetWan,0);a.deepEqual(rows[0].byBusiness,h.rows[0].byBusiness);
  const s=r.transactions.settlementHistory[0];a.equal(B.vehicleSaleAttribution({row:rows[0],periodId:'Y1Q1',results:s.results,refs:s.contractJournalRefs,journals:[],assignments:h.assignments}).status,'review_required');
+
+ const rogueRefs=s.contractJournalRefs.map(ref=>({...ref,journalIds:ref.journalIds.map(id=>'OTHER-'+id)}));
+ const rogueJournals=r.transactions.ledger.journals.map(j=>({...j,id:'OTHER-'+j.id}));
+ for(const row of rows.slice(0,2)){
+  const wrong=B.vehicleSaleAttribution({row,periodId:'Y1Q1',results:s.results,refs:rogueRefs,journals:rogueJournals,assignments:h.assignments});
+  a.equal(wrong.status,'review_required');a.deepEqual(wrong.issues,['SALE-BUS']);a.equal(wrong.rows.length,0);
+ }
 });
 test('AUD-34 archived approved maintenance window is dated, non-posting and private',()=>{
  const config=structuredClone(require('../config/league.json'));config.years=5;config.gates.fastbus=1;config.dispatchPolicy=require('../config/dispatch-policy.example.json');config.initialVehicles={diesel:2,gasoline:0,electric:0};config.dispatchRosterArchive=true;

@@ -68,6 +68,14 @@ function contractAttribution({row,periodId,contracts,results,refs,journals}){
  const r=sum(rows,x=>cents(x.revenueWan)),e=sum(rows,x=>cents(x.ebitDeltaWan));
  return {status:issues.length?'review_required':'source_verified',rows,issues,remainingUnattributed:{revenueWan:money(cents(bridge.unattributedDelta.revenue)-r),ebitWan:money(cents(bridge.unattributedDelta.ebit)-e),receivableWan:money(cents(bridge.unattributedDelta.receivables)-r)},notice:'合同收入、应收与赔付仅作交易归属补充；不再次计入票务或原分业务报表，不计算交易后分业务ROIC。'};
 }
+function contractSources(refs,journals,contractId,periodId,suffixes){
+ const links=refs.filter(r=>r.contractId===contractId),ids=links[0]?.journalIds;
+ const allowed=new Set(suffixes.map(suffix=>`${contractId}:${periodId}:${suffix}`));
+ if(links.length!==1||!Array.isArray(ids)||new Set(ids).size!==ids.length||!ids.every(id=>allowed.has(id)))return null;
+ const source=journals.filter(j=>ids.includes(j.id)&&j.periodId===periodId);
+ if(source.length!==ids.length||new Set(source.map(j=>j.id)).size!==ids.length)return null;
+ return source;
+}
 // Reallocation of the existing market revenue/cost only, separate from customer contracts.
 function jointAttribution({row,periodId,contracts,results,refs,journals,settledRows}){
  const bridge=row.managementMetrics?.businessCapitalBridge,segment=row.managementMetrics?.businessCapitalReturn;
@@ -76,14 +84,21 @@ function jointAttribution({row,periodId,contracts,results,refs,journals,settledR
  const seen=new Set(),catalog=require('./business-economics').CATALOG.businesses;
  for(const x of results.filter(x=>x.kind==='contract'&&x.settlement?.type==='joint_operation')){
   const c=contracts[x.contractId],v=x.settlement,own=v.allocations?.find(a=>a.teamId===row.teamId);
-  if(!own)continue;const t=c?.terms,b=catalog.find(b=>b.id===t?.businessId),sourceId=v.recognizedByTeamId,source=settledRows?.find(r=>r.teamId===sourceId)?.byBusiness.find(k=>k.id===b?.id),ref=refs.find(r=>r.contractId===x.contractId);
-  if(!b||b.marketPoolId!==t.marketPoolId||!segment.rows.some(r=>r.id===b.id)||!source||sourceId!==v.costRecognizedByTeamId||v.periodId!==periodId||v.sourceSettlementId!==periodId+':'+sourceId+':'+b.id||seen.has(v.sourceSettlementId)||!ref||!Array.isArray(v.allocations)||v.allocations.length!==2||new Set(v.allocations.map(a=>a.teamId)).size!==2||!v.allocations.every(a=>t.partners.some(p=>p.teamId===a.teamId)&&[a.revenue,a.directCost].every(n=>Number.isFinite(n)&&n>=0))||cents(source.revenueWan)!==cents(v.grossRevenue)||cents(source.costWan)!==cents(v.directCost)||sum(v.allocations,a=>cents(a.revenue))!==cents(v.grossRevenue)||sum(v.allocations,a=>cents(a.directCost))!==cents(v.directCost)){out.issues.push(x.contractId);continue;}
+  if(!own)continue;const t=c?.terms,b=catalog.find(b=>b.id===t?.businessId),sourceId=v.recognizedByTeamId,source=settledRows?.find(r=>r.teamId===sourceId)?.byBusiness.find(k=>k.id===b?.id);
+  if(!b||b.marketPoolId!==t.marketPoolId||!segment.rows.some(r=>r.id===b.id)||!source||sourceId!==v.costRecognizedByTeamId||v.periodId!==periodId||v.sourceSettlementId!==periodId+':'+sourceId+':'+b.id||seen.has(v.sourceSettlementId)||!Array.isArray(v.allocations)||v.allocations.length!==2||new Set(v.allocations.map(a=>a.teamId)).size!==2||!v.allocations.every(a=>t.partners.some(p=>p.teamId===a.teamId)&&[a.revenue,a.directCost].every(n=>Number.isFinite(n)&&n>=0))||cents(source.revenueWan)!==cents(v.grossRevenue)||cents(source.costWan)!==cents(v.directCost)||sum(v.allocations,a=>cents(a.revenue))!==cents(v.grossRevenue)||sum(v.allocations,a=>cents(a.directCost))!==cents(v.directCost)){out.issues.push(x.contractId);continue;}
   seen.add(v.sourceSettlementId);
-  const rev=cents(own.revenue)-(row.teamId===sourceId?cents(v.grossRevenue):0),cost=cents(own.directCost)-(row.teamId===sourceId?cents(v.directCost):0),src=journals.filter(j=>ref.journalIds.includes(j.id)&&j.periodId===periodId),entries=src.flatMap(j=>j.entries);
+  const other=v.allocations.find(a=>a.teamId!==sourceId);
+  if(!other){out.issues.push(x.contractId);continue;}
+  const suffixes=[];
+  if(cents(other.revenue)>0)suffixes.push('revenue-out',other.teamId+':revenue-in');
+  if(cents(other.directCost)>0)suffixes.push('cost-out',other.teamId+':cost-in');
+  const src=contractSources(refs,journals,x.contractId,periodId,suffixes);
+  if(!src||src.length!==suffixes.length){out.issues.push(x.contractId);continue;}
+  const rev=cents(own.revenue)-(row.teamId===sourceId?cents(v.grossRevenue):0),cost=cents(own.directCost)-(row.teamId===sourceId?cents(v.directCost):0),entries=src.flatMap(j=>j.entries);
   const signed=(account,positive)=>sum(entries.filter(e=>e.teamId===row.teamId&&e.account===account),e=>(e.side===positive?1:-1)*cents(e.amount));
   const postedRev=signed('JointOperationRevenueShare','credit')+signed('MarketRevenueReallocation','credit'),postedCost=signed('JointOperationDirectCost','debit')+signed('OperatingCostReallocation','debit'),ar=signed('IntercompanyReceivable','debit'),ap=signed('IntercompanyPayable','credit');
-  if(new Set(ref.journalIds).size!==ref.journalIds.length||src.length!==ref.journalIds.length||postedRev!==rev||postedCost!==cost||ar!==(Math.max(0,rev)+Math.max(0,-cost))||ap!==(Math.max(0,-rev)+Math.max(0,cost))){out.issues.push(x.contractId);continue;}
-  out.rows.push({contractId:x.contractId,businessId:b.id,sourceSettlementId:v.sourceSettlementId,revenueDeltaWan:money(rev),directCostDeltaWan:money(cost),ebitDeltaWan:money(rev-cost),intercompanyReceivableDeltaWan:money(ar),intercompanyPayableDeltaWan:money(ap),journalIds:[...ref.journalIds],revenueClass:'existing_market_reallocation_not_new_revenue'});
+  if(postedRev!==rev||postedCost!==cost||ar!==(Math.max(0,rev)+Math.max(0,-cost))||ap!==(Math.max(0,-rev)+Math.max(0,cost))){out.issues.push(x.contractId);continue;}
+  out.rows.push({contractId:x.contractId,businessId:b.id,sourceSettlementId:v.sourceSettlementId,revenueDeltaWan:money(rev),directCostDeltaWan:money(cost),ebitDeltaWan:money(rev-cost),intercompanyReceivableDeltaWan:money(ar),intercompanyPayableDeltaWan:money(ap),journalIds:src.map(j=>j.id),revenueClass:'existing_market_reallocation_not_new_revenue'});
  }
  out.status=out.issues.length?'review_required':'source_verified';
  const customer=row.managementMetrics.businessContractAttribution?.rows??[],rev=sum(customer,r=>cents(r.revenueWan))+sum(out.rows,r=>cents(r.revenueDeltaWan)),ebit=sum(customer,r=>cents(r.ebitDeltaWan))+sum(out.rows,r=>cents(r.ebitDeltaWan));
@@ -97,12 +112,14 @@ function vehicleSaleAttribution({row,periodId,results,refs,journals,assignments}
  if(!bridge||row.financialCloseAudit?.status!=='reconciled')return {...out,status:'review_required'};
  const sales=results.filter(x=>x.kind==='contract'&&x.settlement?.type==='vehicle_sale');
  for(const x of sales){const v=x.settlement,b=v.groupAssetBasis,seller=v.sellerTeamId===row.teamId,buyer=v.buyerTeamId===row.teamId;if(!seller&&!buyer)continue;
-  const ref=refs.find(r=>r.contractId===x.contractId),a=assignments.filter(a=>a.vehicleId===v.assetId&&a.teamId===v.sellerTeamId),idle=row.energyLedger?.fleetCostAudit?.idleRows?.some(a=>a.vehicleId===v.assetId);
-  if(v.periodId!==periodId||!b||![b.gross,b.dep,v.bookValue,v.price].every(n=>Number.isFinite(n)&&n>=0)||cents(b.gross)-cents(b.dep)!==cents(v.bookValue)||!ref||sales.filter(y=>y.settlement.assetId===v.assetId).length!==1||seller&&(a.length>1||(!a.length&&!idle)||a.length===1&&!seg.rows.some(r=>r.id===a[0].businessId))){out.issues.push(x.contractId);continue;}
-  const src=journals.filter(j=>ref.journalIds.includes(j.id)&&j.periodId===periodId),entries=src.flatMap(j=>j.entries),signed=(account,positive)=>sum(entries.filter(e=>e.teamId===row.teamId&&e.account===account),e=>(e.side===positive?1:-1)*cents(e.amount));
+  const a=assignments.filter(a=>a.vehicleId===v.assetId&&a.teamId===v.sellerTeamId),idle=row.energyLedger?.fleetCostAudit?.idleRows?.some(a=>a.vehicleId===v.assetId);
+  if(v.periodId!==periodId||!b||![b.gross,b.dep,v.bookValue,v.price].every(n=>Number.isFinite(n)&&n>=0)||cents(b.gross)-cents(b.dep)!==cents(v.bookValue)||sales.filter(y=>y.settlement.assetId===v.assetId).length!==1||seller&&(a.length>1||(!a.length&&!idle)||a.length===1&&!seg.rows.some(r=>r.id===a[0].businessId))){out.issues.push(x.contractId);continue;}
+  const src=contractSources(refs,journals,x.contractId,periodId,['seller','buyer']);
+  if(!src){out.issues.push(x.contractId);continue;}
+  const entries=src.flatMap(j=>j.entries),signed=(account,positive)=>sum(entries.filter(e=>e.teamId===row.teamId&&e.account===account),e=>(e.side===positive?1:-1)*cents(e.amount));
   const gross=seller?-cents(b.gross):cents(v.price),dep=seller?-cents(b.dep):0,cash=seller?cents(v.price):-cents(v.price);
-  if(new Set(ref.journalIds).size!==ref.journalIds.length||src.length!==ref.journalIds.length||signed('FixedAssets','debit')!==gross||signed('AccumulatedDepreciation','credit')!==dep||signed('Cash','debit')!==cash){out.issues.push(x.contractId);continue;}
-  out.rows.push({contractId:x.contractId,vehicleId:v.assetId,side:seller?'seller':'buyer',businessId:seller?(a[0]?.businessId??'shared_idle'):'unassigned_acquired',grossDeltaWan:money(gross),accumulatedDepreciationDeltaWan:money(dep),fixedNetDeltaWan:money(gross-dep),cashDeltaWan:money(cash),journalIds:[...ref.journalIds]});
+  if(signed('FixedAssets','debit')!==gross||signed('AccumulatedDepreciation','credit')!==dep||signed('Cash','debit')!==cash){out.issues.push(x.contractId);continue;}
+  out.rows.push({contractId:x.contractId,vehicleId:v.assetId,side:seller?'seller':'buyer',businessId:seller?(a[0]?.businessId??'shared_idle'):'unassigned_acquired',grossDeltaWan:money(gross),accumulatedDepreciationDeltaWan:money(dep),fixedNetDeltaWan:money(gross-dep),cashDeltaWan:money(cash),journalIds:src.map(j=>j.id)});
  }
  out.status=out.issues.length?'review_required':'source_verified';out.remainingUnattributedFixedNetWan=money(cents(bridge.unattributedDelta.fixedNet)-sum(out.rows,r=>cents(r.fixedNetDeltaWan)));return out;
 }
