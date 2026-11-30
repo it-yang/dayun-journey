@@ -17,3 +17,14 @@ test('AUD-16 credential stop preserves quorum, rejects stale and frozen changes,
  const p=await req(ceo,{action:'propose',revision:app.getState().teams.T1.revision,reason:'冻结后禁止停用'});a.equal(p.status,200);a.equal((await req(host,{...b,rev:app.getState().rev})).status,409);
  }finally{if(app.server.listening)await new Promise(r=>app.server.close(r));fs.rmSync(dir,{recursive:true,force:true});}
 });
+
+test('AUD-25 HTTP credential failure threshold preserves valid shared-address classroom access',async()=>{
+ const app=createGovernanceServer();await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
+ const url='http://127.0.0.1:'+app.server.address().port+'/api/state',bad='0'.repeat(48);
+ const get=key=>fetch(url,{headers:{authorization:'Bearer '+key}});
+ try{for(let i=0;i<10;i++){const r=await get(bad);a.equal(r.status,401);await r.json();}const limited=await get(bad);a.equal(limited.status,429);await limited.json();
+  const host=await get(app.credentials.host);a.equal(host.status,200);await host.json();
+  const member=await get(app.credentials.teams[0].members[0].token);a.equal(member.status,200);await member.json();
+  const again=await get(bad);a.equal(again.status,429);await again.json();
+ }finally{await new Promise(r=>app.server.close(r));}
+});
