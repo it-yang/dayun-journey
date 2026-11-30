@@ -1,0 +1,111 @@
+{
+  "scope": "representative_teaching_cohort_and_external_competition",
+  "sourceHead": "21c375d143e34b134c99a660ebb1a3ba0db3446c",
+  "mergedCommit": "1ecc31aee2ee34e79ca777c3cbd12602886b7613",
+  "sourceRunId": 46339620913,
+  "sourceJobId": 141587926100,
+  "sourceConclusion": "success",
+  "tests": 1164,
+  "passed": 1164,
+  "failed": 0,
+  "cancelled": 0,
+  "skipped": 0,
+  "auditPassed": 14,
+  "sourceChecks": [
+    {
+      "number": 159,
+      "label": "AUD-13/14 cohort external diversion conserves shared capacity and downstream remaining demand"
+    },
+    {
+      "number": 239,
+      "label": "16 H2 seasonal multiplier changes demand from H1"
+    },
+    {
+      "number": 394,
+      "label": "customer choice independently responds to price and service; simultaneous allocation shares capacity and respects order units"
+    },
+    {
+      "number": 395,
+      "label": "customer business preference and historical reputation affect actual allocation, zero preference is respected"
+    },
+    {
+      "number": 397,
+      "label": "all eight pools and nine lines: customer allocation, brand carry-forward and 32-quarter financial reconciliation"
+    },
+    {
+      "number": 417,
+      "label": "line-specific relative price, travel time and service alter external choice; road price response bounded"
+    },
+    {
+      "number": 418,
+      "label": "capacity caps, zero demand and closed road remain conservative"
+    },
+    {
+      "number": 420,
+      "label": "real quarterly transactions across 5/8/10 years conserve pool and line demand, fastbus and finance"
+    },
+    {
+      "number": 421,
+      "label": "governance public aggregate contains no opponent offer or draft and only settled data"
+    },
+    {
+      "number": 840,
+      "label": "AUD-03/13/14 official settlement market hierarchy: shared demand, external capacity and fastbus revenue"
+    },
+    {
+      "number": 841,
+      "label": "AUD-03/13/14 zero-demand quarter retains hierarchy and no manufactured sales"
+    },
+    {
+      "number": 842,
+      "label": "AUD-03/13/14 host market review reports cross-layer anomalies; team remains isolated"
+    },
+    {
+      "number": 854,
+      "label": "5/8/10年八组区域客群、九线、网络投资与具名竞标完整联算，快巴独立核算"
+    },
+    {
+      "number": 875,
+      "label": "AUD-13/14/22 shared external capacity intervention conserves real line-cohort market and fastbus settlement"
+    },
+    {
+      "number": 949,
+      "label": "regional segmentation conserves integer demand and external modes"
+    },
+    {
+      "number": 951,
+      "label": "eight year regional market integrates all pools and fastbus without duplicating demand"
+    }
+  ],
+  "seasonYears": [
+    5,
+    8,
+    10
+  ],
+  "seasonQuarters": 92,
+  "browserRunId": 46339621079,
+  "browserJobId": 141587926713,
+  "browser": {
+    "status": "PASS",
+    "nativeBrowser": true,
+    "teamsApproved": 8,
+    "settledQuarters": 1,
+    "pools": 8,
+    "businesses": 11,
+    "lines": 10,
+    "hostAuditVerified": true,
+    "cohortConservation": true,
+    "externalCompetitionVisible": true,
+    "fastbusPriceEdited": true,
+    "fastbusTicketPolicy": true,
+    "teamIsolation": true,
+    "financialReconciliation": true,
+    "pageErrors": 0
+  },
+  "realCustomerDataVerified": false,
+  "realTransportDataVerified": false,
+  "fullRegionalNetworkVerified": false,
+  "liveWorkshopVerified": false,
+  "actualNamedCustomersVerified": false,
+  "notice": "Actual PR94 source and native Chromium logs; representative teaching software only. The original requirements, actual industry parameters, wider named customers, regional network and release gates remain open."
+}

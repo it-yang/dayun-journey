@@ -1841,9 +1841,9 @@
       "historicalDependency": "AUD-03、AUD-06",
       "historicalAcceptance": "分客群需求弹性、H1/H2季节、区域差异、外部选择和市场守恒；八组不重复分配",
       "packet": "PK-04",
-      "status": "partial",
-      "evidenceSummary": "共享市场及价格弹性已有；PK04可选区域客群拆分、外部方式固定分流、8池32季度守恒及便民快巴专项通过。 PK04四条教学线路独立容量分配及CEO/COO线路权重，真实审批结算和快巴专项通过。 PK04单线票价、实际收入及容量分摊成本、权限隔离专项通过。；九市州九线路组合32季度专项通过（教学配置）；营销及服务成本、八策略32季度专项通过。；统一主工程RC1实际运行时融合及专项证据已补，保留原验收范围。；RC3恢复40/30/30网络投资、资源衰减维护、下一季度供给/吸引力，八组32季度审批联算专项通过。；95文件887/887统一回归、5/10年网络专项、HTTP与WAL复验通过。；RC4具名企业通勤客户竞标迁移：真实季度市场共享需求和容量、锁价履约、违约费用及团队审批专项通过；其他业务具名竞标、真实留存、行业参数及发布验收仍开放。；RC7可选11业务留存反馈已进入实际季度竞争，市场守恒及快巴核算通过；同起点追加0/10/20/50万元营销受控回放和三季度HTTP/WAL验证完成。；新增线路客群外部分流与剩余需求衔接候选，待CI。；PR70首轮全量回归1项失败：裸L.runQuarter没有正式关账审计；改用QT.settle真实统一结算，保留所有原断言，待复验。；PR70修复后1077/1077通过，已合并95a4647。PR71两浏览器通过，1077/1078，旧创新页面测试夹具缺开局字段，已补齐并增加接管确认拒绝/接受断言，待复验。；新增本组具名客户履约历史与收入证据核验。；新增真实市场客群与业务成交核对、零成交及外部供给约束专项候选。；PR85/86实际全量1106/1112全部通过，新增专项已验收并融合；不代表真实参数或公平性通过。；新增需求整数守恒回退，独立分配测试3/3；线路及正式市场引擎待集成回归。",
-      "remaining": "模拟留存反馈与营销受控对照已实现；真实客户留存/行业参数、细分客群外部竞争（AUD-14）、其他业务具名客户（AUD-03）及原生浏览器和64设备验收仍开放。；真实客群参数、原生浏览器仍待。；真实客户参数仍待。；本批候选待主工程集成复验。",
+      "status": "closed_software",
+      "evidenceSummary": "共享市场及价格弹性已有；PK04可选区域客群拆分、外部方式固定分流、8池32季度守恒及便民快巴专项通过。 PK04四条教学线路独立容量分配及CEO/COO线路权重，真实审批结算和快巴专项通过。 PK04单线票价、实际收入及容量分摊成本、权限隔离专项通过。；九市州九线路组合32季度专项通过（教学配置）；营销及服务成本、八策略32季度专项通过。；统一主工程RC1实际运行时融合及专项证据已补，保留原验收范围。；RC3恢复40/30/30网络投资、资源衰减维护、下一季度供给/吸引力，八组32季度审批联算专项通过。；95文件887/887统一回归、5/10年网络专项、HTTP与WAL复验通过。；RC4具名企业通勤客户竞标迁移：真实季度市场共享需求和容量、锁价履约、违约费用及团队审批专项通过；其他业务具名竞标、真实留存、行业参数及发布验收仍开放。；RC7可选11业务留存反馈已进入实际季度竞争，市场守恒及快巴核算通过；同起点追加0/10/20/50万元营销受控回放和三季度HTTP/WAL验证完成。；新增线路客群外部分流与剩余需求衔接候选，待CI。；PR70首轮全量回归1项失败：裸L.runQuarter没有正式关账审计；改用QT.settle真实统一结算，保留所有原断言，待复验。；PR70修复后1077/1077通过，已合并95a4647。PR71两浏览器通过，1077/1078，旧创新页面测试夹具缺开局字段，已补齐并增加接管确认拒绝/接受断言，待复验。；新增本组具名客户履约历史与收入证据核验。；新增真实市场客群与业务成交核对、零成交及外部供给约束专项候选。；PR85/86实际全量1106/1112全部通过，新增专项已验收并融合；不代表真实参数或公平性通过。；新增需求整数守恒回退，独立分配测试3/3；线路及正式市场引擎待集成回归。；PR94候选实际1164/1164、审计14/14，原生浏览器八组、11业务8池10线、快巴原生定价、客群与外部分流守恒、主持人审计与隔离、页面错误0，已合并1ecc31ae。",
+      "remaining": "真实客户留存及行业需求参数、实际区域/线路数据、其他业务具名客户（AUD-03）、真实64设备及现场验收仍开放。模拟声誉指数不等于真实客户资产。",
       "evidence": [
         "tests/full-business.test.js",
         "tests/strategy-league.test.js",
@@ -1991,10 +1991,143 @@
         "evidence/audit-v5/pr85-86-verified.json",
         "src/external-choice-split-v5.js",
         "tests/external-choice-split-v5.test.js",
-        "evidence/audit-v5/parallel-market-fastbus-governance-local-verification.json"
+        "evidence/audit-v5/parallel-market-fastbus-governance-local-verification.json",
+        "evidence/audit-v5/aud13-14-market-native-closure.json",
+        "tools/browser-aud13-14-market.py",
+        "tools/browser-aud13-14-fixture.js",
+        ".github/workflows/aud13-14-market-browser.yml",
+        "tests/market-host-hierarchy-v5.test.js",
+        "tests/market-hierarchy-settlement-v5.test.js",
+        "src/market-hierarchy-audit-v5.js"
       ],
-      "scope": "open",
-      "closure": null
+      "scope": "software_only",
+      "closure": {
+        "decision": "限定代表性教学市场软件范围关闭候选，须本PR独立CI与融合后生效",
+        "scope": "代表性教学多客群需求、区域与季节、价格服务弹性、共享需求池与客群分流、声誉反馈、原生报表及八组隔离",
+        "review": "PR94实际源码和浏览器日志已复核，5/8/10年92季度运行时证据；保留关联Q原始要求与外部验收，不扩大为真实行业交付。",
+        "evidence": [
+          "evidence/audit-v5/aud13-14-market-native-closure.json",
+          "tools/browser-aud13-14-market.py",
+          "tools/browser-aud13-14-fixture.js",
+          ".github/workflows/aud13-14-market-browser.yml",
+          "tests/market-host-hierarchy-v5.test.js",
+          "tests/market-hierarchy-settlement-v5.test.js",
+          "src/market-hierarchy-audit-v5.js",
+          "tests/customer-market-v5.test.js",
+          "tests/external-competition-v5.test.js"
+        ],
+        "verification": {
+          "scope": "representative_teaching_cohort_and_external_competition",
+          "sourceHead": "21c375d143e34b134c99a660ebb1a3ba0db3446c",
+          "mergedCommit": "1ecc31aee2ee34e79ca777c3cbd12602886b7613",
+          "sourceRunId": 46339620913,
+          "sourceJobId": 141587926100,
+          "sourceConclusion": "success",
+          "tests": 1164,
+          "passed": 1164,
+          "failed": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "auditPassed": 14,
+          "sourceChecks": [
+            {
+              "number": 159,
+              "label": "AUD-13/14 cohort external diversion conserves shared capacity and downstream remaining demand"
+            },
+            {
+              "number": 239,
+              "label": "16 H2 seasonal multiplier changes demand from H1"
+            },
+            {
+              "number": 394,
+              "label": "customer choice independently responds to price and service; simultaneous allocation shares capacity and respects order units"
+            },
+            {
+              "number": 395,
+              "label": "customer business preference and historical reputation affect actual allocation, zero preference is respected"
+            },
+            {
+              "number": 397,
+              "label": "all eight pools and nine lines: customer allocation, brand carry-forward and 32-quarter financial reconciliation"
+            },
+            {
+              "number": 417,
+              "label": "line-specific relative price, travel time and service alter external choice; road price response bounded"
+            },
+            {
+              "number": 418,
+              "label": "capacity caps, zero demand and closed road remain conservative"
+            },
+            {
+              "number": 420,
+              "label": "real quarterly transactions across 5/8/10 years conserve pool and line demand, fastbus and finance"
+            },
+            {
+              "number": 421,
+              "label": "governance public aggregate contains no opponent offer or draft and only settled data"
+            },
+            {
+              "number": 840,
+              "label": "AUD-03/13/14 official settlement market hierarchy: shared demand, external capacity and fastbus revenue"
+            },
+            {
+              "number": 841,
+              "label": "AUD-03/13/14 zero-demand quarter retains hierarchy and no manufactured sales"
+            },
+            {
+              "number": 842,
+              "label": "AUD-03/13/14 host market review reports cross-layer anomalies; team remains isolated"
+            },
+            {
+              "number": 854,
+              "label": "5/8/10年八组区域客群、九线、网络投资与具名竞标完整联算，快巴独立核算"
+            },
+            {
+              "number": 875,
+              "label": "AUD-13/14/22 shared external capacity intervention conserves real line-cohort market and fastbus settlement"
+            },
+            {
+              "number": 949,
+              "label": "regional segmentation conserves integer demand and external modes"
+            },
+            {
+              "number": 951,
+              "label": "eight year regional market integrates all pools and fastbus without duplicating demand"
+            }
+          ],
+          "seasonYears": [
+            5,
+            8,
+            10
+          ],
+          "seasonQuarters": 92,
+          "browserRunId": 46339621079,
+          "browserJobId": 141587926713,
+          "browser": {
+            "status": "PASS",
+            "nativeBrowser": true,
+            "teamsApproved": 8,
+            "settledQuarters": 1,
+            "pools": 8,
+            "businesses": 11,
+            "lines": 10,
+            "hostAuditVerified": true,
+            "cohortConservation": true,
+            "externalCompetitionVisible": true,
+            "fastbusPriceEdited": true,
+            "fastbusTicketPolicy": true,
+            "teamIsolation": true,
+            "financialReconciliation": true,
+            "pageErrors": 0
+          },
+          "realCustomerDataVerified": false,
+          "realTransportDataVerified": false,
+          "fullRegionalNetworkVerified": false,
+          "liveWorkshopVerified": false,
+          "actualNamedCustomersVerified": false,
+          "notice": "Actual PR94 source and native Chromium logs; representative teaching software only. The original requirements, actual industry parameters, wider named customers, regional network and release gates remain open."
+        }
+      }
     },
     {
       "id": "AUD-14",
@@ -2004,9 +2137,9 @@
       "historicalDependency": "AUD-13",
       "historicalAcceptance": "外部主体有容量、价格、服务/时刻策略及可解释客流反馈；不是简单固定扣减比例",
       "packet": "PK-04",
-      "status": "partial",
-      "evidenceSummary": "未发现完整外部交通主体闭环；营销及服务成本、八策略32季度专项通过。 RC5新增可选九线路外部交通选择，线路价格、时效、服务及容量实际进入季度分流；非线路市场保留区域模型。 三种赛制92季度专项、真实HTTP/WAL及受控单线路价格对照通过；897/897完整回归通过。；新增可选客群价敏/服务敏感度外部交通分流，共享每线路方式容量，待CI。；PR70首轮全量回归1项失败：裸L.runQuarter没有正式关账审计；改用QT.settle真实统一结算，保留所有原断言，待复验。；PR70修复后1077/1077通过，已合并95a4647。PR71两浏览器通过，1077/1078，旧创新页面测试夹具缺开局字段，已补齐并增加接管确认拒绝/接受断言，待复验。；外部竞争公开摘要兼容新增客群分流basis，不改变旧口径。 待CI。；新增线路外部运力归零单变量、共享市场及细分客群守恒专项候选。；PR85/86实际全量1106/1112全部通过，新增专项已验收并融合；不代表真实参数或公平性通过。；外部方式共享分配复用守恒回退；独立分配测试通过，真实交通参数仍待。",
-      "remaining": "真实交通参数、线路级细分客群外部分流、完整省域网络、正式浏览器及现场验收仍开放。；真实外部方式数据及现场仍待。；真实参数仍待。；本批候选待主工程集成复验。",
+      "status": "closed_software",
+      "evidenceSummary": "未发现完整外部交通主体闭环；营销及服务成本、八策略32季度专项通过。 RC5新增可选九线路外部交通选择，线路价格、时效、服务及容量实际进入季度分流；非线路市场保留区域模型。 三种赛制92季度专项、真实HTTP/WAL及受控单线路价格对照通过；897/897完整回归通过。；新增可选客群价敏/服务敏感度外部交通分流，共享每线路方式容量，待CI。；PR70首轮全量回归1项失败：裸L.runQuarter没有正式关账审计；改用QT.settle真实统一结算，保留所有原断言，待复验。；PR70修复后1077/1077通过，已合并95a4647。PR71两浏览器通过，1077/1078，旧创新页面测试夹具缺开局字段，已补齐并增加接管确认拒绝/接受断言，待复验。；外部竞争公开摘要兼容新增客群分流basis，不改变旧口径。 待CI。；新增线路外部运力归零单变量、共享市场及细分客群守恒专项候选。；PR85/86实际全量1106/1112全部通过，新增专项已验收并融合；不代表真实参数或公平性通过。；外部方式共享分配复用守恒回退；独立分配测试通过，真实交通参数仍待。；PR94候选实际1164/1164、审计14/14，原生浏览器八组、11业务8池10线、快巴原生定价、客群与外部分流守恒、主持人审计与隔离、页面错误0，已合并1ecc31ae。",
+      "remaining": "真实高铁/航空/网约车及其他外部方式数据、完整省域网络、独立行业校准和现场验收仍开放；不将教学交通参数认定为真实交通时刻与运力。",
       "evidence": [
         "src/league.js",
         "src/customer-market-v5.js",
@@ -2056,10 +2189,143 @@
         "evidence/audit-v5/pr85-86-verified.json",
         "src/external-choice-split-v5.js",
         "tests/external-choice-split-v5.test.js",
-        "evidence/audit-v5/parallel-market-fastbus-governance-local-verification.json"
+        "evidence/audit-v5/parallel-market-fastbus-governance-local-verification.json",
+        "evidence/audit-v5/aud13-14-market-native-closure.json",
+        "tools/browser-aud13-14-market.py",
+        "tools/browser-aud13-14-fixture.js",
+        ".github/workflows/aud13-14-market-browser.yml",
+        "tests/market-host-hierarchy-v5.test.js",
+        "tests/market-hierarchy-settlement-v5.test.js",
+        "src/market-hierarchy-audit-v5.js"
       ],
-      "scope": "open",
-      "closure": null
+      "scope": "software_only",
+      "closure": {
+        "decision": "限定代表性教学市场软件范围关闭候选，须本PR独立CI与融合后生效",
+        "scope": "代表性教学线路外部交通主体价格、时效、服务和容量竞争；客群差异、市场守恒及原生公开摘要",
+        "review": "PR94实际源码和浏览器日志已复核，5/8/10年92季度运行时证据；保留关联Q原始要求与外部验收，不扩大为真实行业交付。",
+        "evidence": [
+          "evidence/audit-v5/aud13-14-market-native-closure.json",
+          "tools/browser-aud13-14-market.py",
+          "tools/browser-aud13-14-fixture.js",
+          ".github/workflows/aud13-14-market-browser.yml",
+          "tests/market-host-hierarchy-v5.test.js",
+          "tests/market-hierarchy-settlement-v5.test.js",
+          "src/market-hierarchy-audit-v5.js",
+          "tests/customer-market-v5.test.js",
+          "tests/external-competition-v5.test.js"
+        ],
+        "verification": {
+          "scope": "representative_teaching_cohort_and_external_competition",
+          "sourceHead": "21c375d143e34b134c99a660ebb1a3ba0db3446c",
+          "mergedCommit": "1ecc31aee2ee34e79ca777c3cbd12602886b7613",
+          "sourceRunId": 46339620913,
+          "sourceJobId": 141587926100,
+          "sourceConclusion": "success",
+          "tests": 1164,
+          "passed": 1164,
+          "failed": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "auditPassed": 14,
+          "sourceChecks": [
+            {
+              "number": 159,
+              "label": "AUD-13/14 cohort external diversion conserves shared capacity and downstream remaining demand"
+            },
+            {
+              "number": 239,
+              "label": "16 H2 seasonal multiplier changes demand from H1"
+            },
+            {
+              "number": 394,
+              "label": "customer choice independently responds to price and service; simultaneous allocation shares capacity and respects order units"
+            },
+            {
+              "number": 395,
+              "label": "customer business preference and historical reputation affect actual allocation, zero preference is respected"
+            },
+            {
+              "number": 397,
+              "label": "all eight pools and nine lines: customer allocation, brand carry-forward and 32-quarter financial reconciliation"
+            },
+            {
+              "number": 417,
+              "label": "line-specific relative price, travel time and service alter external choice; road price response bounded"
+            },
+            {
+              "number": 418,
+              "label": "capacity caps, zero demand and closed road remain conservative"
+            },
+            {
+              "number": 420,
+              "label": "real quarterly transactions across 5/8/10 years conserve pool and line demand, fastbus and finance"
+            },
+            {
+              "number": 421,
+              "label": "governance public aggregate contains no opponent offer or draft and only settled data"
+            },
+            {
+              "number": 840,
+              "label": "AUD-03/13/14 official settlement market hierarchy: shared demand, external capacity and fastbus revenue"
+            },
+            {
+              "number": 841,
+              "label": "AUD-03/13/14 zero-demand quarter retains hierarchy and no manufactured sales"
+            },
+            {
+              "number": 842,
+              "label": "AUD-03/13/14 host market review reports cross-layer anomalies; team remains isolated"
+            },
+            {
+              "number": 854,
+              "label": "5/8/10年八组区域客群、九线、网络投资与具名竞标完整联算，快巴独立核算"
+            },
+            {
+              "number": 875,
+              "label": "AUD-13/14/22 shared external capacity intervention conserves real line-cohort market and fastbus settlement"
+            },
+            {
+              "number": 949,
+              "label": "regional segmentation conserves integer demand and external modes"
+            },
+            {
+              "number": 951,
+              "label": "eight year regional market integrates all pools and fastbus without duplicating demand"
+            }
+          ],
+          "seasonYears": [
+            5,
+            8,
+            10
+          ],
+          "seasonQuarters": 92,
+          "browserRunId": 46339621079,
+          "browserJobId": 141587926713,
+          "browser": {
+            "status": "PASS",
+            "nativeBrowser": true,
+            "teamsApproved": 8,
+            "settledQuarters": 1,
+            "pools": 8,
+            "businesses": 11,
+            "lines": 10,
+            "hostAuditVerified": true,
+            "cohortConservation": true,
+            "externalCompetitionVisible": true,
+            "fastbusPriceEdited": true,
+            "fastbusTicketPolicy": true,
+            "teamIsolation": true,
+            "financialReconciliation": true,
+            "pageErrors": 0
+          },
+          "realCustomerDataVerified": false,
+          "realTransportDataVerified": false,
+          "fullRegionalNetworkVerified": false,
+          "liveWorkshopVerified": false,
+          "actualNamedCustomersVerified": false,
+          "notice": "Actual PR94 source and native Chromium logs; representative teaching software only. The original requirements, actual industry parameters, wider named customers, regional network and release gates remain open."
+        }
+      }
     },
     {
       "id": "AUD-15",
@@ -5558,8 +5824,8 @@
     "docs/AUD03-innovation-retention-stage4.md": "72b83876c1e9e621a38f3efd4ab7b25220f0453a318ae103363302dc4bb25186",
     "tests/innovation-retention-ui-v5.test.js": "569974c93bbffd3b6dc208c649ce8a3839d36e44bba82533f89aaaa49e5564d2",
     "docs/AUD07-native-representative-evidence.md": "92b7f48e33cfea92ff158ae27b55a97d844dd9f09806d32f073efc44e9b859b5",
-    "src/audit-v5.js": "40736e4fd2e0b53a8d481cb9053f38bffa716d4344ad44d2a2bd30f37738a2a6",
-    "tests/audit-v5.test.js": "34e03a901f76ffb05cb1113e21e0c3e57488fc11b192e0475634b87969a720c4",
+    "src/audit-v5.js": "66636ac1fd9cf3360ea27538e499cc6f1f21fbe3fec5d7bef966cad379da2393",
+    "tests/audit-v5.test.js": "ec6ae6aceeaed79c773b9cb93e63d2c36dc746c73cbdf037a4675e83b48ea625",
     "src/classroom-clock-v5.js": "76ba34da6f675def7124d4563bcf83847ce2479e1dbf38009da306f90d3875b5",
     "tests/classroom-clock-v5.test.js": "65788a317d188e6698e889ad3ff3a90df30a7f3ce654d2f44ddb05be8be1cea0",
     "docs/AUD04-classroom-clock.md": "4031830ac43a7503f450e313e7d26c5e6b294c9dc89e345e6d57a3c22fb958ad",
@@ -5687,7 +5953,14 @@
     "tests/finance-source-boundaries.test.js": "47e15efe666b6af54b1ed726a868e5fc83a9f0b75c91995b78350e16775da0be",
     "evidence/audit-v5/finance-source-boundaries-local.json": "513d05c04b0623d33c491c09cb19662d89cbffef8176ab67cf4ec1d3fb8d1ce5",
     "evidence/audit-v5/integration-preflight-912c0ac0.json": "af690b17bc899822800f802481b76c0cb38a78226284050ebf93e5155e5269ea",
-    "evidence/audit-v5/aud17-formative-closure-verification.json": "c81a69cf0b8b15eb2e42a90b702941d6a820b45df3ebc7ddfe02cddaf3e0ea92"
+    "evidence/audit-v5/aud17-formative-closure-verification.json": "c81a69cf0b8b15eb2e42a90b702941d6a820b45df3ebc7ddfe02cddaf3e0ea92",
+    "evidence/audit-v5/aud13-14-market-native-closure.json": "e2007af375b2f75d3c9e62905233140370f704f2ad9cf90024857f5b9afcf299",
+    "tools/browser-aud13-14-market.py": "b42b5eb16ecf4b2ed80cf8486d2346fc10028ad14f487378d3649412cf095507",
+    "tools/browser-aud13-14-fixture.js": "851d746b0b7906da72276fcbb074cd7f34cd24e7222797bd961df4a629bb142c",
+    ".github/workflows/aud13-14-market-browser.yml": "e0238aa19e00405ef8742c0aeb535e9c26145d6bf2830268c55135ea78181e90",
+    "tests/market-host-hierarchy-v5.test.js": "8e020aacc9e822d7239c26bf1a7bb44661c942953b798db1c9e2f2dd20aa4e41",
+    "tests/market-hierarchy-settlement-v5.test.js": "a21b16521bd25b3996c0800222d6c069e793180ed0bddcef2819c044df999ab2",
+    "src/market-hierarchy-audit-v5.js": "779fc936895edee020e9d7529df340782fe66a75d3c9d574d3f4295d1b4913b6"
   },
   "counts": {
     "requirements": {
@@ -5695,8 +5968,8 @@
       "confirm": 1
     },
     "tasks": {
-      "closed_software": 15,
-      "partial": 13,
+      "closed_software": 17,
+      "partial": 11,
       "external": 5,
       "confirm": 3
     },
