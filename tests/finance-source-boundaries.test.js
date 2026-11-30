@@ -23,6 +23,11 @@ test('AUD-34 duplicate current or prior claims and wrong origin period cannot cr
 function group(){
  const tx={contracts:{},routeRights:{R:'T2'},routeRightBooks:{R:120}},league={teams:[{id:'T2',vehicles:[{id:'V',type:'diesel',gross:120,dep:0}]}],config:{models:{diesel:{residualRate:.1,lifeYears:8}}}},members=new Set(['T1','T2']);
  const route={type:'route_right_transfer',contractId:'R1',assetId:'R',sellerTeamId:'T1',buyerTeamId:'T2',price:120,bookValue:100,periodId:'Y1Q1'},vehicle={...route,type:'vehicle_sale',contractId:'V1',assetId:'V',groupAssetBasis:{model:'diesel',gross:100,dep:0}};
+ const entry=(teamId,account,side,amount)=>({teamId,account,side,amount});
+ tx.ledger={journals:[['R1','RouteRightAsset'],['V1','FixedAssets']].flatMap(([id,account])=>[
+  {id:id+':Y1Q1:seller',periodId:'Y1Q1',entries:[entry('T1','Cash','debit',120),entry('T1',account,'credit',100),entry('T1','AssetDisposalGain','credit',20)]},
+  {id:id+':Y1Q1:buyer',periodId:'Y1Q1',entries:[entry('T2',account,'debit',120),entry('T2','Cash','credit',120)]}
+ ])};
  return {tx,league,members,route,vehicle};
 }
 const derive=(f,rows)=>A.derive(f.tx,f.league,f.members,'Y1Q1',rows);
@@ -35,4 +40,15 @@ test('AUD-35 duplicate evidence suppressed for entire duplicated asset, unrelate
 test('AUD-35/36 unsupported type, invalid depreciation or model basis do not manufacture adjustments',()=>{
  for(const corrupt of [f=>f.vehicle.type='other',f=>f.vehicle.assetId='',f=>f.league.teams[0].vehicles[0].dep=-1,f=>f.league.config.models.diesel.residualRate=1.1]){const f=group();corrupt(f);const x=derive(f,[f.vehicle]);a.ok(x.reasons.length);a.equal(x.entries.length,0);a.equal(x.gain,0);a.equal(x.ppe,0);}
  const f=group();a.ok(derive(f,[null]).reasons.length);
+});
+
+test('AUD-35 missing or misattributed original transfer journal cannot support asset elimination',()=>{
+ const f=group();
+ f.tx.ledger.journals.find(j=>j.id==='V1:Y1Q1:seller').entries[0].teamId='T3';
+ const x=derive(f,[f.route,f.vehicle]);
+ a.equal(x.ppe,0);a.equal(x.other,20);a.equal(x.gain,20);
+ a.deepEqual(x.entries.map(e=>e.contractId),['R1']);
+ a.deepEqual(x.reasons,['INTERNAL_ASSET_BASIS_OR_LIFECYCLE_UNSUPPORTED']);
+ f.tx.ledger.journals=f.tx.ledger.journals.filter(j=>j.id!=='R1:Y1Q1:buyer');
+ a.deepEqual(derive(f,[f.route,f.vehicle]).entries,[]);
 });

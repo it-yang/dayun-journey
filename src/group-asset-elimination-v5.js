@@ -5,6 +5,24 @@ const round=n=>Math.round((n+Number.EPSILON)*100)/100;
 const pnum=p=>{const m=/^Y(\d+)Q([1-4])$/.exec(p||'');return m?(+m[1]-1)*4+(+m[2]):NaN;};
 const money=x=>Number.isFinite(x)&&x>=0&&round(x)===x;
 function book(gross,dep,m,n){for(let i=0;i<n;i++)dep=round(dep+Math.max(0,Math.min(round(gross*(1-m.residualRate)-dep),round(gross*(1-m.residualRate)/(4*m.lifeYears)))));return round(gross-dep);}
+const {matchesJournal}=require('./group-interest-source-v5');
+function postedTransfer(journals,s){
+ const {contractId,periodId,sellerTeamId:seller,buyerTeamId:buyer,price,bookValue}=s;
+ if(typeof contractId!=='string'||!contractId||!Array.isArray(journals))return false;
+ const vehicle=s.type==='vehicle_sale',account=vehicle?'FixedAssets':'RouteRightAsset';
+ const entry=(teamId,account,side,amount)=>({teamId,account,side,amount});
+ const sellerEntries=[
+  entry(seller,'Cash','debit',price),
+  entry(seller,account,'credit',vehicle?s.groupAssetBasis.gross:bookValue),
+  entry(seller,'AccumulatedDepreciation','debit',vehicle?s.groupAssetBasis.dep:0),
+  entry(seller,'AssetDisposalGain','credit',round(price-bookValue))
+ ].filter(e=>e.amount>0);
+ const buyerEntries=price>0?[entry(buyer,account,'debit',price),entry(buyer,'Cash','credit',price)]:[];
+ return [['seller',sellerEntries],['buyer',buyerEntries]].every(([suffix,entries])=>{
+  const id=`${contractId}:${periodId}:${suffix}`;
+  return entries.length?matchesJournal(journals,id,periodId,entries):!journals.some(j=>j?.id===id);
+ });
+}
 function derive(tx,league,members,periodId,settlements){
  const reasons=[],entries=[],bySeller={};let ppe=0,other=0,gain=0,depAdjustment=0;
  const reject=()=>reasons.push('INTERNAL_ASSET_BASIS_OR_LIFECYCLE_UNSUPPORTED');
@@ -24,9 +42,11 @@ function derive(tx,league,members,periodId,settlements){
    const actual=book(price,0,m,n),reference=book(b.gross,b.dep,m,n);
    if(round(v.gross-v.dep)!==actual){reject();continue;}
    remaining=round(actual-reference);if(n>0)prior=round(book(price,0,m,n-1)-book(b.gross,b.dep,m,n-1));
+   if(!postedTransfer(tx.ledger?.journals,s)){reject();continue;}
    ppe=round(ppe+remaining);
   }else{
    if(tx.routeRights[id]!==buyer||tx.routeRightBooks[id]!==price){reject();continue;}
+   if(!postedTransfer(tx.ledger?.journals,s)){reject();continue;}
    other=round(other+remaining);
   }
   const g=n===0?round(price-original):0,d=n>0?round(remaining-prior):0;
