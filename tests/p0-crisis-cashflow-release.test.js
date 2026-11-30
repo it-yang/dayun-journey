@@ -21,3 +21,23 @@ test('AUD-11 final settled cash and tax disclosure uses posted journals, average
  const bad=structuredClone(row);bad.statements.cashFlow.closingCash++;a.equal(F.project(bad,r.transactions.ledger.journals).status,'review_required');
  const missing=F.project(row,[]);if(x.tax.paidWan>0)a.equal(missing.tax.paidWan,null);
 });
+
+test('AUD-12 natural zero-demand credit exhaustion rejects a quarter atomically without fabricating loans',()=>{
+ const cfg=structuredClone(require('../config/league.json'));
+ Object.assign(cfg,{years:5,initialCashWan:4000,initialDebtWan:3000,creditLimitWan:3100,initialVehicles:{diesel:2,gasoline:0,electric:0},headquartersAnnualWan:1000,marketingAnnualWan:100});cfg.gates.fastbus=1;
+ let l=L.initial(cfg),tx=Q.create(l),rejected=false;
+ for(let i=0;i<20;i++){
+  const p=L.plans(l,l.period+1,'equal'),event={demand:0},before=L.hash({l,tx,p,event}),period=l.period,journalCount=tx.ledger.journals.length;
+  let out;
+  try{out=Q.settle(tx,l,p,event);}catch(e){
+   a.match(String(e.message),/现金缺口超过授信/);a.ok(period>0,'must exhaust credit through actual prior operations');
+   a.equal(L.hash({l,tx,p,event}),before);a.equal(l.period,period);a.equal(tx.ledger.journals.length,journalCount);
+   a.throws(()=>Q.settle(tx,l,p,event),/现金缺口超过授信/);a.equal(L.hash({l,tx,p,event}),before);
+   rejected=true;break;
+  }
+  a.equal(L.hash({l,tx,p,event}),before);l=out.league;tx=out.transactions;a.equal(l.period,period+1);
+  for(const team of l.teams)a.ok(team.balance.debt<=cfg.creditLimitWan);
+  for(const row of l.history.at(-1).rows){a.equal(row.financialCloseAudit.status,'reconciled');a.equal(row.byBusiness.filter(b=>b.id==='fastbus').length,1);}
+ }
+ a.ok(rejected,'natural zero-demand operations must reach the frozen credit limit');
+});
