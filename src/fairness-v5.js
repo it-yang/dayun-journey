@@ -20,7 +20,20 @@ function makePlan({years=8,scenarios,seeds=[17,43,91],parameterHash,scoringHash,
  for(const scenario of validated)for(const seed of seeds)for(let rotation=0;rotation<8;rotation++)runs.push({id:`${scenario.id}:${seed}:${rotation}`,scenario:scenario.id,seed,rotation,years,events:clone(scenario.events),assignment:seats.map((seat,i)=>({seat,strategy:ids[(i+rotation)%8]})),parameterHash,scoringHash,engineHash,planHash});
  return{settings,planHash,runs};
 }
+function revenueClassesReconcile(t,catalog){
+ const cents=x=>Math.round(x*100);
+ const valid=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0&&Number.isSafeInteger(cents(x))&&Math.abs(x*100-cents(x))<1e-6;
+ if(!Array.isArray(catalog)||catalog.length!==11||new Set(catalog.map(b=>b.id)).size!==11||!t?.businesses||!valid(t.ticketRevenueWan)||!valid(t.newBusinessRevenueWan))return false;
+ let tickets=0,other=0;
+ for(const b of catalog){
+  const v=t.businesses[b.id]?.revenueWan;if(!valid(v))return false;
+  if(b.revenuePolicy==='ticket_gross')tickets+=cents(v);else other+=cents(v);
+ }
+ return Number.isSafeInteger(tickets)&&Number.isSafeInteger(other)&&tickets===cents(t.ticketRevenueWan)&&other===cents(t.newBusinessRevenueWan);
+}
+const revenueCatalog=require('../config/business-catalog.json').businesses;
 function revenueReconciles(t,periods){
+ if(!revenueClassesReconcile(t,revenueCatalog))return false;
  const total=Object.values(t.businesses).reduce((s,b)=>s+b.revenueWan,0),split=t.ticketRevenueWan+t.newBusinessRevenueWan;
  if(t.quarterRevenueReconciliation===undefined)return Math.abs(split-t.revenueWan)<=.02&&Math.abs(total-t.revenueWan)<=.12;
  const q=t.quarterRevenueReconciliation,cents=x=>Math.round(x*100),isMoney=x=>finite(x)&&Math.abs(x*100-cents(x))<1e-6;
