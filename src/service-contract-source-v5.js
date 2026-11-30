@@ -15,4 +15,18 @@ function verify({contractId,periodId,teamId,revenueWan,penaltyWan,refs,journals}
   return [[debit,'debit'],[credit,'credit']].every(([account,side])=>entries.filter(e=>e?.teamId===teamId&&e.account===account&&e.side===side&&e.amount===amount).length===1);
  });
 }
-module.exports={verify};
+// Replay the frozen signed terms in the original currency before checking the rounded ledger.
+function verifyTerms({contract:c,settlement:v,periodId,teamId,contractId}){
+ try{
+  const t=c?.terms,{money}=require('./ledger'),{periodNumber}=require('./contracts');
+  if(!t||c.id!==contractId||c.type!=='customer_service'||v?.contractId!==contractId||v.type!==c.type||v.periodId!==periodId||t.providerTeamId!==teamId||![c.proposerId,c.counterpartyId].includes(teamId)||c.proposerId===c.counterpartyId||periodNumber(periodId)<periodNumber(c.startPeriod)||periodNumber(periodId)>periodNumber(c.endPeriod))return false;
+  if(!Array.isArray(c.settledPeriods)||c.settledPeriods.filter(p=>p===periodId).length!==1||!Array.isArray(c.settlementHistory))return false;
+  const h=c.settlementHistory.filter(s=>s?.periodId===periodId);
+  const fields=['contractId','type','periodId','deliveredUnits','committedUnits','shortfallUnits','revenue','penalty','defaulted'];
+  if(h.length!==1||!fields.every(k=>h[0][k]===v[k]))return false;
+  if(!Number.isSafeInteger(t.committedUnits)||t.committedUnits<0||!Number.isSafeInteger(v.deliveredUnits)||v.deliveredUnits<0||v.deliveredUnits>t.committedUnits||!(t.unitPrice>0)||money(t.unitPrice)!==t.unitPrice||money(t.penaltyRate)!==t.penaltyRate||t.penaltyRate>2||!Number.isFinite(t.defaultThreshold)||t.defaultThreshold<0||t.defaultThreshold>1)return false;
+  const shortfall=t.committedUnits-v.deliveredUnits;
+  return v.committedUnits===t.committedUnits&&v.shortfallUnits===shortfall&&v.revenue===money(v.deliveredUnits*t.unitPrice)&&v.penalty===money(shortfall*t.unitPrice*t.penaltyRate)&&v.defaulted===(t.committedUnits>0&&shortfall/t.committedUnits>=t.defaultThreshold);
+ }catch{return false;}
+}
+module.exports={verify,verifyTerms};

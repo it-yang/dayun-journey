@@ -50,13 +50,13 @@ function postTransactionBridge(segment,statements){
 // Identify only source-verified customer-service contract movements; not a new P&L or ticket sale.
 function contractAttribution({row,periodId,contracts,results,refs,journals}){
  const bridge=row.managementMetrics?.businessCapitalBridge,segment=row.managementMetrics?.businessCapitalReturn;
- if(!bridge||row.financialCloseAudit?.status!=='reconciled')return {status:'review_required',rows:[],notice:'法人关账未核对，不提供交易归属'};
+ if(!bridge||!Array.isArray(segment?.rows)||row.financialCloseAudit?.status!=='reconciled')return {status:'review_required',rows:[],notice:'法人关账或分业务底稿未核对，不提供交易归属'};
  const rows=[],issues=[],seen=new Set(),catalog=require('./business-economics').CATALOG.businesses;
  for(const x of results.filter(x=>x.kind==='contract'&&x.settlement?.type==='customer_service')){
   const c=contracts[x.contractId],v=x.settlement;if(c?.terms?.providerTeamId!==row.teamId)continue;
   const business=catalog.find(b=>b.id===c.terms.businessId),references=refs.filter(r=>r.contractId===c.id),ref=references[0];
   if(seen.has(c.id)||!business||business.marketPoolId!==c.terms.marketPoolId||v.periodId!==periodId||!segment.rows.some(r=>r.id===business.id)||references.length!==1||!Array.isArray(ref.journalIds)){issues.push(c.id);continue;}seen.add(c.id);
-  if(![v.revenue,v.penalty].every(n=>Number.isFinite(n)&&n>=0)){issues.push(c.id);continue;}
+  if(!require('./service-contract-source-v5').verifyTerms({contract:c,settlement:v,periodId,teamId:row.teamId,contractId:x.contractId})){issues.push(c.id);continue;}
   const revenue=cents(v.revenue/10000),penalty=cents(v.penalty/10000);
   if(!require('./service-contract-source-v5').verify({contractId:c.id,periodId,teamId:row.teamId,revenueWan:money(revenue),penaltyWan:money(penalty),refs,journals})){issues.push(c.id);continue;}
   rows.push({contractId:c.id,businessId:business.id,marketPoolId:business.marketPoolId,revenueWan:money(revenue),penaltyWan:money(penalty),receivableDeltaWan:money(revenue),accruedLiabilityDeltaWan:money(penalty),ebitDeltaWan:money(revenue-penalty),journalIds:[...ref.journalIds],revenueClass:'separate_contract_service_not_ticket'});

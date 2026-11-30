@@ -483,3 +483,9 @@ AUD-26第三批综合962/962，PR #35合并main dfb0752。AUD-33首批独立958/
 - 固定0a27356。资料制作不修改主工程。完整仓库git ls-remote仍无法解析github.com。精确复制3个源/测试文件，git blob与SHA256、审计指纹均一致，Node v22.16.0语法检查3文件及原5项专项实际通过（93.900059ms，失败/跳过/取消0）。非新增测试或新赛季。
 - 新增 tests/fastbus-teaching-line-integration-v5.test.js，执行真实trialPatch、line-market-v5及customer-market-v5和原4份配置，隔离V8同步test/assert及纯数据clone适配器3/3。教学走廊拆分原线路份额，原生线路、票价、班次及权重校验通过；9辆已分配的合成车辆按柴油/汽油/纯电各3辆，均仅定线目标走廊，空车队不产出车辆组，保留县域客运线路字段及策略门禁。未执行业务间运力分配、外部竞争、季度结算或全赛季；不宣称盈利。证据 evidence/audit-v5/aud22-paired-node-line-integration-chatgpt.json。
 - 不改生产经营源码、默认参数或评分。19/9/5/3不变，16场正式配对、全仓及发布门禁仍待。独立分支[skip ci]，不创建PR、不合并main、不派发CI。
+
+
+## ChatGPT 接续第十六批：AUD-36 客户合同归属与原条款闭环
+
+- 固定925c30a；容器 Node22.16.0 可用但 git ls-remote DNS仍失败，未执行全仓。原分业务合同归属仅核对结算额与凭证，协调错改金额仍通过；新增冻结签约方、期间、履约历史、承诺量/交付量/短缺量、单价和违约率及违约状态复算，沿用原合同金额函数。分业务底稿缺失转待复核。不改经营结算、财务过账、审批、评分或快巴独立票务。
+- 真实合同创建审批与settlementFor、ledger.postBatch、业务归属及来源模块联测，精确原目录适配、合成法人桥接底稿、隔离V8同步test/assert和纯数据clone；原版6/10，修复10/10（原4项复验、新6项）。非Node正式运行或全季度。证据 evidence/audit-v5/aud36-service-terms-attribution-chatgpt.json。19/9/5/3不变；仅独立分支[skip ci]，不创建PR、不合并main、不派发CI。

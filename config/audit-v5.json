@@ -4043,7 +4043,7 @@
       "packet": "PK-03",
       "status": "partial",
       "evidenceSummary": "企业级ROIC及交易前分业务期末经营资本回报已融合；32季度11类业务勾稽通过；PK03新增车辆全额提前清偿、首次外部股权收购及商誉情景减值、分业务平均经营资本回报专项7项通过（详见PK03-close.md）。；正式交易结算后新增法人级资本和EBIT/收入桥接，未归属交易变动单列，不改变分业务ROIC。；新增客户服务合同收入/应收/赔付明确业务归属补充，基于已过账凭证，不重写票务及分业务ROIC；其他调整保留剩余未归属。；PR76首次1086/1087，旧企业通勤市场池编号触发待核验；修正正向夹具并新增旧编号负向专项，过滤未实际过账零金额凭证引用，待复验。；PR76正负合同归属专项修复后实际通过，保留快巴独立票务。；新增真实联营收入成本双向重分配凭证归属补充及本组财务展示，原票务不重计，待CI。；PR81联营归属实际通过；新增车辆出售原业务/闲置归属及受让待分配资产凭证核对，候选。；PR82车辆资产归属专项通过；新增首期法人未分配经营资本披露，不虚构业务期初或平均资本回报。；PR83实际1102/1102，首期未分配资本通过；新增集团分业务桥接候选。；PR84稳定集团无内部抵销分业务资本桥接已通过。；候选修正保险应收不摊入业务，以及最终法人关账资本指标重新核对；待CI。；资本回报资产基础完整性隔离测试历史Node 6/6联合专项已纳入融合候选，整体验收仍待。",
-      "remaining": "PR97非车辆固定资产未归属、来源异常暂停回报及正式集成测试通过；PR98本地正式合同服务收入及快巴票务分离、集团资本桥接专项通过；同额跨合同错引凭证停止归属确认；联营及车辆买卖也按合同、期间及用途核验双方原始凭证；真实业务分账、复杂集团抵销与分业务完整法人口径KPI仍待。；客户服务收入与赔付按每张原凭证用途、归属、科目、金额精确核验，防止同合计错用途，独立模块4/4通过，正式合同联算待复验。",
+      "remaining": "PR97非车辆固定资产未归属、来源异常暂停回报及正式集成测试通过；PR98本地正式合同服务收入及快巴票务分离、集团资本桥接专项通过；同额跨合同错引凭证停止归属确认；联营及车辆买卖也按合同、期间及用途核验双方原始凭证；真实业务分账、复杂集团抵销与分业务完整法人口径KPI仍待。；客户服务收入与赔付按每张原凭证用途、归属、科目、金额精确核验，防止同合计错用途，独立模块4/4通过，正式合同联算待复验。；客户合同交易归属新增冻结条款、履约量、违约计算、原始履约历史及期间与凭证三方勾稽，缺分业务底稿转待复核；真实合同模块与总账联测及原凭证专项隔离JS修复前6/10、后10/10，含6项新增测试。正式Node及全季联算待验。",
       "evidence": [
         "tests/finance-kpi-audit.test.js",
         "src/finance.js",
@@ -5403,6 +5403,8 @@
     }
   ],
   "evidenceSha256": {
+    "evidence/audit-v5/aud36-service-terms-attribution-chatgpt.json": "bc842c6a29e8b578640580b41f283a691d020fb9f6a5d73195503f1b19f99099",
+    "tests/service-contract-terms-attribution-v5.test.js": "d4d227a22f59865523017d24e8494eaee0f8310d7f646eeb2bc1de8f3a5af061",
     "tests/fastbus-teaching-line-integration-v5.test.js": "1ed552eaf71abf193114f195e67fd4602dc8ab10e496e66e1cb49ff127c72bf4",
     "evidence/audit-v5/aud22-paired-node-line-integration-chatgpt.json": "6971231bd4c43919af9a795b371a7100acc01b64f50ea1b0050903e90fe3e674",
     "src/fastbus-paired-evidence-v5.js": "d404c5e9445d4c793f9d4c925bc32e9417bf86f927e900c8b227915b0ec2c5a6",
@@ -5424,7 +5426,7 @@
     "evidence/audit-v5/aud22-fastbus-paired-trial-chatgpt.json": "1ffeb87b64c78ee756ae2e71b9f6ec7593ef36a4872c671938792494c26a4204",
     "evidence/audit-v5/aud03-named-tender-chain-chatgpt.json": "ba14d8ba55f4f4b5352ef9502556aae5527a286518d176d8da5d6df90711a1d9",
     "evidence/audit-v5/aud22-revenue-class-check-chatgpt.json": "cddfff1942a95cc0250cdadb401737781f00f587f29fa894b5658ff27acbe0b8",
-    "src/service-contract-source-v5.js": "10b27a097ecadf66e2d92ab1435644907e7a863256a2b4c29012715ea79fec25",
+    "src/service-contract-source-v5.js": "4766ec10f4b81d907e59c4deeaf8b36c88940167e5d672258aec99002e6f23a9",
     "tests/service-contract-source-v5.test.js": "7a7fdd787c88ecaca1fd12541533fff5bbe5055ae980db6e39779875bc8bbd63",
     "src/maintenance-evidence-v5.js": "27b176edbba28a3d83174a6adb3682ac3bef47c7c8843fda9884ca81ef905c81",
     "tests/maintenance-evidence-v5.test.js": "9cb473ad0744430c1885a74ad658d4bcea1395c76b463c4748b69d2d14c2af43",
@@ -5609,7 +5611,7 @@
     "evidence/pk03-equity/audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
     "evidence/pk03-equity/audit-v5.log": "863f78bf775022559fcc000900271a282d6bedd72c0948eed18a3a815bbc83c8",
     "evidence/pk03-equity/audit-v5.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
-    "src/business-roic-v5.js": "13eaef3544397d96437a4b87c6babb2d575cc1282b9b7461855a477015e99b4f",
+    "src/business-roic-v5.js": "65e4a892b29d0f468ae0f736cc1656a07a47c133c5f0496579c98833a238df1c",
     "tests/business-roic-v5.test.js": "e50da659aface7cfc9308d053c91e419b32242a31a3bed7f3695e45aa38b351f",
     "evidence/pk03-roic/special.log": "0a22cfaaa79e90c4d888a6ebe3299ef30e7659316712429b9808bedd68bc447c",
     "docs/PK03-close.md": "e682a74d80ac9ae6e79c35c7bab69472f0eb0045311325020f03c94b59092f79",
