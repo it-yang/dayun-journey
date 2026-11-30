@@ -13,6 +13,6 @@ test('AUD-12 natural losses, protection and review lead to approved liquidation 
  const team=l.teams[0],cr=tx.crisisTeams.T1,rec=tx.capitalState.liquidations.find(x=>x.id==='NAT-LQ');
  a.equal(team.status,'exited');a.equal(team.crisisPhase,'exited');a.equal(team.balance.totalAssets,0);a.equal(team.balance.totalLiabilities,0);a.equal(team.vehicles.length,0);a.equal(tx.routeRights['LQ-TEACH-RIGHT'],undefined);a.equal(cr.phase,'exited');a.equal(cr.teamRole,'adviser');a.equal(cr.exit.priorPhase,'review');a.deepEqual(cr.exit.capitalRecord,rec);a.equal(Crisis.permissions(cr).operate,false);a.equal(Crisis.permissions(cr).adviser,true);
  const n=tx.ledger.journals.filter(j=>j.id.startsWith('CAP:NAT-LQ:')).length;a.ok(n>0);a.equal(cr.audit.filter(x=>x.id==='NAT-LQ:liquidation-state').length,1);
- a.throws(()=>Q.stageCrisisAction(tx,'T1','rescue',{id:'FORBIDDEN-EXIT',amount:100},'Y3Q4'),{code:'CRISIS_TEAM_EXITED'});
+ const beforeRejected=L.hash(tx);a.throws(()=>Q.stageCrisisAction(tx,'T1','rescue',{id:'FORBIDDEN-EXIT',amount:100},'Y3Q4'),{code:'CRISIS_TEAM_EXITED'});a.equal(L.hash(tx),beforeRejected);
  step({demand:1});a.equal(l.history.at(-1).rows[0].exited,true);a.equal(l.history.at(-1).rows[0].byBusiness.length,0);a.equal(tx.crisisTeams.T1.phase,'exited');a.equal(tx.ledger.journals.filter(j=>j.id.startsWith('CAP:NAT-LQ:')).length,n);a.equal(l.history.at(-1).rows[1].byBusiness.filter(b=>b.id==='fastbus').length,1);
 });
