@@ -4,7 +4,9 @@ const nonempty=x=>typeof x==='string'&&x.trim().length>0;
 const types=['teaching_assumption','scenario_override','industry_observed','user_confirmed'];
 function dateOK(x){if(typeof x!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(x))return false;const d=new Date(x+'T00:00:00Z');return Number.isFinite(+d)&&d.toISOString().slice(0,10)===x;}
 function fieldPathForPointer(pointer){
+ if(typeof pointer!=='string'||!pointer.startsWith('/')||/~(?![01])/.test(pointer))return null;
  const parts=pointer.slice(1).split('/').map(k=>k.replace(/~1/g,'/').replace(/~0/g,'~'));
+ if(!['league','snapshot'].includes(parts[0])||parts.some(p=>!p||p.includes('/')))return null;
  // A literal dot in a stored key is not a nested calibration catalogue field.
  return parts.some(part=>part.includes('.'))?null:parts.join('.');
 }
@@ -18,10 +20,10 @@ function review(rows,fields,calibration,changesHashMatches){
   let status='unclassified',effectiveSourceType=null,sourceRef=null,effectiveDate=null,reviewer=null,sourceVersion=null;
   if(r.modelUsage==='metadata')status='metadata';
   else if(cs.length){
-   const valid=cs.length===1&&changesHashMatches===true&&nonempty(calibration?.profileId)&&field&&field.editable!==false&&field.modelUsage==='quarter_model_candidate'&&c.value===r.value&&types.includes(c.sourceType)&&nonempty(c.sourceRef)&&nonempty(c.reason)&&(!['industry_observed','user_confirmed'].includes(c.sourceType)||(dateOK(c.effectiveDate)&&nonempty(c.approvedBy)));
+   const valid=cs.length===1&&changesHashMatches===true&&nonempty(calibration?.profileId)&&field&&field.editable!==false&&field.modelUsage==='quarter_model_candidate'&&Number.isFinite(r.value)&&c.value===r.value&&r.rangeStatus!=='outside_single_value_bounds'&&types.includes(c.sourceType)&&nonempty(c.sourceRef)&&nonempty(c.reason)&&(!['industry_observed','user_confirmed'].includes(c.sourceType)||(dateOK(c.effectiveDate)&&nonempty(c.approvedBy)));
    status=valid?'declared_value_bound':'declaration_invalid';
    if(valid){effectiveSourceType=c.sourceType;sourceRef=c.sourceRef;effectiveDate=c.effectiveDate??null;reviewer=c.approvedBy??null;sourceVersion=calibration.profileId;}
-  }else if(field&&field.defaultValue===r.value){status='teaching_default';effectiveSourceType='teaching_assumption';sourceRef='repository teaching baseline';sourceVersion='frozen parameter catalog default';}
+  }else if(field&&Number.isFinite(r.value)&&field.defaultValue===r.value&&r.rangeStatus!=='outside_single_value_bounds'){status='teaching_default';effectiveSourceType='teaching_assumption';sourceRef='repository teaching baseline';sourceVersion='frozen parameter catalog default';}
   else if(r.sourceType!=='unclassified'&&r.sourceType!=null)status='unbound_source';
   return {...r,provenanceStatus:status,provenanceLabel:labels[status],effectiveSourceType,effectiveSourceRef:sourceRef,effectiveSourceDate:effectiveDate,effectiveSourceReviewer:reviewer,effectiveSourceVersion:sourceVersion,currentValueIndependentlyVerified:false};
  });
