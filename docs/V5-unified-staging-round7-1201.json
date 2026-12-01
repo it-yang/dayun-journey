@@ -1,0 +1,20 @@
+{
+  "status": "STAGING_ONLY_PENDING_TESTS",
+  "parent": "df40ea04f2fd6b485c3cfd375570ed5596704b77",
+  "resolvedPaths": [
+    "src/named-tender-v5.js",
+    "public/teaching.html",
+    "public/minute-dispatch-v5.html",
+    "public/governance.html",
+    "tools/browser-aud07-native-contracts.py"
+  ],
+  "remaining": 4,
+  "method": "Combine independent customer award and delivery audit with exact evidence validation and continuity, retain teaching permissions and dispatch maintenance evidence while adding field-help assets. Combine host readiness and action-specific recovery hints. Adopt native browser race test that retains both prior assertions.",
+  "checks": {
+    "newTestsExecuted": 0,
+    "fullAudit": "not_run",
+    "fullRegression": "not_run",
+    "ciRequested": false
+  },
+  "limitations": "Workspace client must still be reconciled to meet inert/aria-busy browser contract. Named-tender combined guards, help asset behavior and native browser tests require full regression. Audit and handover remain pending."
+}
