@@ -53,3 +53,13 @@ test('AUD-22 neutral-event aliases must agree in outcomes and ambiguous period s
  a.throws(()=>coverage([base,alias],F.analyze),/conflicting outcome/);
  a.throws(()=>coverage([authoritativeFixture({events:{'01':{demand:.8}}})],F.analyze),/noncanonical event quarter/);
 });
+
+test('AUD-22 coverage lists planned blocks even when no rotation produced a result',()=>{
+ const empty=authoritativeFixture({events:{5:{demand:.85}}});
+ const x=coverage([authoritativeFixture(),{...empty,results:[]}],F.analyze);
+ a.equal(x.uniqueRuns,8);
+ a.equal(x.completeRotationBlocks,1);
+ a.equal(x.blocks.length,2);
+ a.deepEqual(x.blocks[1].rotations,[]);
+ a.equal(x.blocks[1].complete,false);
+});

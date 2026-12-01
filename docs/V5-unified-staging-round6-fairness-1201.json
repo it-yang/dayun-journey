@@ -1,0 +1,19 @@
+{
+  "status": "STAGING_ONLY_PENDING_TESTS",
+  "parent": "eb49ba18e68ef7314e9c29377d0c5d6a4c9cd34c",
+  "resolvedPaths": [
+    "tools/aud22-evidence-coverage.js",
+    "tools/aud22-distinct-blocks.js",
+    "tests/aud22-evidence-coverage.test.js",
+    "tests/aud22-distinct-blocks.test.js"
+  ],
+  "remaining": 9,
+  "method": "Unify scenario identity across evidence and diagnostics; preserve strict canonical quarter keys and multiplier validation from quality base, preserve Codex planned-but-empty blocks and engine version accounting. Retain both regression sets, explicitly reconcile conflicting padded-key expectations to fail closed rather than silently ignore malformed evidence; no scoring or settlement changes.",
+  "checks": {
+    "newTestsExecuted": 0,
+    "fullAudit": "not_run",
+    "fullRegression": "not_run",
+    "ciRequested": false
+  },
+  "limitations": "Evidence schema and full validator compatibility pending; tests not executed. No claim of actual fairness or independent experiment counts."
+}

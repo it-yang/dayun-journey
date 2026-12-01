@@ -11,3 +11,16 @@ test('AUD-22 missing rotations never masquerade as complete; contradictory dupli
 test('AUD-22 entirely missing planned scenario cannot disappear behind a passing block',()=>{const r=D.diagnose([fixture(),fixture({events:{5:{demand:.5}},rotations:[]})]);a.equal(r.reports.length,2);a.equal(r.reports[1].completedRotations,0);a.equal(r.status,'INCOMPLETE');});
 test('AUD-22 neutral events and omitted events share one diagnostic block across complementary rotations',()=>{const r=D.diagnose([fixture({rotations:[0,1,2,3]}),fixture({seed:43,events:{1:{demand:1,diesel:1},2:{}},rotations:[4,5,6,7]})]);a.equal(r.counts.uniqueRuns,8);a.equal(r.counts.completeRotationBlocks,1);a.equal(r.reports.length,1);a.equal(r.reports[0].completedRotations,8);a.equal(r.status,'SCREEN_PASS');});
 test('AUD-22 zero demand and genuinely missing blocks remain distinct from neutral aliases',()=>{const r=D.diagnose([fixture(),fixture({events:{1:{demand:1}},rotations:[]}),fixture({events:{1:{demand:0}},rotations:[]})]);a.equal(r.reports.length,2);a.equal(r.reports[0].completedRotations,8);a.equal(r.reports[1].completedRotations,0);a.equal(r.status,'INCOMPLETE');});
+
+test('AUD-22 neutral multipliers share one block and padded keys fail closed',()=>{
+ const normal=fixture({events:{5:{demand:.85}}});
+ const equivalent=fixture({seed:43,events:{3:{},5:{demand:.85,diesel:1}}});
+ const distinct=fixture({events:{5:{demand:.85,diesel:1.1}}});
+ const evidence=D.diagnose([normal,equivalent,distinct]);
+ a.equal(evidence.counts.uniqueRuns,16);
+ a.equal(evidence.counts.duplicates,8);
+ a.equal(evidence.counts.completeRotationBlocks,2);
+ a.equal(evidence.reports.length,2);
+ a.deepEqual(evidence.reports[0].settings.events,{5:{demand:.85}});
+ a.throws(()=>D.diagnose([fixture({events:{'05':{demand:.5}}})]),/noncanonical event quarter/);
+});

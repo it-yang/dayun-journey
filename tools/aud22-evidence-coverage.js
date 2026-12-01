@@ -23,6 +23,9 @@ function effectiveEvents(events){
  }
  return normalized;
 }
+function scenarioIdentity({years,events,parameterHash,scoringHash,engineHash}){
+ return {years,events:canonical(effectiveEvents(events)),parameterHash,scoringHash,engineHash};
+}
 function coverage(documents,analyze){
  if(!Array.isArray(documents)||!documents.length||typeof analyze!=='function')throw Error('documents and fairness validator required');
  const unique=new Map(),blocks=new Map(),versions=new Map();let received=0,duplicates=0;
@@ -33,19 +36,24 @@ function coverage(documents,analyze){
    if(!g||!g.plan||!Array.isArray(g.results))throw Error('missing plan/results');
    // Recompute using the authoritative validator; never trust a persisted report status.
    analyze(g.plan,g.results);
-   const planned=new Map(g.plan.runs.map(r=>[r.id,r]));
+   const planned=new Map();
+   for(const run of g.plan.runs){
+    const identity=scenarioIdentity(run);
+    const blockId=fingerprint(identity);
+    if(!blocks.has(blockId))blocks.set(blockId,{...identity,rotations:new Set(),runs:0});
+    if(!versions.has(run.engineHash))versions.set(run.engineHash,{uniqueRuns:0,completeRotationBlocks:0});
+    planned.set(run.id,{run,identity,blockId});
+   }
    for(const result of g.results){
-    const run=planned.get(result.runId);if(!run)throw Error('unknown run');
+    const entry=planned.get(result.runId);if(!entry)throw Error('unknown run');
+    const {run,identity,blockId}=entry;
     received++;
-    const identity={years:run.years,events:effectiveEvents(run.events),parameterHash:run.parameterHash,scoringHash:run.scoringHash,engineHash:run.engineHash};
-    const blockId=fingerprint(identity),runId=fingerprint({...identity,assignment:run.assignment});
+    const runId=fingerprint({...identity,assignment:run.assignment});
     const outcome=fingerprint({completedPeriods:result.completedPeriods,teams:[...result.teams].sort((a,b)=>a.seat.localeCompare(b.seat))});
     const previous=unique.get(runId);
     if(previous){if(previous!==outcome)throw Error('conflicting outcome for deterministic experiment '+runId);duplicates++;continue;}
     unique.set(runId,outcome);
-    if(!blocks.has(blockId))blocks.set(blockId,{...identity,rotations:new Set(),runs:0});
     const b=blocks.get(blockId);b.rotations.add(run.rotation);b.runs++;
-    if(!versions.has(run.engineHash))versions.set(run.engineHash,{uniqueRuns:0,completeRotationBlocks:0});
     versions.get(run.engineHash).uniqueRuns++;
    }
   }
@@ -63,4 +71,4 @@ if(require.main===module){
  const {analyze}=require('../src/fairness-v5');
  console.log(JSON.stringify(coverage(paths.map(p=>JSON.parse(fs.readFileSync(p,'utf8'))),analyze),null,2));
 }
-module.exports={coverage,effectiveEvents};
+module.exports={coverage,effectiveEvents,scenarioIdentity};
