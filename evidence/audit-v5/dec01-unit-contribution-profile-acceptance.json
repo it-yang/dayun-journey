@@ -1,0 +1,113 @@
+{
+  "baseline": "8af200b120a7cc1209294376fa1271d76bb998ac",
+  "previousFull": {
+    "run": 46568182574,
+    "job": 142372352322,
+    "tests": 1438,
+    "workflows": 14,
+    "audit": 18
+  },
+  "candidate": {
+    "pr": 124,
+    "head": "2741609f41755d0963b7a6bda7e83a13a5e80edb",
+    "run": 46569451738,
+    "job": 142376636197,
+    "tests": 24,
+    "passed": 24,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "source": [
+      {
+        "path": "src/league.js",
+        "blob": "84a079f762ff0d179ed332094f803f08af0dc7dd",
+        "sha256": "2911655d5343a4bca09c1d10eba0aa3dac1a4a30cbb06165e740f5e028447229"
+      },
+      {
+        "path": "src/quarter-ai.js",
+        "blob": "053d3d598af6004471b2856e4f3e5a3cd583e5f3",
+        "sha256": "c9c0beea72f64167dd42020e116bb92ca7c3b900ddf95ad193e89b6c35aafb11"
+      },
+      {
+        "path": "tests/unit-contribution-profile-v5.test.js",
+        "blob": "6ec6f66810e2c30cdb6af48fa9b50d0a094e1bb3",
+        "sha256": "dded9681a66b19f1a3293aff27cf8ce7a078bc9f459f908961f14c2a1b34c6d6"
+      }
+    ],
+    "actualSeasons": 2,
+    "periodsPerSeason": 32,
+    "profitWan": [
+      23878.33,
+      32415.15
+    ],
+    "closingCashWan": [
+      32203.94,
+      40676.76
+    ],
+    "fastbusContributionWan": [
+      -2038.69,
+      -706.69
+    ],
+    "fastbusTicketWan": [
+      1483.95,
+      812.42
+    ],
+    "score": [
+      0,
+      57.14
+    ],
+    "scoringHash": "829bb6de9ba6a0750c6684b6d0aca209bf40687cdc0a15b2bd5f312001d870ed",
+    "controlParameterHash": "9cd1ad46eab815b112c261fc96fee23ff709165f786e67c56f76b846ff7cf2d4",
+    "candidateParameterHash": "84ec2cba32bcf88fe13a00c0fdc3abf87a046d0e466dd97d123f36fa0fe46e98"
+  },
+  "crossEnvironment": {
+    "run": 46568273375,
+    "jobs": [
+      142372664153,
+      142372664453,
+      142372664468,
+      142372664515,
+      142372664527,
+      142372664562
+    ],
+    "seasons": 48,
+    "quarters": 1536,
+    "scenarios": [
+      {
+        "id": "d80-f120-e125",
+        "profitWan": [
+          22873.83,
+          28688.16
+        ],
+        "fastbusContributionWan": [
+          -2177.84,
+          -849.2
+        ]
+      },
+      {
+        "id": "d120-f90-e80",
+        "profitWan": [
+          24410.36,
+          32480.66
+        ],
+        "fastbusContributionWan": [
+          -1927.27,
+          -669.66
+        ]
+      },
+      {
+        "id": "d120-f120-e125",
+        "profitWan": [
+          23943.23,
+          32345.19
+        ],
+        "fastbusContributionWan": [
+          -2016.49,
+          -694.95
+        ]
+      }
+    ],
+    "allWinners": "service-differentiation"
+  },
+  "scope": "Explicit optional profile, not default; no fairness approval. Parallel PR125 redundant, excluded from integration. Full regression of new integrated head pending."
+}
