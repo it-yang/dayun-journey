@@ -1,0 +1,196 @@
+{
+  "baseline": "9d00cafbf41d00d442c278b57f565f0930cd4ae0",
+  "pr": 108,
+  "head": "0e5956d3905114c086e9f74701a6dba65cc2a27a",
+  "run": 46559951104,
+  "scope": "24 deterministic five-year seasons; control is a repeat of earlier configuration, not 24 independent random samples or 360-plan coverage",
+  "groups": [
+    {
+      "variant": "control",
+      "job": 142344555932,
+      "serviceCostWan": 480,
+      "marketingStrength": 0.4,
+      "completed": 8,
+      "status": "REVIEW_REQUIRED",
+      "issues": [
+        "WIN_CONCENTRATION",
+        "NO_OBSERVED_WIN_PATH"
+      ],
+      "metrics": [
+        {
+          "strategy": "balanced",
+          "avgScore": 40.72,
+          "avgProfitWan": 19293.66,
+          "wins": 0
+        },
+        {
+          "strategy": "cost-leadership",
+          "avgScore": 20.72,
+          "avgProfitWan": 18833.91,
+          "wins": 0
+        },
+        {
+          "strategy": "service-differentiation",
+          "avgScore": 97.14,
+          "avgProfitWan": 25309.49,
+          "wins": 8
+        },
+        {
+          "strategy": "scale-expansion",
+          "avgScore": 25.71,
+          "avgProfitWan": 19180.32,
+          "wins": 0
+        },
+        {
+          "strategy": "innovation",
+          "avgScore": 51.43,
+          "avgProfitWan": 20175.54,
+          "wins": 0
+        },
+        {
+          "strategy": "focused",
+          "avgScore": 72.86,
+          "avgProfitWan": 22396.59,
+          "wins": 0
+        },
+        {
+          "strategy": "asset-light",
+          "avgScore": 4.29,
+          "avgProfitWan": 18049.35,
+          "wins": 0
+        },
+        {
+          "strategy": "adaptive-ai",
+          "avgScore": 87.14,
+          "avgProfitWan": 23361.49,
+          "wins": 0
+        }
+      ]
+    },
+    {
+      "variant": "service-cost-high",
+      "job": 142344555528,
+      "serviceCostWan": 1000,
+      "marketingStrength": 0.4,
+      "completed": 8,
+      "status": "REVIEW_REQUIRED",
+      "issues": [
+        "WIN_CONCENTRATION",
+        "NO_OBSERVED_WIN_PATH"
+      ],
+      "metrics": [
+        {
+          "strategy": "balanced",
+          "avgScore": 42.15,
+          "avgProfitWan": 19293.66,
+          "wins": 0
+        },
+        {
+          "strategy": "cost-leadership",
+          "avgScore": 22.15,
+          "avgProfitWan": 18833.91,
+          "wins": 0
+        },
+        {
+          "strategy": "service-differentiation",
+          "avgScore": 95.71,
+          "avgProfitWan": 24124.27,
+          "wins": 8
+        },
+        {
+          "strategy": "scale-expansion",
+          "avgScore": 27.14,
+          "avgProfitWan": 19180.32,
+          "wins": 0
+        },
+        {
+          "strategy": "innovation",
+          "avgScore": 46.43,
+          "avgProfitWan": 19530.74,
+          "wins": 0
+        },
+        {
+          "strategy": "focused",
+          "avgScore": 72.86,
+          "avgProfitWan": 22396.59,
+          "wins": 0
+        },
+        {
+          "strategy": "asset-light",
+          "avgScore": 5,
+          "avgProfitWan": 18049.35,
+          "wins": 0
+        },
+        {
+          "strategy": "adaptive-ai",
+          "avgScore": 88.57,
+          "avgProfitWan": 23185.99,
+          "wins": 0
+        }
+      ]
+    },
+    {
+      "variant": "marketing-effect-zero",
+      "job": 142344555908,
+      "serviceCostWan": 480,
+      "marketingStrength": 0,
+      "completed": 8,
+      "status": "REVIEW_REQUIRED",
+      "issues": [
+        "WIN_CONCENTRATION",
+        "NO_OBSERVED_WIN_PATH"
+      ],
+      "metrics": [
+        {
+          "strategy": "balanced",
+          "avgScore": 40.72,
+          "avgProfitWan": 19472.11,
+          "wins": 0
+        },
+        {
+          "strategy": "cost-leadership",
+          "avgScore": 19.29,
+          "avgProfitWan": 19083.5,
+          "wins": 0
+        },
+        {
+          "strategy": "service-differentiation",
+          "avgScore": 96.43,
+          "avgProfitWan": 24379.7,
+          "wins": 8
+        },
+        {
+          "strategy": "scale-expansion",
+          "avgScore": 0,
+          "avgProfitWan": 18700.16,
+          "wins": 0
+        },
+        {
+          "strategy": "innovation",
+          "avgScore": 48.57,
+          "avgProfitWan": 19965.64,
+          "wins": 0
+        },
+        {
+          "strategy": "focused",
+          "avgScore": 72.86,
+          "avgProfitWan": 22342.51,
+          "wins": 0
+        },
+        {
+          "strategy": "asset-light",
+          "avgScore": 34.28,
+          "avgProfitWan": 19088.89,
+          "wins": 0
+        },
+        {
+          "strategy": "adaptive-ai",
+          "avgScore": 87.85,
+          "avgProfitWan": 23250.99,
+          "wins": 0
+        }
+      ]
+    }
+  ],
+  "decision": "Retain experimental tool only. Do not adopt extreme coefficients or change scoring. Proceed to original 45-event/360-rotation plan."
+}
