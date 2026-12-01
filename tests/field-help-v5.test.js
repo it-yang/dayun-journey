@@ -80,3 +80,10 @@ test('AUD37 actual AI authorization and teaching debrief field IDs have accurate
  a.match(html('teaching.html'),/field\('alternative',/);a.match(html('teaching.html'),/field\('nextAction',/);
  a.match(G.explain('teaching','','','alternative'),/替代方案/);a.match(G.explain('teaching','','','nextAction'),/下一季度可执行/);a.match(G.explain('teaching','','','nextAction'),/不自动修改正式草稿/);
 });
+
+test('AUD37 dispatch errors explain safe next action without bypassing roster or accounting evidence',()=>{
+ const pairs=[['教学完成时段须位于已审批维修窗口内','不改变原停运或费用'],['原维修计划已登记完工','不重复提交'],['历史排班与结算不一致','不重建或补写历史'],['排班约束过期，请重新校验并附加','重新校验排班'],['充电后SOC超过有效电池容量','kWh'],['仅本组CEO或COO登记教学维修完工','不借用其他账号']];
+ for(const [message,expected] of pairs)a.ok(G.recovery(message).includes(expected));
+ a.equal(G.recovery('校验通过；正式赛局未修改。'),'');
+ const fs=require('node:fs'),html=fs.readFileSync(require('node:path').join(__dirname,'../public/minute-dispatch-v5.html'),'utf8');a.match(html,/DayunFieldHelp\?\.recovery\(t\)/);
+});

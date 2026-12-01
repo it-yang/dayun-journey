@@ -199,7 +199,13 @@ function practice(choice){
  return {price,served,revenue,variable,fixed,contribution:revenue-variable-fixed};
 }
 function readiness(s){if(s?.actor?.host!==true)return null;const total=Number(s.seasonYears)*4,period=s.period,p=s.progress;if(![20,32,40].includes(total)||!Number.isInteger(period)||period<0||period>total||!Array.isArray(p)||p.length!==8||new Set(p.map(x=>x?.id)).size!==8||p.some(x=>!/^T[1-8]$/.test(x?.id)||typeof x.submitted!=='boolean'))return {status:'unknown',message:'提交状态不完整，请刷新；不可据此认定可结算。',pending:[]};if(period===total)return {status:'complete',message:'赛季经营已结束，请完成评价与榜单复盘。',pending:[]};const pending=p.filter(x=>!x.submitted).map(x=>x.id);return {status:pending.length?'waiting':'ready_for_review',message:pending.length?'尚有 '+pending.length+' 组待提交：'+pending.join('、')+'。':'八组均已提交，请核对事件、合同及暂存资本动作后再结算。',pending};}
-function recovery(message){const m=String(message??'');if(/版本冲突|版本无效|预览失效|版本.*状态|状态.*版本/.test(m))return '建议：刷新页面，核对最新状态及季度，重新发起本次操作。';if(/八组未全部完成审批|八组.*未.*提交/.test(m))return '建议：查看各组提交进度，提醒未完成组按审批流程处理。';if(/无岗位字段权限|禁止修改|无权限|仅主持人/.test(m))return '建议：检查岗位、提交状态及权限，不要借用他人凭证。';if(/现金缺口超过授信|授信不足|借款超过授信/.test(m))return '建议：核对现金与负债，调整投资、运力或资金安排；不得绕过授信限制。';if(/联营.*合计100%/.test(m))return '建议：收入分成与成本分摊分别使用0–1小数，各自合计1。';if(/危机保护.*禁止新增经营交易/.test(m))return '建议：保护/复核期不得新增客户服务、联营或租入合同，也不得推进未生效经营合同；已生效合同仍按原规则履约或赔付，经批准的资产处置、救助和重整按对应流程办理。';if(/危机保护/.test(m))return '建议：查看企业危机阶段与允许动作，按原规则制定救助或重整方案。';return '';}
+function recovery(message){const m=String(message??'');
+if(/教学完成时段须位于已审批维修窗口内/.test(m))return '建议：核对已审批的日期、开始与结束分钟；完工登记不改变原停运或费用。';
+if(/原维修计划已登记完工/.test(m))return '建议：刷新历史登记查看已保存的完工记录，不重复提交。';
+if(/缺少原审批排班证明|维修窗口不存在或重复|历史排班证明损坏|历史排班与结算不一致|历史排班原件指纹不一致/.test(m))return '建议：核对本组原审批排班与结算历史；证据异常交主持人复核，不重建或补写历史。';
+if(/排班资源或经营事件已变化|排班预演指纹已变化|排班约束过期|排班附件版本或审批状态冲突/.test(m))return '建议：刷新本组季度、经营事件及资源，重新校验排班；仅未提交草稿可按原权限修改。';
+if(/充电后SOC超过有效电池容量/.test(m))return '建议：核对当前电量、车辆有效电池容量与充电量（kWh），减少补能量或调整时间。';
+if(/仅本组CEO或COO登记教学维修完工/.test(m))return '建议：由本组获授权的CEO或COO按原窗口登记，不借用其他账号。';if(/版本冲突|版本无效|预览失效|版本.*状态|状态.*版本/.test(m))return '建议：刷新页面，核对最新状态及季度，重新发起本次操作。';if(/八组未全部完成审批|八组.*未.*提交/.test(m))return '建议：查看各组提交进度，提醒未完成组按审批流程处理。';if(/无岗位字段权限|禁止修改|无权限|仅主持人/.test(m))return '建议：检查岗位、提交状态及权限，不要借用他人凭证。';if(/现金缺口超过授信|授信不足|借款超过授信/.test(m))return '建议：核对现金与负债，调整投资、运力或资金安排；不得绕过授信限制。';if(/联营.*合计100%/.test(m))return '建议：收入分成与成本分摊分别使用0–1小数，各自合计1。';if(/危机保护.*禁止新增经营交易/.test(m))return '建议：保护/复核期不得新增客户服务、联营或租入合同，也不得推进未生效经营合同；已生效合同仍按原规则履约或赔付，经批准的资产处置、救助和重整按对应流程办理。';if(/危机保护/.test(m))return '建议：查看企业危机阶段与允许动作，按原规则制定救助或重整方案。';return '';}
 function investmentPractice(choice){
  const choices={defer:{buy:0,finance:0},cash:{buy:1,finance:0},finance:{buy:1,finance:1},expand:{buy:2,finance:1}};
  if(!Object.hasOwn(choices,choice))return null;

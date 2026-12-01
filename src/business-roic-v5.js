@@ -115,8 +115,8 @@ function vehicleSaleAttribution({row,periodId,results,refs,journals,assignments}
  if(!bridge||!Array.isArray(seg?.rows)||row.financialCloseAudit?.status!=='reconciled')return {...out,status:'review_required'};
  const sales=results.filter(x=>x.kind==='contract'&&x.settlement?.type==='vehicle_sale');
  for(const x of sales){const v=x.settlement,b=v.groupAssetBasis,seller=v.sellerTeamId===row.teamId,buyer=v.buyerTeamId===row.teamId;if(!seller&&!buyer)continue;
-  const a=assignments.filter(a=>a.vehicleId===v.assetId&&a.teamId===v.sellerTeamId),idle=row.energyLedger?.fleetCostAudit?.idleRows?.some(a=>a.vehicleId===v.assetId);
-  if(v.periodId!==periodId||!b||![b.gross,b.dep,v.bookValue,v.price].every(n=>Number.isFinite(n)&&n>=0)||cents(b.gross)-cents(b.dep)!==cents(v.bookValue)||sales.filter(y=>y.settlement.assetId===v.assetId).length!==1||seller&&(a.length>1||(!a.length&&!idle)||a.length===1&&!seg.rows.some(r=>r.id===a[0].businessId))){out.issues.push(x.contractId);continue;}
+  const a=assignments.filter(a=>a.vehicleId===v.assetId),idleRows=row.energyLedger?.fleetCostAudit?.idleRows, idle=Array.isArray(idleRows)?idleRows.filter(a=>a?.vehicleId===v.assetId):[];
+  if(v.periodId!==periodId||!b||![b.gross,b.dep,v.bookValue,v.price].every(n=>Number.isFinite(n)&&n>=0)||cents(b.gross)-cents(b.dep)!==cents(v.bookValue)||sales.filter(y=>y.settlement.assetId===v.assetId).length!==1||seller&&(a.length>1||idle.length>1||a.length+idle.length!==1||a.length===1&&(a[0].teamId!==v.sellerTeamId||!seg.rows.some(r=>r.id===a[0].businessId)))){out.issues.push(x.contractId);continue;}
   const src=contractSources(refs,journals,x.contractId,periodId,['seller','buyer']);
   const exactAmount=n=>Number.isFinite(n)&&n>=0&&Number.isSafeInteger(cents(n))&&Math.abs(n*100-cents(n))<1e-6;
   if(!src||src.length!==2||v.sellerTeamId===v.buyerTeamId||v.transferred!==true||![b.gross,b.dep,v.bookValue,v.price].every(exactAmount)||b.dep>b.gross||v.price<=0){out.issues.push(x.contractId);continue;}
