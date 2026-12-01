@@ -50,3 +50,21 @@ test('AUD-06 isolated fastbus shared-pool season, growth and external share chan
   for(const series of [h1,h2,growth,ext])for(const other of before[p-1].filter(x=>x.poolId!==id))a.equal(series[p-1].find(x=>x.poolId===other.poolId).gross,other.gross);
  }
 });
+
+
+for(const field of ['headquartersAnnualWan','marketingAnnualWan'])test('AUD-06 annual overhead posts exactly one quarter without altering market or fastbus: '+field,()=>{
+ const path='league.'+field,base=C.build(),original=base.config[field],delta=40;
+ const candidate=C.build({schema:1,profileId:'controlled-overhead',changes:[{path,value:original+delta,sourceType:'teaching_assumption',sourceRef:'controlled fixture',reason:'one-variable annual overhead'}]});
+ const run=b=>{const cfg=structuredClone(b.config);cfg.gates.fastbus=1;const l=L.initial(cfg,b.snapshot),before=L.hash(l),r=Q.settle(Q.create(l),l,L.plans(l,1,'equal'),{});a.equal(L.hash(l),before);return r.league.history.at(-1);};
+ const x=run(base),y=run(candidate);
+ a.deepEqual(y.pools,x.pools);a.deepEqual(y.assignments,x.assignments);a.deepEqual(y.results,x.results);
+ a.ok(y.results.some(r=>r.businessId==='fastbus'&&r.servedUnits>0));
+ for(const h of [x,y])for(const r of h.results.filter(r=>r.businessId==='fastbus')){a.equal(r.revenuePolicy,'ticket_gross');a.equal(r.supplierSettlement,0);a.equal(r.recognizedRevenue,r.gmv);}
+ for(const [i,row] of y.rows.entries()){
+  const a0=x.rows[i].statements.incomeStatement,a1=row.statements.incomeStatement;
+  a.equal(row.financialCloseAudit.status,'reconciled');a.equal(x.rows[i].financialCloseAudit.status,'reconciled');
+  a.equal(a1.revenue,a0.revenue);a.equal(a1.directCost,a0.directCost);a.equal(Math.round((a1.operatingExpenses-a0.operatingExpenses)*100),1000);
+  a.equal(Math.round((a0.operatingProfit-a1.operatingProfit)*100),1000);
+ }
+ a.equal(base.config[field],original);a.equal(candidate.report.productionReady,false);
+});
