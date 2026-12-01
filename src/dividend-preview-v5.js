@@ -40,4 +40,18 @@ function preview({league,capitalState,companyId,amountWan,capTableRevision}={}){
  if(left!==0n||split.reduce((n,h)=>n+h.paid,0n)!==amount)reject('DIVIDEND_ALLOCATION_MISMATCH','分配总额不守恒');
  return {status:'preview_only',companyId,period:league.period,capTableRevision,amountWan,upperBoundWan:wan(limit),projectedCashWan:wan(cash-amount),projectedRetainedEarningsWan:wan(retained-amount),allocations:split.map(h=>({holderId:h.holderId,sharesPct:wan(h.weight),amountWan:wan(h.paid),recipientStatus:h.holderId===companyId?'founder_identity_unresolved':capitalState.companies?.[h.holderId]?'registered_company_requires_review':'recipient_identity_unresolved'})),postingAllowed:false,notice:'教学算术上限非可分配利润法律审核；须另行确认股东收款身份、审批、储备、危机限制、税费及集团抵销。'};
 }
-module.exports={preview};
+// Read-only member endpoint: company identity always derives from authenticated role.
+function ownContext(state,key){
+ const actor=require('./governance').authenticate(state,key);
+ if(actor.host||!['CEO','CFO'].includes(actor.role))reject('FORBIDDEN','仅本组CEO或CFO可进行股利预审');
+ const table=state.transactions?.capitalState?.capTables?.[actor.teamId];
+ if(!table||!Number.isSafeInteger(table.revision))reject('DIVIDEND_CAP_TABLE_INVALID','股权表不可用');
+ return {companyId:actor.teamId,period:state.league.period,rev:state.rev,capTableRevision:table.revision,postingAllowed:false};
+}
+function ownPreview(state,key,b){
+ const ctx=ownContext(state,key);
+ if(!b||Array.isArray(b)||Object.keys(b).some(k=>!['amountWan','period','rev','capTableRevision'].includes(k)))reject('DIVIDEND_REQUEST_INVALID','预审请求字段非法');
+ if(b.period!==ctx.period||b.rev!==ctx.rev||b.capTableRevision!==ctx.capTableRevision)reject('CONFLICT','经营或股权版本变化，请重新读取');
+ return preview({league:state.league,capitalState:state.transactions.capitalState,companyId:ctx.companyId,amountWan:b.amountWan,capTableRevision:ctx.capTableRevision});
+}
+module.exports={preview,ownContext,ownPreview};

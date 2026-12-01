@@ -17,3 +17,24 @@ test('AUD10 malformed close, invalid cash or retained-earnings limits and duplic
  const invalid=structuredClone(r);invalid.league.history.at(-1).rows[0].statements.balanceSheet.cash+=1;a.throws(()=>D.preview(args(invalid)),{code:'DIVIDEND_CLOSE_UNVERIFIED'});
  const dup=structuredClone(r);dup.transactions.capitalState.capTables.T1.holders.push({holderId:'T1',sharesPct:1});a.throws(()=>D.preview(args(dup)),{code:'DIVIDEND_CAP_TABLE_INVALID'});a.equal(L.hash(r),before);
 });
+
+test('AUD10 real HTTP own-company dividend preview is read-only, role-isolated and revision-bound',async()=>{
+ const G=require('../src/governance'),{createGovernanceServer}=require('../governance-server');
+ const app=createGovernanceServer(),c=app.credentials;
+ await new Promise(resolve=>app.server.listen(0,'127.0.0.1',resolve));
+ try{
+  const request=async(key,path,body)=>{const r=await fetch('http://127.0.0.1:'+app.server.address().port+path,{method:body?'POST':'GET',headers:{authorization:'Bearer '+key,'content-type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});return {status:r.status,data:await r.json()};};
+  const action=async(key,body)=>{const r=await request(key,'/api/action',body);a.equal(r.status,200,JSON.stringify(r.data));return r.data;};
+  for(let period=1;period<=4;period++){
+   for(const t of c.teams){const k=t.members[0].token,st=await request(k,'/api/state');const p=await action(k,{action:'propose',revision:st.data.team.revision,reason:'dividend preview teaching test'}),hash=p.team.proposal.hash;for(const m of t.members.slice(0,5))await action(m.token,{action:'vote',hash,approve:true});await action(k,{action:'submit',hash});}
+   await action(c.host,{action:'settle',rev:app.getState().rev,expectedPeriod:period});
+  }
+  const key=c.teams[0].members[0].token,cfo=c.teams[0].members.find(m=>m.role==='CFO').token,hr=c.teams[0].members.find(m=>m.role==='HR').token,other=c.teams[1].members[0].token,p='/api/dividend-preview',before=L.hash(app.getState());
+  const x=await request(key,p);a.equal(x.status,200);a.equal(x.data.companyId,'T1');a.equal(x.data.period,4);
+  const b={amountWan:1,period:x.data.period,rev:x.data.rev,capTableRevision:x.data.capTableRevision};
+  for(const k of [key,cfo]){const y=await request(k,p,b);a.equal(y.status,200,JSON.stringify(y.data));a.equal(y.data.companyId,'T1');a.equal(y.data.postingAllowed,false);a.equal(y.data.allocations[0].amountWan,1);}
+  for(const k of [hr,c.host]){a.equal((await request(k,p)).status,403);a.equal((await request(k,p,b)).status,403);}
+  a.equal((await request(other,p)).data.companyId,'T2');a.equal((await request(other,p,{...b,companyId:'T1'})).status,400);
+  a.equal((await request(key,p,{...b,rev:b.rev-1})).status,409);a.equal((await request(key,p,{...b,amountWan:1e9})).status,400);a.equal(L.hash(app.getState()),before);
+ }finally{await new Promise(resolve=>app.server.close(resolve));}
+});
