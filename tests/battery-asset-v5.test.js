@@ -41,5 +41,16 @@ test('AUD34 real quarterly battery rental posts operating expense once, salvage 
  a.equal(round(h.statements.incomeStatement.operatingExpenses-ch.statements.incomeStatement.operatingExpenses),2);a.equal(round(ch.statements.balanceSheet.fixedAssetsGross-h.statements.balanceSheet.fixedAssetsGross),20);
  const next=Q.settle(r.transactions,r.league,L.plans(r.league,2,'equal'),{});verify(next);const h2=next.league.history[1].rows[0],b2=h2.batteryAsset;
  a.equal(b2.rentalExpenseWan,2);a.equal(b2.capex,0);a.equal(b2.proceeds,0);a.equal(b2.rentalRows[0].vehicleId,v.id);
+ for(const [settled,row,periodId] of [[r,h,'Y1Q1'],[next,h2,'Y1Q2']]){
+  const j=settled.transactions.ledger.journals.filter(j=>j.id===`OP:${periodId}:${row.teamId}:battery-rental`);
+  a.equal(j.length,1);a.deepEqual(j[0].entries,[{teamId:row.teamId,account:'OperatingExpense',side:'debit',amount:2},{teamId:row.teamId,account:'Cash',side:'credit',amount:2}]);
+  const expense=settled.transactions.ledger.journals.filter(j=>j.periodId===periodId&&j.id.startsWith(`OP:${periodId}:${row.teamId}:`)).flatMap(j=>j.entries).filter(e=>e.account==='OperatingExpense'&&e.side==='debit').reduce((n,e)=>n+e.amount,0);
+  a.equal(round(expense),row.statements.incomeStatement.operatingExpenses);a.equal(row.operatingJournalSummary.batteryRentalExpenseWan,2);
+ }
+ a.equal(control.transactions.ledger.journals.some(j=>j.id.endsWith(':battery-rental')),false);
+ const op=require('../src/operating-journals');
+ for(const change of [x=>x.batteryAsset.rentalRows.push(structuredClone(x.batteryAsset.rentalRows[0])),x=>x.batteryAsset.rentalRows[0].period=2,x=>x.batteryAsset.rentalExpenseWan=3]){
+  const bad=structuredClone(h);change(bad);a.throws(()=>op.buildOperatingJournals(l.teams[0].balance,bad,'Y1Q1'),/battery rental/);
+ }
  for(const x of [r,next]){const p=x.league.history.at(-1);a.ok(p.pools.every(m=>m.gross===m.served+m.external+m.unmet));for(const z of p.results.filter(z=>z.businessId==='fastbus')){a.equal(z.recognizedRevenue,z.gmv);a.equal(z.supplierSettlement,0);}}
 });
