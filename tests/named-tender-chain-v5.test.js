@@ -38,3 +38,13 @@ test('AUD03 market-wide contract source rejects duplicate customer and forged te
  }
  const duplicate=structuredClone(league);duplicate.namedTenderContracts.push({...duplicate.namedTenderContracts[0],teamId:'T2'});a.throws(()=>T.award(duplicate,2,[],offers,duplicate.teams),/合同来源非法或跨组重复/);
 });
+
+test('AUD03 historical spot price, units and revenue must reconcile independently of aggregate income',()=>{
+ const {league,settle}=fixture();settle(1);settle(2);settle(3);
+ const orig=JSON.stringify(league);a.equal(T.history(league,'T1').status,'verified');a.equal(JSON.stringify(league),orig);
+ const result=l=>l.history[0].results.find(r=>r.teamId==='T1'&&r.businessId===T.ID);
+ for(const edit of [l=>{result(l).price+=100;},l=>{const r=result(l);r.namedTender.spotRevenueYuan+=100;r.recognizedRevenue+=100;l.history[0].rows[0].byBusiness[0].revenueWan+=.01;},l=>{const r=result(l);r.namedTender.spotUnits=-1;r.namedTender.namedUnits=2;},l=>l.history[0].rows[0].byBusiness.push({...l.history[0].rows[0].byBusiness[0]})]){
+  const x=structuredClone(league);edit(x);const before=JSON.stringify(x),h=T.history(x,'T1');a.equal(h.status,'review_required');a.equal(h.periods[0].status,'review_required');a.deepEqual(h.periods[2].deliveries,[]);a.equal(T.history(x,'T2').status,'verified');a.equal(JSON.stringify(x),before);
+ }
+ const missing=structuredClone(league);missing.history[0].results=null;a.equal(T.history(missing,'T1').status,'review_required');
+});

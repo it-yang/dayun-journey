@@ -12,8 +12,10 @@ function derive({businesses,results,vehicles,assignments,statements,teamId,taxRa
  // Direct cost residual includes idle cost; allocate operating cost by revenue as a teaching assumption.
  directWeights[ids.length-1]=Math.max(0,i.directCost*10000-sum(directWeights,x=>x));
  const revenue=split(cents(i.revenue),revWeights),direct=split(cents(i.directCost),directWeights),opex=split(cents(i.operatingExpenses),revWeights);
- const assigned=new Map(assignments.filter(a=>a.teamId===teamId).map(a=>[a.vehicleId,a.businessId]));
- if(vehicles.some(v=>assigned.has(v.id)&&!businesses.includes(assigned.get(v.id))))throw Error('unknown business allocation');
+ const fleetIds=new Set(vehicles.map(v=>v.id)),ownAssignments=assignments.filter(a=>a.teamId===teamId);
+ if(fleetIds.size!==vehicles.length||vehicles.some(v=>typeof v.id!=='string'||!v.id.trim()||![v.gross,v.dep,v._segmentDep??0].every(n=>Number.isFinite(n)&&n>=0)||v.dep>v.gross)||new Set(ownAssignments.map(a=>a.vehicleId)).size!==ownAssignments.length||ownAssignments.some(a=>!fleetIds.has(a.vehicleId))||assignments.some(a=>a.teamId!==teamId&&fleetIds.has(a.vehicleId)))throw Error('invalid segment vehicle allocation source');
+ const assigned=new Map(ownAssignments.map(a=>[a.vehicleId,a.businessId]));
+ if(ownAssignments.some(a=>!businesses.includes(a.businessId)))throw Error('unknown business allocation');
  const netWeights=ids.map(id=>sum(vehicles.filter(v=>(assigned.get(v.id)||'shared_idle')===id),v=>Math.max(0,cents(v.gross)-cents(v.dep))));
  const depWeights=ids.map(id=>sum(vehicles.filter(v=>(assigned.get(v.id)||'shared_idle')===id),v=>cents(v._segmentDep??0)));
  const {amounts:fixed,...fixedAssetAttribution}=require('./segment-fixed-assets-v5').attribute(cents(b.fixedAssetsGross)-cents(b.accumulatedDepreciation),netWeights,split);

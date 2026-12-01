@@ -13,3 +13,11 @@ test('AUD36 sale attribution rejects simultaneous idle/active, duplicate idle an
  const idle=structuredClone(input);idle.assignments=[];idle.row.energyLedger.fleetCostAudit.idleRows=[{vehicleId:assetId}];a.equal(S.vehicleSaleAttribution(idle).rows[0].businessId,'shared_idle');
  for(const change of [x=>x.row.energyLedger.fleetCostAudit.idleRows.push({vehicleId:assetId}),x=>x.assignments.push({...x.assignments[0],teamId:'T2'}),x=>x.assignments[0].teamId='T2',x=>{x.assignments=[];x.row.energyLedger.fleetCostAudit.idleRows=[{vehicleId:assetId},{vehicleId:assetId}]}]){const x=structuredClone(input);change(x);const r=S.vehicleSaleAttribution(x);a.equal(r.status,'review_required');a.deepEqual(r.rows,[]);}
 });
+
+test('AUD36 pre-transaction capital refuses ambiguous fleet identity or allocation before segment calculation',()=>{
+ const input={businesses:['fastbus','enterprise_commute'],teamId:'T1',taxRate:.25,vehicles:[{id:'A',gross:80,dep:20,_segmentDep:2},{id:'B',gross:50,dep:10,_segmentDep:1}],assignments:[{vehicleId:'A',teamId:'T1',businessId:'fastbus'},{vehicleId:'OTHER',teamId:'T2',businessId:'fastbus'}],results:[{businessId:'fastbus',recognizedRevenue:200000,directCost:100000}],statements:{incomeStatement:{revenue:20,directCost:10,operatingExpenses:2,depreciation:3,operatingProfit:5},balanceSheet:{fixedAssetsGross:130,accumulatedDepreciation:30,accountsReceivable:2,accountsPayable:1,totalEquity:101,debt:0,cash:0}}};
+ const before=JSON.stringify(input),r=S.derive(input);assert.equal(r.rows[0].fixedNetWan,60);assert.equal(r.rows[2].fixedNetWan,40);assert.equal(r.closingOperatingCapitalWan,101);assert.ok(Object.values(r.reconciliation).every(v=>v===0));assert.equal(JSON.stringify(input),before);
+ for(const edit of [x=>x.assignments.push({...x.assignments[0],businessId:'enterprise_commute'}),x=>x.assignments[0].vehicleId='MISSING',x=>x.assignments.push({vehicleId:'A',teamId:'T2',businessId:'fastbus'}),x=>x.vehicles[1].id='A',x=>x.vehicles[0].dep=81,x=>x.vehicles[0]._segmentDep=-1]){
+  const x=structuredClone(input);edit(x);const frozen=JSON.stringify(x);assert.throws(()=>S.derive(x),/invalid segment vehicle allocation source/);assert.equal(JSON.stringify(x),frozen);
+ }
+});
