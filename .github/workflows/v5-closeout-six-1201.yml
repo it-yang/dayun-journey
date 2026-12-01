@@ -1,0 +1,64 @@
+name: V5 six-task closeout acceptance
+on:
+  pull_request:
+    branches: [phase2/unified-staging-1201]
+    paths: ['.github/workflows/v5-closeout-six-1201.yml']
+permissions:
+  contents: read
+concurrency:
+  group: v5-six-closeout-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  market:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Actual market and parameter regression
+        env:
+          VERIFIED_HEAD: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$VERIFIED_HEAD"
+          mkdir -p "$RUNNER_TEMP/closeout"
+          git rev-parse HEAD > "$RUNNER_TEMP/closeout/source-sha.txt"
+          node --check src/market-hierarchy-audit-v5.js
+          node --check src/calibration-440.js
+          node --test tests/aud03-aud06-closeout-v5.test.js tests/market-hierarchy-audit-v5.test.js tests/aud03-party-hierarchy.test.js tests/aud06-all-pool-demand.test.js tests/fastbus-quarter-parameter-chain-v5.test.js tests/calibration-440.test.js 2>&1 | tee "$RUNNER_TEMP/closeout/tests.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v5-closeout-market
+          path: ${{ runner.temp }}/closeout/
+  finance-lifecycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Actual equity, liquidation, lifecycle and consolidation regression
+        env:
+          VERIFIED_HEAD: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$VERIFIED_HEAD"
+          mkdir -p "$RUNNER_TEMP/closeout"
+          git rev-parse HEAD > "$RUNNER_TEMP/closeout/source-sha.txt"
+          for f in group-equity-v5 liquidation-claims-v5 vehicle-lifecycle-v5 group-finance-v5; do node --check "src/$f.js"; done
+          node --test tests/aud10-12-34-35-closeout-v5.test.js tests/liquidation-claims-v5.test.js tests/debt-action-guard-v5.test.js tests/aud12-natural-liquidation.test.js tests/aud10-bank-conversion-continuity.test.js tests/vehicle-lifecycle-v5.test.js tests/group-finance-v5.test.js 2>&1 | tee "$RUNNER_TEMP/closeout/tests.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v5-closeout-finance-lifecycle
+          path: ${{ runner.temp }}/closeout/
