@@ -49,3 +49,20 @@ test('AUD34 teaching completion HTTP persists via snapshot and WAL, with role, r
   }finally{await stop();fs.rmSync(dir,{recursive:true,force:true});}
  }
 });
+
+test('AUD34 next-quarter maintenance evidence uses actual settled dispatch, read-only and own-team scoped',()=>{
+ let {s,c,key,input}=fixture();
+ const prior=L.hash(s.league);
+ s=G.transition(s,key,{action:'recordMaintenanceCompletion',rev:s.rev,input});
+ a.equal(L.hash(s.league),prior);
+ a.equal(R.history(s,key,1).recoveryEvidence[0].status,'awaiting_next_close');
+ for(const t of c.teams){const k=t.members[0].token;s=G.transition(s,k,{action:'propose',revision:s.teams[t.teamId].revision,reason:'next quarter evidence'});const hash=s.teams[t.teamId].proposal.hash;for(const m of t.members.slice(0,5))s=G.transition(s,m.token,{action:'vote',hash,approve:true});s=G.transition(s,k,{action:'submit',hash});}
+ s=G.transition(s,c.host,{action:'settle',rev:s.rev,expectedPeriod:2});
+ const before=L.hash(s),e=R.history(s,key,1).recoveryEvidence[0],h=s.league.history[1],assigned=h.assignments.find(x=>x.vehicleId===input.vehicleId&&x.teamId==='T1');
+ a.equal(e.status,assigned?'assigned_next_quarter':'not_observed_in_own_dispatch');
+ a.equal(e.causalRecoveryVerified,false);a.equal(e.accountingEffect,'none');a.equal(L.hash(s),before);
+ if(assigned){a.equal(e.businessId,assigned.businessId);a.equal(e.modeledKm,h.rows.find(x=>x.teamId==='T1').energyLedger.rows.find(x=>x.vehicleId===input.vehicleId).km);}
+ const tampered=structuredClone(s);tampered.maintenanceCompletions[0].proofHash='bad';a.equal(R.history(tampered,key,1).recoveryEvidence[0].status,'review_required');
+ const badClose=structuredClone(s);badClose.league.history[1].rows.find(x=>x.teamId==='T1').financialCloseAudit.status='invalid';a.equal(R.history(badClose,key,1).recoveryEvidence[0].status,'review_required');
+ a.deepEqual(R.history(s,c.teams[1].members[0].token,1).completionRecords,[]);
+});
