@@ -6156,7 +6156,7 @@
     "src/group-interest-source-v5.js": "8ec34ab9d1a25ddc8e989329a8f82b6b3323ec7730e40172900e4702a29f6333",
     "src/group-loan-v5.js": "8b61fb81c156c8de501d0b398911f96bdfc812189ff8fb56cfe3b2d1da86fb2d",
     "src/innovation-pilot-v5.js": "725c73acf2373dc6e6b0d35a35b0a60a579f30bbf7bed56a16d443321f3eab13",
-    "src/league.js": "0fc3f23795938548d4400768627541c2a864d1482b8ba4a64b25583b1b311657",
+    "src/league.js": "2911655d5343a4bca09c1d10eba0aa3dac1a4a30cbb06165e740f5e028447229",
     "src/line-config-v5.js": "8abbf70033e3739d2b3894b1e723bee0b158cc4732730e6d250d33a364c0c5dd",
     "src/line-market-v5.js": "446c93d57c3342490cb5cc15ff64d8c897e7652df0a10f2a5d2e88d89dbcee9d",
     "src/line-portfolio-v5.js": "f96df8dcb522fc29bc2f6dcd24a9403474fd4aa61d94c2d35ad9ef75dc65edd1",
@@ -6177,7 +6177,7 @@
     "src/parameter-provenance-v5.js": "5e7a412cfbc7e1f73230a4c7fcc2d9a944b7c13cc46ef08b651193a048743861",
     "src/parameter-review-v5.js": "252ecdaf0308851d2dd3f617ee54b32f3ab816f03c434009808154a1cf057ce1",
     "src/proposal-sandbox-v5.js": "9265c32bebd33d5c4e7260f286c34f1541a20b210b403cbe4f4a934489d13f2c",
-    "src/quarter-ai.js": "c99dd7a6ac65553cd2aec7b23a2a919e01d5bc4f7baca5db5e288d692c9e4f5a",
+    "src/quarter-ai.js": "c9c0beea72f64167dd42020e116bb92ca7c3b900ddf95ad193e89b6c35aafb11",
     "src/quarter-close-audit.js": "47752fecb2bd258efbd446f990ea8c241d15abccfdc66dfc477ac41634983487",
     "src/quarter-energy-ledger.js": "13eca44002585829eba8af70cfbb53423a18362710721f85e362b3bd800d434e",
     "src/quarterly-transactions.js": "48110ba267e2d3ef8182bcf559dfd68696647fdc6fa2064685de63cde217cb52",
@@ -6468,7 +6468,8 @@
     "tests/maintenance-completion-v5.test.js": "bef058e2f7011c874df5f903fba0980c8e743c54637fd7b829170830882c6278",
     "evidence/audit-v5/dec01-dividend-maintenance-focused.json": "d04a6720889e92d700dc53fd8ca716203b3bffd46020a85a789c263398165bd9",
     "tools/browser-aud34-maintenance-live.py": "4ba900031e8d8c08d96ddc9d3f4c66ca803bae5f0e1e1c38ba25e04cf8ab39fe",
-    "evidence/audit-v5/dec01-live-dividend-maintenance-and-strategy.json": "6d0d003ba526c6860be4552497ff8d311933323d558c4d73ecede251802d6f77"
+    "evidence/audit-v5/dec01-live-dividend-maintenance-and-strategy.json": "6d0d003ba526c6860be4552497ff8d311933323d558c4d73ecede251802d6f77",
+    "tests/unit-contribution-profile-v5.test.js": "dded9681a66b19f1a3293aff27cf8ce7a078bc9f459f908961f14c2a1b34c6d6"
   },
   "counts": {
     "requirements": {
