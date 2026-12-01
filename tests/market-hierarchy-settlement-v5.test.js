@@ -75,3 +75,16 @@ test('AUD-03 reported line swap cannot pass with unchanged pool-level totals',()
  for(const lineId of ids)a.ok(report.issues.some(x=>x.code==='LINE_POSTED_LINE_PARTY_TOTAL'&&x.lineId===lineId&&x.businessId==='fastbus'));
  a.equal(report.businesses.find(b=>b.id==='fastbus').status,'review_required');
 });
+
+
+test('AUD-03 damaged settled source arrays fail closed without mutating league or publishing partial market totals',()=>{
+ const {league}=run(1,false);
+ for(const [mutate,code] of [
+  [h=>{h.rows[0].byBusiness=null;},'SETTLED_TEAM_ROWS_SHAPE'],
+  [h=>{h.results.push(null);},'SETTLED_RESULT_ROWS_SHAPE'],
+  [h=>{h.pools.push(null);},'SETTLED_POOL_ROWS_SHAPE']
+ ]){
+  const bad=structuredClone(league);mutate(bad.history.at(-1));const before=L.hash(bad),out=M.review(bad);
+  a.equal(out.status,'review_required');a.ok(out.issues.some(x=>x.code===code));a.deepEqual(out.businesses,[]);a.deepEqual(out.pools,[]);a.equal(L.hash(bad),before);
+ }
+});

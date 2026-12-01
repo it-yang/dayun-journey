@@ -90,6 +90,13 @@ function jointAttribution({row,periodId,contracts,results,refs,journals,settledR
   if(cents(other.directCost)>0)suffixes.push('cost-out',other.teamId+':cost-in');
   const src=contractSources(refs,journals,x.contractId,periodId,suffixes);
   if(!src||src.length!==suffixes.length){out.issues.push(x.contractId);continue;}
+  // Each original journal must match its purpose and both entity accounts, not only the period totals.
+  const exact=require('./group-interest-source-v5').matchesJournal;
+  const entry=(teamId,account,side,amount)=>({teamId,account,side,amount});
+  const revAmount=money(cents(other.revenue)),costAmount=money(cents(other.directCost)),expected=[];
+  if(revAmount>0)expected.push(['revenue-out',[entry(sourceId,'MarketRevenueReallocation','debit',revAmount),entry(sourceId,'IntercompanyPayable','credit',revAmount)]],[other.teamId+':revenue-in',[entry(other.teamId,'IntercompanyReceivable','debit',revAmount),entry(other.teamId,'JointOperationRevenueShare','credit',revAmount)]]);
+  if(costAmount>0)expected.push(['cost-out',[entry(sourceId,'IntercompanyReceivable','debit',costAmount),entry(sourceId,'OperatingCostReallocation','credit',costAmount)]],[other.teamId+':cost-in',[entry(other.teamId,'JointOperationDirectCost','debit',costAmount),entry(other.teamId,'IntercompanyPayable','credit',costAmount)]]);
+  if(!expected.every(([suffix,entries])=>exact(src,x.contractId+':'+periodId+':'+suffix,periodId,entries))){out.issues.push(x.contractId);continue;}
   const rev=cents(own.revenue)-(row.teamId===sourceId?cents(v.grossRevenue):0),cost=cents(own.directCost)-(row.teamId===sourceId?cents(v.directCost):0),entries=src.flatMap(j=>j.entries);
   const signed=(account,positive)=>sum(entries.filter(e=>e.teamId===row.teamId&&e.account===account),e=>(e.side===positive?1:-1)*cents(e.amount));
   const postedRev=signed('JointOperationRevenueShare','credit')+signed('MarketRevenueReallocation','credit'),postedCost=signed('JointOperationDirectCost','debit')+signed('OperatingCostReallocation','debit'),ar=signed('IntercompanyReceivable','debit'),ap=signed('IntercompanyPayable','credit');

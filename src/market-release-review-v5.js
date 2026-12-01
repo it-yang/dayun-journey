@@ -7,6 +7,12 @@ const core=new Set(['custom_mobility_brokerage','enterprise_commute','tourism_ch
 function review(league){
  const h=league.history.at(-1);if(!h)return {status:'not_settled',businesses:[],pools:[],issues:[]};
  const issues=[],flag=(ok,code,details)=>{if(!ok)issues.push({code,...details})};
+ const records=xs=>Array.isArray(xs)&&xs.every(x=>x!==null&&typeof x==='object'&&!Array.isArray(x));
+ // A damaged settled snapshot cannot be presented as verified or crash the host dashboard.
+ flag(records(h.rows)&&h.rows.every(r=>records(r.byBusiness)),'SETTLED_TEAM_ROWS_SHAPE',{});
+ flag(records(h.results),'SETTLED_RESULT_ROWS_SHAPE',{});
+ flag(records(h.pools),'SETTLED_POOL_ROWS_SHAPE',{});
+ if(issues.length)return {status:'review_required',periodId:h.periodId,businesses:[],pools:[],issues,notice:'已结算市场底稿结构异常，请核查原存档；不确认市场或分业务成交，不修改经营账本。'};
  flag(L.hash({config:league.config,snapshot:league.snapshot})===league.parameterHash,'PARAMETER_HASH',{});
  const catalog=E.CATALOG.businesses,rows=h.rows,results=h.results,phase=Season.phaseForYear(h.year,league.config.years);
  const live=rows.filter(r=>!r.exited||r.byBusiness.length>0);

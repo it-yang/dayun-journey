@@ -6129,7 +6129,7 @@
     "src/battery-asset-v5.js": "234d827612cdb79ee2bbf6eb741ad0cb3a240646fe9ad45eff8afcc1dff6bb4d",
     "src/business-economics.js": "10bd20f5d6dfdf1bbfe7a89268f4102e6dd9c96807ca455cc202194a720e21a5",
     "src/business-network-v5.js": "bea0e87c01ee974ca99fffd8fb6f8bd90a51fa005343aaed861f73fe624d2173",
-    "src/business-roic-v5.js": "e12cab32ec88c402835ee359e5646b4bd53aa6a061c0dc8a1f190559d8e4dca7",
+    "src/business-roic-v5.js": "5c92dbe7782521dcdf0b1aa41315db961ea053240a7e70369cf3193466dda1d6",
     "src/calibration-440.js": "8d8287cdeea3daa72ab17c5e1d1f529a096abd6015f6752df766347b4051bfe4",
     "src/capital.js": "466f82c069a246020dc09a19727787fafd0e454e1a9b81726eee6fac68048307",
     "src/championship.js": "6081b59ec7c3dc41295014dbf275043f526429dbc97ec61c2d5982715aa7cd45",
@@ -6169,7 +6169,7 @@
     "src/longitudinal-health-v5.js": "6d9e20ba11d4538b695ea701dcbda05076e4ab4904c5141c2ce21589d33f8d0b",
     "src/maintenance-evidence-v5.js": "5c063b28cf00a19573e5ee5e24922873592ceeba08732bede94602917b09d607",
     "src/market-hierarchy-audit-v5.js": "00ed3e17219617953d86e19de0d4518be4822c4a192a13c849bb706c96ca1b5a",
-    "src/market-release-review-v5.js": "52865ad16fe47c5a3ed00b887efd6081047ada06c681d5a7d3baec69a34a9481",
+    "src/market-release-review-v5.js": "91abb4d9ce6d3f933b5f948920cac9347d4b8f3038566d479f7819cba72fa88b",
     "src/marketing-replay-v5.js": "db7bead7c5de782f049ad1f45a26927928a221946baa923cb899773ed5dad163",
     "src/minute-dispatch-v5.js": "d0a2de52e9270097f060d9af3a271ed8abee9131dab883926fe2d548e2ca2e1c",
     "src/model-provider.js": "76a15a28f87061fe8d4e84218d93ccc9725fb36b63281001b4f270f0168cb628",
@@ -6331,7 +6331,7 @@
     "tests/maintenance-evidence-v5.test.js": "259307af6c9ac935ab7fb0fab90c39fba43f6865e28c1dfb2af6b4db8295bf77",
     "tests/market-close-v5.test.js": "c053e566d17c5928fe44247d6bb109203fed6e0283eb3fbfda8b5190059b1f84",
     "tests/market-hierarchy-audit-v5.test.js": "07a075870902e3002f52aa6076d929d1a6ec412d0bbaf1b5f973e89a976ee3d4",
-    "tests/market-hierarchy-settlement-v5.test.js": "950a7d41730cbf3a14e4b32e62dbaf87bfe05ed45f71cde26b3d33dd62acd925",
+    "tests/market-hierarchy-settlement-v5.test.js": "3053baa723dd46e82496267e081042dc5f226f27fb9991ff8a6b1b6fde32217a",
     "tests/market-host-hierarchy-v5.test.js": "8e020aacc9e822d7239c26bf1a7bb44661c942953b798db1c9e2f2dd20aa4e41",
     "tests/minute-dispatch-http-v5.test.js": "6e725423ae8381d9429c2f95d28c5adfcc321f5300f0c6e7d75688b2905b3521",
     "tests/minute-dispatch-v5.test.js": "dd8a9f12aaf595f8d19b878c8b5e3f418b276ec091d04790ca31b265d2b145e3",
@@ -6453,7 +6453,7 @@
     "evidence/audit-v5/late-pr101-attempt4.json": "be8f0186256ff4c05798bca94a10ee35f6a6a0d42f93facfeb6cfc298fde5c41",
     "tests/aud03-aud06-closeout-v5.test.js": "b5c6d91bc8257a436d717846bc15c7b1c8ddd00118457995e4aa25d75aa0e2b6",
     "tests/aud10-12-34-35-closeout-v5.test.js": "3247267cb82c41cb20a20894e54a69ab9236fc9ca4a925877147c6fa000ed248",
-    "tests/aud25-aud36-sprint-v5.test.js": "ecfc2bf227d1edd39e4f33370840a5a42f128407a5af837ebaa3a892a9799caa",
+    "tests/aud25-aud36-sprint-v5.test.js": "5f809501ad10191bbe5ec2612464df211a41c7bd13657b413babda8b021aa10c",
     "tests/aud37-aud22-sprint-v5.test.js": "81265d2b2cc5b257d3391176dc7d40d44045e19002e5748478eea3716f70072b",
     "evidence/audit-v5/dec01-ten-task-focused-integration.json": "0d7e676b6b2c27204dc31dfc83635c8fcc2e6946508552929fd89f0765defacd",
     "tools/browser-aud37-guide.py": "188155e3091a38470af109fe36a79874eea1b440bed635cbb001a9cc06fdbf40",
@@ -6579,7 +6579,8 @@
     "PR101 第二次专项46551689807：工作台7/7；压力测试仍失败。纠正此前定位：两次堆栈line4均为Q32结算后最终64读取，非Q31首批。保留原生产超时与并发量，新增默认连接及fresh对照、逐阶段证据；不关单。evidence/audit-v5/late-pr101-attempt2.json",
     "PR101第三轮46552140032：默认连接448/485（末批27成功37 ECONNRESET），fresh 485/485、192工作台、128投票、16审批、Q31重启与备份通过；按动态API服务端Connection: close处置，静态资源保留长连接，默认客户端复验待完成；不关单。evidence/audit-v5/late-pr101-attempt3.json",
     "PR101第四轮46552514817，准确0d23f461：默认及fresh各485/485、工作台8/8、Q31重启及双季度财务/快照通过；默认工作台P95 296ms、全体1388ms。将已验证源码blob、测试、诊断脚本与四轮证据纳入PR100，不携带临时工作流；新统一候选仍需综合验收。AUD24真实设备、三发布门禁及历史状态不变。evidence/audit-v5/late-pr101-attempt4.json",
-    "第32轮AUD-37：补齐股利预审金额及教学维修完工起止分钟三个实际输入项的聚焦提示，原161项扩为164项；新增2项源码映射与焦点/aria恢复测试候选。保留单位、现金/留存收益上限、原审批窗口、只读预审、不解除停运/不重复入账。整仓及原生浏览器复验待执行；不改变历史任务状态、经营参数、评分及G01/G02/G03。"
+    "第32轮AUD-37：补齐股利预审金额及教学维修完工起止分钟三个实际输入项的聚焦提示，原161项扩为164项；新增2项源码映射与焦点/aria恢复测试候选。保留单位、现金/留存收益上限、原审批窗口、只读预审、不解除停运/不重复入账。整仓及原生浏览器复验待执行；不改变历史任务状态、经营参数、评分及G01/G02/G03。",
+    "第34轮：上一统一候选5f9ffcb实际1444/1444、审计18/18、14/14工作流成功（run46577927687/job142404994610）。AUD36联营分业务归属在同额汇总外新增逐凭证用途/主体/借贷科目/金额验证，AUD03主持人市场审核对损坏底稿安全降级为待复核。新增2项回归候选，含正式结算数据损坏和联营两方凭证用途互换。新提交待整仓实测；保持默认参数、评分、快巴独立收入与所有任务/发布门禁不变。"
   ],
   "extensionTasks": [
     {

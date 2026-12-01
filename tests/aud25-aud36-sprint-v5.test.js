@@ -29,3 +29,26 @@ test('AUD-36 missing source business breakdown does not crash or attribute joint
  const args={row,periodId:'Y1Q1',contracts:{J:{terms:{businessId:'fastbus',marketPoolId:b.marketPoolId}}},results:[{kind:'contract',contractId:'J',settlement:{type:'joint_operation',recognizedByTeamId:'T1',allocations:[{teamId:'T1'}]}}],refs:[],journals:[],settledRows:[{teamId:'T1'}]};
  const out=R.jointAttribution(args);a.equal(out.status,'review_required');a.deepEqual(out.rows,[]);a.deepEqual(out.issues,['J']);
 });
+
+
+test('AUD-36 joint operation requires exact journal purposes for both entities, not just matching sums',()=>{
+ const b=require('../src/business-economics').CATALOG.businesses.find(x=>x.id==='fastbus'),periodId='Y1Q1',id='J';
+ const entry=(teamId,account,side,amount)=>({teamId,account,side,amount});
+ const j=(suffix,entries)=>({id:id+':'+periodId+':'+suffix,periodId,entries});
+ const journals=[
+  j('revenue-out',[entry('T1','MarketRevenueReallocation','debit',40),entry('T1','IntercompanyPayable','credit',40)]),
+  j('T2:revenue-in',[entry('T2','IntercompanyReceivable','debit',40),entry('T2','JointOperationRevenueShare','credit',40)]),
+  j('cost-out',[entry('T1','IntercompanyReceivable','debit',20),entry('T1','OperatingCostReallocation','credit',20)]),
+  j('T2:cost-in',[entry('T2','JointOperationDirectCost','debit',20),entry('T2','IntercompanyPayable','credit',20)])
+ ];
+ const contracts={J:{terms:{businessId:'fastbus',marketPoolId:b.marketPoolId,partners:[{teamId:'T1'},{teamId:'T2'}]}}};
+ const settlement={type:'joint_operation',periodId,recognizedByTeamId:'T1',costRecognizedByTeamId:'T1',sourceSettlementId:periodId+':T1:fastbus',grossRevenue:100,directCost:50,allocations:[{teamId:'T1',revenue:60,directCost:30},{teamId:'T2',revenue:40,directCost:20}]};
+ const args={periodId,contracts,results:[{kind:'contract',contractId:id,settlement}],refs:[{contractId:id,journalIds:journals.map(j=>j.id)}],journals,settledRows:[{teamId:'T1',byBusiness:[{id:'fastbus',revenueWan:100,costWan:50}]}]};
+ for(const [teamId,sign] of [['T1',-1],['T2',1]]){
+  const row={teamId,managementMetrics:{businessCapitalBridge:{unattributedDelta:{revenue:40*sign,ebit:20*sign}},businessCapitalReturn:{rows:[{id:'fastbus'}]}},financialCloseAudit:{status:'reconciled'}};
+  const before=JSON.stringify({...args,row}),good=R.jointAttribution({...args,row});a.equal(good.status,'source_verified');a.equal(good.rows[0].revenueDeltaWan,40*sign);a.equal(good.rows[0].directCostDeltaWan,20*sign);
+  const swapped=structuredClone(journals);[swapped[0].entries,swapped[2].entries]=[swapped[2].entries,swapped[0].entries];
+  const bad=R.jointAttribution({...args,row,journals:swapped});a.equal(bad.status,'review_required');a.deepEqual(bad.rows,[]);a.deepEqual(bad.issues,[id]);
+  a.equal(JSON.stringify({...args,row}),before);
+ }
+});
