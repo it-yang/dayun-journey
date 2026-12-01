@@ -6055,7 +6055,7 @@
     "evidence/v5-merge/replayed-natural-season-430.json": "2a2259a8bb0218614846d8994ad88fe344f08003e428a7a728021a7e1bb2e904",
     "evidence/v5-merge/replayed-workshop-rehearsal-440.json": "1e16168cc9b73edc915e6d26b2b89ea245f33b0246244dddc136bc1fa71c6748",
     "evidence/v5-merge/special.log": "7cfa135b8679ab399f0cfb14e3f60556775746d5400592152e80d7b2ef9ac803",
-    "governance-server.js": "42b8b54c472c9178f68b3fc2eb8bac33f837f718974c3e06430ab173e4ecbcf9",
+    "governance-server.js": "56df05734d4a31c1926ff324add57eff3fbb394873c4dd5aaf1b198ac635933b",
     "package.json": "0d5ade1536bc567eb3899bef940446c02051f9de3ddbc3043df7c4f1b8f1ec93",
     "public/ai.html": "f5a1dede612674f82a75d339c00bd8fda59cce7c62fa49ced014e1e992a06cf6",
     "public/fastbus-investment-v5.js": "b1b6e84f5cce678e478f7c3465c680b39d7466708108f25b1cee6aa6c9beed50",
@@ -6404,7 +6404,13 @@
     "workshop/RC440-工作坊运行与验收手册.md": "df84eda5f83c8a64e831ea6233b283d3705f1f39bb7d746f1c0a52edbff72c0f",
     "evidence/audit-v5/unified-ci-187-verification.json": "1fbdf5ad9ffd14136daf88c937d7125fedf2d8fad8bb2430066b0a7c126aee33",
     "tools/browser-int01-rc19.py": "8cef4e750882b068367ef23e580fa6e9e5e0e7148ba7aabf500d89580a72c1b1",
-    "evidence/audit-v5/unified-pr100-browser-failure-verification.json": "d9a9c43825762f2db0407a0601427a31095e730afe723fd184dca23bd9dc45ee"
+    "evidence/audit-v5/unified-pr100-browser-failure-verification.json": "d9a9c43825762f2db0407a0601427a31095e730afe723fd184dca23bd9dc45ee",
+    "tests/workspace.test.js": "6e087e514cdfbd3caddc13876b784d3477e1314f3b8a72652b9569aa286aa68b",
+    "evidence/audit-v5/late-paired-pr101-attempt1.json": "6e8c56d5e4fa7e186647289e68f34b831cb6ccf21504263357be9e76aaa287ac",
+    "tools/late-season-workspace-440.js": "3045c030f547e91e3cd90cf65963c4935789f21a3e089501666ca64ff906e61a",
+    "evidence/audit-v5/late-pr101-attempt2.json": "fbfb02a2f92d48c17da7f87cd11b4470de76aa337cca1a1faf50386389c911ad",
+    "evidence/audit-v5/late-pr101-attempt3.json": "cbe07ab0349d7aee1e83a730ed427337aa643d5a026c0941c0d92f198bdc0b3a",
+    "evidence/audit-v5/late-pr101-attempt4.json": "be8f0186256ff4c05798bca94a10ee35f6a6a0d42f93facfeb6cfc298fde5c41"
   },
   "counts": {
     "requirements": {
@@ -6500,7 +6506,11 @@
     "2026-11-30 研发暂停交接：codex/phase2-local-pr98 继承PR98 2dcad399，交接前代码a144b1c；本地静态检查、审计16/16与全量1237/1237通过。AUD-06默认快照用途未分类0、受控29、候选缺独立夹具190、来源未分类或未绑定225。保留19/9/5/3及G-01/02/03 pending，详细接续见docs/HANDOVER.md。",
     "2026-12-01 统一候选完成原183路径静态融合；961证据路径：936按相同Git blob继承历史SHA256，25按合成后固定源码字节重算。既有证据仅适用于其记录版本；本统一候选未运行check/audit:v5/npm test或原生浏览器。原36项19/9/5/3、AUD37 partial及G01-03 pending不变，不准合并main。",
     "统一候选 a2c4fdae CI #187 run46547178980 job142300906705：静态通过、审计18/18、全量1407/1410（3失败、0取消/跳过）。修正3个测试契约（基准值相同、法人优先拦截及真实退出状态）；新候选未执行回归。原任务状态及门禁不变。证据：evidence/audit-v5/unified-ci-187-verification.json",
-    "PR100 head312407f1：源码两次1410/1410，审计18/18；另3个专项工作流通过，10个浏览器工作流共23个作业失败。共同交互层字段帮助失焦移除导致布局变化为待复验根因，改固定非阻挡提示层，补VM及原生几何回归；新候选尚未执行，不关单。证据：evidence/audit-v5/unified-pr100-browser-failure-verification.json"
+    "PR100 head312407f1：源码两次1410/1410，审计18/18；另3个专项工作流通过，10个浏览器工作流共23个作业失败。共同交互层字段帮助失焦移除导致布局变化为待复验根因，改固定非阻挡提示层，补VM及原生几何回归；新候选尚未执行，不关单。证据：evidence/audit-v5/unified-pr100-browser-failure-verification.json",
+    "PR101 46551026244: 冻结40c2046c的8座次16场配对全部完成，快巴贡献-673.77→224.37万元；64身份第31季度首批读取ECONNRESET，待排查。专项候选引入按企业及提交版本复用投影，逐请求认证；实际性能及新回归待验，不改任务状态。evidence/audit-v5/late-paired-pr101-attempt1.json",
+    "PR101 第二次专项46551689807：工作台7/7；压力测试仍失败。纠正此前定位：两次堆栈line4均为Q32结算后最终64读取，非Q31首批。保留原生产超时与并发量，新增默认连接及fresh对照、逐阶段证据；不关单。evidence/audit-v5/late-pr101-attempt2.json",
+    "PR101第三轮46552140032：默认连接448/485（末批27成功37 ECONNRESET），fresh 485/485、192工作台、128投票、16审批、Q31重启与备份通过；按动态API服务端Connection: close处置，静态资源保留长连接，默认客户端复验待完成；不关单。evidence/audit-v5/late-pr101-attempt3.json",
+    "PR101第四轮46552514817，准确0d23f461：默认及fresh各485/485、工作台8/8、Q31重启及双季度财务/快照通过；默认工作台P95 296ms、全体1388ms。将已验证源码blob、测试、诊断脚本与四轮证据纳入PR100，不携带临时工作流；新统一候选仍需综合验收。AUD24真实设备、三发布门禁及历史状态不变。evidence/audit-v5/late-pr101-attempt4.json"
   ],
   "extensionTasks": [
     {

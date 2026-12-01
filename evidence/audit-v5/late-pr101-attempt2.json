@@ -1,0 +1,14 @@
+{
+  "head": "3e1b931eb8060b4fd01d4e70e087117c7050ad04",
+  "run": 46551689807,
+  "job": 142316401162,
+  "workspaceTests": {
+    "passed": 7,
+    "total": 7
+  },
+  "stress": "failure",
+  "correction": "Stack line 4:85 in both attempts refers to final 64 workspace reads after Q32 settlement and snapshot assertions, not initial Q31 batch. No completed result file.",
+  "hypothesis": "stale keepalive sockets after synchronous disk verification in same event loop, or other transport failure; not proven",
+  "next": "two parallel identical 64-identity scenarios, default persistent connections and explicit fresh connections; allSettled final batch preserves individual failures; no retries, no timeout changes, no production changes, both must be separately assessed",
+  "newResult": "pending"
+}
