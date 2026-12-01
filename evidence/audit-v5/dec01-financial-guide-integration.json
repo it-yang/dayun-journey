@@ -1,0 +1,77 @@
+{
+  "scope": "Verified focused tests; new integrated full regression pending",
+  "baseline": "35031df5ec7935948c7b50b16fe010afb54b50be",
+  "baselineFullRegression": {
+    "run": 46556654833,
+    "job": 142333324675,
+    "tests": 1426,
+    "auditTests": 18,
+    "workflows": 14,
+    "jobs": 35
+  },
+  "integration": "32c35f7fdd64b91eb86bf8f2b15f66bc2a510689",
+  "pr104": {
+    "head": "56a00d3a445a8c11a576c067704620d132644d7d",
+    "run": 46558169250,
+    "job": 142338424646,
+    "roleViewportCombinations": 4,
+    "reconciledTeams": 8,
+    "quarter": 1,
+    "pageErrors": 0,
+    "limitations": "Scripted roles, emulated mobile, not physical devices or human usability"
+  },
+  "pr105": {
+    "head": "ec68420ab96b6b4ff73ff3385beb18312f0a7f36",
+    "run": 46558385214,
+    "job": 142339171420,
+    "tests": 6,
+    "seasons": 8,
+    "status": "REVIEW_REQUIRED",
+    "decision": "Do not integrate; quarterly draft already resets; no score/profit improvement"
+  },
+  "pr106": {
+    "head": "1f18d0f4d381a2779eb65b302b4013611e947d92",
+    "run": 46558867030,
+    "job": 142340834355,
+    "tests": 23,
+    "failed": 0,
+    "fastbusRevenueWan": 14478.72
+  },
+  "pr107": {
+    "head": "ce93a2240df244e387fbc558013f96234e866ae4",
+    "run": 46559340452,
+    "job": 142342458854,
+    "tests": 50,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "insurance": {
+      "quarters": 32,
+      "claims": 197,
+      "renewals": 4320,
+      "lossWan": 591,
+      "recoveryWan": 394,
+      "fastbusServedUnits": 10432016
+    },
+    "lifecycle": {
+      "quarters": 32,
+      "fastbusServedUnits": 8268028,
+      "serviceAndExchangeJobs": 4206,
+      "batteryExchangeJobs": 36
+    }
+  },
+  "sourceSha256": {
+    "src/debt-action-guard-v5.js": "0230fb42efe314742939416edf0a98d5e73791d3e00d608eddedc044bf913b44",
+    "src/group-finance-v5.js": "4ea8b3c9a6829a23e3fbbef20395716926aec5fec9ab9077e85fea11715fa18c",
+    "src/quarterly-transactions.js": "48110ba267e2d3ef8182bcf559dfd68696647fdc6fa2064685de63cde217cb52",
+    "src/vehicle-insurance-v5.js": "3784fb0727619e23f1183656e563dfd2e7e720d0791950ebbd82e138c5f075e7",
+    "tests/debt-action-guard-v5.test.js": "75d16c59bb21fc14a5a18fc5ca2772dba6145da7ad39475b2ce39d22eb6afbf3",
+    "tests/group-finance-v5.test.js": "356f4e8db7c1432951387c5e2ab9a9ad8f4b1370a717ace56198fdbd2471fc46",
+    "tests/intercompany-loan-v5.test.js": "4a6bf1f8eb1ce4d69166f7f3caaeb5025e7433dc8fe4aae2defe3c16dda38d16",
+    "tests/vehicle-finance-v5.test.js": "7d3bb8542a0ab1a34fd5e75f256cf77b64be06a73c0a85868e4d11dc21b8f132",
+    "tests/vehicle-insurance-v5.test.js": "58d1a8ba10e6fdc95e32e9f7381bb8bef200f4c8f5423e9de0dbe7b57419ff8f",
+    "tools/browser-aud37-guide.py": "188155e3091a38470af109fe36a79874eea1b440bed635cbb001a9cc06fdbf40"
+  },
+  "formalClosureUnchanged": true,
+  "temporaryWorkflowsExcluded": true
+}
