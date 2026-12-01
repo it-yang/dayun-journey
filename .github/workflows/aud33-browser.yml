@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths:
       - 'tools/browser-aud33-dispatch.py'
+      - 'tools/browser-aud34-maintenance-live.py'
+      - 'public/field-help-v5.js'
+      - 'src/maintenance-recovery-evidence-v5.js'
       - 'public/minute-dispatch-v5.html'
       - 'src/minute-dispatch-v5.js'
       - 'src/dispatch-cap-v5.js'
@@ -38,10 +41,13 @@ jobs:
           set -o pipefail
           export CHROMIUM_PATH="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
           python tools/browser-aud33-dispatch.py 2>&1 | tee "${RUNNER_TEMP}/aud33-browser.log"
+          python tools/browser-aud34-maintenance-live.py 2>&1 | tee "${RUNNER_TEMP}/aud34-browser.log"
       - name: Preserve actual browser evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: aud33-browser-evidence
-          path: ${{ runner.temp }}/aud33-browser.log
+          path: |
+            ${{ runner.temp }}/aud33-browser.log
+            ${{ runner.temp }}/aud34-browser.log
           if-no-files-found: warn

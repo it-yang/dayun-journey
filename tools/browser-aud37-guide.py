@@ -128,10 +128,43 @@ try:
             navigate(page,'finance',False)
             expect(page.locator('#pageTitle')).to_have_text('财务中心')
             expect(page.locator('#guidePanel')).to_be_visible()
+            # Real post-close V5 fields, not simulated DOM. Verify access for four roles.
+            before_fields=api(host)['rev']
+            field_checks=[]
+            members=credentials['teams'][0]['members']
+            for role,key in [('CEO',player),('CFO',next(m['token'] for m in members if m['role']=='CFO')),('HR',next(m['token'] for m in members if m['role']=='HR')),('HOST',host)]:
+                for mobile in [False,True]:
+                    context=browser.new_context(viewport={'width':390 if mobile else 1440,'height':844 if mobile else 900},is_mobile=mobile,has_touch=mobile)
+                    field_page=context.new_page()
+                    field_page.on('pageerror',lambda e:errors.append(str(e)))
+                    response=field_page.goto(url+'/v5-center')
+                    assert response and response.status==200
+                    field_page.locator('#key').fill(key)
+                    field_page.locator('#enter').click()
+                    expect(field_page.locator('#app')).to_be_visible()
+                    panel=field_page.locator('#dividendPanel')
+                    allowed=role in ['CEO','CFO']
+                    if allowed:
+                        expect(panel).to_be_visible()
+                        field=field_page.locator('#dividendAmount')
+                        tip=field_page.locator('#dayun-field-help-v5')
+                        field.focus()
+                        expect(tip).to_be_visible()
+                        expect(tip).to_contain_text('拟分配股利（万元）')
+                        expect(tip).to_contain_text('不形成付款')
+                        expect(field).to_have_attribute('aria-describedby','dayun-field-help-v5')
+                        field_page.locator('#dividendPreview').focus()
+                        expect(tip).to_be_hidden()
+                        assert field.get_attribute('aria-describedby') is None
+                    else:
+                        expect(panel).to_be_hidden()
+                    field_checks.append({'role':role,'viewport':'mobile-emulated' if mobile else 'desktop','dividendVisible':allowed,'focusHelpVerified':allowed})
+                    context.close()
+            assert api(host)['rev']==before_fields,'field help changed formal state'
             assert not errors,errors
         finally:
             browser.close()
-    result={'status':'PASS','browser':'native Chromium','checks':checks,'guideReadOnlyRevUnchanged':True,'actualHttpQuarterSettled':1,'reconciledTeams':8,'pageErrors':0,'limits':'scripted roles, emulated mobile viewport; no human or physical-device approval'}
+    result={'status':'PASS','browser':'native Chromium','checks':checks,'guideReadOnlyRevUnchanged':True,'fieldChecks':field_checks,'fieldHelpReadOnly':True,'actualHttpQuarterSettled':1,'reconciledTeams':8,'pageErrors':0,'limits':'scripted roles, emulated mobile viewport; no human or physical-device approval'}
     print(json.dumps(result,ensure_ascii=False))
 finally:
     process.terminate()

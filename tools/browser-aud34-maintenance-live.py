@@ -1,5 +1,5 @@
 """AUD-34 maintenance completion real Chromium + disposable HTTP season; no real participant credentials.
-Run with Python Playwright and Chromium: python tools/browser-aud33-dispatch.py
+Run with Python Playwright and Chromium: python tools/browser-aud34-maintenance-live.py
 """
 import json
 import os
@@ -145,6 +145,20 @@ try:
             panel=page.locator('#maintenanceCompletionRows')
             expect(panel).to_contain_text('待登记教学完工')
             expect(panel.get_by_role('button',name='确认教学完工')).to_have_count(1)
+            # The dynamic fields must be bound in the actual rendered history, not only a DOM stub.
+            tip=page.locator('#dayun-field-help-v5')
+            for field_id,fragment in [('completionStart','不得早于已审批维修窗口开始'),('completionEnd','不得超过已审批维修窗口结束')]:
+                field=panel.locator('[data-field="'+field_id+'"]')
+                expect(field).to_be_visible()
+                field.focus()
+                expect(tip).to_be_visible()
+                expect(tip).to_contain_text(fragment)
+                expect(tip).to_contain_text('仅教学登记')
+                expect(field).to_have_attribute('aria-describedby','dayun-field-help-v5')
+                panel.get_by_role('button',name='确认教学完工').focus()
+                expect(tip).to_be_hidden()
+                assert field.get_attribute('aria-describedby') is None
+            assert api(host)['rev']==before
             panel.get_by_label('模拟实际开始分钟',exact=False).fill('479')
             panel.get_by_role('button',name='确认教学完工').click()
             expect(page.locator('#status')).to_contain_text('审批维修窗口')
@@ -187,7 +201,7 @@ try:
             assert not errors,errors
         finally:
             browser.close()
-    print(json.dumps({'status':'PASS','browser':'native Chromium','backend':'real disposable HTTP server','checks':['login','add/edit/delete','overlap rejected','read-only fastbus supply','attach/clear/reattach','cross-team isolation','unapproved settlement rejected','eight-team approval and settlement','fastbus cap and financial reconciliation','next-quarter refresh','approved dated maintenance versus posted lifecycle cost','native completion rejected outside window','native completion write and reload','mobile HR and cross-team isolation','no duplicate accounting'],'pageErrors':len(errors)},ensure_ascii=False))
+    print(json.dumps({'status':'PASS','browser':'native Chromium','backend':'real disposable HTTP server','checks':['login','add/edit/delete','overlap rejected','read-only fastbus supply','attach/clear/reattach','cross-team isolation','unapproved settlement rejected','eight-team approval and settlement','fastbus cap and financial reconciliation','next-quarter refresh','approved dated maintenance versus posted lifecycle cost','native dynamic field focus/blur and aria help','native completion rejected outside window','native completion write and reload','mobile HR and cross-team isolation','no duplicate accounting'],'pageErrors':len(errors)},ensure_ascii=False))
 finally:
     p.terminate()
     try:
