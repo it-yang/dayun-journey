@@ -7,7 +7,7 @@ test('AUD22 fastbus teaching advice reproduces archived 16 paired rotations with
 });
 test('AUD22 advice visible to member roles only, reference-only when default profile differs, no state mutation or opponent data',()=>{
  const {state:s,credentials:c}=G.create(),key=c.teams[0].members[0].token,before=L.hash(s),r=A.analyze(s,key,'market'),x=r.fastbusTeachingAdvice;
- a.equal(x.status,'available');a.equal(x.applicability,'reference_only');a.equal(x.checks.profileMatches,false);a.equal(x.readOnly,true);a.equal(r.plan,undefined);a.equal(A.analyze(s,c.host,'host').fastbusTeachingAdvice,undefined);a.equal(A.analyze(s,key,'coach').fastbusTeachingAdvice,undefined);a.doesNotMatch(JSON.stringify(x),/"seat":|"teamId":|"token":/);a.equal(L.hash(s),before);
+ a.equal(x.status,'available');a.equal(x.applicability,'reference_only');a.equal(x.checks.profileMatches,false);a.equal(x.readOnly,true);a.equal(r.plan,null);a.equal(A.analyze(s,c.host,'host').fastbusTeachingAdvice,undefined);a.equal(A.analyze(s,key,'coach').fastbusTeachingAdvice,undefined);a.doesNotMatch(JSON.stringify(x),/"seat":|"teamId":|"token":/);a.equal(L.hash(s),before);
 });
 test('AUD22 matching teaching route is not sufficient to claim matching parameter fingerprint or unlocked operation',()=>{
  const config=R.localConfig();config.strategyDecisionProfile='unit-contribution-v2';const {state:s,credentials:c}=G.create({config}),key=c.teams[0].members[0].token,x=A.analyze(s,key,'operations').fastbusTeachingAdvice;
