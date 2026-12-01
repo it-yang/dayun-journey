@@ -1,0 +1,20 @@
+{
+  "status": "STAGING_ONLY_PENDING_TESTS",
+  "parent": "3dddccbf07f83be5e1a163de3e5c24c07220e6d1",
+  "resolvedPaths": [
+    "src/governance.js",
+    "governance-server.js",
+    "tests/aud25-auth-rate-http.test.js",
+    "src/market-hierarchy-audit-v5.js",
+    "tests/aud12-natural-liquidation.test.js"
+  ],
+  "remaining": 22,
+  "method": "Keep centralized event freeze checks, preserve host credential rotation implementation and HTTP handler from Codex; retain durable limiter instead of in-memory duplicate; serve three closeout player help scripts. Preserve all staging liquidation tests (exact superset). Market audit extends existing checks with posted party reconciliation; HTTP tests append rotation in both storage modes.",
+  "checks": {
+    "newTestsExecuted": 0,
+    "fullAudit": "not_run",
+    "fullRegression": "not_run",
+    "ciRequested": false
+  },
+  "limitations": "Rotation persistence, UI asset serving, event freeze semantics, market audit integration and ledger evidence must pass final regression. Insurance, scoring evidence and audit ledger remain unresolved. No claim of acceptance."
+}
