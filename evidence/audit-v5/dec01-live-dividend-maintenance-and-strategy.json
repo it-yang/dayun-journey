@@ -1,0 +1,133 @@
+{
+  "baseline": "747dc9396f8294a621a76850db5c36529ea599c0",
+  "previousFull": {
+    "run": 46564761048,
+    "job": 142360816720,
+    "tests": 1436,
+    "audit": 18,
+    "workflows": 14,
+    "status": "success"
+  },
+  "integration": {
+    "source": "efba494d7018a2005adfcaa98a0d700817c88be3",
+    "verifiedPR": 122,
+    "verifiedHead": "e0868628000f3a8cd0f28f43cae396afe32314d3",
+    "run": 46567588679,
+    "job": 142370342500,
+    "tests": 42,
+    "passed": 42,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "files": [
+      {
+        "path": "governance-server.js",
+        "blob": "5bac437c912a2e91aac3610cb9c6104961cfeeeb",
+        "sha256": "49633c6e3feb8c28871f342fce269734b441a20feef752df80007a0fa94b0f12"
+      },
+      {
+        "path": "public/minute-dispatch-v5.html",
+        "blob": "4b6d86fda3fdddf11ab1d87da7c02aeb0e152de0",
+        "sha256": "4d5a6d39a0cc948816612355c3a2ca394c5425e04795e1610594d85ef15d5897"
+      },
+      {
+        "path": "public/v5-center.html",
+        "blob": "3769f47e3e4d86a4cde30b55458eef77dad6fd5f",
+        "sha256": "4994145479ada877464f58c87a964122a9dadcbb07129d3f40a98c2b1bc72f59"
+      },
+      {
+        "path": "src/dividend-preview-v5.js",
+        "blob": "6a5651b86a962f0d8e572caaa80251cff93ae9d3",
+        "sha256": "00e600e9518b1fa67673b537cea2f14e5ec5a925899968da962668acd00f6fc1"
+      },
+      {
+        "path": "src/governance.js",
+        "blob": "71e451fdbad467d07ec2d70fff961212fed3267f",
+        "sha256": "f63b6dccc88b023ec0a80744bead354c344e05c56a6fbf6371250cbf808658b9"
+      },
+      {
+        "path": "src/maintenance-completion-v5.js",
+        "blob": "3993bc193c64a51db15a2a80eaa043feddb05a34",
+        "sha256": "3136d64fa91fa6780dbfd02601f1f33ccce9c0801d89aae4181e205d69d1cc53"
+      },
+      {
+        "path": "src/minute-dispatch-v5.js",
+        "blob": "d0a8bac8e2dd82b31aeacdaf09a694cd02aff56c",
+        "sha256": "3e07feaeacc7b62f7ad908f9085745f3d5293b0b408f629e8d1ac0060fb3ce66"
+      },
+      {
+        "path": "tests/dividend-preview-v5.test.js",
+        "blob": "a9ef064af02c989b5283c704956ddbfb41c30bf1",
+        "sha256": "d2ca069e585698066db8a3585916d6c3c7594eb732023031641f0793ca14eb5a"
+      },
+      {
+        "path": "tests/maintenance-completion-v5.test.js",
+        "blob": "d3142095f2617c5485d39bf127f331ca559c7a3f",
+        "sha256": "bef058e2f7011c874df5f903fba0980c8e743c54637fd7b829170830882c6278"
+      },
+      {
+        "path": "tools/browser-aud34-maintenance-live.py",
+        "blob": "f0f633cff6fa4beb306cfe8b220f45573836e0f5",
+        "sha256": "4ba900031e8d8c08d96ddc9d3f4c66ca803bae5f0e1e1c38ba25e04cf8ab39fe"
+      }
+    ],
+    "fullRegression": "pending"
+  },
+  "maintenance": {
+    "nativeRun": 46566718560,
+    "job": 142367410022,
+    "checks": 15,
+    "pageErrors": 0,
+    "httpRun": 46566718631,
+    "httpJob": 142367410574,
+    "tests": 24,
+    "scope": "scripted Chromium/mobile viewport and snapshot/WAL restart, no physical device or real repair, no next-quarter recovery linkage"
+  },
+  "strategy": {
+    "ablation": {
+      "run": 46565021456,
+      "seasons": 32,
+      "quarters": 1024,
+      "serviceProfitWan": {
+        "control": 40473.76,
+        "neutralPremium": 37892.16,
+        "neutralMarketing": 37318.27,
+        "neutralService": 34294.77
+      },
+      "neutralServiceWinner": "adaptive-ai"
+    },
+    "unitContribution": {
+      "run": 46566644086,
+      "jobs": [
+        142367159700,
+        142367160185
+      ],
+      "seasons": 16,
+      "quarters": 512,
+      "profitWan": [
+        23878.32,
+        32415.15
+      ],
+      "cfoWan": [
+        26203.93,
+        34676.76
+      ],
+      "score": [
+        0,
+        57.14
+      ],
+      "fastbusContributionWan": [
+        -2038.69,
+        -706.69
+      ],
+      "fastbusTicketWan": [
+        1483.95,
+        812.42
+      ],
+      "winner": "service-differentiation",
+      "scope": "single deterministic neutral scenario, no production parameter change"
+    }
+  },
+  "release": "candidate_only",
+  "formalClosure": "19/37 unchanged"
+}
