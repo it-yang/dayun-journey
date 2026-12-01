@@ -1,0 +1,43 @@
+name: AUD-37 native guide rehearsal
+on:
+  pull_request:
+    branches: [phase2/unified-staging-1201]
+    paths: ['.github/workflows/v5-aud37-guide-1201.yml']
+permissions:
+  contents: read
+concurrency:
+  group: aud37-guide-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  guide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser dependencies
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Native desktop and emulated mobile guide verification
+        shell: bash
+        env:
+          VERIFIED_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$VERIFIED_HEAD"
+          mkdir -p "$RUNNER_TEMP/aud37"
+          git rev-parse HEAD > "$RUNNER_TEMP/aud37/source-sha.txt"
+          python tools/browser-aud37-guide.py | tee "$RUNNER_TEMP/aud37/result.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aud37-guide-rehearsal
+          path: ${{ runner.temp }}/aud37/
