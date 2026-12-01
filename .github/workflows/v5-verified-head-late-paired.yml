@@ -15,6 +15,12 @@ jobs:
   late-season:
     runs-on: ubuntu-latest
     timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        transport: [keepalive, fresh]
+    env:
+      DAYUN_STRESS_TRANSPORT: ${{ matrix.transport }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,6 +34,7 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$VERIFIED_HEAD"
           mkdir -p "$RUNNER_TEMP/v5-late"
+          git rev-parse HEAD > "$RUNNER_TEMP/v5-late/source-sha.txt"
           node --test tests/workspace.test.js 2>&1 | tee "$RUNNER_TEMP/v5-late/workspace-tests.log"
           rm -f evidence/late-season-workspace-440.json
           node tools/late-season-workspace-440.js 2>&1 | tee "$RUNNER_TEMP/v5-late/run.log"
@@ -37,5 +44,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v5-late-64-scripted-identities
+          name: v5-late-64-scripted-identities-${{ matrix.transport }}
           path: ${{ runner.temp }}/v5-late/

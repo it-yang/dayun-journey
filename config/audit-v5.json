@@ -6406,7 +6406,9 @@
     "tools/browser-int01-rc19.py": "8cef4e750882b068367ef23e580fa6e9e5e0e7148ba7aabf500d89580a72c1b1",
     "evidence/audit-v5/unified-pr100-browser-failure-verification.json": "d9a9c43825762f2db0407a0601427a31095e730afe723fd184dca23bd9dc45ee",
     "tests/workspace.test.js": "e5635b43a3e641faef267d0dbfea98ecf7e8b07785bab653385436a614e0ff41",
-    "evidence/audit-v5/late-paired-pr101-attempt1.json": "6e8c56d5e4fa7e186647289e68f34b831cb6ccf21504263357be9e76aaa287ac"
+    "evidence/audit-v5/late-paired-pr101-attempt1.json": "6e8c56d5e4fa7e186647289e68f34b831cb6ccf21504263357be9e76aaa287ac",
+    "tools/late-season-workspace-440.js": "3045c030f547e91e3cd90cf65963c4935789f21a3e089501666ca64ff906e61a",
+    "evidence/audit-v5/late-pr101-attempt2.json": "fbfb02a2f92d48c17da7f87cd11b4470de76aa337cca1a1faf50386389c911ad"
   },
   "counts": {
     "requirements": {
@@ -6503,7 +6505,8 @@
     "2026-12-01 统一候选完成原183路径静态融合；961证据路径：936按相同Git blob继承历史SHA256，25按合成后固定源码字节重算。既有证据仅适用于其记录版本；本统一候选未运行check/audit:v5/npm test或原生浏览器。原36项19/9/5/3、AUD37 partial及G01-03 pending不变，不准合并main。",
     "统一候选 a2c4fdae CI #187 run46547178980 job142300906705：静态通过、审计18/18、全量1407/1410（3失败、0取消/跳过）。修正3个测试契约（基准值相同、法人优先拦截及真实退出状态）；新候选未执行回归。原任务状态及门禁不变。证据：evidence/audit-v5/unified-ci-187-verification.json",
     "PR100 head312407f1：源码两次1410/1410，审计18/18；另3个专项工作流通过，10个浏览器工作流共23个作业失败。共同交互层字段帮助失焦移除导致布局变化为待复验根因，改固定非阻挡提示层，补VM及原生几何回归；新候选尚未执行，不关单。证据：evidence/audit-v5/unified-pr100-browser-failure-verification.json",
-    "PR101 46551026244: 冻结40c2046c的8座次16场配对全部完成，快巴贡献-673.77→224.37万元；64身份第31季度首批读取ECONNRESET，待排查。专项候选引入按企业及提交版本复用投影，逐请求认证；实际性能及新回归待验，不改任务状态。evidence/audit-v5/late-paired-pr101-attempt1.json"
+    "PR101 46551026244: 冻结40c2046c的8座次16场配对全部完成，快巴贡献-673.77→224.37万元；64身份第31季度首批读取ECONNRESET，待排查。专项候选引入按企业及提交版本复用投影，逐请求认证；实际性能及新回归待验，不改任务状态。evidence/audit-v5/late-paired-pr101-attempt1.json",
+    "PR101 第二次专项46551689807：工作台7/7；压力测试仍失败。纠正此前定位：两次堆栈line4均为Q32结算后最终64读取，非Q31首批。保留原生产超时与并发量，新增默认连接及fresh对照、逐阶段证据；不关单。evidence/audit-v5/late-pr101-attempt2.json"
   ],
   "extensionTasks": [
     {
