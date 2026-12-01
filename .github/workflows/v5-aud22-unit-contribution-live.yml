@@ -1,0 +1,32 @@
+name: AUD-22 optional unit contribution live acceptance
+on:
+  pull_request:
+    branches: [phase2/unified-staging-1201]
+    paths: ['.github/workflows/v5-aud22-unit-contribution-live.yml']
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Actual AI proposal, approval and settlement
+        env:
+          VERIFIED_HEAD: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$VERIFIED_HEAD"
+          node --check src/unit-contribution-v5.js
+          node --test tests/unit-contribution-v5.test.js tests/adaptive-strategy-v5.test.js tests/advisors.test.js tests/strategy-league.test.js 2>&1 | tee "$RUNNER_TEMP/unit-live.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unit-live
+          path: ${{ runner.temp }}/unit-live.log
