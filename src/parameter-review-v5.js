@@ -150,7 +150,12 @@ function pr97Evidence(path){
  if(Object.hasOwn(pr97DemandFixtures,path))return {fixture:pr97DemandFixtures[path],source:'tests/aud06-all-pool-demand.test.js',testId:96,verifiedCommit:'951b609c82be93178cdeb65b8da00251fcd9e744',workflowRunId:46344121987,workflowJobId:141602339693,scope:'controlled_teaching_fixture_only',currentFrozenValueVerified:false};
  return null;
 }
+const verifiedOverheadFixtures=Object.freeze({
+ '/league/headquartersAnnualWan':{fixture:'总部管理年费独立增加40万元，正式季度费用增加10万元',testId:104},
+ '/league/marketingAnnualWan':{fixture:'基础营销年费独立增加40万元，正式季度费用增加10万元',testId:105}
+});
 function runtimeEvidenceFor(path){
+ if(Object.hasOwn(verifiedOverheadFixtures,path))return {...verifiedOverheadFixtures[path],source:'tests/aud03-aud06-closeout-v5.test.js',sourceSha256:'ea4643f270d3da946f93f6e6951d21ae1b2742972ba7eb87f66de462f6b99d46',verifiedCommit:'97cbe372d598d46cada4cd047b79b8effa091142',workflowRunId:46580689472,workflowJobId:142414173326,scope:'controlled_teaching_fixture_only',currentFrozenValueVerified:false};
  if(Object.hasOwn(localQuarterFixtures,path))return {
   fixture:localQuarterFixtures[path]+'单变量正式季度关账',source:'tests/aud06-runtime-sensitivity.test.js',
   sourceSha256:'1a43d4b39a3dc6e8924193a8fff78947bc72474d13f26516e972ce41e8009b89',verificationEnvironment:'local_node_v26.4.0',

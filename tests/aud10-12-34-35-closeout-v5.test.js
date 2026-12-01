@@ -31,3 +31,12 @@ test('AUD-35 malformed group scope and missing entity or segment source must not
  a.equal(G.businessCapitalBridge(report,[first,broken]).reason,'SEGMENT_EVIDENCE_MISSING');
  first.managementMetrics.businessCapitalReturn.rows={};a.equal(G.businessCapitalBridge(report,[first,row('T2')]).reason,'SEGMENT_EVIDENCE_MISSING');
 });
+
+
+test('AUD-10/35 equity source rejects amounts below ledger precision before producing a report',()=>{
+ const row={teamId:'T1'};
+ for(const amount of [.001,.005,1.234,99.999]){
+  const journals=[{id:'CAP:fixture',entries:[{teamId:'T1',account:'PaidInCapital',side:'credit',amount}]}];
+  const before=JSON.stringify(journals);a.throws(()=>E.entity(row,journals),/invalid equity movement source/);a.equal(JSON.stringify(journals),before);
+ }
+});
