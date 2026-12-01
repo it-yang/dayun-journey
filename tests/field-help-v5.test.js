@@ -13,9 +13,9 @@ test('AUD-37 purchase total includes finance and lease subsets, not extra vehicl
 test('AUD-37 finance practice follows equal-principal quote without writing any game state',()=>{const q=require('../src/vehicle-finance-quote-v5').quote({priceWan:85,downPaymentWan:17,annualRate:.06,quarters:12}),f=G.investmentPractice('finance');a.equal(f.buy,1);a.equal(f.finance,1);a.equal(f.cashPurchaseWan,q.initialCashWan);a.equal(f.additionalDebtWan,q.initialLiabilityWan);a.equal(f.nextDebtPaymentWan,q.schedule[0].paymentWan);a.equal(f.closingCashWan,93);a.equal(G.investmentPractice('expand').buy,2);a.equal(G.investmentPractice('constructor'),null);});
 test('AUD-37 profitable cash practice preserves receivable and credit constraints',()=>{const p=G.cashPractice('prompt'),d=G.cashPractice('delayed'),o=G.cashPractice('overdue');a.equal(p.profitWan,30);a.equal(d.profitWan,30);a.equal(o.profitWan,30);a.equal(d.receivableWan,60);a.equal(d.closingDebtWan,100);a.equal(o.canSettle,false);a.equal(o.closingCashWan,null);a.equal(o.closingDebtWan,null);a.equal(G.cashPractice('__proto__'),null);});
 
-test('AUD-37 all 161 registered guidance keys resolve through the public helper',()=>{
+test('AUD-37 all 164 registered guidance keys resolve through the public helper',()=>{
  const source=require('node:fs').readFileSync(require.resolve('../public/field-help-v5'),'utf8'),map=JSON.parse(source.split('const fieldMap=')[1].split(';\nfunction explain')[0]);
- const counts={governance:40,ai:12,teaching:8,dispatch:14,workspace:66,innovation:4,v5:17};
+ const counts={governance:40,ai:12,teaching:8,dispatch:16,workspace:66,innovation:4,v5:18};
  a.deepEqual(Object.fromEntries(Object.entries(map).map(([page,fields])=>[page,Object.keys(fields).length])),counts);
  for(const [page,fields] of Object.entries(map))for(const [key,expected] of Object.entries(fields)){
   const [field,part]=key.split(':');const actual=page==='governance'&&part?G.explain(page,field,part):page==='workspace'?G.explain(page,key):G.explain(page,'','',key);
@@ -39,4 +39,32 @@ test('AUD-37 focus help stays outside form layout and restores accessible descri
  emit('focusout',field);a.equal(tip.hidden,true);a.equal(field.getAttribute('aria-describedby'),'original');a.equal(body.length,1);
  emit('focusin',field);emit('dayun-workspace-logout',field);a.equal(tip.hidden,true);a.equal(field.getAttribute('aria-describedby'),'original');
  const credential=el({id:'key',matches:()=>false});emit('focusin',credential);a.equal(tip.hidden,true);a.equal(credential.getAttribute('aria-describedby'),null);
+});
+
+
+test('AUD-37 new dividend and maintenance fields disclose limits without implying payment or repair release',()=>{
+ const fs=require('node:fs'),path=require('node:path');
+ const html=name=>fs.readFileSync(path.join(__dirname,'../public',name),'utf8');
+ a.match(html('v5-center.html'),/id="dividendAmount"/);
+ a.match(html('minute-dispatch-v5.html'),/el\.dataset\.field=el===begin\?'completionStart':'completionEnd'/);
+ const dividend=G.explain('v5','','','dividendAmount'),begin=G.explain('dispatch','completionStart'),end=G.explain('dispatch','completionEnd');
+ a.match(dividend,/万元/);a.match(dividend,/现金与正留存收益的较小值/);a.match(dividend,/不形成付款/);
+ a.match(begin,/不得早于已审批维修窗口开始/);a.match(begin,/360=06:00/);
+ a.match(end,/须晚于实际开始/);a.match(end,/不解除停运或重复入账/);
+ for(const [page,field] of [['v5','completionStart'],['dispatch','dividendAmount'],['v5','key']])a.equal(G.explain(page,field),null);
+});
+test('AUD-37 actual dynamic maintenance fields and dividend input display accessible focus help',()=>{
+ const vm=require('node:vm'),fs=require('node:fs'),source=fs.readFileSync(require.resolve('../public/field-help-v5'),'utf8');
+ for(const [pathname,fields] of [['/dispatch',[['','completionStart'],['','completionEnd']]],['/v5-center',[['dividendAmount','']]]]){
+  const listeners={},body=[];
+  const el=(props={})=>({attrs:new Map(),dataset:{},style:{},hidden:false,isConnected:true,setAttribute(k,v){this.attrs.set(k,v);},getAttribute(k){return this.attrs.get(k)??null;},removeAttribute(k){this.attrs.delete(k);},...props});
+  const document={head:{append(){}},body:{append:x=>body.push(x)},createElement:()=>el(),addEventListener:(type,fn)=>{(listeners[type]??=[]).push(fn);}};
+  vm.runInNewContext(source,{document,location:{pathname},innerHeight:800});
+  for(const [id,field] of fields){
+   const input=el({id,dataset:{field},matches:()=>true,getBoundingClientRect:()=>({top:600})});
+   listeners.focusin[0]({target:input});a.equal(body[0].hidden,false);a.match(body[0].textContent,/参数说明/);
+   a.equal(input.getAttribute('aria-describedby'),'dayun-field-help-v5');a.equal(body[0].style.top,'12px');
+   listeners.focusout[0]({target:input});a.equal(body[0].hidden,true);a.equal(input.getAttribute('aria-describedby'),null);
+  }
+ }
 });
