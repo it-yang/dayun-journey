@@ -42,11 +42,11 @@ test('AUD-06 range declarations match calibration boundary rejection and keep fa
 
 test('AUD-06 runtime evidence classification is exact, bounded and keeps original fingerprint',()=>{
  const {state:s}=G.create(),h=L.hash(s),p=P.preview(s),c=p.runtimeCoverage;
- a.equal(p.fingerprint,L.hash(P.inventory(s)));a.equal(L.hash(s),h);a.equal(c.counts.controlled_fixture_pass,29);
+ a.equal(p.fingerprint,L.hash(P.inventory(s)));a.equal(L.hash(s),h);a.equal(c.counts.controlled_fixture_pass,33);
  a.equal(Object.values(c.counts).reduce((a,b)=>a+b,0),p.rows.length);a.ok(c.counts.candidate_unverified>0);
- a.deepEqual(p.rows.filter(r=>r.runtimeEvidence).map(r=>r.path).sort(),['/league/models/diesel/pricePerLitre','/league/models/gasoline/pricePerLitre','/league/models/electric/pricePerKwh','/snapshot/businesses/fastbus/price/basePrice','/snapshot/marketPools/short_trip_shared/annualDemand',"/league/receivableRatio","/league/payableRatio","/league/annualInterestRate","/league/taxRate","/snapshot/marketPools/airport_custom_shared/annualDemand","/snapshot/marketPools/enterprise_commute/annualDemand","/snapshot/marketPools/charter_service/annualDemand","/snapshot/marketPools/study_product/annualDemand","/snapshot/marketPools/provincial_network/annualDemand","/snapshot/marketPools/tourism_route/annualDemand","/snapshot/marketPools/digital_platform/annualDemand",...["laborPerVehicleYear","tollPerVehicleKm","stationFeePerVehicleYear","fixedAnnualCost","variableCostPerUnit"].map(name=>"/snapshot/businesses/fastbus/cost/"+name),...["fleet/averageDistanceKm","fleet/operatingDays","fleet/tripsPerVehiclePerDay","capacity/annualMaxUnits"].map(name=>"/snapshot/businesses/fastbus/"+name),...["diesel","gasoline","electric"].map(type=>"/league/models/"+type+"/seats"),"/snapshot/businesses/study_tourism/investment/annualCapabilityInvestment"].sort());
+ a.deepEqual(p.rows.filter(r=>r.runtimeEvidence).map(r=>r.path).sort(),['/league/models/diesel/pricePerLitre','/league/models/gasoline/pricePerLitre','/league/models/electric/pricePerKwh','/snapshot/businesses/fastbus/price/basePrice','/snapshot/marketPools/short_trip_shared/annualDemand',"/league/receivableRatio","/league/payableRatio","/league/annualInterestRate","/league/taxRate","/snapshot/marketPools/airport_custom_shared/annualDemand","/snapshot/marketPools/enterprise_commute/annualDemand","/snapshot/marketPools/charter_service/annualDemand","/snapshot/marketPools/study_product/annualDemand","/snapshot/marketPools/provincial_network/annualDemand","/snapshot/marketPools/tourism_route/annualDemand","/snapshot/marketPools/digital_platform/annualDemand",...["laborPerVehicleYear","tollPerVehicleKm","stationFeePerVehicleYear","fixedAnnualCost","variableCostPerUnit"].map(name=>"/snapshot/businesses/fastbus/cost/"+name),...["fleet/averageDistanceKm","fleet/operatingDays","fleet/tripsPerVehiclePerDay","capacity/annualMaxUnits"].map(name=>"/snapshot/businesses/fastbus/"+name),...["diesel","gasoline","electric"].map(type=>"/league/models/"+type+"/seats"),"/snapshot/businesses/study_tourism/investment/annualCapabilityInvestment",...["h1DemandMultiplier","h2DemandMultiplier","annualGrowthRate","externalChoiceShare"].map(k=>"/snapshot/marketPools/short_trip_shared/"+k)].sort());
  a.ok(p.rows.filter(r=>r.runtimeEvidence).every(r=>r.runtimeEvidence.currentFrozenValueVerified===false&&r.verification==='not_independently_verified'));
- a.equal(c.businesses.length,6);const fb=c.businesses.find(b=>b.businessId==='fastbus');a.equal(fb.directFixtureCount,10);a.equal(fb.sharedPoolFixtureCount,1);a.ok(c.businesses.every(b=>b.sharedPoolEvidenceNotAdditive));
+ a.equal(c.businesses.length,6);const fb=c.businesses.find(b=>b.businessId==='fastbus');a.equal(fb.directFixtureCount,10);a.equal(fb.sharedPoolFixtureCount,5);a.ok(c.businesses.every(b=>b.sharedPoolEvidenceNotAdditive));
  a.equal(c.independentApproval,false);a.equal(c.productionReady,false);a.equal(c.currentFrozenValueVerified,false);
 });
 test('AUD-06 changed teaching values never inherit independent approval from fixture coverage',()=>{
@@ -66,7 +66,7 @@ test('AUD-06 additional evidence uses exact successful source, independent pools
  a.ok(market.every(r=>r.runtimeEvidence.source==='tests/aud06-core-pool-regression.test.js'&&r.runtimeEvidence.testId===96));
  const core=p.runtimeCoverage.businesses;
  a.equal(core.length,6);a.equal(new Set(core.map(b=>b.marketPoolId)).size,5);
- a.ok(core.every(b=>b.sharedPoolFixtureCount===1&&b.sharedPoolEvidenceNotAdditive));
+ a.ok(core.every(b=>b.sharedPoolFixtureCount===(b.marketPoolId==='short_trip_shared'?5:1)&&b.sharedPoolEvidenceNotAdditive));
  a.equal(p.runtimeCoverage.independentApproval,false);a.equal(p.runtimeCoverage.productionReady,false);
 });
 
@@ -238,15 +238,26 @@ test('AUD-06 PR97 exact three additional pools complete eight unique demand fixt
  a.deepEqual(rows.map(r=>r.path).sort(),["/snapshot/marketPools/provincial_network/annualDemand","/snapshot/marketPools/tourism_route/annualDemand","/snapshot/marketPools/digital_platform/annualDemand"].sort());
  a.ok(rows.every(r=>r.runtimeEvidence.additionalVerifiedEvidence.verifiedCommit==='951b609c82be93178cdeb65b8da00251fcd9e744'&&r.runtimeEvidence.additionalVerifiedEvidence.workflowJobId===141602339693&&r.runtimeEvidence.additionalVerifiedEvidence.testId===96&&r.runtimeEvidence.additionalVerifiedEvidence.source==='tests/aud06-all-pool-demand.test.js'&&r.runtimeEvidence.additionalVerifiedEvidence.currentFrozenValueVerified===false));
  a.equal(p.rows.filter(r=>r.runtimeEvidence&&/^\/snapshot\/marketPools\/[^/]+\/annualDemand$/.test(r.path)).length,8);
- a.equal(p.runtimeCoverage.counts.controlled_fixture_pass,29);
+ a.equal(p.runtimeCoverage.counts.controlled_fixture_pass,33);
  a.equal(p.runtimeCoverage.independentApproval,false);a.equal(p.runtimeCoverage.productionReady,false);
  a.equal(p.fingerprint,L.hash(P.inventory(s)));a.equal(L.hash(s),before);
 });
 
-test('AUD06 execution applicability explains constraints without changing original inventory fingerprint',()=>{const {state:s}=G.create(),p=P.preview(s),at=path=>p.rows.find(r=>r.path===path);a.equal(at('/snapshot/businesses/tourism_charter/cost/supplierPayoutRate').executionApplicability,'inactive');a.equal(at('/snapshot/businesses/custom_mobility_brokerage/cost/supplierPayoutRate').executionApplicability,'constraint');a.equal(at('/snapshot/businesses/fastbus/fleet/initialVehicles').executionApplicability,'conditional');a.equal(at('/snapshot/businesses/fastbus/price/basePrice').executionApplicability,'candidate');a.equal(p.fingerprint,L.hash(P.inventory(s)));a.equal(p.runtimeCoverage.counts.controlled_fixture_pass,29);});
+test('AUD06 execution applicability explains constraints without changing original inventory fingerprint',()=>{const {state:s}=G.create(),p=P.preview(s),at=path=>p.rows.find(r=>r.path===path);a.equal(at('/snapshot/businesses/tourism_charter/cost/supplierPayoutRate').executionApplicability,'inactive');a.equal(at('/snapshot/businesses/custom_mobility_brokerage/cost/supplierPayoutRate').executionApplicability,'constraint');a.equal(at('/snapshot/businesses/fastbus/fleet/initialVehicles').executionApplicability,'conditional');a.equal(at('/snapshot/businesses/fastbus/price/basePrice').executionApplicability,'candidate');a.equal(p.fingerprint,L.hash(P.inventory(s)));a.equal(p.runtimeCoverage.counts.controlled_fixture_pass,33);});
 
 test('AUD06 import, range and provenance agree on unused self-operated charter payout without changing historical inventory',()=>{
  const path='snapshot.businesses.tourism_charter.cost.supplierPayoutRate',ptr='/snapshot/businesses/tourism_charter/cost/supplierPayoutRate',field=Cal.fields().find(f=>f.path===path);
- a.equal(field.editable,false);const {state:s}=G.create(),p=P.preview(s),row=p.rows.find(r=>r.path===ptr);a.equal(row.rangeStatus,'not_editable_in_current_quarter');a.equal(row.runtimeEvidenceStatus,'not_current_quarter');a.equal(p.fingerprint,L.hash(P.inventory(s)));a.equal(p.runtimeCoverage.counts.controlled_fixture_pass,29);
+ a.equal(field.editable,false);const {state:s}=G.create(),p=P.preview(s),row=p.rows.find(r=>r.path===ptr);a.equal(row.rangeStatus,'not_editable_in_current_quarter');a.equal(row.runtimeEvidenceStatus,'not_current_quarter');a.equal(p.fingerprint,L.hash(P.inventory(s)));a.equal(p.runtimeCoverage.counts.controlled_fixture_pass,33);
  const n=structuredClone(s),changes=[{path,value:n.league.snapshot.businesses.tourism_charter.cost.supplierPayoutRate,sourceType:'teaching_assumption',sourceRef:'fixture',reason:'unsupported current mode'}];n.league.config.calibration={profileId:'legacy-unsupported',changes,changesHash:L.hash(changes)};n.league.parameterHash=L.hash({config:n.league.config,snapshot:n.league.snapshot});a.equal(P.preview(n).rows.find(r=>r.path===ptr).provenanceStatus,'declaration_invalid');
+});
+
+
+test('AUD-06 verified short-trip season and competition fixtures are shared, pinned, and not frozen-value approval',()=>{
+ const fs=require('node:fs'),hash=require('node:crypto').createHash('sha256').update(fs.readFileSync(require.resolve('./aud03-aud06-closeout-v5.test.js'))).digest('hex');
+ const {state:s}=G.create(),before=L.hash(s),p=P.preview(s),paths=["/snapshot/marketPools/short_trip_shared/h1DemandMultiplier","/snapshot/marketPools/short_trip_shared/h2DemandMultiplier","/snapshot/marketPools/short_trip_shared/annualGrowthRate","/snapshot/marketPools/short_trip_shared/externalChoiceShare"];
+ const rows=p.rows.filter(r=>r.runtimeEvidence?.workflowRunId===46574407174);
+ a.deepEqual(rows.map(r=>r.path).sort(),paths.sort());
+ for(const r of rows){const e=r.runtimeEvidence;a.equal(r.runtimeEvidenceStatus,'controlled_fixture_pass');a.equal(e.sourceSha256,hash);a.equal(e.verifiedCommit,'41048af656e71e66a6a10ab24579b582b400a8d3');a.equal(e.workflowJobId,142393176467);a.equal(e.testId,103);a.equal(e.currentFrozenValueVerified,false);a.equal(r.currentValueIndependentlyVerified,false);}
+ const fb=p.runtimeCoverage.businesses.find(b=>b.businessId==='fastbus');a.equal(fb.directFixtureCount,10);a.equal(fb.sharedPoolFixtureCount,5);a.equal(fb.sharedPoolEvidenceNotAdditive,true);
+ a.equal(p.runtimeCoverage.independentApproval,false);a.equal(p.runtimeCoverage.productionReady,false);a.equal(p.fingerprint,L.hash(P.inventory(s)));a.equal(L.hash(s),before);
 });

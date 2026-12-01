@@ -150,7 +150,19 @@ function pr97Evidence(path){
  if(Object.hasOwn(pr97DemandFixtures,path))return {fixture:pr97DemandFixtures[path],source:'tests/aud06-all-pool-demand.test.js',testId:96,verifiedCommit:'951b609c82be93178cdeb65b8da00251fcd9e744',workflowRunId:46344121987,workflowJobId:141602339693,scope:'controlled_teaching_fixture_only',currentFrozenValueVerified:false};
  return null;
 }
+// Exact prior successful quarter-settlement test; four parameter paths, one shared fixture.
+const shortTripSeasonFixtures=Object.freeze({
+ '/snapshot/marketPools/short_trip_shared/h1DemandMultiplier':'短途共享池上半年季节倍率',
+ '/snapshot/marketPools/short_trip_shared/h2DemandMultiplier':'短途共享池下半年季节倍率',
+ '/snapshot/marketPools/short_trip_shared/annualGrowthRate':'短途共享池跨年增长率',
+ '/snapshot/marketPools/short_trip_shared/externalChoiceShare':'短途共享池外部分流比例'
+});
 function runtimeEvidenceFor(path){
+ if(Object.hasOwn(shortTripSeasonFixtures,path))return {
+  fixture:shortTripSeasonFixtures[path]+'单变量正式季度关账（快巴测试提前解锁）',source:'tests/aud03-aud06-closeout-v5.test.js',testId:103,
+  sourceSha256:'b5c6d91bc8257a436d717846bc15c7b1c8ddd00118457995e4aa25d75aa0e2b6',verifiedCommit:'41048af656e71e66a6a10ab24579b582b400a8d3',workflowRunId:46574407174,workflowJobId:142393176467,
+  scope:'controlled_teaching_fixture_only',currentFrozenValueVerified:false
+ };
  if(Object.hasOwn(localQuarterFixtures,path))return {
   fixture:localQuarterFixtures[path]+'单变量正式季度关账',source:'tests/aud06-runtime-sensitivity.test.js',
   sourceSha256:'1a43d4b39a3dc6e8924193a8fff78947bc72474d13f26516e972ce41e8009b89',verificationEnvironment:'local_node_v26.4.0',
