@@ -154,7 +154,13 @@ const verifiedOverheadFixtures=Object.freeze({
  '/league/headquartersAnnualWan':{fixture:'总部管理年费独立增加40万元，正式季度费用增加10万元',testId:104},
  '/league/marketingAnnualWan':{fixture:'基础营销年费独立增加40万元，正式季度费用增加10万元',testId:105}
 });
+const verifiedEnergyIntensityFixtures=Object.freeze({
+ '/league/models/diesel/litresPer100Km':{fixture:'柴油百公里油耗独立正式季度回归',testId:116},
+ '/league/models/gasoline/litresPer100Km':{fixture:'汽油百公里油耗独立正式季度回归',testId:117},
+ '/league/models/electric/energyKwhPerKm':{fixture:'纯电每公里电耗独立正式季度回归（固定充电额度教学夹具）',testId:118}
+});
 function runtimeEvidenceFor(path){
+ if(Object.hasOwn(verifiedEnergyIntensityFixtures,path))return {...verifiedEnergyIntensityFixtures[path],source:'tests/aud06-energy-intensity-v5.test.js',sourceSha256:'c9660c4e354ba35a8400128ebe0d102912200a27630a973c5899b3d80e220e02',verifiedCommit:'6e9afbbd7699d58dadb2abd3585ac06e8b29864f',workflowRunId:46613789259,workflowJobId:142525469579,scope:'controlled_teaching_fixture_only',currentFrozenValueVerified:false};
  if(Object.hasOwn(verifiedOverheadFixtures,path))return {...verifiedOverheadFixtures[path],source:'tests/aud03-aud06-closeout-v5.test.js',sourceSha256:'ea4643f270d3da946f93f6e6951d21ae1b2742972ba7eb87f66de462f6b99d46',verifiedCommit:'97cbe372d598d46cada4cd047b79b8effa091142',workflowRunId:46580689472,workflowJobId:142414173326,scope:'controlled_teaching_fixture_only',currentFrozenValueVerified:false};
  if(Object.hasOwn(localQuarterFixtures,path))return {
   fixture:localQuarterFixtures[path]+'单变量正式季度关账',source:'tests/aud06-runtime-sensitivity.test.js',
