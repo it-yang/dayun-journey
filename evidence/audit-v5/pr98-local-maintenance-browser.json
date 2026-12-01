@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "browser": "native Chromium",
+  "backend": "real disposable HTTP server",
+  "checks": [
+    "login",
+    "add/edit/delete",
+    "overlap rejected",
+    "read-only fastbus supply",
+    "attach/clear/reattach",
+    "cross-team isolation",
+    "unapproved settlement rejected",
+    "eight-team approval and settlement",
+    "fastbus cap and financial reconciliation",
+    "next-quarter refresh",
+    "approved dated maintenance versus posted lifecycle cost"
+  ],
+  "pageErrors": 0
+}

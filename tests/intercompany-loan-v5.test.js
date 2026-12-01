@@ -17,6 +17,17 @@ test('cash shortfall accrues interest without stopping close; subsequent cash pa
  r=Q.settle(r.transactions,r.league,p,{demand:0,operatingCost:3});let d=r.transactions.capitalState.debts.LOAN,g=r.transactions.groupFinanceV5.latest[0];
  a.equal(r.league.period,3);a.equal(r.league.teams[0].balance.cash,0);a.equal(d.interestArrearsWan,25);a.equal(d.interestHistory.at(-1).paid,0);a.equal(g.internalEliminations.loans.arrears,25);a.equal(g.equityMovement.status,'reconciled');
  const rows=r.league.history.at(-1).rows.filter(x=>['T1','T2'].includes(x.teamId));a.equal(g.balanceSheet.otherLiabilities,round(rows.reduce((n,x)=>n+x.statements.balanceSheet.otherLiabilities,0)-25));
+ for(const [companyId,holderId] of [['T1','T2'],['T2','T2']]){
+  const candidate=structuredClone(r);
+  const resolutionId='ARREARS-EXIT-'+companyId;
+  approve(candidate.transactions,resolutionId,companyId,'liquidation',holderId);
+  Q.stageCapitalAction(candidate.transactions,'liquidateCompany',{
+   id:'EXIT-'+companyId,companyId,resolutionId,hostApproved:true
+  },'Y1Q4');
+  const before=L.hash({league:candidate.league,transactions:candidate.transactions});
+  a.throws(()=>step(candidate.league,candidate.transactions),{code:'INTERNAL_LOAN_LIQUIDATION_UNSUPPORTED'});
+  a.equal(L.hash({league:candidate.league,transactions:candidate.transactions}),before);
+ }
  console.log('arrears-stress',JSON.stringify(d.interestHistory.at(-1)));
  r=Q.settle(r.transactions,r.league,L.plans(r.league,4,"equal"),{demand:5,operatingCost:0.1});d=r.transactions.capitalState.debts.LOAN;g=r.transactions.groupFinanceV5.latest[0];console.log('arrears-recovery',JSON.stringify({cash:r.league.teams[0].balance.cash,...d.interestHistory.at(-1)}));
  a.equal(d.interestArrearsWan,0);a.equal(d.interestHistory.at(-1).paid,50);a.equal(g.internalEliminations.loans.arrears,0);a.equal(g.equityMovement.status,'reconciled');for(const t of r.league.teams)Book.verify(r.transactions.cumulativeBook.ledger,t.id,t.balance);

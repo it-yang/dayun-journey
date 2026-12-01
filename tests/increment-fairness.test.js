@@ -25,3 +25,13 @@ test('适配器失败保留，不补造结果',async()=>{const p=plan();const r=
 test('缺少真实适配器不能执行',async()=>{await a.rejects(F.replay(plan(),null),/adapter required/)});
 test('全部空结果不能通过',()=>{a.equal(F.analyze(plan(),[]).status,'INCOMPLETE')});
 test('actual quarterly rounding evidence reconciles exactly and rejects disguised revenue',()=>{const p=plan(5),r=result(p.runs[0]),t=r.teams[0];t.revenueWan=110.04;t.revenueRoundingWan=.04;t.quarterRevenueReconciliation=Array.from({length:20},(_,i)=>({period:i+1,statementWan:5.5+(i<4?.01:0),businessWan:5.5,roundingWan:i<4?.01:0}));a.doesNotThrow(()=>F.validateResult(p.runs[0],r));t.quarterRevenueReconciliation[0].roundingWan=.02;a.throws(()=>F.validateResult(p.runs[0],r),/reconciliation/);});
+
+
+test('AUD-22 revenue class transfer cannot hide behind unchanged aggregate revenue',()=>{
+ const p=plan(5),r=result(p.runs[0]),t=r.teams[0];
+ a.doesNotThrow(()=>F.validateResult(p.runs[0],r));
+ t.ticketRevenueWan=50;t.newBusinessRevenueWan=60;
+ a.throws(()=>F.validateResult(p.runs[0],r),/reconciliation/);
+ t.ticketRevenueWan=59.99;t.newBusinessRevenueWan=50.01;
+ a.throws(()=>F.validateResult(p.runs[0],r),/reconciliation/);
+});

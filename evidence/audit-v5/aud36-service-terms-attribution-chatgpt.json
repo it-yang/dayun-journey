@@ -1,0 +1,106 @@
+{
+  "baselineCommit": "925c30a0c5c5096ac592d4b06da6ad97d24dc278",
+  "scope": "Isolated V8 JS synchronous test/assert and plain-data clone adapters; actual contract creation/approval/settlement, ledger posting, source and segment attribution modules. Catalog adapter returns exact repository business-catalog.json, synthetic entity bridge and customer quantities. No Node runner or full quarter engine.",
+  "sourceHashes": {
+    "src/business-roic-v5.js": "65e4a892b29d0f468ae0f736cc1656a07a47c133c5f0496579c98833a238df1c",
+    "src/service-contract-source-v5.js": "4766ec10f4b81d907e59c4deeaf8b36c88940167e5d672258aec99002e6f23a9",
+    "src/contracts.js": "7ef941132efd5362bef51c5abe1f9558cce5da865a49de0f65c6963f3ce0246c",
+    "src/ledger.js": "46cfd7a40a9307c6e8b5521ff533f3e6671f9cdd1dcbcb14e65572c7d98e3715",
+    "config/business-catalog.json": "09d172cba09edd66be5fe7308527aa8f639e6f24f3c5e03e429e424a8fbda965",
+    "tests/service-contract-source-v5.test.js": "7a7fdd787c88ecaca1fd12541533fff5bbe5055ae980db6e39779875bc8bbd63",
+    "tests/service-contract-terms-attribution-v5.test.js": "d4d227a22f59865523017d24e8494eaee0f8310d7f646eeb2bc1de8f3a5af061"
+  },
+  "before": [
+    {
+      "name": "customer service source matches exact two postings, without mutation",
+      "pass": true
+    },
+    {
+      "name": "same aggregate but swapped journal purpose is rejected",
+      "pass": true
+    },
+    {
+      "name": "duplicate, cross-company, cross-period and extra lines are rejected",
+      "pass": true
+    },
+    {
+      "name": "zero amounts require absent postings and cannot hide unexpected postings",
+      "pass": true
+    },
+    {
+      "name": "AUD-36 actual approved service contract and normalized ledger attribute separate fastbus service once",
+      "pass": true
+    },
+    {
+      "name": "AUD-36 coordinated wrong revenue and ledger cannot override original signed unit price",
+      "pass": false,
+      "error": "not equal [\"source_verified\",\"review_required\"]"
+    },
+    {
+      "name": "AUD-36 history identity, contract period and quantity cannot be silently changed",
+      "pass": false,
+      "error": "not equal [\"source_verified\",\"review_required\"]"
+    },
+    {
+      "name": "AUD-36 coordinated penalty or default flag cannot override signed shortfall rule",
+      "pass": false,
+      "error": "not equal [\"source_verified\",\"review_required\"]"
+    },
+    {
+      "name": "AUD-36 zero commitment and zero ledger movements remain valid",
+      "pass": true
+    },
+    {
+      "name": "AUD-36 missing segment allocation is review required, not a crash",
+      "pass": false,
+      "error": "Cannot read properties of undefined (reading 'rows')"
+    }
+  ],
+  "after": [
+    {
+      "name": "customer service source matches exact two postings, without mutation",
+      "pass": true
+    },
+    {
+      "name": "same aggregate but swapped journal purpose is rejected",
+      "pass": true
+    },
+    {
+      "name": "duplicate, cross-company, cross-period and extra lines are rejected",
+      "pass": true
+    },
+    {
+      "name": "zero amounts require absent postings and cannot hide unexpected postings",
+      "pass": true
+    },
+    {
+      "name": "AUD-36 actual approved service contract and normalized ledger attribute separate fastbus service once",
+      "pass": true
+    },
+    {
+      "name": "AUD-36 coordinated wrong revenue and ledger cannot override original signed unit price",
+      "pass": true
+    },
+    {
+      "name": "AUD-36 history identity, contract period and quantity cannot be silently changed",
+      "pass": true
+    },
+    {
+      "name": "AUD-36 coordinated penalty or default flag cannot override signed shortfall rule",
+      "pass": true
+    },
+    {
+      "name": "AUD-36 zero commitment and zero ledger movements remain valid",
+      "pass": true
+    },
+    {
+      "name": "AUD-36 missing segment allocation is review required, not a crash",
+      "pass": true
+    }
+  ],
+  "passed": 10,
+  "failed": 0,
+  "newTests": 6,
+  "fullRepositoryRegression": false,
+  "productionApproval": false
+}

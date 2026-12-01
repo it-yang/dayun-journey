@@ -13,7 +13,8 @@ from playwright.sync_api import sync_playwright, expect
 root = pathlib.Path(__file__).resolve().parent.parent
 js = """const config=structuredClone(require('./config/league.json'));
 config.years=5;config.gates.fastbus=1;config.dispatchPolicy=structuredClone(require('./config/dispatch-policy.example.json'));
-config.initialVehicles={diesel:2,gasoline:0,electric:0};
+config.initialVehicles={diesel:2,gasoline:0,electric:0};config.dispatchRosterArchive=true;
+config.lifecyclePolicy=structuredClone(require('./config/lifecycle-policy.example.json'));
 const app=require('./governance-server').createGovernanceServer({config});
 app.server.listen(0,'127.0.0.1',()=>console.log(JSON.stringify({url:'http://127.0.0.1:'+app.server.address().port,credentials:app.credentials})));"""
 p = subprocess.Popen(['node','-e',js],cwd=root,stdout=subprocess.PIPE,text=True)
@@ -99,6 +100,12 @@ try:
             page.locator('#end').fill('420')
             page.locator('#add').click()
             expect(page.locator('#rows tr')).to_have_count(1)
+            page.locator('#kind').select_option('maintenance')
+            page.locator('#day').fill('3')
+            page.locator('#start').fill('480')
+            page.locator('#end').fill('600')
+            page.locator('#add').click()
+            expect(page.locator('#rows tr')).to_have_count(2)
             page.wait_for_timeout(1100)
             page.locator('#capBusiness').select_option('fastbus')
             page.locator('#attachCap').click()
@@ -122,10 +129,21 @@ try:
             assert api(key,path='/api/minute-dispatch')['capacityConstraint'] is None
             page.locator('#refresh').click()
             expect(page.locator('#who')).to_contain_text('第 2 季度')
+            page.locator('#historyRead').click()
+            expect(page.locator('#historyState')).to_contain_text('原件已留存')
+            repair=page.locator('#historyRows tr').filter(has_text='维修 · 已审批计划')
+            expect(repair).to_contain_text('D3')
+            expect(repair).to_contain_text('08:00–10:00')
+            expect(page.locator('#historyMaintenance')).to_contain_text('季度生命周期维护费用 0 万元')
+            history=api(key,path='/api/minute-dispatch?historyPeriod=1')
+            assert history['maintenanceWindows'][0]['minutes']==120
+            assert history['maintenanceWindows'][0]['quarterLifecycleJobs']==[]
+            rival=api(c['teams'][1]['members'][0]['token'],path='/api/minute-dispatch?historyPeriod=1')
+            assert rival['status']=='not_attached' and 'maintenanceWindows' not in rival
             assert not errors,errors
         finally:
             browser.close()
-    print(json.dumps({'status':'PASS','browser':'native Chromium','backend':'real disposable HTTP server','checks':['login','add/edit/delete','overlap rejected','read-only fastbus supply','attach/clear/reattach','cross-team isolation','unapproved settlement rejected','eight-team approval and settlement','fastbus cap and financial reconciliation','next-quarter refresh'],'pageErrors':len(errors)},ensure_ascii=False))
+    print(json.dumps({'status':'PASS','browser':'native Chromium','backend':'real disposable HTTP server','checks':['login','add/edit/delete','overlap rejected','read-only fastbus supply','attach/clear/reattach','cross-team isolation','unapproved settlement rejected','eight-team approval and settlement','fastbus cap and financial reconciliation','next-quarter refresh','approved dated maintenance versus posted lifecycle cost'],'pageErrors':len(errors)},ensure_ascii=False))
 finally:
     p.terminate()
     try:

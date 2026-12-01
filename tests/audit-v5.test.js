@@ -27,3 +27,18 @@ test('AUD-17 bounded formative closure requires actual source and native consent
 test('AUD-13/14 bounded market closures preserve actual industry, regional, named customer and live workshop boundaries',()=>{for(const id of ['AUD-13','AUD-14']){const d=load(),t=d.tasks.find(x=>x.id===id);a.equal(t.status,'closed_software');a.equal(t.scope,'software_only');t.closure.verification.browser.cohortConservation=false;a.ok(validate(d,{checkFiles:false}).errors.some(e=>e.includes(id+' scoped native')));t.closure.verification.browser.cohortConservation=true;t.closure.verification.realTransportDataVerified=true;a.ok(validate(d,{checkFiles:false}).errors.some(e=>e.includes(id+' unresolved scope')));t.closure.verification.realTransportDataVerified=false;t.closure.verification.seasonQuarters=91;a.ok(validate(d,{checkFiles:false}).errors.some(e=>e.includes(id+' scoped source')));}});
 
 test('AUD-16/26 bounded closure keeps authority and physical disaster boundaries open',()=>{for(const id of ['AUD-16','AUD-26']){const d=load(),t=d.tasks.find(x=>x.id===id),v=t.closure.verification;a.equal(t.status,'closed_software');a.equal(t.scope,'software_only');const flag=id==='AUD-16'?'ceoSubstituteSignatureVerified':'physicalPowerLossVerified';v[flag]=true;a.ok(validate(d,{checkFiles:false}).errors.some(e=>e.includes(id+' unresolved scope')));v[flag]=false;v.sourceChecks=[];a.ok(validate(d,{checkFiles:false}).errors.some(e=>e.includes(id+' scoped')&&e.includes('incomplete')));}});
+
+test('historical Q09/Q38/Q42 retain relevant fairness, innovation, real model and contract-builder trace links',()=>{
+ const d=load();
+ for(const [id,expected] of Object.entries({'Q09':['AUD-22'],'Q38':['AUD-03','AUD-19'],'Q42':['AUD-08']})){
+  const q=d.requirements.find(q=>q.id===id);
+  for(const task of expected){a.ok(q.relatedTasks.includes(task));a.ok(q.packets.includes(d.tasks.find(t=>t.id===task).packet));}
+ }
+ a.equal(validate(d,{checkFiles:false}).ok,true);
+});
+test('audit refuses task-to-packet gaps even if reverse requirement lists were also altered',()=>{
+ const d=load(),q=d.requirements.find(q=>q.id==='Q38'),p=d.packets.find(p=>p.id==='PK-09');
+ q.packets=q.packets.filter(id=>id!==p.id);p.requirementIds=p.requirementIds.filter(id=>id!==q.id);
+ a.ok(validate(d,{checkFiles:false}).errors.includes('Q38 linked task packet missing'));
+ q.relatedTasks.push(q.relatedTasks[0]);a.ok(validate(d,{checkFiles:false}).errors.includes('Q38 duplicate trace link'));
+});

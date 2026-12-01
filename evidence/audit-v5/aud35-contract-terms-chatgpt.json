@@ -1,0 +1,70 @@
+{
+  "baselineCommit": "80551f9961d848b498836c7a5b2136fd5f7295f5",
+  "scope": "Actual repository elimination modules executed in isolated V8 JavaScript, synchronous test/assert adapter, synthetic source journals. Not Node runner or full league settlement.",
+  "sourceHashes": {
+    "src/group-elimination-v5.js": "7542984fa870751d9b8305e38f8c46896f54e55ff85877ee8eeb2d06c3b8ffef",
+    "src/group-asset-elimination-v5.js": "12e800a51346f71b370050ae405a92db11faaa2d5d3e75f0db538d92f9e6d522",
+    "src/group-interest-source-v5.js": "8ec34ab9d1a25ddc8e989329a8f82b6b3323ec7730e40172900e4702a29f6333",
+    "tests/group-contract-terms-v5.test.js": "313999063efe9eac1afb61134721e3e0325d9111e98bac0b3ecd69406a5cd199"
+  },
+  "before": [
+    {
+      "name": "AUD-35 correct lease retains single deposit and current rent without mutation",
+      "pass": true
+    },
+    {
+      "name": "AUD-35 coordinated wrong rent or deposit journal cannot validate contract terms",
+      "pass": false,
+      "error": "assertion failed"
+    },
+    {
+      "name": "AUD-35 repeated deposit or wrong vehicle cannot validate contract terms",
+      "pass": false,
+      "error": "assertion failed"
+    },
+    {
+      "name": "AUD-35 settlement outside signed period fails closed",
+      "pass": false,
+      "error": "assertion failed"
+    },
+    {
+      "name": "AUD-35 fastbus joint operation keeps existing revenue/cost reallocation",
+      "pass": true
+    },
+    {
+      "name": "AUD-35 coordinated wrong joint shares, amounts or recipient cannot validate",
+      "pass": false,
+      "error": "assertion failed"
+    }
+  ],
+  "after": [
+    {
+      "name": "AUD-35 correct lease retains single deposit and current rent without mutation",
+      "pass": true
+    },
+    {
+      "name": "AUD-35 coordinated wrong rent or deposit journal cannot validate contract terms",
+      "pass": true
+    },
+    {
+      "name": "AUD-35 repeated deposit or wrong vehicle cannot validate contract terms",
+      "pass": true
+    },
+    {
+      "name": "AUD-35 settlement outside signed period fails closed",
+      "pass": true
+    },
+    {
+      "name": "AUD-35 fastbus joint operation keeps existing revenue/cost reallocation",
+      "pass": true
+    },
+    {
+      "name": "AUD-35 coordinated wrong joint shares, amounts or recipient cannot validate",
+      "pass": true
+    }
+  ],
+  "passed": 6,
+  "failed": 0,
+  "fullRepositoryRegression": false,
+  "productionApproval": false
+}

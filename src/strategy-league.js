@@ -5,11 +5,12 @@ const businessPool=Object.fromEntries(catalog.businesses.map(x=>[x.id,x.marketPo
 const G=require('./governance'),A=require('./advisors'),L=require('./league'),Q=require('./quarter-ai'),T=require('./teaching');
 const core=['custom_mobility_brokerage','enterprise_commute','tourism_charter','study_tourism','airport_shuttle','fastbus'];
 const round=x=>Math.round(x*100)/100;
-function run({config,snapshot,periods=12,events={},modes=Q.STRATEGIES.map(x=>x.id),captureFairness=false,captureFastbusDiagnostics=false}={}){
+function run({config,snapshot,periods=12,events={},modes=Q.STRATEGIES.map(x=>x.id),captureFairness=false,captureFastbusDiagnostics=false,fastbusTrial=null}={}){
  if(modes.length!==8||modes.some(m=>!Q.STRATEGIES.some(x=>x.id===m)))throw Error('需要八组有效经营策略');
  let {state:s,credentials:c}=G.create({config,snapshot});
  if(!Number.isInteger(periods)||periods<1||periods>s.league.config.years*4)throw Error('实验季度数无效');
  const records=[],fastbusDiagnostics=[];
+ if(fastbusTrial){if(!modes.includes(fastbusTrial.strategy))throw Error('trial strategy missing');require('./fastbus-teaching-trial-v5').trialPatch({trial:fastbusTrial,config:s.league.config,snapshot:s.league.snapshot,draft:{weights:{}},mode:fastbusTrial.strategy});}
  for(let p=1;p<=periods;p++){
   if(events[p])s=G.transition(s,c.host,{action:'event',event:events[p]});
   const choices=[];
@@ -20,6 +21,7 @@ function run({config,snapshot,periods=12,events={},modes=Q.STRATEGIES.map(x=>x.i
    if(lt.crisisPhase==='normal'){
     const r=A.analyze(s,key,'bot',modes[i]),a=r.proposal;
     s=G.transition(s,key,{action:'acceptAIPlan',mode:a.mode,revision:a.revision,expectedPeriod:p,fingerprint:a.fingerprint});chosen=r.strategyTrace.chosen;
+    if(fastbusTrial){const patch=require('./fastbus-teaching-trial-v5').trialPatch({trial:fastbusTrial,config:s.league.config,snapshot:s.league.snapshot,draft:s.teams[t.teamId].draft,mode:modes[i]});if(patch){s=G.transition(s,key,{action:'edit',revision:s.teams[t.teamId].revision,patch});chosen+=':fastbus-teaching-trial';}}
    }
    s=G.transition(s,key,{action:'propose',revision:s.teams[t.teamId].revision,reason:'教学实验：模拟成员审批，非真人评价'});
    const h=s.teams[t.teamId].proposal.hash;
@@ -32,7 +34,7 @@ function run({config,snapshot,periods=12,events={},modes=Q.STRATEGIES.map(x=>x.i
   records.push({period:p,choices,pools:h.pools,teams:h.rows.map(r=>({teamId:r.teamId,profitWan:r.statements.incomeStatement.netProfit,cashWan:r.statements.balanceSheet.cash,closeStatus:r.financialCloseAudit.status,...(r.managementMetrics?.customerCommercial?{customerCommercial:r.managementMetrics.customerCommercial}:{}),marketShares:h.pools.map(pool=>{const units=h.results.filter(x=>x.teamId===r.teamId&&businessPool[x.businessId]===pool.poolId).reduce((n,x)=>n+x.poolUnits,0);return {poolId:pool.poolId,units,sharePct:pool.served?round(units/pool.served*100):null};}),businesses:core.map(id=>{const b=r.byBusiness.find(x=>x.id===id);return {id,servedUnits:b?.servedUnits??0,revenueWan:b?.revenueWan??0,contributionWan:b?round(b.revenueWan-b.costWan-b.depreciationWan):0};})}))});
  }
  const finalEvidence=captureFairness?fairnessEvidence(s,modes):undefined;
- return {...(captureFairness?{finalEvidence}:{}),...(captureFastbusDiagnostics?{fastbusDiagnostics}:{}),source:'isolated-governance-teaching-experiment',periods:s.league.period,modes,records,summary:L.summary(s.league),cumulativeThrough:s.transactions.cumulativeBook.through,limitations:['模拟成员投票，不是实际人员能力评价','无自然交易或真人操作，不是博弈均衡或预测','每组只使用自身历史与公开市场，策略响应经真实共享市场结算']};
+ return {...(fastbusTrial?{fastbusTrial:structuredClone(fastbusTrial)}:{}),...(captureFairness?{finalEvidence}:{}),...(captureFastbusDiagnostics?{fastbusDiagnostics}:{}),source:'isolated-governance-teaching-experiment',periods:s.league.period,modes,records,summary:L.summary(s.league),cumulativeThrough:s.transactions.cumulativeBook.through,limitations:['模拟成员投票，不是实际人员能力评价','无自然交易或真人操作，不是博弈均衡或预测','每组只使用自身历史与公开市场，策略响应经真实共享市场结算']};
 }
 function fairnessEvidence(s,modes){
  if(s.league.period!==s.league.config.years*4)throw Error('公平性须完整赛季');

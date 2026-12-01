@@ -1,0 +1,509 @@
+{
+  "scope": "same default teaching baseline, phase 6 absent-field and capability investment delta",
+  "parameterHash": "61572b3c0546190ba81cb47d26a7edb4ca86fe17d9da198c0e9d84716cd147d5",
+  "inventoryFingerprint": "ec261d625e22274a5a14177e47b11fb19c96ef677582336c85d3a2206fdcac9f",
+  "previousRuntimeCounts": {
+    "controlled_fixture_pass": 28,
+    "candidate_unverified": 190,
+    "not_current_quarter": 176,
+    "unclassified": 78,
+    "metadata": 1281
+  },
+  "runtimeCounts": {
+    "controlled_fixture_pass": 29,
+    "candidate_unverified": 190,
+    "not_current_quarter": 253,
+    "unclassified": 0,
+    "metadata": 1281
+  },
+  "provenanceCounts": {
+    "metadata": 1281,
+    "teaching_default": 247,
+    "declared_value_bound": 0,
+    "declaration_invalid": 0,
+    "unbound_source": 43,
+    "unclassified": 182
+  },
+  "classifiedFields": [
+    {
+      "path": "/snapshot/businesses/airport_shuttle/cost/deliveryCostPerUnit",
+      "classification": "unset_snapshot_option",
+      "unit": "元/业务计量单位",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/airport_shuttle/cost/supplierPayoutRate",
+      "classification": "unset_snapshot_option",
+      "unit": "比例",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/airport_shuttle/investment/annualCapabilityInvestment",
+      "classification": "unset_snapshot_option",
+      "unit": "元/年",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/airport_shuttle/pricing/commissionRate",
+      "classification": "unset_snapshot_option",
+      "unit": "比例",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/county_route/cost/deliveryCostPerUnit",
+      "classification": "unset_snapshot_option",
+      "unit": "元/业务计量单位",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/county_route/cost/supplierPayoutRate",
+      "classification": "unset_snapshot_option",
+      "unit": "比例",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/county_route/investment/annualCapabilityInvestment",
+      "classification": "unset_snapshot_option",
+      "unit": "元/年",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/county_route/pricing/commissionRate",
+      "classification": "unset_snapshot_option",
+      "unit": "比例",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/custom_mobility_brokerage/cost/deliveryCostPerUnit",
+      "classification": "unset_snapshot_option",
+      "unit": "元/业务计量单位",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/custom_mobility_brokerage/cost/fuelPerVehicleKm",
+      "classification": "non_fleet_placeholder",
+      "unit": "元/车公里",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/custom_mobility_brokerage/cost/insurancePerVehicleYear",
+      "classification": "non_fleet_placeholder",
+      "unit": "元/车/年",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/custom_mobility_brokerage/cost/laborPerVehicleYear",
+      "classification": "non_fleet_placeholder",
+      "unit": "元/车/年",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/custom_mobility_brokerage/cost/maintenancePerVehicleYear",
+      "classification": "non_fleet_placeholder",
+      "unit": "元/车/年",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/custom_mobility_brokerage/cost/stationFeePerVehicleYear",
+      "classification": "non_fleet_placeholder",
+      "unit": "元/车/年",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/custom_mobility_brokerage/cost/tollPerVehicleKm",
+      "classification": "non_fleet_placeholder",
+      "unit": "元/车公里",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/custom_mobility_brokerage/fleet/averageDistanceKm",
+      "classification": "non_fleet_placeholder",
+      "unit": "公里/班",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/custom_mobility_brokerage/fleet/initialVehicles",
+      "classification": "non_fleet_placeholder",
+      "unit": "辆",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/custom_mobility_brokerage/fleet/operatingDays",
+      "classification": "non_fleet_placeholder",
+      "unit": "天/年",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/custom_mobility_brokerage/fleet/tripsPerVehiclePerDay",
+      "classification": "non_fleet_placeholder",
+      "unit": "班/车/日",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/custom_mobility_brokerage/investment/annualCapabilityInvestment",
+      "classification": "unset_snapshot_option",
+      "unit": "元/年",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/digital_mobility_platform/cost/deliveryCostPerUnit",
+      "classification": "unset_snapshot_option",
+      "unit": "元/业务计量单位",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/digital_mobility_platform/cost/fuelPerVehicleKm",
+      "classification": "non_fleet_placeholder",
+      "unit": "元/车公里",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/digital_mobility_platform/cost/insurancePerVehicleYear",
+      "classification": "non_fleet_placeholder",
+      "unit": "元/车/年",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/digital_mobility_platform/cost/laborPerVehicleYear",
+      "classification": "non_fleet_placeholder",
+      "unit": "元/车/年",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/digital_mobility_platform/cost/maintenancePerVehicleYear",
+      "classification": "non_fleet_placeholder",
+      "unit": "元/车/年",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/digital_mobility_platform/cost/stationFeePerVehicleYear",
+      "classification": "non_fleet_placeholder",
+      "unit": "元/车/年",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/digital_mobility_platform/cost/tollPerVehicleKm",
+      "classification": "non_fleet_placeholder",
+      "unit": "元/车公里",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/digital_mobility_platform/fleet/averageDistanceKm",
+      "classification": "non_fleet_placeholder",
+      "unit": "公里/班",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/digital_mobility_platform/fleet/initialVehicles",
+      "classification": "non_fleet_placeholder",
+      "unit": "辆",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/digital_mobility_platform/fleet/operatingDays",
+      "classification": "non_fleet_placeholder",
+      "unit": "天/年",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/digital_mobility_platform/fleet/tripsPerVehiclePerDay",
+      "classification": "non_fleet_placeholder",
+      "unit": "班/车/日",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/digital_mobility_platform/investment/annualCapabilityInvestment",
+      "classification": "unset_snapshot_option",
+      "unit": "元/年",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/enterprise_commute/cost/deliveryCostPerUnit",
+      "classification": "unset_snapshot_option",
+      "unit": "元/业务计量单位",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/enterprise_commute/cost/fuelPerVehicleKm",
+      "classification": "non_fleet_placeholder",
+      "unit": "元/车公里",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/enterprise_commute/cost/insurancePerVehicleYear",
+      "classification": "non_fleet_placeholder",
+      "unit": "元/车/年",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/enterprise_commute/cost/laborPerVehicleYear",
+      "classification": "non_fleet_placeholder",
+      "unit": "元/车/年",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/enterprise_commute/cost/maintenancePerVehicleYear",
+      "classification": "non_fleet_placeholder",
+      "unit": "元/车/年",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/enterprise_commute/cost/stationFeePerVehicleYear",
+      "classification": "non_fleet_placeholder",
+      "unit": "元/车/年",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/enterprise_commute/cost/supplierPayoutRate",
+      "classification": "unset_snapshot_option",
+      "unit": "比例",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/enterprise_commute/cost/tollPerVehicleKm",
+      "classification": "non_fleet_placeholder",
+      "unit": "元/车公里",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/enterprise_commute/fleet/averageDistanceKm",
+      "classification": "non_fleet_placeholder",
+      "unit": "公里/班",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/enterprise_commute/fleet/initialVehicles",
+      "classification": "non_fleet_placeholder",
+      "unit": "辆",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/enterprise_commute/fleet/operatingDays",
+      "classification": "non_fleet_placeholder",
+      "unit": "天/年",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/enterprise_commute/fleet/tripsPerVehiclePerDay",
+      "classification": "non_fleet_placeholder",
+      "unit": "班/车/日",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/enterprise_commute/investment/annualCapabilityInvestment",
+      "classification": "unset_snapshot_option",
+      "unit": "元/年",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/enterprise_commute/pricing/commissionRate",
+      "classification": "unset_snapshot_option",
+      "unit": "比例",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/fastbus/cost/deliveryCostPerUnit",
+      "classification": "unset_snapshot_option",
+      "unit": "元/业务计量单位",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/fastbus/cost/supplierPayoutRate",
+      "classification": "unset_snapshot_option",
+      "unit": "比例",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/fastbus/investment/annualCapabilityInvestment",
+      "classification": "unset_snapshot_option",
+      "unit": "元/年",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/fastbus/pricing/commissionRate",
+      "classification": "unset_snapshot_option",
+      "unit": "比例",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/intercity_express/cost/deliveryCostPerUnit",
+      "classification": "unset_snapshot_option",
+      "unit": "元/业务计量单位",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/intercity_express/cost/supplierPayoutRate",
+      "classification": "unset_snapshot_option",
+      "unit": "比例",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/intercity_express/investment/annualCapabilityInvestment",
+      "classification": "unset_snapshot_option",
+      "unit": "元/年",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/intercity_express/pricing/commissionRate",
+      "classification": "unset_snapshot_option",
+      "unit": "比例",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/provincial_route/cost/deliveryCostPerUnit",
+      "classification": "unset_snapshot_option",
+      "unit": "元/业务计量单位",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/provincial_route/cost/supplierPayoutRate",
+      "classification": "unset_snapshot_option",
+      "unit": "比例",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/provincial_route/investment/annualCapabilityInvestment",
+      "classification": "unset_snapshot_option",
+      "unit": "元/年",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/provincial_route/pricing/commissionRate",
+      "classification": "unset_snapshot_option",
+      "unit": "比例",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/study_tourism/cost/fuelPerVehicleKm",
+      "classification": "non_fleet_placeholder",
+      "unit": "元/车公里",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/study_tourism/cost/insurancePerVehicleYear",
+      "classification": "non_fleet_placeholder",
+      "unit": "元/车/年",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/study_tourism/cost/laborPerVehicleYear",
+      "classification": "non_fleet_placeholder",
+      "unit": "元/车/年",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/study_tourism/cost/maintenancePerVehicleYear",
+      "classification": "non_fleet_placeholder",
+      "unit": "元/车/年",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/study_tourism/cost/stationFeePerVehicleYear",
+      "classification": "non_fleet_placeholder",
+      "unit": "元/车/年",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/study_tourism/cost/supplierPayoutRate",
+      "classification": "unset_snapshot_option",
+      "unit": "比例",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/study_tourism/cost/tollPerVehicleKm",
+      "classification": "non_fleet_placeholder",
+      "unit": "元/车公里",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/study_tourism/cost/variableCostPerUnit",
+      "classification": "unset_snapshot_option",
+      "unit": "元/业务计量单位",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/study_tourism/fleet/averageDistanceKm",
+      "classification": "non_fleet_placeholder",
+      "unit": "公里/班",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/study_tourism/fleet/initialVehicles",
+      "classification": "non_fleet_placeholder",
+      "unit": "辆",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/study_tourism/fleet/operatingDays",
+      "classification": "non_fleet_placeholder",
+      "unit": "天/年",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/study_tourism/fleet/tripsPerVehiclePerDay",
+      "classification": "non_fleet_placeholder",
+      "unit": "班/车/日",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/study_tourism/investment/annualCapabilityInvestment",
+      "classification": "quarter_model_candidate",
+      "unit": "元/年",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/study_tourism/pricing/commissionRate",
+      "classification": "unset_snapshot_option",
+      "unit": "比例",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/tourism_charter/cost/deliveryCostPerUnit",
+      "classification": "unset_snapshot_option",
+      "unit": "元/业务计量单位",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/tourism_charter/investment/annualCapabilityInvestment",
+      "classification": "unset_snapshot_option",
+      "unit": "元/年",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/tourism_route/cost/deliveryCostPerUnit",
+      "classification": "unset_snapshot_option",
+      "unit": "元/业务计量单位",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/tourism_route/cost/supplierPayoutRate",
+      "classification": "unset_snapshot_option",
+      "unit": "比例",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/tourism_route/investment/annualCapabilityInvestment",
+      "classification": "unset_snapshot_option",
+      "unit": "元/年",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/tourism_route/pricing/commissionRate",
+      "classification": "unset_snapshot_option",
+      "unit": "比例",
+      "source": "src/business-economics.js"
+    }
+  ],
+  "newRuntimeEvidence": [
+    {
+      "path": "/snapshot/businesses/study_tourism/investment/annualCapabilityInvestment",
+      "fixture": "研学能力投入计入运营费用单变量正式季度关账",
+      "source": "tests/aud06-runtime-sensitivity.test.js",
+      "sourceSha256": "1a43d4b39a3dc6e8924193a8fff78947bc72474d13f26516e972ce41e8009b89",
+      "verificationEnvironment": "local_node_v26.4.0",
+      "scope": "controlled_teaching_fixture_only",
+      "currentFrozenValueVerified": false
+    }
+  ],
+  "aud06": "partial"
+}

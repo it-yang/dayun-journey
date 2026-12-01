@@ -24,4 +24,11 @@ test('AUD-36 joint operation verifies paired source journals and does not duplic
  for(const k of ['revenueDeltaWan','directCostDeltaWan','ebitDeltaWan'])a.equal(Math.round((one.rows[0][k]+two.rows[0][k])*100),0);
  a.equal(one.remainingUnattributed.revenueWan,0);a.equal(two.remainingUnattributed.ebitWan,0);a.equal(one.rows[0].revenueClass,'existing_market_reallocation_not_new_revenue');a.deepEqual(rows[0].byBusiness,baseline.history[0].rows[0].byBusiness);
  const h=r.transactions.settlementHistory[0],bad=S.jointAttribution({row:rows[0],periodId:'Y1Q1',contracts:r.transactions.contracts,results:h.results,refs:h.contractJournalRefs,journals:[],settledRows:rows});a.equal(bad.status,'review_required');a.equal(bad.rows.length,0);
+
+ const rogueRefs=h.contractJournalRefs.map(ref=>({...ref,journalIds:ref.journalIds.map(id=>'OTHER-'+id)}));
+ const rogueJournals=r.transactions.ledger.journals.map(j=>({...j,id:'OTHER-'+j.id}));
+ for(const row of rows.slice(0,2)){
+  const wrong=S.jointAttribution({row,periodId:'Y1Q1',contracts:r.transactions.contracts,results:h.results,refs:rogueRefs,journals:rogueJournals,settledRows:rows});
+  a.equal(wrong.status,'review_required');a.deepEqual(wrong.issues,['JOINT-FB']);a.equal(wrong.rows.length,0);
+ }
 });

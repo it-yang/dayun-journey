@@ -1,0 +1,464 @@
+{
+  "scope": "same default teaching baseline, phase 4 classification and runtime delta",
+  "parameterHash": "61572b3c0546190ba81cb47d26a7edb4ca86fe17d9da198c0e9d84716cd147d5",
+  "inventoryFingerprint": "ec261d625e22274a5a14177e47b11fb19c96ef677582336c85d3a2206fdcac9f",
+  "previousRuntimeCounts": {
+    "controlled_fixture_pass": 21,
+    "candidate_unverified": 197,
+    "not_current_quarter": 81,
+    "unclassified": 173,
+    "metadata": 1281
+  },
+  "runtimeCounts": {
+    "controlled_fixture_pass": 25,
+    "candidate_unverified": 193,
+    "not_current_quarter": 147,
+    "unclassified": 107,
+    "metadata": 1281
+  },
+  "provenanceCounts": {
+    "metadata": 1281,
+    "teaching_default": 247,
+    "declared_value_bound": 0,
+    "declaration_invalid": 0,
+    "unbound_source": 43,
+    "unclassified": 182
+  },
+  "classifiedFields": [
+    {
+      "path": "/snapshot/businesses/airport_shuttle/contract/maxTermYears",
+      "classification": "legacy_business_declaration",
+      "unit": "年",
+      "source": "src/contracts.js"
+    },
+    {
+      "path": "/snapshot/businesses/airport_shuttle/contract/minTermYears",
+      "classification": "legacy_business_declaration",
+      "unit": "年",
+      "source": "src/contracts.js"
+    },
+    {
+      "path": "/snapshot/businesses/airport_shuttle/contract/penaltyRate",
+      "classification": "legacy_business_declaration",
+      "unit": "比例",
+      "source": "src/contracts.js"
+    },
+    {
+      "path": "/snapshot/businesses/airport_shuttle/unlock/minDigital",
+      "classification": "legacy_business_declaration",
+      "unit": "能力值",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/airport_shuttle/unlock/minOrganization",
+      "classification": "legacy_business_declaration",
+      "unit": "能力值",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/airport_shuttle/unlock/stage",
+      "classification": "legacy_business_declaration",
+      "unit": "阶段",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/county_route/contract/maxTermYears",
+      "classification": "legacy_business_declaration",
+      "unit": "年",
+      "source": "src/contracts.js"
+    },
+    {
+      "path": "/snapshot/businesses/county_route/contract/minTermYears",
+      "classification": "legacy_business_declaration",
+      "unit": "年",
+      "source": "src/contracts.js"
+    },
+    {
+      "path": "/snapshot/businesses/county_route/contract/penaltyRate",
+      "classification": "legacy_business_declaration",
+      "unit": "比例",
+      "source": "src/contracts.js"
+    },
+    {
+      "path": "/snapshot/businesses/county_route/unlock/minDigital",
+      "classification": "legacy_business_declaration",
+      "unit": "能力值",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/county_route/unlock/minOrganization",
+      "classification": "legacy_business_declaration",
+      "unit": "能力值",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/county_route/unlock/stage",
+      "classification": "legacy_business_declaration",
+      "unit": "阶段",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/custom_mobility_brokerage/contract/maxTermYears",
+      "classification": "legacy_business_declaration",
+      "unit": "年",
+      "source": "src/contracts.js"
+    },
+    {
+      "path": "/snapshot/businesses/custom_mobility_brokerage/contract/minTermYears",
+      "classification": "legacy_business_declaration",
+      "unit": "年",
+      "source": "src/contracts.js"
+    },
+    {
+      "path": "/snapshot/businesses/custom_mobility_brokerage/contract/penaltyRate",
+      "classification": "legacy_business_declaration",
+      "unit": "比例",
+      "source": "src/contracts.js"
+    },
+    {
+      "path": "/snapshot/businesses/custom_mobility_brokerage/unlock/minDigital",
+      "classification": "legacy_business_declaration",
+      "unit": "能力值",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/custom_mobility_brokerage/unlock/minOrganization",
+      "classification": "legacy_business_declaration",
+      "unit": "能力值",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/custom_mobility_brokerage/unlock/stage",
+      "classification": "legacy_business_declaration",
+      "unit": "阶段",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/digital_mobility_platform/contract/maxTermYears",
+      "classification": "legacy_business_declaration",
+      "unit": "年",
+      "source": "src/contracts.js"
+    },
+    {
+      "path": "/snapshot/businesses/digital_mobility_platform/contract/minTermYears",
+      "classification": "legacy_business_declaration",
+      "unit": "年",
+      "source": "src/contracts.js"
+    },
+    {
+      "path": "/snapshot/businesses/digital_mobility_platform/contract/penaltyRate",
+      "classification": "legacy_business_declaration",
+      "unit": "比例",
+      "source": "src/contracts.js"
+    },
+    {
+      "path": "/snapshot/businesses/digital_mobility_platform/unlock/minDigital",
+      "classification": "legacy_business_declaration",
+      "unit": "能力值",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/digital_mobility_platform/unlock/minOrganization",
+      "classification": "legacy_business_declaration",
+      "unit": "能力值",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/digital_mobility_platform/unlock/stage",
+      "classification": "legacy_business_declaration",
+      "unit": "阶段",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/enterprise_commute/contract/maxTermYears",
+      "classification": "legacy_business_declaration",
+      "unit": "年",
+      "source": "src/contracts.js"
+    },
+    {
+      "path": "/snapshot/businesses/enterprise_commute/contract/minTermYears",
+      "classification": "legacy_business_declaration",
+      "unit": "年",
+      "source": "src/contracts.js"
+    },
+    {
+      "path": "/snapshot/businesses/enterprise_commute/contract/penaltyRate",
+      "classification": "legacy_business_declaration",
+      "unit": "比例",
+      "source": "src/contracts.js"
+    },
+    {
+      "path": "/snapshot/businesses/enterprise_commute/unlock/minDigital",
+      "classification": "legacy_business_declaration",
+      "unit": "能力值",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/enterprise_commute/unlock/minOrganization",
+      "classification": "legacy_business_declaration",
+      "unit": "能力值",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/enterprise_commute/unlock/stage",
+      "classification": "legacy_business_declaration",
+      "unit": "阶段",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/fastbus/contract/maxTermYears",
+      "classification": "legacy_business_declaration",
+      "unit": "年",
+      "source": "src/contracts.js"
+    },
+    {
+      "path": "/snapshot/businesses/fastbus/contract/minTermYears",
+      "classification": "legacy_business_declaration",
+      "unit": "年",
+      "source": "src/contracts.js"
+    },
+    {
+      "path": "/snapshot/businesses/fastbus/contract/penaltyRate",
+      "classification": "legacy_business_declaration",
+      "unit": "比例",
+      "source": "src/contracts.js"
+    },
+    {
+      "path": "/snapshot/businesses/fastbus/unlock/minDigital",
+      "classification": "legacy_business_declaration",
+      "unit": "能力值",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/fastbus/unlock/minOrganization",
+      "classification": "legacy_business_declaration",
+      "unit": "能力值",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/fastbus/unlock/stage",
+      "classification": "legacy_business_declaration",
+      "unit": "阶段",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/intercity_express/contract/maxTermYears",
+      "classification": "legacy_business_declaration",
+      "unit": "年",
+      "source": "src/contracts.js"
+    },
+    {
+      "path": "/snapshot/businesses/intercity_express/contract/minTermYears",
+      "classification": "legacy_business_declaration",
+      "unit": "年",
+      "source": "src/contracts.js"
+    },
+    {
+      "path": "/snapshot/businesses/intercity_express/contract/penaltyRate",
+      "classification": "legacy_business_declaration",
+      "unit": "比例",
+      "source": "src/contracts.js"
+    },
+    {
+      "path": "/snapshot/businesses/intercity_express/unlock/minDigital",
+      "classification": "legacy_business_declaration",
+      "unit": "能力值",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/intercity_express/unlock/minOrganization",
+      "classification": "legacy_business_declaration",
+      "unit": "能力值",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/intercity_express/unlock/stage",
+      "classification": "legacy_business_declaration",
+      "unit": "阶段",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/provincial_route/contract/maxTermYears",
+      "classification": "legacy_business_declaration",
+      "unit": "年",
+      "source": "src/contracts.js"
+    },
+    {
+      "path": "/snapshot/businesses/provincial_route/contract/minTermYears",
+      "classification": "legacy_business_declaration",
+      "unit": "年",
+      "source": "src/contracts.js"
+    },
+    {
+      "path": "/snapshot/businesses/provincial_route/contract/penaltyRate",
+      "classification": "legacy_business_declaration",
+      "unit": "比例",
+      "source": "src/contracts.js"
+    },
+    {
+      "path": "/snapshot/businesses/provincial_route/unlock/minDigital",
+      "classification": "legacy_business_declaration",
+      "unit": "能力值",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/provincial_route/unlock/minOrganization",
+      "classification": "legacy_business_declaration",
+      "unit": "能力值",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/provincial_route/unlock/stage",
+      "classification": "legacy_business_declaration",
+      "unit": "阶段",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/study_tourism/contract/maxTermYears",
+      "classification": "legacy_business_declaration",
+      "unit": "年",
+      "source": "src/contracts.js"
+    },
+    {
+      "path": "/snapshot/businesses/study_tourism/contract/minTermYears",
+      "classification": "legacy_business_declaration",
+      "unit": "年",
+      "source": "src/contracts.js"
+    },
+    {
+      "path": "/snapshot/businesses/study_tourism/contract/penaltyRate",
+      "classification": "legacy_business_declaration",
+      "unit": "比例",
+      "source": "src/contracts.js"
+    },
+    {
+      "path": "/snapshot/businesses/study_tourism/unlock/minDigital",
+      "classification": "legacy_business_declaration",
+      "unit": "能力值",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/study_tourism/unlock/minOrganization",
+      "classification": "legacy_business_declaration",
+      "unit": "能力值",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/study_tourism/unlock/stage",
+      "classification": "legacy_business_declaration",
+      "unit": "阶段",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/tourism_charter/contract/maxTermYears",
+      "classification": "legacy_business_declaration",
+      "unit": "年",
+      "source": "src/contracts.js"
+    },
+    {
+      "path": "/snapshot/businesses/tourism_charter/contract/minTermYears",
+      "classification": "legacy_business_declaration",
+      "unit": "年",
+      "source": "src/contracts.js"
+    },
+    {
+      "path": "/snapshot/businesses/tourism_charter/contract/penaltyRate",
+      "classification": "legacy_business_declaration",
+      "unit": "比例",
+      "source": "src/contracts.js"
+    },
+    {
+      "path": "/snapshot/businesses/tourism_charter/unlock/minDigital",
+      "classification": "legacy_business_declaration",
+      "unit": "能力值",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/tourism_charter/unlock/minOrganization",
+      "classification": "legacy_business_declaration",
+      "unit": "能力值",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/tourism_charter/unlock/stage",
+      "classification": "legacy_business_declaration",
+      "unit": "阶段",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/tourism_route/contract/maxTermYears",
+      "classification": "legacy_business_declaration",
+      "unit": "年",
+      "source": "src/contracts.js"
+    },
+    {
+      "path": "/snapshot/businesses/tourism_route/contract/minTermYears",
+      "classification": "legacy_business_declaration",
+      "unit": "年",
+      "source": "src/contracts.js"
+    },
+    {
+      "path": "/snapshot/businesses/tourism_route/contract/penaltyRate",
+      "classification": "legacy_business_declaration",
+      "unit": "比例",
+      "source": "src/contracts.js"
+    },
+    {
+      "path": "/snapshot/businesses/tourism_route/unlock/minDigital",
+      "classification": "legacy_business_declaration",
+      "unit": "能力值",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/tourism_route/unlock/minOrganization",
+      "classification": "legacy_business_declaration",
+      "unit": "能力值",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/tourism_route/unlock/stage",
+      "classification": "legacy_business_declaration",
+      "unit": "阶段",
+      "source": "src/league.js"
+    }
+  ],
+  "newRuntimeEvidence": [
+    {
+      "path": "/snapshot/businesses/fastbus/capacity/annualMaxUnits",
+      "fixture": "快巴年度容量上限单变量正式季度关账",
+      "source": "tests/aud06-runtime-sensitivity.test.js",
+      "sourceSha256": "5edbac26131b09778d739a0ebb6b61d033e99f2dbe4d8887a571ce6a30b4b7ea",
+      "verificationEnvironment": "local_node_v26.4.0",
+      "scope": "controlled_teaching_fixture_only",
+      "currentFrozenValueVerified": false
+    },
+    {
+      "path": "/snapshot/businesses/fastbus/fleet/averageDistanceKm",
+      "fixture": "快巴平均班次里程单变量正式季度关账",
+      "source": "tests/aud06-runtime-sensitivity.test.js",
+      "sourceSha256": "5edbac26131b09778d739a0ebb6b61d033e99f2dbe4d8887a571ce6a30b4b7ea",
+      "verificationEnvironment": "local_node_v26.4.0",
+      "scope": "controlled_teaching_fixture_only",
+      "currentFrozenValueVerified": false
+    },
+    {
+      "path": "/snapshot/businesses/fastbus/fleet/operatingDays",
+      "fixture": "快巴营业天数单变量正式季度关账",
+      "source": "tests/aud06-runtime-sensitivity.test.js",
+      "sourceSha256": "5edbac26131b09778d739a0ebb6b61d033e99f2dbe4d8887a571ce6a30b4b7ea",
+      "verificationEnvironment": "local_node_v26.4.0",
+      "scope": "controlled_teaching_fixture_only",
+      "currentFrozenValueVerified": false
+    },
+    {
+      "path": "/snapshot/businesses/fastbus/fleet/tripsPerVehiclePerDay",
+      "fixture": "快巴单车日班次单变量正式季度关账",
+      "source": "tests/aud06-runtime-sensitivity.test.js",
+      "sourceSha256": "5edbac26131b09778d739a0ebb6b61d033e99f2dbe4d8887a571ce6a30b4b7ea",
+      "verificationEnvironment": "local_node_v26.4.0",
+      "scope": "controlled_teaching_fixture_only",
+      "currentFrozenValueVerified": false
+    }
+  ],
+  "aud06": "partial"
+}

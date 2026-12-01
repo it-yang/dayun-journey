@@ -70,3 +70,15 @@ test('AUD-03/13 market release review rejects corrupted shared demand or fastbus
  a.ok(mr.issues.some(x=>x.code==='FASTBUS_TICKET_POLICY'));
  a.equal(L.hash(base.league),original);
 });
+
+test('AUD-03 invalid posted policy propagates to the affected business review row',()=>{
+ const {league}=run(),bad=structuredClone(league);
+ const posted=bad.history.at(-1).results.find(r=>r.businessId!=='fastbus'&&r.servedUnits>0);
+ a.ok(posted);
+ posted.revenuePolicy='unexpected_policy';
+ const report=M.review(bad);
+ a.equal(report.status,'review_required');
+ a.ok(report.issues.some(issue=>issue.code==='RESULT_POLICY_OR_AMOUNT'&&issue.businessId===posted.businessId));
+ a.equal(report.businesses.find(b=>b.id===posted.businessId).status,'review_required');
+ a.equal(report.businesses.find(b=>b.id==='fastbus').status,'settled_sales');
+});

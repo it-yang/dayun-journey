@@ -62,12 +62,7 @@ function validateTerms(type, terms) {
   return t;
 }
 function pSum(rows, key) { return rows.reduce((s, x) => s + x[key], 0); }
-function createContract(input) {
-  if (!input || typeof input.id !== 'string' || !input.id.trim() || !TYPES.includes(input.type)) throw Object.assign(new Error('合同编号或类型非法'), { code: 'CONTRACT_HEADER_INVALID' });
-  if (!input.proposerId || !input.counterpartyId || input.proposerId === input.counterpartyId) throw Object.assign(new Error('合同双方必须不同且均有编号'), { code: 'CONTRACT_PARTIES_INVALID' });
-  const start = periodNumber(input.startPeriod), end = periodNumber(input.endPeriod);
-  if (end < start) throw Object.assign(new Error('合同结束期间早于开始期间'), { code: 'CONTRACT_TERM_INVALID' });
-  const terms = validateTerms(input.type, input.terms);
+function assertContractParties(input, terms) {
   const parties = new Set([input.proposerId, input.counterpartyId]);
   const requiredTeamIds = input.type === 'customer_service' ? [terms.providerTeamId]
     : input.type === 'joint_operation' ? terms.partners.map(p => p.teamId)
@@ -75,6 +70,14 @@ function createContract(input) {
   const outside = requiredTeamIds.filter(id => !parties.has(id));
   if (outside.length) throw Object.assign(new Error('合同经营主体必须是已签约当事方'), { code: 'CONTRACT_TEAM_NOT_PARTY', details: { outside } });
   if (input.type === 'joint_operation' && (requiredTeamIds.length !== 2 || !parties.has(requiredTeamIds[0]) || !parties.has(requiredTeamIds[1]))) throw Object.assign(new Error('本版本联营合同仅支持签约双方共同经营'), { code: 'JOINT_PARTIES_MISMATCH' });
+}
+function createContract(input) {
+  if (!input || typeof input.id !== 'string' || !input.id.trim() || !TYPES.includes(input.type)) throw Object.assign(new Error('合同编号或类型非法'), { code: 'CONTRACT_HEADER_INVALID' });
+  if (!input.proposerId || !input.counterpartyId || input.proposerId === input.counterpartyId) throw Object.assign(new Error('合同双方必须不同且均有编号'), { code: 'CONTRACT_PARTIES_INVALID' });
+  const start = periodNumber(input.startPeriod), end = periodNumber(input.endPeriod);
+  if (end < start) throw Object.assign(new Error('合同结束期间早于开始期间'), { code: 'CONTRACT_TERM_INVALID' });
+  const terms = validateTerms(input.type, input.terms);
+  assertContractParties(input, terms);
   return { id: input.id, type: input.type, proposerId: input.proposerId, counterpartyId: input.counterpartyId, createdBy: input.createdBy || input.proposerId, startPeriod: input.startPeriod, endPeriod: input.endPeriod, terms, status: 'draft', revision: 1, history: [{ from: null, to: 'draft', actor: input.createdBy || input.proposerId }], settledPeriods: [], settlementHistory: [], createdAt: input.createdAt || null };
 }
 function move(c, next, actor, patch = {}) {
@@ -85,16 +88,17 @@ function move(c, next, actor, patch = {}) {
 function offerContract(c, actorId) { assertParty(c, actorId); if (actorId !== c.proposerId) throw Object.assign(new Error('仅提案方可首次发出合同'), { code: 'CONTRACT_OFFER_FORBIDDEN' }); return move(c, 'offered', actorId); }
 function counterContract(c, actorId, termsPatch) {
   assertParty(c, actorId); if (!['offered', 'countered'].includes(c.status) || (c.lastOfferBy && c.lastOfferBy === actorId) || (c.status === 'offered' && actorId !== c.counterpartyId)) throw Object.assign(new Error('当前状态不允许该方还价'), { code: 'CONTRACT_COUNTER_FORBIDDEN' });
-  const n = move(c, 'countered', actorId); n.terms = validateTerms(n.type, { ...n.terms, ...clone(termsPatch) }); n.lastOfferBy = actorId; return n;
+  const n = move(c, 'countered', actorId); n.terms = validateTerms(n.type, { ...n.terms, ...clone(termsPatch) }); assertContractParties(n, n.terms); n.lastOfferBy = actorId; return n;
 }
 function acceptContract(c, actorId) {
   assertParty(c, actorId);
   const expected = c.status === 'offered' ? c.counterpartyId : c.status === 'countered' ? (c.lastOfferBy === c.counterpartyId ? c.proposerId : c.counterpartyId) : null;
   if (actorId !== expected) throw Object.assign(new Error('只有接收当前报价的一方可以接受'), { code: 'CONTRACT_ACCEPT_FORBIDDEN' });
+  assertContractParties(c, c.terms);
   return move(c, 'accepted', actorId);
 }
-function approveContract(c, actorId) { if (actorId !== 'host') throw Object.assign(new Error('仅主持人可以审批合同'), { code: 'HOST_APPROVAL_REQUIRED' }); return move(c, 'approved', actorId); }
-function activateContract(c, actorId) { if (actorId !== 'host') throw Object.assign(new Error('仅主持人可以激活合同'), { code: 'HOST_ACTIVATION_REQUIRED' }); return move(c, 'active', actorId); }
+function approveContract(c, actorId) { if (actorId !== 'host') throw Object.assign(new Error('仅主持人可以审批合同'), { code: 'HOST_APPROVAL_REQUIRED' }); const n=move(c, 'approved', actorId); assertContractParties(n, n.terms); return n; }
+function activateContract(c, actorId) { if (actorId !== 'host') throw Object.assign(new Error('仅主持人可以激活合同'), { code: 'HOST_ACTIVATION_REQUIRED' }); const n=move(c, 'active', actorId); assertContractParties(n, n.terms); return n; }
 function withdrawContract(c, actorId) { assertParty(c, actorId); return move(c, 'withdrawn', actorId); }
 function terminateContract(c, actorId, reason) {
   if (actorId !== 'host' && actorId !== c.proposerId && actorId !== c.counterpartyId) throw Object.assign(new Error('无权终止合同'), { code: 'CONTRACT_TERMINATE_FORBIDDEN' });
@@ -114,6 +118,7 @@ function settlementFor(c, input) {
   if (!periodId || periodNumber(periodId) < periodNumber(c.startPeriod) || periodNumber(periodId) > periodNumber(c.endPeriod)) throw Object.assign(new Error('结算期间不在合同有效期内'), { code: 'CONTRACT_PERIOD_OUTSIDE_TERM' });
   if (c.settledPeriods.includes(periodId) || (['vehicle_sale', 'route_right_transfer', 'equity_transfer'].includes(c.type) && c.settledPeriods.length > 0)) throw Object.assign(new Error('合同本期间或一次性交易已结算'), { code: 'CONTRACT_PERIOD_DUPLICATE' });
   if (c.status !== 'active') throw Object.assign(new Error('只有生效合同可以履约结算'), { code: 'CONTRACT_NOT_ACTIVE' });
+  assertContractParties(c, c.terms);
   const journals = [], result = { contractId: c.id, type: c.type, periodId };
   if (c.type === 'customer_service') {
     const delivered = input.deliveredUnits;

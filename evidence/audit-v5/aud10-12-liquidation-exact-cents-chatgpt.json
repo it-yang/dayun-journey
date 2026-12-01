@@ -1,0 +1,136 @@
+{
+  "baselineCommit": "2d6f672048af7a50d636bafd946be80abe19ce10",
+  "scope": "Actual repository capital, ledger and liquidation allocation modules executed in isolated V8 JavaScript with a plain-data structuredClone adapter and synchronous test/assert adapter. Not Node test runner or full governance settlement.",
+  "sourceHashes": {
+    "src/capital.js": "466f82c069a246020dc09a19727787fafd0e454e1a9b81726eee6fac68048307",
+    "src/ledger.js": "46cfd7a40a9307c6e8b5521ff533f3e6671f9cdd1dcbcb14e65572c7d98e3715",
+    "src/liquidation-claims-v5.js": "a7967348ffb268a8063c06d9f0f32072e3f6a3e9050ed3a9cc3676c68d77c1bf",
+    "tests/aud10-12-capital-resolution-liquidation.test.js": "b9137466f24f8993e1d4a9edc4a9727a55f3736ca0ef1e503abff3324fce909f",
+    "tests/liquidation-claims-v5.test.js": "a36b8ef00384aaff5aa83d8dd68cb07d32af5c8c3c09602f8fdd4993a0f18ce5"
+  },
+  "before": [
+    {
+      "name": "AUD-10 stale open resolution rejects new shareholder voting atomically",
+      "pass": true
+    },
+    {
+      "name": "AUD-10 stale resolution cannot close; new revision can be approved",
+      "pass": true
+    },
+    {
+      "name": "AUD-12 four cents distributed to eight equal shareholders without negative payment",
+      "pass": true
+    },
+    {
+      "name": "AUD-12 deterministic exact fractional allocation and unchanged holder order",
+      "pass": true
+    },
+    {
+      "name": "AUD-12 creditor priority remains unchanged before shareholder distribution",
+      "pass": true
+    },
+    {
+      "name": "AUD-12 large and fractional share distributions preserve cents and remain nonnegative",
+      "pass": true
+    },
+    {
+      "name": "AUD-12 liquidation requires exact cents of liabilities and noncash assets",
+      "pass": false,
+      "error": "expected throw"
+    },
+    {
+      "name": "AUD-12 internal creditor cannot clear more than its actual receivable balance",
+      "pass": false,
+      "error": "expected throw"
+    },
+    {
+      "name": "AUD-12 sufficient trade receivable is used when loan receivable is insufficient",
+      "pass": false,
+      "error": "not equal [-0.01,0.01]"
+    },
+    {
+      "name": "AUD-10 liquidation refuses shareholder investment write-off above ledger by one cent",
+      "pass": false,
+      "error": "expected throw"
+    },
+    {
+      "name": "same-class tiny residue is exact and ties are deterministic",
+      "pass": true
+    },
+    {
+      "name": "large products remain exact even when integer multiplication exceeds Number precision",
+      "pass": true
+    },
+    {
+      "name": "zero and full funding preserve individual claims",
+      "pass": true
+    },
+    {
+      "name": "invalid monetary input fails closed",
+      "pass": true
+    }
+  ],
+  "after": [
+    {
+      "name": "AUD-10 stale open resolution rejects new shareholder voting atomically",
+      "pass": true
+    },
+    {
+      "name": "AUD-10 stale resolution cannot close; new revision can be approved",
+      "pass": true
+    },
+    {
+      "name": "AUD-12 four cents distributed to eight equal shareholders without negative payment",
+      "pass": true
+    },
+    {
+      "name": "AUD-12 deterministic exact fractional allocation and unchanged holder order",
+      "pass": true
+    },
+    {
+      "name": "AUD-12 creditor priority remains unchanged before shareholder distribution",
+      "pass": true
+    },
+    {
+      "name": "AUD-12 large and fractional share distributions preserve cents and remain nonnegative",
+      "pass": true
+    },
+    {
+      "name": "AUD-12 liquidation requires exact cents of liabilities and noncash assets",
+      "pass": true
+    },
+    {
+      "name": "AUD-12 internal creditor cannot clear more than its actual receivable balance",
+      "pass": true
+    },
+    {
+      "name": "AUD-12 sufficient trade receivable is used when loan receivable is insufficient",
+      "pass": true
+    },
+    {
+      "name": "AUD-10 liquidation refuses shareholder investment write-off above ledger by one cent",
+      "pass": true
+    },
+    {
+      "name": "same-class tiny residue is exact and ties are deterministic",
+      "pass": true
+    },
+    {
+      "name": "large products remain exact even when integer multiplication exceeds Number precision",
+      "pass": true
+    },
+    {
+      "name": "zero and full funding preserve individual claims",
+      "pass": true
+    },
+    {
+      "name": "invalid monetary input fails closed",
+      "pass": true
+    }
+  ],
+  "passed": 14,
+  "failed": 0,
+  "newTests": 4,
+  "fullRepositoryRegression": false,
+  "productionApproval": false
+}

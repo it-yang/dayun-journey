@@ -1,0 +1,21 @@
+{
+  "baselineCommit": "df0c32d145cc96248dce18d03270799ac486c3bc",
+  "scope": "Read-only replay of stored evidence using exact new revenueClassesReconcile function in JavaScript execution environment; no engine simulations or Node test runner",
+  "functionSha256": "d313743bc69a9a6c0db6d3bcbf691a96ee610dbbf5b8822d186664560232838d",
+  "files": [
+    {
+      "path": "evidence/audit-v5/pr98-local-fairness.json",
+      "teams": 192,
+      "passed": 192
+    },
+    {
+      "path": "evidence/audit-v5/pr98-fastbus-factorial-local.json",
+      "teams": 256,
+      "passed": 256
+    }
+  ],
+  "teamRecords": 448,
+  "isolatedChecks": 5,
+  "passedChecks": 5,
+  "productionApproval": false
+}

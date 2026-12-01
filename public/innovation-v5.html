@@ -22,4 +22,4 @@ $('refresh').onclick=async()=>{if(busy)return;busy=true;try{render(await api());
 $('logout').onclick=()=>location.reload();
 async function write(clear){if(busy||!state)return;busy=true;try{const q=clear?null:proposal();if(!confirm(clear?'确认清除本季度创新草稿？':'确认写入创新草稿？正式结算仍须团队审批。'))return;render(await api({action:'setInnovationProposal',expectedPeriod:state.period+1,revision:state.team.revision,confirm:true,proposal:q}));msg(clear?'创新草稿已清除':'创新草稿已写入，请发起正式审批');}catch(e){msg(e.message)}finally{busy=false}}
 $('save').onclick=()=>write(false);$('clear').onclick=()=>write(true);
-</script><script src="/embedded.js"></script></body></html>
+</script><script src="/field-help-v5.js"></script><script src="/embedded.js"></script></body></html>
