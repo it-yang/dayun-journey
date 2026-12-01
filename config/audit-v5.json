@@ -5641,7 +5641,7 @@
     ".github/workflows/aud13-14-market-browser.yml": "e0238aa19e00405ef8742c0aeb535e9c26145d6bf2830268c55135ea78181e90",
     ".github/workflows/aud15-browser.yml": "967b7979ceedd3e22d09d7a06d7cc468e48d71fea82cd0ba440a7ae3fcef2c0c",
     ".github/workflows/aud22-fastbus-cross-season.yml": "63d025c77a6e8a9a8f5c9c76d0f735644ffd690250ee454e7d85c633c72dbabb",
-    ".github/workflows/aud22-fastbus-factorial.yml": "d5c454147d927c90e389e1eb3a3d1de7606d04188fdf58080365d3c3eed4f17a",
+    ".github/workflows/aud22-fastbus-factorial.yml": "f0422a64b04aa0580c6b44b9b960b512efe3e41d40ea490318a215a5584032c6",
     ".github/workflows/aud22-fastbus-loss.yml": "ac65e454cd796cdb36d24730bd69d32d74cac3a2e41869d0795104fbb56e27a9",
     ".github/workflows/aud23-browser.yml": "9e66fbecc16b592d7e085752e21632042c85e128312d7183be6857b4da90e208",
     ".github/workflows/p0-native-teaching.yml": "2c62cd526eb30f4acc44bfaadfe141a570cffa306e13886460ae3fc3735bcdb9",
@@ -6617,7 +6617,7 @@
     "evidence/audit-v5/dec01-commercial-sensitivity.json": "23a97b3822ab11ddbe73039d05b6da344a327fc226ff3a5d8e307c2da02e852c",
     "tools/commercial-sensitivity-v5.js": "b74f71abf651ee5264dfa7e1f8ccde93914a4f6f804ca8250f689c533245de3d",
     "evidence/audit-v5/dec01-pk03-fix-matrix-batch01.json": "77c121a3bd856783f70ad4de164d7fae1580af09d2e2fd01723cf718d57f3f01",
-    "docs/V5-release-closeout-register-1201.md": "442c354df12de617e9d9cdfb6172ae984007e11515777bb32e554fc2252aa333",
+    "docs/V5-release-closeout-register-1201.md": "3b9c7f1add585b334eaf8ad343081034f641d7786620a6ce6e1d7c4ffc22ed7d",
     "evidence/audit-v5/dec01-complete-360-matrix-log-summary.json": "72fa7a01a55d6c05008dca8bcb7a54c4cb3f6ca288f892d2ab718d2ea4270c14",
     "evidence/audit-v5/dec01-matrix-log-blocks-01-02.json": "73d460a36438c2ad0a7824cf0f151f0faa357cf7624490109376238d555a1529",
     "evidence/audit-v5/dec01-matrix-log-blocks-03.json": "aa0892de7bff1ccff75c54bc8add44e077d1aaf9303a72aa46a845ff0458cf30",
@@ -6636,7 +6636,8 @@
     "tools/fastbus-unit-combined-v5.js": "685d1c49cc455748d70202e1d59cd0a3fb7818c543bf13e70f227d73e2006934",
     "evidence/audit-v5/dec01-fastbus-unit-combined-recovery.json": "a851bc6b9a2c9572d21e18867094fcf18ce797f2cb6b6f2a3ee64789d915a73a",
     "evidence/audit-v5/dec01-capital-crisis-closeout-verification.json": "148e6ac9ceb6d970bd70807a8394be69494ce374eae4d71b3b3c7f8a2e2e898f",
-    "docs/V5-bounded-capital-crisis-closure.md": "4329346a6d8216fb14c1ea7a30bb76b63b575cb3fdca0203764a560c25fa1144"
+    "docs/V5-bounded-capital-crisis-closure.md": "4329346a6d8216fb14c1ea7a30bb76b63b575cb3fdca0203764a560c25fa1144",
+    "tools/adaptive-service-pilot-v5.js": "351a11c8b555811756e062a29b94ce58df44244af62380905b11a35c6ebe62a1"
   },
   "counts": {
     "requirements": {

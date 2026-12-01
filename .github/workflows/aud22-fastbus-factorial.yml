@@ -4,6 +4,7 @@ on:
     paths:
       - 'tools/fastbus-fairness-factorial-v5.js'
       - 'tools/fastbus-profile-factorial-v5.js'
+      - 'tools/adaptive-service-pilot-v5.js'
       - '.github/workflows/aud22-fastbus-factorial.yml'
   workflow_dispatch:
 permissions:
@@ -56,4 +57,23 @@ jobs:
           path: |
             profile-pilot.json
             profile-pilot.log
+          if-no-files-found: error
+
+  adaptive-service-pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run two paired seasons (cost pressure, rotation zero)
+        run: node tools/adaptive-service-pilot-v5.js adaptive-service-pilot.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: adaptive-service-pilot-cost-pressure-rotation0
+          path: adaptive-service-pilot.json
           if-no-files-found: error
