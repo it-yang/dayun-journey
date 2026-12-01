@@ -149,10 +149,10 @@ function stageCapitalAction(s, type, input, periodId) {
   const supported = ['capitalIncrease', 'transferShares', 'acquireShares', 'acquireAsset', 'intercompanyLoan', 'debtRestructure', 'liquidateCompany'];
   if (!supported.includes(type)) fail('CAPITAL_ACTION_UNSUPPORTED', '资本交易类型不支持', { type });
   const p = normalizePeriod(periodId ?? input?.periodId);
-  if(type==='debtRestructure')DebtGuard.bankTerms(s.capitalState?.debts?.[input?.debtId],input);
-  assertPeriod(s, p);
+  if(type==='debtRestructure')DebtGuard.restructureTerms(s.capitalState?.debts?.[input?.debtId],input);
   const id = input?.id;
   assertUniqueOperationId(s, id);
+  assertPeriod(s, p);
   s.pending.capitalActions.push({ type, input: { ...clone(input), periodId: p } });
   return s;
 }
@@ -573,8 +573,7 @@ function settle(sInput, leagueInput, decisions, event) {
     }
     else if(staged.type==='debtRestructure'){
       const debt=s.capitalState.debts[staged.input.debtId];
-      DebtGuard.bankTerms(debt,staged.input);
-      if(debt?.debtKind==='intercompany-demand'&&((staged.input.debtToEquity||0)!==0||staged.input.newRate!==undefined||staged.input.newMaturityPeriod!==undefined))fail('INTERNAL_LOAN_RESTRUCTURE_UNSUPPORTED','企业间借款仅支持现金偿还及双方决议批准的本金减免');
+      DebtGuard.restructureTerms(debt,staged.input);
       if(debt?.creditorId===VF.CREDITOR){
         const i=staged.input;
         // Approved cash payoff after the scheduled quarterly installment. Partial payoff keeps term and rate.

@@ -12,4 +12,11 @@ function crisisDebt(teamId,type,input,debts){
  bankTerms(debt,{...input,debtId:id});
  return id;
 }
-module.exports={bankTerms,crisisDebt};
+// Only reject unsupported terms independent of future quarter cash and balances.
+// The settlement engine still checks actual debt status, balance and approvals.
+function restructureTerms(debt,input){
+ bankTerms(debt,input);
+ if(debt?.debtKind==='intercompany-demand'&&((input.debtToEquity??0)!==0||input.newRate!==undefined||input.newMaturityPeriod!==undefined))reject('INTERNAL_LOAN_RESTRUCTURE_UNSUPPORTED','企业间借款仅支持现金偿还及双方决议批准的本金减免');
+ if(debt?.creditorId==='VEHICLE_FINANCE'&&((input.haircut??0)!==0||(input.debtToEquity??0)!==0||input.newRate!==undefined||input.newMaturityPeriod!==undefined))reject('VEHICLE_FINANCE_RESTRUCTURE_UNSUPPORTED','车辆融资仅支持季度计划还款后的现金提前清偿，不支持修改期限利率及减免');
+}
+module.exports={bankTerms,crisisDebt,restructureTerms};

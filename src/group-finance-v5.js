@@ -66,7 +66,10 @@ function close(tx,league,periodId){
    else if(b.companyId!==e.companyId||b.ownershipPct!==e.ownershipPct||cap.capTables[e.companyId].revision!==b.tableRevision||round((cap.companies[parentId].investmentsIn[e.companyId]||0)-b.investmentCarrying)!==0)reasons.push('OWNERSHIP_OR_INVESTMENT_CHANGED');
    else if(!acquisitionSourceVerified(tx,b))reasons.push('ACQUISITION_SOURCE_UNVERIFIED');
   }
-  const rows=league.history.at(-1).rows.filter(r=>members.has(r.teamId));
+  const rows=(league.history.at(-1)?.rows??[]).filter(r=>r&&members.has(r.teamId));
+  // Require exactly one reconciled source row per member before any elimination or aggregation.
+  const balanceFields=['cash','accountsReceivable','inventory','prepayments','netPPE','investments','otherAssets','accountsPayable','otherLiabilities','debt','taxPayable','accruedLiabilities','totalEquity'];
+  if(rows.length!==members.size||new Set(rows.map(r=>r.teamId)).size!==members.size||rows.some(r=>r.financialCloseAudit?.status!=='reconciled'||!r.statements?.balanceSheet||!r.statements?.incomeStatement||!r.statements?.cashFlow||balanceFields.some(k=>!Number.isFinite(r.statements.balanceSheet[k])))){latest.push({...record,status:'review_required',reasons:[...new Set([...reasons,'ENTITY_CLOSE_NOT_RECONCILED'])]});continue;}
   const loans=require('./group-loan-v5').derive(tx,members,basis,periodId,rows);reasons.push(...loans.reasons);
   const basisIds=new Set(basis.filter(Boolean).map(b=>b.operationId));
   for(const op of cap.operations||[]){if(basisIds.has(op.id)||loans.verifiedOps.has(op.id))continue;const d=op.detail||{},parties=new Set([d.companyId,d.investorId,d.sellerId,d.buyerId,d.debtorId,d.creditorId,d.targetCompanyId].filter(id=>members.has(id)));if(parties.size>1)reasons.push('INTERNAL_CAPITAL_TRANSACTION_REQUIRES_ELIMINATION');}

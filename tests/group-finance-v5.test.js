@@ -95,3 +95,11 @@ test('PK03 stable group equity movement uses source journals and reconciles tota
 test('PK03 group equity uses actual external capital journal, not an unexplained balance plug',()=>{
  let a=initialControl();approve(a.transactions,'RES-GRP-EXT','T2','capital_increase');Tx.stageCapitalAction(a.transactions,'capitalIncrease',{id:'GRP-EXT',companyId:'T2',investorId:'T3',amount:100,preMoneyValuation:10000,resolutionId:'RES-GRP-EXT'},'Y1Q2');a=step(a.league,a.transactions);const r=a.transactions.groupFinanceV5.latest[0],e=r.equityMovement;assert.equal(r.status,'teaching_three_statements',JSON.stringify(r));assert.equal(e.status,'reconciled',JSON.stringify(e));assert.equal(e.total.directEquityMovements,100);assert.equal(e.parent.directEquityMovements,100);assert.equal(e.nci.directEquityMovements,0);assert.ok(e.entities.find(x=>x.teamId==='T2').sourceMovements.some(x=>x.amount===100));
 });
+
+test('AUD35 group reporting rejects duplicated members and missing or nonfinite standalone statement sources',()=>{
+ const x=initialControl(),y=step(x.league,x.transactions),F=require('../src/group-finance-v5');
+ assert.equal(y.transactions.groupFinanceV5.latest[0].status,'teaching_three_statements');
+ for(const alter of [rows=>{const i=rows.findIndex(r=>r.teamId==='T2');rows[i]=structuredClone(rows.find(r=>r.teamId==='T1'));},rows=>{delete rows.find(r=>r.teamId==='T1').statements.balanceSheet;},rows=>{rows.find(r=>r.teamId==='T1').statements.balanceSheet.cash=NaN;},rows=>{delete rows.find(r=>r.teamId==='T1').statements.cashFlow;}]){
+  const l=structuredClone(y.league),tx=structuredClone(y.transactions);alter(l.history.at(-1).rows);const before=L.hash(l);F.close(tx,l,'Y1Q2');const report=tx.groupFinanceV5.latest[0];assert.equal(report.status,'review_required');assert.ok(report.reasons.includes('ENTITY_CLOSE_NOT_RECONCILED'));assert.equal(report.balanceSheet,undefined);assert.equal(L.hash(l),before);
+ }
+});
