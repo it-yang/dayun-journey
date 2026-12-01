@@ -1,0 +1,38 @@
+name: V5 capital staging preflight acceptance
+on:
+  pull_request:
+    branches: [phase2/unified-staging-1201]
+    paths: ['.github/workflows/v5-capital-preflight-1201.yml']
+permissions:
+  contents: read
+concurrency:
+  group: capital-preflight-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Actual capital and vehicle-finance regression
+        shell: bash
+        env:
+          VERIFIED_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$VERIFIED_HEAD"
+          mkdir -p "$RUNNER_TEMP/capital-preflight"
+          git rev-parse HEAD > "$RUNNER_TEMP/capital-preflight/source-sha.txt"
+          node --check src/debt-action-guard-v5.js
+          node --check src/quarterly-transactions.js
+          node --test tests/debt-action-guard-v5.test.js tests/intercompany-loan-v5.test.js tests/vehicle-finance-v5.test.js tests/aud10-bank-conversion-continuity.test.js tests/aud12-natural-liquidation.test.js 2>&1 | tee "$RUNNER_TEMP/capital-preflight/tests.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capital-preflight
+          path: ${{ runner.temp }}/capital-preflight/
