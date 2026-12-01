@@ -39,7 +39,7 @@ jobs:
           rm -f evidence/late-season-workspace-440.json
           node tools/late-season-workspace-440.js 2>&1 | tee "$RUNNER_TEMP/v5-late/run.log"
           cp evidence/late-season-workspace-440.json "$RUNNER_TEMP/v5-late/result.json"
-          node -e "const r=require(process.env.RUNNER_TEMP+'/v5-late/result.json');if(r.quarters!==2||r.votes!==128||r.approvedDecisions!==16||r.restartAtQuarter!==31||!r.backupVerified)throw Error('incomplete late-season evidence')"
+          node -e "const r=require(process.env.RUNNER_TEMP+'/v5-late/result.json');if(r.attempts!==485||r.requests!==485||r.phaseMetrics.workspaceRead.count!==192||r.quarters!==2||r.votes!==128||r.approvedDecisions!==16||r.restartAtQuarter!==31||!r.backupVerified)throw Error('incomplete late-season evidence')"
           git rev-parse HEAD > "$RUNNER_TEMP/v5-late/source-sha.txt"
       - uses: actions/upload-artifact@v4
         if: always()

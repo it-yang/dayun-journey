@@ -1,0 +1,38 @@
+{
+  "sourceHead": "c11e736f0776f03ae08bb067b40230f855a8ef1e",
+  "run": 46552140032,
+  "jobs": {
+    "keepalive": 142317928759,
+    "fresh": 142317929152
+  },
+  "bothWorkspaceTests": {
+    "passed": 7,
+    "total": 7
+  },
+  "keepalive": {
+    "attempts": 485,
+    "successful": 448,
+    "finalSuccessful": 27,
+    "finalReset": 37,
+    "quartersSettled": 2,
+    "error": "ECONNRESET"
+  },
+  "fresh": {
+    "attempts": 485,
+    "successful": 485,
+    "finalSuccessful": 64,
+    "finalReset": 0,
+    "quarters": 2,
+    "workspaceReads": 192,
+    "votes": 128,
+    "approvedDecisions": 16,
+    "workspaceP95Ms": 247,
+    "overallP95Ms": 1587,
+    "maxMs": 1945,
+    "restartAtQuarter": 31,
+    "backupVerified": true
+  },
+  "interpretation": "Matched experiment implicates reused HTTP connections; exact underlying timing mechanism not independently proven. Fresh connection result not default client approval.",
+  "repair": "Server sends Connection: close for dynamic /api/ responses, including errors; static assets retain normal keepalive. No deadline change or retry. Both original client transport modes must succeed without reducing concurrency. May add TCP setup overhead; target reverse proxy/TLS/device performance remains unverified.",
+  "status": "repair_pending_new_CI"
+}
