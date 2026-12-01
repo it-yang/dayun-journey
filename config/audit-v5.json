@@ -6342,9 +6342,9 @@
     "tests/operating-journals.test.js": "30c83066e29548ca39dba300bc22ac81cb89bb2d2822ecfb65d2d4984e42cb5d",
     "tests/organization-capability-v5.test.js": "209f6b50e5e1aedc11a3bfc670282e1ae29a722e1bb92281636a9974bc6b17de",
     "tests/organization-governance-rc9.test.js": "48aa67603c2f4eec63f180f374a60feb01e4ff913c843b5383346576fde9f870",
-    "tests/p0-crisis-cashflow-release.test.js": "d4bcfcce7eb3b951e7aee9b8fb3b673bf5a60f55418064ee15dab8f996af4c52",
+    "tests/p0-crisis-cashflow-release.test.js": "73bf46bf6250d28320b4548d536566861511997675d5aa80de5cf772c339596e",
     "tests/p0-market-coverage-sensitivity.test.js": "8cdc89cd6ba2200ea4726becfb60a98c82965915bff8f9f3fb89beae70c7f84a",
-    "tests/p1-capital-continuity.test.js": "b197a597d888263658161edbdc70eef1ec1dbc6999de7febef4b7feca5ce0105",
+    "tests/p1-capital-continuity.test.js": "5d6e178b24381c5be9845efcb541b0698d51d7274f23b9d15aefd47cf326628c",
     "tests/parallel-aud03-28-22.test.js": "69cb42f82b520db36e1649bf73a971fdb662ed05e663cbdfe4acac6d803331c3",
     "tests/parameter-applicability-v5.test.js": "b700663c5e2135b7affc76d4ba815c3468af8f21d838a3a7e6055eb9021ebd17",
     "tests/parameter-baseline-v5.test.js": "d68c0e835ea3607bc743cea765e68af0574f149b466b2c5507137a761286b546",
@@ -6354,7 +6354,7 @@
     "tests/proposal-sandbox-v5.test.js": "377236a1ef2db00ca3b9bfe0acdd9e026fad11bcc041e59e1f5df9fa099b742b",
     "tests/quarter-close-audit.test.js": "6c7fe77133b36b9f8b94939e2f6868e49a5a8095ff8f75c9c7154cd1c57d30d4",
     "tests/quarter-energy-ledger.test.js": "dde1054b48651e26c36a076f324b191517746f63d60209166c324f85d170d04a",
-    "tests/quarterly-transaction-integration.test.js": "b491485b5dae189d6e186494b2deb6a8888b38d54d683191b253ac967853b6a6",
+    "tests/quarterly-transaction-integration.test.js": "719eb5deb2e439a1d8df0ed33878ea14b0bb2fdbed256e8956a7b4a702fd73bd",
     "tests/regional-market-v5.test.js": "ae0d396cb83f14f1face9d48a66be792ed59c0b9626acca61cc2751b0dd4dcc4",
     "tests/release17.test.js": "9f7a65d85fcdbc03cb4018e4f1126291ce629cb59d39294badd12720087b902e",
     "tests/role-delegation-rc10.test.js": "8ae5e1c6ae45d8b5535fe727a5bd53ba0c5ffc4e9ae5a543f46f67287f62a195",
@@ -6584,7 +6584,8 @@
     "第35轮：上一统一候选73df979实际1446/1446、审计18/18、14/14工作流成功（run46579581975/job142410461397）。AUD22新增显式可选unit-service-v3，在unit-contribution-v2基础上仅对成本领先且自身已结算利润及CFO正、无流动性预警/重大需求冲击时恢复基准服务1；原默认、原v2、其他策略与评分不变。新增两项策略回归（含同情景2个32季度真实引擎配对，不要求赢家），AUD06新增总部及基础营销年费各40万元变动的两项季度单变量回归。4项新测试待CI，暂不更新受控字段数量或公平性状态。",
     "第36轮：上一统一候选97cbe37实际1450/1450、审计18/18、14/14工作流成功（run46580689472/job142414173326）。V3中性单座次八年配对成本领先净利润32415.15→34647.62万元、现金40676.76→42880.64万元、快巴贡献-706.69→-660.39万元，评分57.14不变、服务差异化仍第一；保留可选试验，不通过公平性。AUD06登记已通过总部及基础营销费用单变量证据，受控字段29→31候选；AUD12清算及AUD10/35权益来源拒绝超出0.01万元账务精度的金额（容许二进制误差1e-8），新增3项回归。新提交待验，不修改历史任务及发布门禁。",
     "第37轮：上一统一候选a1bf438实际1453/1453、审计18/18、14/14工作流成功（run46592648908/job142454018495），31项受控参数登记验收。AUD25部署预检新增初始凭证清单与存档主体/成员哈希核对，兼容原主持人凭证轮换和停用成员，不输出秘密；AUD34车辆生命周期拒绝外部车辆及损坏里程行，先验后改；AUD22新增两个不同压力情景/座次的V2/V3四场八年真实引擎配对候选。新增3项回归待验，未声称公平性或正式发布通过。",
-    "第39轮：上一统一候选2f45e76实际1456/1456、审计18/18、14/14工作流成功（run46594272800/job142459392274）。V3新增两组八年配对：收缩场景成本领先利润28688.16→31607.74、评分21.43→57.14、快巴贡献-849.20→-805.32万元；扩张场景32480.66→35655.78、评分45.72→72.86、快巴-669.66→-582.69；连同中性三组仍服务差异化胜出，不通过公平性。AUD37新手脚本追加四角色双视口真实股利字段显隐/焦点/aria/失焦及只读验证，AUD34完工脚本追加真实动态开始结束字段焦点帮助/失焦、沿用原审批与完工拒绝/登记；两脚本接入既有INT01和AUD33工作流、保留原测试及证据日志，无新工作流。新提交待原生及整仓复验，不改变任务状态、评分和三发布门禁。"
+    "第39轮：上一统一候选2f45e76实际1456/1456、审计18/18、14/14工作流成功（run46594272800/job142459392274）。V3新增两组八年配对：收缩场景成本领先利润28688.16→31607.74、评分21.43→57.14、快巴贡献-849.20→-805.32万元；扩张场景32480.66→35655.78、评分45.72→72.86、快巴-669.66→-582.69；连同中性三组仍服务差异化胜出，不通过公平性。AUD37新手脚本追加四角色双视口真实股利字段显隐/焦点/aria/失焦及只读验证，AUD34完工脚本追加真实动态开始结束字段焦点帮助/失焦、沿用原审批与完工拒绝/登记；两脚本接入既有INT01和AUD33工作流、保留原测试及证据日志，无新工作流。新提交待原生及整仓复验，不改变任务状态、评分和三发布门禁。",
+    "第40轮：统一候选db31327的INT01与AUD33原生浏览器专项真实通过（run46595990133/job142465119268、run46595989907/job142465118375，合并预览62383d0），AUD37四角色双视口8/8、八组实际HTTP首季度结算及引导只读、零页面错误；AUD34实际动态维修字段提示、非法窗口拒绝、完成登记/重载、HR和跨组隔离、无重复入账通过。新增AUD10/12验收断言：既有增资、股权转让/收购、资产收购、清算、救助/债转股/减免交易，逐期按实际已入账凭证核对权益变动表三科目、期末权益及累计总账；三季度真实投资连续性与自然救助后季度权益对账，待执行，不改变生产代码、任务及发布门禁。不代替持续合同全周期或真人验收。"
   ],
   "extensionTasks": [
     {

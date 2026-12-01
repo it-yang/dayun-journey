@@ -12,6 +12,7 @@ test('AUD-12 natural operating losses trigger protection and approved rescue res
  Q.stageCrisisAction(tx,'T1','rescue',{id:'NATURAL-RESCUE',amount:2000,preMoneyValuation:100,resolutionId:'NATURAL-R'},'Y2Q4');step({demand:0});
  a.equal(l.teams[0].crisisPhase,'normal');a.ok(l.teams[0].balance.totalEquity>0);a.equal(l.teams[1].crisisPhase,'review');a.equal(tx.crisisTeams.T1.rescueCount,1);a.equal(tx.crisisTeams.T1.scorePenalty,10);a.ok(tx.ledger.journals.some(j=>j.id.startsWith('CAP:NATURAL-RESCUE')));
  step({demand:1});a.ok(l.history.at(-1).rows[0].byBusiness.find(b=>b.id==='fastbus').active);a.equal(l.period,9);
+ const period=l.history.at(-1).periodId;for(const r of l.history.at(-1).rows){const report=require('../src/group-equity-v5').entity(r,tx.ledger.journals.filter(j=>j.periodId===period));a.equal(report.ok,true);a.equal(report.closingEquity,r.statements.balanceSheet.totalEquity);}
 });
 test('AUD-11 final settled cash and tax disclosure uses posted journals, average balances and private workspace',()=>{
  const {state:s,credentials:c}=G.create();const r=Q.settle(s.transactions,s.league,L.plans(s.league,1,'equal'),{}),row=r.league.history[0].rows[0],x=F.project(row,r.transactions.ledger.journals);
