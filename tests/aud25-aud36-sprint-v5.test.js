@@ -52,3 +52,25 @@ test('AUD-36 joint operation requires exact journal purposes for both entities, 
   a.equal(JSON.stringify({...args,row}),before);
  }
 });
+
+
+test('AUD34/36 vehicle sale attribution requires both exact journals and disposal gain or loss without adding ticket revenue',()=>{
+ const periodId='Y1Q2',id='SALE',vehicleId='T1-diesel-1';
+ const e=(teamId,account,side,amount)=>({teamId,account,side,amount});
+ for(const [price,dep] of [[90,20],[60,20],[30,100]]){
+  const bookValue=100-dep,delta=price-bookValue;
+  const settlement={type:'vehicle_sale',periodId,assetId:vehicleId,transferred:true,sellerTeamId:'T1',buyerTeamId:'T2',price,bookValue,groupAssetBasis:{gross:100,dep,model:'diesel'}};
+  const journals=[{id:id+':'+periodId+':seller',periodId,entries:[e('T1','Cash','debit',price),e('T1','FixedAssets','credit',100),e('T1','AccumulatedDepreciation','debit',dep),e('T1',delta>=0?'AssetDisposalGain':'AssetDisposalLoss',delta>=0?'credit':'debit',Math.abs(delta))].filter(v=>v.amount>0)},{id:id+':'+periodId+':buyer',periodId,entries:[e('T2','FixedAssets','debit',price),e('T2','Cash','credit',price)]}];
+  const args={periodId,results:[{kind:'contract',contractId:id,settlement}],refs:[{contractId:id,journalIds:journals.map(j=>j.id)}],journals,assignments:[{vehicleId,teamId:'T1',businessId:'fastbus'}]};
+  for(const [teamId,fixed,expectedBusiness] of [['T1',0-bookValue,'fastbus'],['T2',price,'unassigned_acquired']]){
+   const row={teamId,managementMetrics:{businessCapitalBridge:{unattributedDelta:{fixedNet:fixed}},businessCapitalReturn:{rows:[{id:'fastbus',revenueWan:50}]}},financialCloseAudit:{status:'reconciled'}};
+   const before=JSON.stringify({...args,row}),good=R.vehicleSaleAttribution({...args,row});
+   a.equal(good.status,'source_verified');a.equal(good.rows[0].businessId,expectedBusiness);a.equal(good.rows[0].fixedNetDeltaWan+0,fixed+0);a.equal(good.remainingUnattributedFixedNetWan+0,0);
+   a.equal(good.rows[0].revenueWan,undefined);a.equal(row.managementMetrics.businessCapitalReturn.rows[0].revenueWan,50);
+   for(const corrupt of [x=>{[x[0].entries,x[1].entries]=[x[1].entries,x[0].entries]},x=>x[0].entries.at(-1).account='OtherIncome',x=>{x[1].entries[0].teamId='T3'},x=>x[0].entries.push({...x[0].entries[0]})]){
+    const j=JSON.parse(JSON.stringify(journals));corrupt(j);const bad=R.vehicleSaleAttribution({...args,row,journals:j});a.equal(bad.status,'review_required');a.deepEqual(bad.rows,[]);a.deepEqual(bad.issues,[id]);
+   }
+   a.equal(JSON.stringify({...args,row}),before);
+  }
+ }
+});

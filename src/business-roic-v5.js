@@ -118,7 +118,14 @@ function vehicleSaleAttribution({row,periodId,results,refs,journals,assignments}
   const a=assignments.filter(a=>a.vehicleId===v.assetId&&a.teamId===v.sellerTeamId),idle=row.energyLedger?.fleetCostAudit?.idleRows?.some(a=>a.vehicleId===v.assetId);
   if(v.periodId!==periodId||!b||![b.gross,b.dep,v.bookValue,v.price].every(n=>Number.isFinite(n)&&n>=0)||cents(b.gross)-cents(b.dep)!==cents(v.bookValue)||sales.filter(y=>y.settlement.assetId===v.assetId).length!==1||seller&&(a.length>1||(!a.length&&!idle)||a.length===1&&!seg.rows.some(r=>r.id===a[0].businessId))){out.issues.push(x.contractId);continue;}
   const src=contractSources(refs,journals,x.contractId,periodId,['seller','buyer']);
-  if(!src){out.issues.push(x.contractId);continue;}
+  const exactAmount=n=>Number.isFinite(n)&&n>=0&&Number.isSafeInteger(cents(n))&&Math.abs(n*100-cents(n))<1e-6;
+  if(!src||src.length!==2||v.sellerTeamId===v.buyerTeamId||v.transferred!==true||![b.gross,b.dep,v.bookValue,v.price].every(exactAmount)||b.dep>b.gross||v.price<=0){out.issues.push(x.contractId);continue;}
+  const entry=(teamId,account,side,amount)=>({teamId,account,side,amount});
+  const gain=money(cents(v.price)-cents(v.bookValue));
+  const sellerEntries=[entry(v.sellerTeamId,'Cash','debit',v.price),entry(v.sellerTeamId,'FixedAssets','credit',b.gross),entry(v.sellerTeamId,'AccumulatedDepreciation','debit',b.dep),entry(v.sellerTeamId,gain>=0?'AssetDisposalGain':'AssetDisposalLoss',gain>=0?'credit':'debit',Math.abs(gain))].filter(e=>e.amount>0);
+  const buyerEntries=[entry(v.buyerTeamId,'FixedAssets','debit',v.price),entry(v.buyerTeamId,'Cash','credit',v.price)];
+  const exact=require('./group-interest-source-v5').matchesJournal;
+  if(!exact(src,x.contractId+':'+periodId+':seller',periodId,sellerEntries)||!exact(src,x.contractId+':'+periodId+':buyer',periodId,buyerEntries)){out.issues.push(x.contractId);continue;}
   const entries=src.flatMap(j=>j.entries),signed=(account,positive)=>sum(entries.filter(e=>e.teamId===row.teamId&&e.account===account),e=>(e.side===positive?1:-1)*cents(e.amount));
   const gross=seller?-cents(b.gross):cents(v.price),dep=seller?-cents(b.dep):0,cash=seller?cents(v.price):-cents(v.price);
   if(signed('FixedAssets','debit')!==gross||signed('AccumulatedDepreciation','credit')!==dep||signed('Cash','debit')!==cash){out.issues.push(x.contractId);continue;}
