@@ -1,0 +1,35 @@
+{
+  "baseline": "4143d015c5b1bf36198e6e119d30ba77ff8b3990",
+  "integratedCandidate": "7c7aa82d8345ab427303b2b1be2db5317f33a86e",
+  "tests": [
+    {
+      "pr": 115,
+      "head": "b6b8740cb85aa8daf149ce163d704f84c42bce17",
+      "run": 46563463802,
+      "job": 142356491653,
+      "passed": 34,
+      "newTests": 3
+    },
+    {
+      "pr": 116,
+      "head": "e94f4c0cce16d78e8d80ed835db73385a186934b",
+      "run": 46563853344,
+      "job": 142357781398,
+      "passed": 23,
+      "newTests": 2
+    }
+  ],
+  "sourceSha256": {
+    "docs/V5-release-closeout-register-1201.md": "e6b0c825214ba66f3e101489ac4e86045aa5663153131086bf277cc2cef94615",
+    "evidence/audit-v5/dec01-complete-360-matrix-log-summary.json": "72fa7a01a55d6c05008dca8bcb7a54c4cb3f6ca288f892d2ab718d2ea4270c14",
+    "evidence/audit-v5/dec01-matrix-log-blocks-01-02.json": "73d460a36438c2ad0a7824cf0f151f0faa357cf7624490109376238d555a1529",
+    "evidence/audit-v5/dec01-matrix-log-blocks-03.json": "aa0892de7bff1ccff75c54bc8add44e077d1aaf9303a72aa46a845ff0458cf30",
+    "evidence/audit-v5/dec01-matrix-log-blocks-04.json": "e229417fbf253784ec76fa3f810885b8701533577a5928f3e82340ce70aee514",
+    "evidence/audit-v5/dec01-matrix-log-blocks-05.json": "e7d9be2b6cff80053c8979a2baeb77cf6825bf9fc0eed023c5b4364c22ba7179",
+    "src/dividend-preview-v5.js": "75bf1b4c3e125dfb5b36f9fd7ce15915c606f2cef1c66d34304c2fba0eae9407",
+    "src/maintenance-completion-v5.js": "107ba6628fdac8369ffa03c18d4960529bf3c77b5787be08ce65516892cfe152",
+    "tests/dividend-preview-v5.test.js": "2d12db4888fa0c6a8d423bc77114d0a0682da78061c9a74d72c445c6dd798e61",
+    "tests/maintenance-completion-v5.test.js": "f69545a6d581112bc9080579239185ca3e417aa1abfbcff5de6774969df66baa"
+  },
+  "scope": "Focused tested modules, not integrated full regression; no formal payment or maintenance persistence; no closure or release approval"
+}
