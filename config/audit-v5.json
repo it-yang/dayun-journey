@@ -3152,7 +3152,7 @@
       "historicalAcceptance": "权重赛前锁定；经营榜/团队榜/综合榜/专项荣誉；同分规则；策略公平性回放",
       "packet": "PK-07",
       "status": "partial",
-      "evidenceSummary": "综合冠军与权重已有；统一主工程RC1实际运行时融合及专项证据已补，保留原验收范围。；RC7真实治理引擎五年20季度、需求/柴油冲击单场景八座次轮换8/8，原冠军经营分、逐季舍入对账及11业务记录；同策略座次分差0，服务差异化8/8胜，触发WIN_CONCENTRATION及NO_OBSERVED_WIN_PATH。；RC8五/八/十年代表场景均为服务差异化领先；可选成本领先贡献导向使同场景经营分0→21.43，未解决胜率集中。 RC8纠偏后完整八座次轮换8/8，评分差0但服务差异化仍8胜。；新增5/8/10年三情景24场完整八座次回放工具及失败/缺失门禁测试，待CI及实际回放。；PR68实际24/24完整回放，三情景服务差异化均8/8胜，所有策略快巴平均累计贡献为负，REVIEW_REQUIRED。新增5年2×2教学对照32场计划，待实测。；PR69 32/32对照实验完成，服务差异化32胜，成本领先组合快巴累计贡献-673.77万（基准-1271.67），集中度仍不通过。；新增最新引擎5/8/10年同情景基准/组合配对48场、1472联盟季度计划；6个独立CI作业，保留公平性待核验信号，执行结果尚待。；PR79实际48/48、1472联盟季度、11776企业季度，成本领先减亏597.90/992.21/1170.11万元；全部快巴策略均值负，服务差异化48胜，REVIEW_REQUIRED。新增按真实结算拆分收入、直接成本、能源、折旧、可售运力利用和缺口诊断，6场代表回放待CI。；PR80实际1093/1093、六个代表性诊断通过；成本领先组合单客收入17.95/17.97/17.98，直接成本加折旧35.57/33.30/35.21元，仍未扭亏。；新增本组快巴已结算逐季及累计诊断接入工作台，缺失证据不汇总，待CI。；新增外部供给控制对照，不改变正式评分或默认参数，不能视作公平性通过。；PR85/86实际全量1106/1112全部通过，新增专项已验收并融合；不代表真实参数或公平性通过。；快巴票务政策、重复业务行和能耗字段完整性拒绝测试2/2；实际公平性和盈利诊断仍开放。；2026-12-01 PR102/103集中专项59+34项通过（各批含历史复验，不视为全量合计）；已融合精确源文件，见新增证据。；2026-12-01 锚定价实验6/6及8场确定性赛季完成，利润与评分无改善；不融合，公平性仍REVIEW_REQUIRED。；PR108三组24场完整实验，服务差异化24/24领先，均REVIEW_REQUIRED；保留工具及结果，不采纳极端参数。；原360矩阵首批24场/768季度，3块均服务差异化8/8胜，完整计划未完成。；2026-12-01 原360/360、45/45场景、11520季度；服务差异化360胜且45场景平均利润第一；八策略45场景快巴平均贡献均负，公平性REVIEW_REQUIRED；完整日志汇总归档。；2026-12-01 32场决策隔离及16场单位贡献实验执行通过；中性场景成本领先利润提升8536.83万元，快巴亏损收窄但票务减少，服务差异化仍8/8胜；实验未采纳。；2026-12-01 PR123三环境48场通过；PR124实际24/24含32季度配对，显式可选unit-contribution-v2真实AI采纳、审批、结算，利润及快巴贡献改善；采用该实现，PR125不重复融合。默认参数、评分及正式公平性状态不变，整仓待复验。；2026-12-01 PR126四作业32场/1152季度通过，两环境各8对，快巴候选16/16正贡献，八年-759.77→426.83万元，十年-1030.01→508.42万元，票务/成交/企业利润增长；教学线路非真实校准，公平性仍未通过。",
+      "evidenceSummary": "综合冠军与权重已有；统一主工程RC1实际运行时融合及专项证据已补，保留原验收范围。；RC7真实治理引擎五年20季度、需求/柴油冲击单场景八座次轮换8/8，原冠军经营分、逐季舍入对账及11业务记录；同策略座次分差0，服务差异化8/8胜，触发WIN_CONCENTRATION及NO_OBSERVED_WIN_PATH。；RC8五/八/十年代表场景均为服务差异化领先；可选成本领先贡献导向使同场景经营分0→21.43，未解决胜率集中。 RC8纠偏后完整八座次轮换8/8，评分差0但服务差异化仍8胜。；新增5/8/10年三情景24场完整八座次回放工具及失败/缺失门禁测试，待CI及实际回放。；PR68实际24/24完整回放，三情景服务差异化均8/8胜，所有策略快巴平均累计贡献为负，REVIEW_REQUIRED。新增5年2×2教学对照32场计划，待实测。；PR69 32/32对照实验完成，服务差异化32胜，成本领先组合快巴累计贡献-673.77万（基准-1271.67），集中度仍不通过。；新增最新引擎5/8/10年同情景基准/组合配对48场、1472联盟季度计划；6个独立CI作业，保留公平性待核验信号，执行结果尚待。；PR79实际48/48、1472联盟季度、11776企业季度，成本领先减亏597.90/992.21/1170.11万元；全部快巴策略均值负，服务差异化48胜，REVIEW_REQUIRED。新增按真实结算拆分收入、直接成本、能源、折旧、可售运力利用和缺口诊断，6场代表回放待CI。；PR80实际1093/1093、六个代表性诊断通过；成本领先组合单客收入17.95/17.97/17.98，直接成本加折旧35.57/33.30/35.21元，仍未扭亏。；新增本组快巴已结算逐季及累计诊断接入工作台，缺失证据不汇总，待CI。；新增外部供给控制对照，不改变正式评分或默认参数，不能视作公平性通过。；PR85/86实际全量1106/1112全部通过，新增专项已验收并融合；不代表真实参数或公平性通过。；快巴票务政策、重复业务行和能耗字段完整性拒绝测试2/2；实际公平性和盈利诊断仍开放。；2026-12-01 PR102/103集中专项59+34项通过（各批含历史复验，不视为全量合计）；已融合精确源文件，见新增证据。；2026-12-01 锚定价实验6/6及8场确定性赛季完成，利润与评分无改善；不融合，公平性仍REVIEW_REQUIRED。；PR108三组24场完整实验，服务差异化24/24领先，均REVIEW_REQUIRED；保留工具及结果，不采纳极端参数。；原360矩阵首批24场/768季度，3块均服务差异化8/8胜，完整计划未完成。；2026-12-01 原360/360、45/45场景、11520季度；服务差异化360胜且45场景平均利润第一；八策略45场景快巴平均贡献均负，公平性REVIEW_REQUIRED；完整日志汇总归档。；2026-12-01 32场决策隔离及16场单位贡献实验执行通过；中性场景成本领先利润提升8536.83万元，快巴亏损收窄但票务减少，服务差异化仍8/8胜；实验未采纳。；2026-12-01 PR123三环境48场通过；PR124实际24/24含32季度配对，显式可选unit-contribution-v2真实AI采纳、审批、结算，利润及快巴贡献改善；采用该实现，PR125不重复融合。默认参数、评分及正式公平性状态不变，整仓待复验。；2026-12-01 PR126四作业32场/1152季度通过，两环境各8对，快巴候选16/16正贡献，八年-759.77→426.83万元，十年-1030.01→508.42万元，票务/成交/企业利润增长；教学线路非真实校准，公平性仍未通过。；第28轮1442/1442及14/14已验证基线；本批新增快巴历史案例与当前配置适用性提示，待专项与原生测试，不修改草稿或评分。",
       "remaining": "截至第27轮：原360场45场景已全量执行、日志汇总已归档；原矩阵胜率集中，正式公平性尚未通过。可选单位运力贡献配置已整仓1441项通过；快巴组合教学实验32场16候选均正贡献，真实线路及行业参数G-01待核实，未采纳默认参数。仍需候选综合竞争验收、真实校准及发布门禁；历史证据与原验收条款保留。",
       "evidence": [
         "src/championship.js",
@@ -3236,7 +3236,9 @@
         "evidence/audit-v5/dec01-live-dividend-maintenance-and-strategy.json",
         "evidence/audit-v5/dec01-unit-contribution-profile-acceptance.json",
         "evidence/audit-v5/dec01-fastbus-unit-combined-recovery.json",
-        "tools/fastbus-unit-combined-v5.js"
+        "tools/fastbus-unit-combined-v5.js",
+        "src/fastbus-teaching-advice-v5.js",
+        "tests/fastbus-teaching-advice-v5.test.js"
       ],
       "scope": "open",
       "closure": null
@@ -6097,7 +6099,7 @@
     "evidence/v5-merge/special.log": "7cfa135b8679ab399f0cfb14e3f60556775746d5400592152e80d7b2ef9ac803",
     "governance-server.js": "49633c6e3feb8c28871f342fce269734b441a20feef752df80007a0fa94b0f12",
     "package.json": "0d5ade1536bc567eb3899bef940446c02051f9de3ddbc3043df7c4f1b8f1ec93",
-    "public/ai.html": "f5a1dede612674f82a75d339c00bd8fda59cce7c62fa49ced014e1e992a06cf6",
+    "public/ai.html": "89488d068af33aa8369452404369072b97368e4a7f20ce5cbcddffe4908ff52e",
     "public/fastbus-investment-v5.js": "b1b6e84f5cce678e478f7c3465c680b39d7466708108f25b1cee6aa6c9beed50",
     "public/field-help-v5.js": "0ff8f0a5b6750b017a37b3095c81cab5a6805e462c9d94fe76c7aeba7af1b202",
     "public/governance.html": "3e7afe638d5c45b68e0a955561265c3baf2e3b855490315473a7fca3796bf30c",
@@ -6113,7 +6115,7 @@
     "public/workspace.html": "286dcdff415cd7a0df74843f284b8d5efcf52632f70e2105e7c0a4eee58e6dbf",
     "public/workspace.js": "41c70c9c23c5da77b93f93a6bdca3d19603467fbab8c595f9153fcd1116ea47d",
     "src/adaptive-strategy-v5.js": "fb26f54626987cfeb22327edc7efa6f8dd24ac9dce7f21ab644022ff2fa01727",
-    "src/advisors.js": "735d531a05eade7d12e9fd04b384742ecb2d56cebcfe9baab1ed6dcfbd241f09",
+    "src/advisors.js": "be8627488a94fdee116dc3160e2c35d6b38e7cdbf32a560d4316d8f4781a5c84",
     "src/ai-diagnostics-v5.js": "905fecec921a0332f1f4616ddab31e032c2cf40844db8f0ce9e6614fb2433607",
     "src/ai-host-v5.js": "9c76d2dbaad68fc6e3b4e0b81bd68f15b7be9059fb1097db02d78e2a9d753616",
     "src/ai-intel-v5.js": "4105c3cefdc819784a90deab4ae469dab8978815e805097e407ce5e136dd9c62",
@@ -6461,7 +6463,7 @@
     "evidence/audit-v5/dec01-commercial-sensitivity.json": "23a97b3822ab11ddbe73039d05b6da344a327fc226ff3a5d8e307c2da02e852c",
     "tools/commercial-sensitivity-v5.js": "b74f71abf651ee5264dfa7e1f8ccde93914a4f6f804ca8250f689c533245de3d",
     "evidence/audit-v5/dec01-pk03-fix-matrix-batch01.json": "77c121a3bd856783f70ad4de164d7fae1580af09d2e2fd01723cf718d57f3f01",
-    "docs/V5-release-closeout-register-1201.md": "88737910dafe8af30c1329236e20462e0182bee9febe6a4ac152f2c96785e14b",
+    "docs/V5-release-closeout-register-1201.md": "364fa9cac65667ef83ae9f371139350f6c74e78104549e3e2977f6802b94b72e",
     "evidence/audit-v5/dec01-complete-360-matrix-log-summary.json": "72fa7a01a55d6c05008dca8bcb7a54c4cb3f6ca288f892d2ab718d2ea4270c14",
     "evidence/audit-v5/dec01-matrix-log-blocks-01-02.json": "73d460a36438c2ad0a7824cf0f151f0faa357cf7624490109376238d555a1529",
     "evidence/audit-v5/dec01-matrix-log-blocks-03.json": "aa0892de7bff1ccff75c54bc8add44e077d1aaf9303a72aa46a845ff0458cf30",
@@ -6478,7 +6480,9 @@
     "evidence/audit-v5/dec01-unit-contribution-profile-acceptance.json": "56dc3c194f2dd676721aa8e22391c7a14cfae718a1b5fc208311757a911b3b1c",
     "src/maintenance-recovery-evidence-v5.js": "fc898e7818b7e69c88f1cd1ba8329b195042d4b184c66add3b69d665a52658c7",
     "tools/fastbus-unit-combined-v5.js": "685d1c49cc455748d70202e1d59cd0a3fb7818c543bf13e70f227d73e2006934",
-    "evidence/audit-v5/dec01-fastbus-unit-combined-recovery.json": "a851bc6b9a2c9572d21e18867094fcf18ce797f2cb6b6f2a3ee64789d915a73a"
+    "evidence/audit-v5/dec01-fastbus-unit-combined-recovery.json": "a851bc6b9a2c9572d21e18867094fcf18ce797f2cb6b6f2a3ee64789d915a73a",
+    "src/fastbus-teaching-advice-v5.js": "bf5e9947da401593920b6c7b7c7fb56b6965527a196698ddef6e0402b1e8cb59",
+    "tests/fastbus-teaching-advice-v5.test.js": "c395d415776569bf5309a089983bcf2abb2990985f007434323de309b455c0d0"
   },
   "counts": {
     "requirements": {
