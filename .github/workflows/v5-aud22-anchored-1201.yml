@@ -1,0 +1,37 @@
+name: AUD-22 anchored-price experiment
+on:
+  pull_request:
+    branches: [phase2/unified-staging-1201]
+    paths: ['.github/workflows/v5-aud22-anchored-1201.yml']
+permissions:
+  contents: read
+concurrency:
+  group: aud22-anchored-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  paired-screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify decision policy and full eight-seat deterministic screen
+        env:
+          VERIFIED_HEAD: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$VERIFIED_HEAD"
+          mkdir -p "$RUNNER_TEMP/anchored"
+          git rev-parse HEAD > "$RUNNER_TEMP/anchored/source-sha.txt"
+          node --test tests/aud22-anchored-price-v5.test.js tests/quarter-ai.test.js 2>&1 | tee "$RUNNER_TEMP/anchored/tests.log"
+          node tools/fastbus-fairness-factorial-v5.js anchored "$RUNNER_TEMP/anchored/screen.json" | tee "$RUNNER_TEMP/anchored/screen.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aud22-anchored-experiment
+          path: ${{ runner.temp }}/anchored/
