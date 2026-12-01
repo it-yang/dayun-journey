@@ -74,6 +74,11 @@ function repository(root){
  root=path.resolve(root);fs.mkdirSync(root,{recursive:true,mode:0o700});root=privateDir(root);
  const folder=id=>path.join(root,idOf(id));
  function publish(target,writer){check(!pathEntryExists(target),'目标已存在，禁止覆盖');const parent=path.dirname(target),temp=fs.mkdtempSync(path.join(parent,'.pending-'));let moved=false;try{const result=writer(temp);syncDir(temp);check(!pathEntryExists(target),'目标已存在，禁止覆盖');fs.renameSync(temp,target);moved=true;syncDir(parent);return result;}finally{if(!moved)fs.rmSync(temp,{recursive:true,force:true});}}
+ function publishSealed(dest,v,keyFile){
+  const parent=path.dirname(dest);check(!pathEntryExists(dest),'目标已存在，禁止覆盖');
+  const enc=sealPayload(v,keyFile),temp=fs.mkdtempSync(path.join(parent,'.sealed-')),file=path.join(temp,'archive');
+  try{writePrivate(file,enc);fs.linkSync(file,dest);syncDir(parent);return {sealed:true,format:'DYSEAL01',bytes:enc.length,credentialsIncluded:false};}finally{fs.rmSync(temp,{recursive:true,force:true});}
+ }
  function capture(s,id,mode,source){
   D.validate(s);const target=folder(id),bytes=Buffer.from(JSON.stringify({checksum:L.hash(s),state:s})),m=manifestOf(s,bytes,id,mode),audit=auditCapture(source,s,mode);m.rejectionAudit=audit.manifest;
   return publish(target,temp=>{writePrivate(path.join(temp,'season.json'),bytes);if(audit.bytes)writePrivate(path.join(temp,auditName),audit.bytes);writePrivate(path.join(temp,'manifest.json'),JSON.stringify(m,null,2));check(L.hash(D.read(path.join(temp,'season.json')))===m.stateHash,'备份写入校验失败');return m;});
@@ -90,14 +95,28 @@ function repository(root){
     return capture(s,id,mode,source);
    }));
   },
+  // Direct offline capture: plaintext is never published to the backup repository.
+  createSealed(source,id,dest,keyFile,{mode='latest'}={}){
+   idOf(id);check(['latest','previous-checkpoint'].includes(mode),'备份模式非法');
+   check(typeof dest==='string'&&dest.length>0,'需要新加密备份文件');
+   source=privateDir(path.resolve(source));dest=path.resolve(dest);
+   const parent=privateDir(path.dirname(dest));dest=path.join(parent,path.basename(dest));
+   check(separate(source,root)&&separate(source,dest)&&separate(root,dest)&&parent!==root&&parent!==source,'加密备份目标、赛局目录及备份库须独立');
+   return locked(root,()=>locked(source,()=>locked(parent,()=>{
+    check(!pathEntryExists(dest),'目标已存在，禁止覆盖');
+    assertSourceFiles(source,mode);const file=path.join(source,'season.json'),s=mode==='latest'?W.recover(file).state:D.read(file+'.previous');
+    D.validate(s);const bytes=Buffer.from(JSON.stringify({checksum:L.hash(s),state:s})),m=manifestOf(s,bytes,id,mode),audit=auditCapture(source,s,mode);
+    m.rejectionAudit=audit.manifest;
+    try{const v=verifyPayload(m,bytes,audit.bytes,id);return {...publishSealed(dest,v,keyFile),manifest:m,plaintextBackupPublished:false};}
+    finally{bytes.fill(0);audit.bytes?.fill(0);}
+   })));
+  },
   // Export only a verified snapshot; publish ciphertext atomically without overwriting.
   seal(id,dest,keyFile){
    check(typeof dest==='string'&&dest.length>0,'需要新加密备份文件');dest=path.resolve(dest);
    const parent=privateDir(path.dirname(dest));dest=path.join(parent,path.basename(dest));check(separate(root,dest),'加密备份文件须与备份库独立');
    return locked(root,()=>locked(parent,()=>{
-    check(!pathEntryExists(dest),'目标已存在，禁止覆盖');const v=verifyDirectory(folder(id)),enc=sealPayload(v,keyFile);
-    const temp=fs.mkdtempSync(path.join(parent,'.sealed-')),file=path.join(temp,'archive');
-    try{writePrivate(file,enc);fs.linkSync(file,dest);syncDir(parent);return {sealed:true,format:'DYSEAL01',bytes:enc.length,credentialsIncluded:false};}finally{fs.rmSync(temp,{recursive:true,force:true});}
+    check(!pathEntryExists(dest),'目标已存在，禁止覆盖');return publishSealed(dest,verifyDirectory(folder(id)),keyFile);
    }));
   },
   verifySealed(file,keyFile){return locked(root,()=>openSealed(file,keyFile).manifest);},
