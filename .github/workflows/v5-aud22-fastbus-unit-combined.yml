@@ -1,0 +1,44 @@
+name: AUD-22 fastbus unit contribution combined trial
+on:
+  pull_request:
+    branches: [phase2/unified-staging-1201]
+    paths: ['.github/workflows/v5-aud22-fastbus-unit-combined.yml']
+permissions:
+  contents: read
+jobs:
+  paired:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        profile: [demand-expansion, prolonged-contraction]
+        start: [0, 4]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Four paired seat rotations with actual quarter reconciliation
+        shell: bash
+        env:
+          VERIFIED_HEAD: ${{ github.event.pull_request.head.sha }}
+          PROFILE: ${{ matrix.profile }}
+          START: ${{ matrix.start }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$VERIFIED_HEAD"
+          node --check tools/fastbus-unit-combined-v5.js
+          mkdir -p "$RUNNER_TEMP/combined"
+          for ((i=START;i<START+4;i++)); do
+            node tools/fastbus-unit-combined-v5.js "$i" "$RUNNER_TEMP/combined/rotation-$i.json" "$PROFILE" > "$RUNNER_TEMP/combined/rotation-$i.log"
+          done
+          node -e 'const fs=require("node:fs"),d=process.argv[1],p=process.env.PROFILE,start=Number(process.env.START),a=Array.from({length:4},(_,i)=>JSON.parse(fs.readFileSync(d+"/rotation-"+(start+i)+".json")));if(a.some((r,i)=>r.rotation!==start+i||r.profile!==p||r.parameterHash!==a[0].parameterHash||r.scoringHash!==a[0].scoringHash||r.pairedEvidence.appliedQuarterCount<1))throw Error("incomplete pair");console.log(JSON.stringify({profile:p,start,paired:a.length,seasons:a.length*2,quarters:a.reduce((n,r)=>n+2*r.periods,0),parameterHash:a[0].parameterHash,scoringHash:a[0].scoringHash,rows:a.map(r=>({rotation:r.rotation,control:r.control.focal,candidate:r.candidate.focal,delta:r.pairedEvidence.focalDelta,applied:r.pairedEvidence.appliedQuarterCount}))},null,2))' "$RUNNER_TEMP/combined"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: combined-${{ matrix.profile }}-${{ matrix.start }}
+          path: ${{ runner.temp }}/combined/
