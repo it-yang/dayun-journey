@@ -84,6 +84,13 @@ function validate(d,{checkFiles=true}={}){
   }
   require(d.tasks.find(x=>x.id==='AUD-29')?.status==='external',id+' live workshop gate must remain open');
  }
+ for(const id of ['AUD-10','AUD-12']){
+  const t=d.tasks.find(x=>x.id===id);if(t?.status!=='closed_software')continue;
+  const v=t.closure?.verification,ns=id==='AUD-10'?[201,202,1093,1165,1166,1167,1169,1171,1172]:[193,194,195,198,205,206,1082,1084,1086,1169,1171,1172,1182];
+  require(t.scope==='software_only'&&t.closure?.evidence?.includes('evidence/audit-v5/dec01-capital-crisis-closeout-verification.json')&&t.closure?.evidence?.includes('docs/V5-bounded-capital-crisis-closure.md')&&v?.sourceHead==='91841b6f69e2726d184f9f283a629f3043407b33'&&v?.sourceRunId===46597787036&&v?.sourceJobId===142471133301&&v?.sourceConclusion==='success'&&v?.tests===1457&&v?.passed===1457&&v?.failed===0&&v?.skipped===0&&v?.cancelled===0&&v?.todo===0&&v?.auditPassed===18&&v?.workflowsPassed===14,id+' scoped source evidence missing');
+  require(v?.scope===(id==='AUD-10'?'enumerated_capital_equity_reconciliation':'enumerated_crisis_lifecycle')&&Array.isArray(v?.sourceChecks)&&ns.every(n=>v.sourceChecks.some(c=>c.number===n&&typeof c.label==='string'&&c.label.length>0)),id+' original acceptance evidence incomplete');
+  require(['liveWorkshopVerified','actualLegalValuationVerified','complexIntercompanyDebtToEquityVerified','dividendPaymentVerified','complexInterestWriteoffVerified'].every(k=>v?.[k]===false)&&['Q29','Q46'].every(q=>d.requirements.find(x=>x.id===q)?.status==='partial')&&d.tasks.find(x=>x.id==='AUD-29')?.status==='external',id+' unresolved scope must remain open');
+ }
  const ext=d.extensionTasks||[];require(ext.length===1&&ext[0].id==='AUD-37','AUD-37 extension task missing');for(const t of ext){require(t.priority==='P0'&&t.status==='partial'&&t.acceptance?.length>=5&&t.remaining&&t.relatedRequirements?.every(id=>sets.requirements.includes(id))&&t.evidence?.every(p=>Object.hasOwn(d.evidenceSha256,p)),t.id+' extension trace incomplete');}require(same(Object.entries(count(ext)).map(x=>x.join(':')),Object.entries(d.extensionCounts||{}).map(x=>x.join(':'))),'extension counts');
  require(d.releaseStatus==='candidate_only','candidate audit cannot authorize formal release');
  require(same((d.releaseGates||[]).map(g=>g.id),['G-01','G-02','G-03'])&&d.releaseGates.every(g=>g.status==='pending'),'external gates cannot be closed by this audit');

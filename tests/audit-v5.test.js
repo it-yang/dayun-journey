@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),a=require('node:assert/strict'),{validate,load}=require('../src/audit-v5');
-test('V5 audit preserves all 129 trace records, historical sources and evidence hashes',()=>{const r=validate(load());a.equal(r.ok,true,r.errors.join('\n'));a.deepEqual(r.counts.tasks,{external:5,partial:9,closed_software:19,confirm:3});});
+test('V5 audit preserves all 129 trace records, historical sources and evidence hashes',()=>{const r=validate(load());a.equal(r.ok,true,r.errors.join('\n'));a.deepEqual(r.counts.tasks,{external:5,partial:7,closed_software:21,confirm:3});});
 test('audit rejects dropped or duplicated IDs and orphan requirements',()=>{const d=load();d.requirements.pop();d.tasks.push(d.tasks[0]);d.requirements[0].relatedTasks=['AUD-99'];const r=validate(d,{checkFiles:false});a.equal(r.ok,false);a.ok(r.errors.some(e=>e.includes('orphan')));});
 test('audit rejects unsupported closure and stale counts',()=>{const d=load();d.tasks.find(t=>t.status==='partial').status='closed_software';const r=validate(d,{checkFiles:false});a.equal(r.ok,false);a.ok(r.errors.some(e=>e.includes('closure lacks')));a.ok(r.errors.some(e=>e.includes('stale counts')));});
 test('audit prevents duplicate assignment, formal release and hidden external gates',()=>{const d=load();d.packets[0].taskIds.push(d.tasks[0].id);d.releaseStatus='released';d.releaseGates.pop();const r=validate(d,{checkFiles:false});a.equal(r.ok,false);a.ok(r.errors.some(e=>e.includes('primary packet')));a.ok(r.errors.some(e=>e.includes('formal release')));a.ok(r.errors.some(e=>e.includes('external gates')));});
@@ -42,3 +42,5 @@ test('audit refuses task-to-packet gaps even if reverse requirement lists were a
  a.ok(validate(d,{checkFiles:false}).errors.includes('Q38 linked task packet missing'));
  q.relatedTasks.push(q.relatedTasks[0]);a.ok(validate(d,{checkFiles:false}).errors.includes('Q38 duplicate trace link'));
 });
+
+ test('AUD-10/12 bounded closure requires original acceptance source checks and preserves complex capital boundaries',()=>{for(const id of ['AUD-10','AUD-12']){const d=load(),t=d.tasks.find(x=>x.id===id),v=t.closure.verification;a.equal(t.status,'closed_software');const first=v.sourceChecks.shift();a.ok(validate(d,{checkFiles:false}).errors.some(e=>e.includes(id+' original acceptance evidence incomplete')));v.sourceChecks.unshift(first);v.complexIntercompanyDebtToEquityVerified=true;a.ok(validate(d,{checkFiles:false}).errors.some(e=>e.includes(id+' unresolved scope')));v.complexIntercompanyDebtToEquityVerified=false;v.dividendPaymentVerified=true;a.ok(validate(d,{checkFiles:false}).errors.some(e=>e.includes(id+' unresolved scope')));}});
