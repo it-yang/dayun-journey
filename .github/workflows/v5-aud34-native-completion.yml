@@ -1,0 +1,37 @@
+name: AUD-34 native maintenance completion
+on:
+  pull_request:
+    branches: [phase2/unified-staging-1201]
+    paths: ['.github/workflows/v5-aud34-native-completion.yml']
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium
+      - name: Actual browser confirmation, permissions and financial invariants
+        env:
+          VERIFIED_HEAD: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$VERIFIED_HEAD"
+          python tools/browser-aud34-maintenance-live.py 2>&1 | tee "$RUNNER_TEMP/aud34-browser.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aud34-browser
+          path: ${{ runner.temp }}/aud34-browser.log
