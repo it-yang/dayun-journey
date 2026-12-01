@@ -8,3 +8,13 @@ test('AUD-37 guidance is read-only, does not expose credentials or private field
 
 test('AUD-37 host governance guidance never asks host to act as player',()=>{a.match(G.getGuide(s(true),'governance').instruction,/不代替参赛人员/);a.match(G.getGuide(s(),'governance').instruction,/CEO发起提案/);});
 test('AUD-37 invalid or duplicate progress does not imply readiness or season completion',()=>{const h=s(true);h.progress=Array.from({length:8},()=>({id:'T1',submitted:true}));a.match(G.getGuide(h,'home').next,/未核实/);h.period=32;a.match(G.getGuide(h,'home').next,/未核实/);const p=s();p.actor.teamId='T9';a.match(G.getGuide(p,'home').next,/未核实/);});
+
+
+test('AUD37 own-team approval guidance distinguishes CEO submit, member voting and recusal',()=>{
+ const p=s();p.own={decisionGuide:{period:1,stage:'voting',approvals:3,minimum:5,missingRequired:1,myBallot:'not_cast'}};
+ a.match(G.getGuide(p,'home').next,/自主表决/);p.own.decisionGuide.myBallot='recused';a.match(G.getGuide(p,'home').next,/已回避/);
+ p.own.decisionGuide={period:1,stage:'approval_ready',approvals:5,minimum:5,missingRequired:0,myBallot:'approved'};
+ a.match(G.getGuide(p,'home').next,/等待CEO提交/);p.actor.role='CEO';a.match(G.getGuide(p,'home').next,/由CEO提交/);
+ p.own.decisionGuide.missingRequired=1;a.match(G.getGuide(p,'home').next,/未核实/);
+ p.own.decisionGuide={period:1,stage:'exited'};a.match(G.getGuide(p,'home').next,/退出经营/);p.progress[0].submitted=true;a.match(G.getGuide(p,'home').next,/退出经营/);
+});

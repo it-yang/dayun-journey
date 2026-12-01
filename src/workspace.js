@@ -1,6 +1,25 @@
 'use strict';
 const G=require('./governance'), E=require('./business-economics'),C=require('./championship'),Season=require('./season-format');
 const clone=structuredClone;
+// Own-team, read-only action guidance. Never expose a proposal hash, ballot identity or draft.
+function ownDecision(s,actor,team){
+ const period=s.league.period+1,t=s.teams[actor.teamId],base={period};
+ const result=stage=>({...base,stage});
+ if(s.league.period===s.league.config.years*4)return result('finished');
+ if(team.status==='exited')return result('exited');
+ if(t.submitted)return result(t.submitted.period===period?'submitted':'review_required');
+ if(!t.proposal)return result('editing');
+ const p=t.proposal,valid=p.period===period&&p.revision===t.revision&&p.hash===require('./league').hash({plan:t.draft,event:s.event,period,revision:t.revision,parameterHash:s.league.parameterHash});
+ if(!valid||!p.votes||typeof p.votes!=='object'||Array.isArray(p.votes)||!Array.isArray(t.members))return result('review_required');
+ const ids=new Set(t.members.map(m=>m.id)),votes=Object.entries(p.votes);
+ if(ids.size!==t.members.length||votes.some(([id,v])=>!ids.has(id)||typeof v!=='boolean'))return result('review_required');
+ const minimum=G.voteMinimum(s,t),approvals=votes.filter(([,v])=>v).length,required=s.league.config.organizationPolicy?.requiredApproverRoles??[];
+ if(!Number.isInteger(minimum)||minimum<1||minimum>ids.size||!Array.isArray(required))return result('review_required');
+ const missingRequired=required.filter(role=>!t.members.some(m=>m.role===role&&p.votes[m.id]===true)).length;
+ const recused=t.votingRecusals?.period===period&&t.votingRecusals.ids?.includes(actor.id)===true;
+ if(recused&&Object.hasOwn(p.votes,actor.id))return result('review_required');
+ return {...base,stage:approvals>=minimum&&!missingRequired?'approval_ready':'voting',approvals,minimum,missingRequired,myBallot:recused?'recused':p.votes[actor.id]===true?'approved':p.votes[actor.id]===false?'opposed':'not_cast'};
+}
 function view(s,key){
  const actor=G.authenticate(s,key), l=s.league, last=l.history.at(-1), team=actor.host?null:l.teams.find(t=>t.id===actor.teamId), nextYear=Math.min(l.config.years,Math.floor(l.period/4)+1);
  const catalog=E.CATALOG.businesses.map(b=>({id:b.id,name:b.name,unit:b.unit,poolId:b.marketPoolId,revenuePolicy:b.revenuePolicy,unlockStage:l.config.gates[b.id],open:l.period<l.config.years*4&&l.config.gates[b.id]<=require('./season-format').phaseForYear(nextYear,l.config.years),basePrice:l.snapshot.businesses[b.id].price.basePrice,minPrice:l.snapshot.businesses[b.id].price.minPrice,maxPrice:l.snapshot.businesses[b.id].price.maxPrice}));
@@ -11,7 +30,7 @@ function view(s,key){
  transactions.timeline=require('./transaction-timeline-v5').project(s,actor,transactions);
  const out={...(l.config.innovationPilotPolicy?{innovationEnabled:true}:{}),championship:C.view(s,actor),season:Season.describe(l.config.years),actor,rev:s.rev,period:l.period,parameterHash:l.parameterHash,event:clone(s.event),progress:Object.entries(s.teams).map(([id,t])=>({id,submitted:!!t.submitted})),catalog,pools,publicResults,models:clone(l.config.models),fastbusInvestmentPolicy:{fleet:clone(l.snapshot.businesses.fastbus.fleet),cost:clone(l.snapshot.businesses.fastbus.cost),price:l.snapshot.businesses.fastbus.price.basePrice},transactions,limitations:['教学参数未实证校准','交易中心已提供图形化候选操作台；交易须经主持人统一季度结算','线路经营权由主持人图形化登记，须有可分配其他资产且遵守季度提案锁定规则','市场拓扑为逻辑示意，非真实地理地图']};
  if(actor.host){out.groupFinance=clone(tx.groupFinanceV5?.latest||[]);out.marketReleaseReview=require('./market-release-review-v5').review(l);}
- if(team){const row=last?.rows.find(r=>r.teamId===team.id);out.teamCapital={capTable:clone(tx.capitalState?.capTables?.[team.id]||null),resolutions:clone(Object.values(tx.capitalState?.resolutions||{}).filter(r=>r.companyId===team.id))};out.own={settledCapitalEfficiency:row?require('./settled-capital-v5').project(row,tx.ledger?.journals??[],l.config.taxRate):null,settledFinance:row?require('./settled-finance-v5').project(row,tx.ledger?.journals??[]):null,fastbusDiagnostics:require('./fastbus-diagnostics-v5').history(l,team.id),namedTenderHistory:require('./named-tender-v5').history(l,team.id),insuranceDisclosure:require('./vehicle-insurance-v5').disclosure(l,team.id,tx.ledger?.journals),balance:clone(team.balance),fleet:Object.fromEntries(['diesel','gasoline','electric'].map(k=>[k,team.vehicles.filter(v=>v.type===k).length])),latest:row?{periodId:last.periodId,gmv:row.gmv,supplier:row.supplier,statements:clone(row.statements),managementMetrics:clone(row.managementMetrics||null),byBusiness:clone(row.byBusiness),energyLedger:clone(row.energyLedger||null),operatingJournalSummary:clone(row.operatingJournalSummary||null),propulsions:Object.fromEntries(catalog.map(b=>[b.id,Object.fromEntries(['diesel','gasoline','electric'].map(k=>[k,last.assignments.filter(a=>a.teamId===team.id&&a.businessId===b.id&&a.propulsion===k).length]))]))}:null,trend:publicResults.map(h=>({periodId:h.periodId,...h.rows.find(r=>r.teamId===team.id)}))};}
+ if(team){const row=last?.rows.find(r=>r.teamId===team.id);out.teamCapital={capTable:clone(tx.capitalState?.capTables?.[team.id]||null),resolutions:clone(Object.values(tx.capitalState?.resolutions||{}).filter(r=>r.companyId===team.id))};out.own={decisionGuide:ownDecision(s,actor,team),settledCapitalEfficiency:row?require('./settled-capital-v5').project(row,tx.ledger?.journals??[],l.config.taxRate):null,settledFinance:row?require('./settled-finance-v5').project(row,tx.ledger?.journals??[]):null,fastbusDiagnostics:require('./fastbus-diagnostics-v5').history(l,team.id),namedTenderHistory:require('./named-tender-v5').history(l,team.id),insuranceDisclosure:require('./vehicle-insurance-v5').disclosure(l,team.id,tx.ledger?.journals),balance:clone(team.balance),fleet:Object.fromEntries(['diesel','gasoline','electric'].map(k=>[k,team.vehicles.filter(v=>v.type===k).length])),latest:row?{periodId:last.periodId,gmv:row.gmv,supplier:row.supplier,statements:clone(row.statements),managementMetrics:clone(row.managementMetrics||null),byBusiness:clone(row.byBusiness),energyLedger:clone(row.energyLedger||null),operatingJournalSummary:clone(row.operatingJournalSummary||null),propulsions:Object.fromEntries(catalog.map(b=>[b.id,Object.fromEntries(['diesel','gasoline','electric'].map(k=>[k,last.assignments.filter(a=>a.teamId===team.id&&a.businessId===b.id&&a.propulsion===k).length]))]))}:null,trend:publicResults.map(h=>({periodId:h.periodId,...h.rows.find(r=>r.teamId===team.id)}))};}
  return out;
 }
 module.exports={view};

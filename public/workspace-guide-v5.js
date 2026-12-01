@@ -16,6 +16,22 @@
  screen:['主持人用比赛大屏展示公开结果，避免展示私有凭证或草稿。','累计净利润榜是经营观察；综合冠军按已锁定的评分权重、团队评价和最终发布状态展示。']
  };
  const roleTips={CEO:'组织讨论、确认整体方案、发起提案并在通过审批后提交。',CFO:'核对现金、债务、投资与利润口径，按授权处理财务决策。',CMO:'关注市场需求、价格与客户竞争，按授权修改市场参数。',COO:'核对车辆、线路与运营能力，按授权调整运力。',HR:'关注组织协作、培养及评价，按授权操作。',STRATEGY:'协调战略与长期目标，复盘经营结果。',DIGITAL:'关注数字化和AI投入，核对预算与预期收益。',SERVICE:'关注服务能力与客户体验，按授权操作。'};
+ function memberNext(state,period){
+  const v=state.own?.decisionGuide,ceo=state.actor.role==='CEO';
+  if(!v||v.period!==period+1)return '本组尚未提交：先核对市场、现金与运力，按岗位编辑及完成审批。';
+  if(v.stage==='review_required')return '本组提案状态未核实：请刷新治理中心，不要重复提交。';
+  if(v.stage==='exited')return '企业已退出经营：按讲师安排复盘或参与顾问活动，不再发起经营决策。';
+  if(v.stage==='editing')return ceo?'本组正在编辑：组织分工并核对预算，确认方案后由CEO发起提案。':'本组正在编辑：完成本岗位工作，向CEO反馈，由CEO发起提案。';
+  if(v.stage==='submitted')return '本组已提交：等待主持人统一结算。';
+  if(!['voting','approval_ready'].includes(v.stage)||!Number.isInteger(v.approvals)||!Number.isInteger(v.minimum)||!Number.isInteger(v.missingRequired)||v.approvals<0||v.approvals>8||v.minimum<1||v.minimum>8||v.missingRequired<0||v.missingRequired>8||!['recused','approved','opposed','not_cast'].includes(v.myBallot))return '本组提案状态未核实：请刷新治理中心。';
+  const ready=v.approvals>=v.minimum&&v.missingRequired===0;
+  if(ready!==(v.stage==='approval_ready'))return '本组提案状态未核实：请刷新治理中心。';
+  if(ready)return ceo?'已满足人数与必签审批条件：到治理中心核对并由CEO提交。':'已满足审批条件：等待CEO提交，不代替CEO操作。';
+  const count='已同意 '+v.approvals+'/'+v.minimum+'，尚缺 '+v.missingRequired+' 个必签岗位。';
+  if(v.myBallot==='recused')return count+'本季度已回避，等待其他成员完成审批。';
+  if(v.myBallot==='not_cast')return count+'请查看本组已冻结提案后自主表决。';
+  return count+'已完成本人表决，继续关注本组审批进度。';
+ }
  function getGuide(state,page){
   if(!state?.actor||!Object.hasOwn(pages,page))return null;
   const host=state.actor.host===true;
@@ -23,7 +39,7 @@
   const progress=Array.isArray(state.progress)?state.progress:[],total=state.season?.totalQuarters,period=state.period;
   const known=[20,32,40].includes(total)&&Number.isInteger(period)&&period>=0&&period<=total&&progress.length===8&&new Set(progress.map(x=>x?.id)).size===8&&progress.every(x=>/^T[1-8]$/.test(x?.id)&&typeof x.submitted==='boolean');
   const submitted=known?progress.filter(x=>x.submitted).length:0,own=known?progress.find(x=>x.id===state.actor.teamId):null,done=known&&period===total;
-  const next=(!known||(!host&&!own))?'提交状态未核实，请刷新后再操作。':done?'经营季度已结束：完成适用的年度评价和复盘，等待正式榜单发布。':host?(submitted===8?'八组均已提交：核对当前事件及暂存交易，确认无误后进入治理中心统一结算。':'当前 '+submitted+'/8 组已提交：提醒未完成组，等待全部提交后按规则结算。'):(own?.submitted?'本组已提交：等待主持人结算，不将草稿当作结果。':'本组尚未提交：先核对市场、现金与运力，按岗位编辑及完成审批。');
+  const next=(!known||(!host&&!own))?'提交状态未核实，请刷新后再操作。':done?'经营季度已结束：完成适用的年度评价和复盘，等待正式榜单发布。':host?(submitted===8?'八组均已提交：核对当前事件及暂存交易，确认无误后进入治理中心统一结算。':'当前 '+submitted+'/8 组已提交：提醒未完成组，等待全部提交后按规则结算。'):(state.own?.decisionGuide?.period===period+1&&state.own.decisionGuide.stage==='exited'?memberNext(state,period):own?.submitted?'本组已提交：等待主持人结算，不将草稿当作结果。':memberNext(state,period));
   const title=host?'主持人操作指南':'参赛人员操作指南';
   const steps=host?['发放独立身份凭证并讲解规则','确认赛制、冻结参数与事件','观察八组提交及待结算交易','统一结算、公开结果与组织复盘']:['识别岗位与权限','观察市场、业务及本组财务','分工决策、提案、表决、提交','等待统一结算并复盘调整'];
   return {title,steps,next,role:host?'主持人负责赛事控制与教学组织，不替学员绕过审批。':(roleTips[state.actor.role]||'按当前岗位权限操作，不代替其他成员审批。'),instruction:host&&page==='governance'?'核对八组提交、事件及暂存交易；按当前季度和权限统一结算，不代替参赛人员提案或表决。':host&&page==='home'?'先看驾驶舱与八组进度，再进入治理中心组织本季度经营。':pages[page][0],parameters:pages[page][1]};

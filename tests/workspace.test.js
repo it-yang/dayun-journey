@@ -25,3 +25,15 @@ test('AUD-36 business return presentation discloses numerator, denominator and u
  for(const r of [{...segment,reconciliation:{}},{...segment,fixedAssetAttribution:{returnsSupported:false}},{...segment,rows:[{...row,averageCapitalReturnPct:null}]},{...segment,rows:[{...row,averageOperatingCapitalWan:0}]},{...segment,rows:[{...row,averageOperatingCapitalWan:null}]}])A.ok(!ctx.segmentReturn(view(r)).includes('1.20次'));
  A.equal(ctx.segmentReturn(view({})), '');
 });
+
+
+test('AUD37 own-team action guide follows real proposal voting and submission, no other-team or ballot identities',()=>{
+ let {state:s,credentials:c}=G.create();const ceo=member(c),cfo=member(c,0,1),other=member(c,1),get=k=>W.view(s,k).own?.decisionGuide;
+ A.equal(get(ceo).stage,'editing');A.equal(W.view(s,c.host).own,undefined);
+ s=G.transition(s,ceo,{action:'propose',revision:s.teams.T1.revision,reason:'guide stage'});
+ const hash=s.teams.T1.proposal.hash;A.equal(get(ceo).stage,'voting');A.equal(get(cfo).myBallot,'not_cast');A.equal(get(other).stage,'editing');
+ for(const m of c.teams[0].members.slice(0,G.voteMinimum(s,s.teams.T1)))s=G.transition(s,m.token,{action:'vote',hash,approve:true});
+ A.equal(get(ceo).stage,'approval_ready');A.equal(get(cfo).myBallot,'approved');A.equal(get(other).stage,'editing');
+ const before=L.hash(s),v=get(cfo);A.ok(!JSON.stringify(v).includes(hash));A.ok(!JSON.stringify(v).includes('T1-M'));A.equal(L.hash(s),before);
+ s=G.transition(s,ceo,{action:'submit',hash});A.equal(get(cfo).stage,'submitted');
+});
