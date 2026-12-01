@@ -1,0 +1,32 @@
+name: AUD-10 dividend preview acceptance
+on:
+  pull_request:
+    branches: [phase2/unified-staging-1201]
+    paths: ['.github/workflows/v5-aud10-dividend-preview.yml']
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Actual close, dilution and dividend preview regression
+        env:
+          VERIFIED_HEAD: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$VERIFIED_HEAD"
+          node --check src/dividend-preview-v5.js
+          node --test tests/dividend-preview-v5.test.js tests/group-finance-v5.test.js tests/pk03-close-v5.test.js 2>&1 | tee "$RUNNER_TEMP/dividend-preview.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dividend-preview
+          path: ${{ runner.temp }}/dividend-preview.log
