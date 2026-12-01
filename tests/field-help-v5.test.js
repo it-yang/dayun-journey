@@ -68,3 +68,6 @@ test('AUD-37 actual dynamic maintenance fields and dividend input display access
   }
  }
 });
+
+
+test('AUD-37 crisis contract recovery distinguishes blocked new commitments from existing obligations',()=>{const message='企业处于危机保护/复核/退出状态，禁止新增经营交易',hint=G.recovery(message);a.match(hint,/不得新增客户服务、联营或租入合同/);a.match(hint,/已生效合同仍按原规则履约或赔付/);a.match(hint,/经批准/);a.match(G.recovery('危机保护企业不得新增购车'),/救助或重整方案/);});
