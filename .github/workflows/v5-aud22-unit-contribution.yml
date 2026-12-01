@@ -1,0 +1,40 @@
+name: AUD-22 unit contribution strategy experiment
+on:
+  pull_request:
+    branches: [phase2/unified-staging-1201]
+    paths: ['.github/workflows/v5-aud22-unit-contribution.yml']
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        variant: [control, unit-contribution]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check contribution allocation boundaries and run full seat rotations
+        env:
+          VERIFIED_HEAD: ${{ github.event.pull_request.head.sha }}
+          VARIANT: ${{ matrix.variant }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$VERIFIED_HEAD"
+          node --check tools/aud22-unit-contribution-v5.js
+          node -e 'const a=require("node:assert/strict"),f=require("./tools/aud22-unit-contribution-v5").contributionWeights,w={fastbus:4,provincial_route:4,unobserved:2,disabled:0},prior={byBusiness:[{id:"fastbus",active:true,vehicles:2,revenueWan:10,costWan:12,depreciationWan:2},{id:"provincial_route",active:true,vehicles:4,revenueWan:100,costWan:40,depreciationWan:20}]};a.deepEqual(f(w,null),w);a.deepEqual(f(w,prior),{fastbus:1,provincial_route:4,unobserved:2,disabled:0});a.deepEqual(w,{fastbus:4,provincial_route:4,unobserved:2,disabled:0});console.log("allocation boundaries PASS")'
+          mkdir -p "$RUNNER_TEMP/unit-contribution"
+          node tools/aud22-unit-contribution-v5.js "$VARIANT" "$RUNNER_TEMP/unit-contribution/result.json" | tee "$RUNNER_TEMP/unit-contribution/log.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unit-contribution-${{ matrix.variant }}
+          path: ${{ runner.temp }}/unit-contribution/
