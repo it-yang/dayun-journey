@@ -6187,7 +6187,7 @@
     "tests/aud06-all-pool-demand.test.js": "dc306cf2080375246a9b64d590188986e15bfa5b5efe1b50c14b051482c95485",
     "tests/aud06-core-pool-regression.test.js": "f6b3c9ba37fca4d39598f9e0a49a2182bf1025790f09eb2867dc970f945149b0",
     "tests/aud06-cross-field-review.test.js": "a7e5b83db76ca6ad98cc5d36ec65ad3661f5f5fb02e7d53fb4627957e12cce4e",
-    "tests/aud06-provenance-integration.test.js": "8ce8f4fa076e78177e4b32fa5dd8a40c1658e6005ef4861222f442a9ae1bc7ee",
+    "tests/aud06-provenance-integration.test.js": "6edb0fb5e9aded91b47ef888bf53b24ec5bda8ec8d22ba5b59515c6398b09ae3",
     "tests/aud06-runtime-sensitivity.test.js": "1a43d4b39a3dc6e8924193a8fff78947bc72474d13f26516e972ce41e8009b89",
     "tests/aud07-http-negative-matrix.test.js": "f118a07ea38d18734f0de6f7d2148506844d820164b99a0a2d907b176b921e80",
     "tests/aud07-settlement-rollback.test.js": "c06174f8f5250602926b9a39164b1d78a29b49d249c3b0f7cd0cc81743125318",
@@ -6220,7 +6220,7 @@
     "tests/aud34-insurance-accrual.test.js": "22168a6e21303e682f5897ea06cc8392763e1edb0b9ee75ead41967120b49cec",
     "tests/aud34-insurance-admin-disclosure.test.js": "2f61b86b5e2ec47fd0489ca3018fca9cf8c322805b03a61ee2b671d032231c32",
     "tests/aud35-36-contract-cash-return.test.js": "1d9f8cd0060304e2fefc85a91843b88062764e44c4a9c6b43a433f9e43f94871",
-    "tests/aud35-36-group-segment-bridge.test.js": "270222e81e9cb5fa19093eef8d9b9bb74e35dc3628ba2b20bf1713c433885092",
+    "tests/aud35-36-group-segment-bridge.test.js": "5afab5d83a7b38f99f1fe68eb249fbb4031cb9ed4e461d10ad1ab10a7a7207b2",
     "tests/aud35-interest-journal-integrity.test.js": "470a26e2201b1377a7983583b9db24e034e697a3e0bbc6621f16f5a5f0db0aac",
     "tests/aud36-final-capital-v5.test.js": "3319f9fb50cca49acb5680970c4009ceea8935e6b12b02cb6023be175a6473e1",
     "tests/aud36-opening-evidence.test.js": "4f0302df449906acabc00eb53769896fde3820fa4277fda7ad61b26cf45b890c",
@@ -6337,7 +6337,7 @@
     "tests/teaching-eight-team.test.js": "9af00e298f8057025602be867ca35fb6972d9838aa9df40ed4eb07516071b643",
     "tests/teaching.test.js": "7a936d4c0bc9c59a2d6bc1a0a016f9db64f26493a3c7354f69dd1ed43cee9ba6",
     "tests/transaction-http-coverage-r5.test.js": "2377b620474e43b33025d0ad5cf9d35a5dfc2b71d09c405f8808971ba3bf82bf",
-    "tests/ux-quickstart-v5.test.js": "f5caa3d38b0a51282a6f827d3355f12871cbbef1064e3ef4c609652b18afad04",
+    "tests/ux-quickstart-v5.test.js": "cdf65448b5b769a6bbc2f098632f1b52d45f7b6544cb2b02599e20ebdb927ef7",
     "tests/v5-merge-integration.test.js": "d3e0064650547d274ddbabf8dac31ad8445f6e9269be1b5f37aacd84e41694ef",
     "tests/vehicle-finance-choice-v5.test.js": "fc61e65ebb610e2d4fc5a5b35043a08d1e3e432558ebbbd52328b97636ff1b43",
     "tests/vehicle-finance-mixed-v5.test.js": "269e02671dd4f4b91b1e4ab27b4855b2eb54b4b0f637454ad6d10894d726c11f",
@@ -6401,7 +6401,8 @@
     "tools/season-migrate-v5.js": "de93b4f60765d6f9c933f945df235540e560193c75a4258879f2eb0b3389a0a7",
     "tools/tender-http-smoke-v5.js": "52cf341a9a436114d82b6bb89a9f1fb4546bce9522f16aab3bcb00ad2c722e5c",
     "tools/vehicle-finance-quote-v5.js": "7e7de86376e2a5b7d64cab7d5a91bdeceffd1410b1cf5a8bc2b60d6490807991",
-    "workshop/RC440-工作坊运行与验收手册.md": "df84eda5f83c8a64e831ea6233b283d3705f1f39bb7d746f1c0a52edbff72c0f"
+    "workshop/RC440-工作坊运行与验收手册.md": "df84eda5f83c8a64e831ea6233b283d3705f1f39bb7d746f1c0a52edbff72c0f",
+    "evidence/audit-v5/unified-ci-187-verification.json": "1fbdf5ad9ffd14136daf88c937d7125fedf2d8fad8bb2430066b0a7c126aee33"
   },
   "counts": {
     "requirements": {
@@ -6495,7 +6496,8 @@
     "AUD-07 枚举教学软件范围关单候选：7项关闭、29项未关闭；保留16类代表性及pending_full_matrix边界、实际CI汇总证据；正式发布门禁不变。",
     "AUD-37为用户新增任务，独立扩展台账；原始36项历史任务及129条追溯记录不修改。总体37任务：19软件关闭、10部分完成、5外部、3确认。",
     "2026-11-30 研发暂停交接：codex/phase2-local-pr98 继承PR98 2dcad399，交接前代码a144b1c；本地静态检查、审计16/16与全量1237/1237通过。AUD-06默认快照用途未分类0、受控29、候选缺独立夹具190、来源未分类或未绑定225。保留19/9/5/3及G-01/02/03 pending，详细接续见docs/HANDOVER.md。",
-    "2026-12-01 统一候选完成原183路径静态融合；961证据路径：936按相同Git blob继承历史SHA256，25按合成后固定源码字节重算。既有证据仅适用于其记录版本；本统一候选未运行check/audit:v5/npm test或原生浏览器。原36项19/9/5/3、AUD37 partial及G01-03 pending不变，不准合并main。"
+    "2026-12-01 统一候选完成原183路径静态融合；961证据路径：936按相同Git blob继承历史SHA256，25按合成后固定源码字节重算。既有证据仅适用于其记录版本；本统一候选未运行check/audit:v5/npm test或原生浏览器。原36项19/9/5/3、AUD37 partial及G01-03 pending不变，不准合并main。",
+    "统一候选 a2c4fdae CI #187 run46547178980 job142300906705：静态通过、审计18/18、全量1407/1410（3失败、0取消/跳过）。修正3个测试契约（基准值相同、法人优先拦截及真实退出状态）；新候选未执行回归。原任务状态及门禁不变。证据：evidence/audit-v5/unified-ci-187-verification.json"
   ],
   "extensionTasks": [
     {

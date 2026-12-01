@@ -1,0 +1,41 @@
+{
+  "sourceHead": "a2c4fdaea1d660518b84774da88af54ebb568bc3",
+  "runId": 46547178980,
+  "jobId": 142300906705,
+  "conclusion": "failure",
+  "staticChecks": "success",
+  "auditTests": {
+    "tests": 18,
+    "passed": 18,
+    "failed": 0
+  },
+  "regression": {
+    "tests": 1410,
+    "passed": 1407,
+    "failed": 3,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0,
+    "durationMs": 298324.50604
+  },
+  "failed": [
+    {
+      "number": 115,
+      "file": "tests/aud06-provenance-integration.test.js",
+      "cause": "Fixture sets 18, equal to current repository baseline 18; choose distinct valid value and assert actual difference."
+    },
+    {
+      "number": 264,
+      "file": "tests/aud35-36-group-segment-bridge.test.js",
+      "cause": "Entity guard now rejects first; separately assert corrupted group total rejects at group guard."
+    },
+    {
+      "number": 1326,
+      "file": "tests/ux-quickstart-v5.test.js",
+      "cause": "Logout event between assignments and epoch breaks brittle source substring; execute actual logout in VM and assert state and event."
+    }
+  ],
+  "repairScope": "Tests only; production code and all approval gates unchanged.",
+  "newTestsExecuted": 0,
+  "rerun": "pending"
+}
