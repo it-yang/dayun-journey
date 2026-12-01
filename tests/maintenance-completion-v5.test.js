@@ -1,9 +1,10 @@
 'use strict';
 const test=require('node:test'),a=require('node:assert/strict'),G=require('../src/governance'),L=require('../src/league'),R=require('../src/minute-dispatch-v5'),M=require('../src/maintenance-completion-v5');
-function fixture(){
+function fixture({replaceMaintenance=false,forceFastbus=false}={}){
  const config=structuredClone(require('../config/league.json'));config.years=5;config.gates.fastbus=1;config.dispatchPolicy=structuredClone(require('../config/dispatch-policy.example.json'));config.dispatchRosterArchive=true;config.initialVehicles={diesel:2,gasoline:0,electric:0};
- let {state:s,credentials:c}=G.create({config});const key=c.teams[0].members[0].token,o=R.options(s,key),v=o.vehicles[0].id;
+ let {state:s,credentials:c}=G.create({config});const key=c.teams[0].members[0].token;if(forceFastbus)s=G.transition(s,key,{action:'edit',revision:s.teams.T1.revision,patch:{weights:Object.fromEntries(Object.keys(s.teams.T1.draft.weights).map(id=>[id,id==='fastbus'?100:0]))}});const o=R.options(s,key),v=o.vehicles[0].id;
  const activities=[{id:'trip1',kind:'trip',vehicleId:v,driverId:o.drivers[0],day:1,startMinute:360,endMinute:420,businessId:'fastbus',routeId:'fastbus',direction:'forward'},{id:'work1',kind:'maintenance',vehicleId:v,day:1,startMinute:480,endMinute:600}];
+ if(replaceMaintenance)activities[1]={...activities[0],id:'trip2',startMinute:480,endMinute:600};
  s=G.transition(s,key,{action:'attachDispatchCap',confirm:true,businessId:'fastbus',expectedPeriod:o.period,revision:o.revision,roster:{expectedPeriod:o.period,revision:o.revision,contextFingerprint:o.contextFingerprint,activities}});
  for(const t of c.teams){const k=t.members[0].token;s=G.transition(s,k,{action:'propose',revision:s.teams[t.teamId].revision,reason:'maintenance test'});const hash=s.teams[t.teamId].proposal.hash;for(const m of t.members.slice(0,5))s=G.transition(s,m.token,{action:'vote',hash,approve:true});s=G.transition(s,k,{action:'submit',hash});}
  s=G.transition(s,c.host,{action:'settle',rev:s.rev,expectedPeriod:1});
@@ -78,4 +79,31 @@ test('AUD34 next-quarter recovery refuses conflicting business, powertrain, rout
  const get=x=>review(x)[0];const good=get(input);a.equal(good.status,'assigned_next_quarter');a.equal(good.businessId,'fastbus');a.equal(good.modeledKm,120.5);a.equal(good.causalRecoveryVerified,false);
  for(const edit of [l=>l.rows[0].businessId='other',l=>l.rows[0].propulsion='electric',l=>l.rows[0].lineId='route-B',l=>l.rows[0].km=120.501,l=>l.rows[0].source='import',l=>l.source='import',l=>l.actualCalibrationVerified=true,l=>l.rows={},l=>l.rows.push({...l.rows[0]})]){const x=structuredClone(input);edit(x.league.history[1].rows[0].energyLedger);const before=JSON.stringify(x),r=get(x);a.equal(r.status,'review_required');a.equal(r.modeledKm,undefined);a.equal(JSON.stringify(x),before);}
  const x=structuredClone(input);x.records=[null];a.equal(get(x).status,'review_required');const sold=structuredClone(input);sold.league.history[1].assignments[0].teamId='T2';const r=get(sold);a.equal(r.status,'not_observed_in_own_dispatch');a.equal(r.businessId,undefined);
+});
+
+
+test('AUD34 archived capacity validates exact quarter/team/business/seat limit and actual posted served units',()=>{
+ const teamId='T1',period=1,parameterHash='frozen',cap={source:'approved-roster-cap-v1',teamId,period,parameterHash,businessId:'fastbus',proofHash:'proof',seatTrips:39,rows:[{seatTrips:39}]};
+ const row={teamId,financialCloseAudit:{teamId,periodId:'Y1Q1',status:'reconciled'},dispatchCapacityLimit:{source:cap.source,businessId:cap.businessId,proofHash:cap.proofHash,seatTrips:39,accountingBasis:'representative-day-costs-unchanged'},byBusiness:[{id:'fastbus',servedUnits:39}]};
+ const before=JSON.stringify({cap,row});a.equal(R.verifiedCapacity(cap,row,teamId,period,parameterHash),true);
+ for(const change of [r=>r.dispatchCapacityLimit.seatTrips=40,r=>r.dispatchCapacityLimit.businessId='county_route',r=>r.dispatchCapacityLimit.source='import',r=>r.dispatchCapacityLimit.accountingBasis='extra-cost',r=>r.dispatchCapacityLimit.proofHash='other',r=>r.financialCloseAudit.periodId='Y1Q2',r=>r.financialCloseAudit.teamId='T2',r=>r.financialCloseAudit.status='review-required',r=>r.byBusiness[0].servedUnits=40,r=>r.byBusiness.push({...r.byBusiness[0]})]){
+  const x=JSON.parse(JSON.stringify(row));change(x);a.equal(R.verifiedCapacity(cap,x,teamId,period,parameterHash),false);
+ }
+ a.equal(R.verifiedCapacity({...cap,rows:[{seatTrips:38}]},row,teamId,period,parameterHash),false);
+ a.equal(R.verifiedCapacity(cap,row,teamId,period,'other'),false);
+ a.equal(JSON.stringify({cap,row}),before);
+});
+test('AUD34 planned maintenance replaces a real trip in the teaching roster and limits fastbus capacity without retroactive posting',()=>{
+ const m=fixture({forceFastbus:true}),c=fixture({forceFastbus:true,replaceMaintenance:true});
+ const mh=R.history(m.s,m.key,1),ch=R.history(c.s,c.key,1);
+ a.equal(mh.seatTrips,39);a.equal(ch.seatTrips,78);a.equal(mh.maintenanceWindows[0].minutes,120);a.deepEqual(ch.maintenanceWindows,[]);
+ const mr=m.s.league.history[0].rows[0],cr=c.s.league.history[0].rows[0];
+ const mb=mr.byBusiness.find(b=>b.id==='fastbus'),cb=cr.byBusiness.find(b=>b.id==='fastbus');
+ a.ok(mb.servedUnits<=39);a.ok(cb.servedUnits<=78);a.equal(mr.financialCloseAudit.status,'reconciled');a.equal(cr.financialCloseAudit.status,'reconciled');
+ for(const v of [m,c]){const h=v.s.league.history[0];a.ok(h.pools.every(p=>p.gross===p.external+p.served+p.unmet));for(const r of h.results.filter(r=>r.businessId==='fastbus')){a.equal(r.revenuePolicy,'ticket_gross');a.equal(r.gmv,r.recognizedRevenue);a.equal(r.supplierSettlement,0);}}
+ const league=L.hash(m.s.league),transactions=L.hash(m.s.transactions);
+ const next=G.transition(m.s,m.key,{action:'recordMaintenanceCompletion',rev:m.s.rev,input:m.input});
+ a.equal(L.hash(next.league),league);a.equal(L.hash(next.transactions),transactions);
+ const bad=structuredClone(m.s);bad.league.history[0].rows[0].dispatchCapacityLimit.seatTrips++;
+ a.throws(()=>R.history(bad,m.key,1),/历史排班与结算不一致/);a.throws(()=>M.recordCompletion(bad,m.key,[],m.input),/历史排班与结算不一致/);
 });
