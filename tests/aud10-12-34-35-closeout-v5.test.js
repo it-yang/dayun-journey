@@ -40,3 +40,11 @@ test('AUD-10/35 equity source rejects amounts below ledger precision before prod
   const before=JSON.stringify(journals);a.throws(()=>E.entity(row,journals),/invalid equity movement source/);a.equal(JSON.stringify(journals),before);
  }
 });
+
+
+test('AUD34 rejects unknown or malformed vehicle mileage evidence before mutating any lifecycle state',()=>{
+ const p={batteryDegradationPer10000Km:1},vehicles=[{id:'A',type:'diesel',lifecycle:{odometerKm:100,lastServiceKm:0}},{id:'B',type:'diesel',lifecycle:{odometerKm:50,lastServiceKm:0}}],prepared={blocked:new Set(),jobs:[],expenseWan:0};
+ for(const rows of [[{vehicleId:'A',km:10},{vehicleId:'FOREIGN',km:1}],[{vehicleId:'A',km:10},null],null]){
+  const copy=structuredClone(vehicles);a.throws(()=>V.close(copy,p,{rows},prepared),/mileage evidence/);a.deepEqual(copy,vehicles);
+ }
+});

@@ -57,3 +57,22 @@ test('AUD22 paired eight-year baseline-service trial logs actual economic result
  a.ok(candidate.records.some((h,i)=>h.choices.find(c=>c.teamId===seat)?.planHash!==control.records[i].choices.find(c=>c.teamId===seat)?.planHash),'trial must change at least one real plan');
  console.log('UNIT_SERVICE_PAIRED',JSON.stringify({scenario:run.scenario,rotation:run.rotation,periods:32,scoringHash:control.finalEvidence.scoringHash,controlParameterHash:control.finalEvidence.parameterHash,candidateParameterHash:candidate.finalEvidence.parameterHash,control:summary(control),candidate:summary(candidate),scope:'two deterministic teaching seasons, not fairness approval'}));
 });
+
+
+test('AUD22 baseline-service profile cross-environment paired evidence keeps all market and financial reconciliations',()=>{
+ const {config,snapshot,plan}=B.identity(),out=[];
+ for(const [scenario,rotation] of [['d80-f120-e125',7],['d120-f90-e80',3]]){
+  const run=plan.runs.find(r=>r.scenario===scenario&&r.rotation===rotation);a.ok(run,scenario);
+  const modes=run.assignment.map(x=>x.strategy),opts={snapshot,periods:32,events:run.events,modes,captureFairness:true};
+  const x=S.run({...opts,config:{...config,strategyDecisionProfile:profile}}),y=S.run({...opts,config:{...config,strategyDecisionProfile:'unit-service-v3'}});
+  for(const z of [x,y]){
+   a.equal(z.periods,32);a.equal(z.cumulativeThrough,32);
+   for(const h of z.records){a.equal(h.teams.length,8);a.ok(h.teams.every(t=>t.closeStatus==='reconciled'));a.ok(h.pools.every(p=>p.gross===p.external+p.served+p.unmet));}
+   const e=z.finalEvidence;F.validateResult({...run,parameterHash:e.parameterHash,scoringHash:e.scoringHash},{runId:run.id,parameterHash:e.parameterHash,scoringHash:e.scoringHash,engineHash:run.engineHash,planHash:run.planHash,completedPeriods:z.periods,teams:e.teams});
+  }
+  a.equal(x.finalEvidence.scoringHash,y.finalEvidence.scoringHash);a.notEqual(x.finalEvidence.parameterHash,y.finalEvidence.parameterHash);
+  const summary=z=>z.finalEvidence.teams.map(t=>({strategy:t.strategy,score:t.score,profitWan:t.profitWan,cashWan:t.cashWan,fastbusContributionWan:t.businesses.fastbus.contributionWan,fastbusTicketWan:t.businesses.fastbus.revenueWan,status:t.status}));
+  out.push({scenario,rotation,periods:32,controlParameterHash:x.finalEvidence.parameterHash,candidateParameterHash:y.finalEvidence.parameterHash,scoringHash:x.finalEvidence.scoringHash,control:summary(x),candidate:summary(y)});
+ }
+ console.log('UNIT_SERVICE_CROSS_ENV',JSON.stringify({pairs:out,scope:'four deterministic seasons, two distinct scenarios and seats; not full fairness acceptance'}));
+});

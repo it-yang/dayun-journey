@@ -31,3 +31,19 @@ test('AUD-25 preflight validates persisted authentication state without resettin
   fs.writeFileSync(side,'damaged');r=run();assert.equal(r.status,1);assert.match(r.stdout,/invalid private authentication rate state/);assert.equal(fs.readFileSync(side,'utf8'),'damaged');
  }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
+
+
+test('AUD25 preflight detects foreign or malformed credential handout without logging secrets, permits original handout after rotation',()=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'dayun-preflight-credentials-'));
+ try{const {state,credentials}=G.create(),file=path.join(dir,'season.json'),f=path.join(dir,'credentials.json');
+  const env={...process.env,DAYUN_GOV_DIR:dir,DAYUN_SEASON_YEARS:'8',DAYUN_TEAM_SIZE:'8',DAYUN_JOURNAL_MODE:'1'};for(const k of ['DAYUN_CALIBRATION_PROFILE','DAYUN_AI_URL','DAYUN_AI_MODEL','DAYUN_AI_KEY'])delete env[k];
+  const run=()=>spawnSync(process.execPath,['deployment/preflight-440.js'],{cwd:root,env,encoding:'utf8'}),write=x=>fs.writeFileSync(f,x,{mode:0o600});
+  D.write(file,state);write(JSON.stringify(credentials));assert.equal(run().status,0);
+  const foreign=G.create().credentials,duplicate=structuredClone(credentials);duplicate.teams[0].members[1]=structuredClone(duplicate.teams[0].members[0]);
+  for(const value of ['broken',JSON.stringify(foreign),JSON.stringify(duplicate)]){
+   write(value);const r=run();assert.equal(r.status,1);assert.match(r.stdout,/credential manifest does not match saved season/);assert.equal(fs.readFileSync(f,'utf8'),value);assert.ok(!r.stdout.includes(credentials.host)&&!r.stdout.includes(foreign.host));
+  }
+  write(JSON.stringify(credentials));state.hostCredentialHashes=[require('node:crypto').createHash('sha256').update('different teaching host token').digest('hex')];state.teams.T1.members[0].credentialDisabled=true;state.teams.T1.members[0].role='SERVICE';D.write(file,state);
+  assert.equal(run().status,0);
+ }finally{fs.rmSync(dir,{recursive:true,force:true});}
+});
