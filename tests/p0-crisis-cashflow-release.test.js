@@ -46,3 +46,24 @@ test('AUD-12 natural zero-demand credit exhaustion rejects a quarter atomically 
 test('AUD12 cross-enterprise crisis debt rejected before staging, without touching pending state',()=>{
  const l=L.initial(),tx=Q.create(l),before=L.hash({l,tx});for(const type of ['repay','convert','haircut'])a.throws(()=>Q.stageCrisisAction(tx,'T1',type,{id:'OTHER-DEBT',debtId:'BANK-DEBT-T2',amount:10},'Y1Q4'),{code:'CRISIS_DEBT_SCOPE'});a.equal(L.hash({l,tx}),before);
 });
+
+
+test('AUD12 existing fastbus customer obligation settles during natural protection while new operating commitments are blocked',()=>{
+ const cfg=structuredClone(require('../config/league.json'));Object.assign(cfg,{years:5,initialCashWan:4000,initialDebtWan:3000,creditLimitWan:10000,initialVehicles:{diesel:2,gasoline:0,electric:0},headquartersAnnualWan:1000,marketingAnnualWan:100});cfg.gates.fastbus=1;
+ let l=L.initial(cfg),tx=Q.create(l);
+ const input=id=>({id,type:'customer_service',proposerId:'T1',counterpartyId:'EXT-CRISIS-CLIENT',startPeriod:'Y1Q1',endPeriod:'Y3Q4',terms:{providerTeamId:'T1',customerId:'EXT-CRISIS-CLIENT',customerName:'教学存续客户',businessId:'fastbus',marketPoolId:'short_trip_shared',committedUnits:100,unitPrice:100,penaltyRate:.1,defaultThreshold:.5}});
+ const id='PROTECTED-EXISTING';Q.addContract(tx,input(id));
+ for(const [action,actor] of [['offer','T1'],['accept','EXT-CRISIS-CLIENT'],['approve','host'],['activate','host']])Q.updateContract(tx,id,action,actor);
+ Q.addContract(tx,input('PREPROTECTION-DRAFT'));
+ const step=()=>{const plan=L.plans(l,l.period+1,'equal'),before=L.hash({l,tx,plan}),out=Q.settle(tx,l,plan,{demand:0});a.equal(L.hash({l,tx,plan}),before);({league:l,transactions:tx}=out);a.ok(l.history.at(-1).rows.every(r=>r.financialCloseAudit.status==='reconciled'));};
+ for(let p=1;p<=4;p++)step();
+ a.equal(l.teams[0].crisisPhase,'protection');a.equal(tx.crisisTeams.T1.phase,'protection');a.equal(tx.contracts[id].status,'active');
+ const reject=f=>{const before=L.hash(tx);a.throws(f,{code:'CRISIS_NEW_BUSINESS_BLOCKED'});a.equal(L.hash(tx),before);};
+ reject(()=>Q.addContract(tx,input('NEW-BLOCKED')));reject(()=>Q.updateContract(tx,'PREPROTECTION-DRAFT','offer','T1'));
+ Q.stageContractSettlement(tx,id,{deliveredUnits:0},'Y2Q1');step();
+ const h=l.history.at(-1),r=tx.contracts[id].settlementHistory.at(-1);a.equal(r.periodId,'Y2Q1');a.equal(r.deliveredUnits,0);a.equal(r.revenue,0);a.equal(r.penalty,1000);a.equal(tx.contracts[id].status,'defaulted');
+ const js=tx.ledger.journals.filter(j=>j.id===id+':Y2Q1:penalty');a.equal(js.length,1);a.deepEqual(js[0].entries.map(e=>[e.teamId,e.account,e.side,e.amount]),[['T1','ContractPenaltyExpense','debit',.1],['T1','CustomerCompensationPayable','credit',.1]]);
+ a.equal(tx.ledger.journals.filter(j=>j.id===id+':Y2Q1:revenue').length,0);
+ const row=h.rows.find(r=>r.teamId==='T1');a.equal(row.byBusiness.filter(b=>b.id==='fastbus').length,1);a.equal(row.byBusiness.find(b=>b.id==='fastbus').revenueWan,0);
+ require('../src/cumulative-ledger').verify(tx.cumulativeBook.ledger,'T1',l.teams[0].balance);
+});

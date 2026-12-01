@@ -88,9 +88,19 @@ function assertContractPartiesOperating(s,c){
     if(s.capitalState?.companies?.[teamId]?.status==='liquidated'||s.crisisTeams?.[teamId]?.phase==='exited')fail('CONTRACT_EXITED_PARTY','退出企业不能新增或履行普通合同',{teamId,contractId:c.id});
   }
 }
+// New operating commitments are distinct from servicing already active obligations.
+function assertNewOperatingContract(s,c){
+  const t=c.terms;
+  const ids=c.type==='customer_service'?[c.proposerId,c.counterpartyId]:c.type==='joint_operation'?t.partners.map(p=>p.teamId):c.type==='vehicle_lease'?[t.lesseeTeamId]:[];
+  for(const id of new Set(ids)){
+    const state=s.crisisTeams?.[id];
+    if(state)require('./crisis-bridge').assertNewBusinessAllowed(state,'contract');
+  }
+}
 function addContract(s, input) {
   const c = Contracts.createContract(input);
   assertContractPartiesOperating(s,c);
+  assertNewOperatingContract(s,c);
   const startNo=normalizePeriod(c.startPeriod), endNo=normalizePeriod(c.endPeriod);
   if (yearOf(startNo)>(s.seasonYears||8) || yearOf(endNo)>(s.seasonYears||8)) fail('CONTRACT_PERIOD_OUTSIDE_SEASON','合同期间超出当前赛制年限');
   if (s.contracts[c.id]) fail('CONTRACT_DUPLICATE', '合同编号重复', { id: c.id });
@@ -122,7 +132,7 @@ function registerRouteRight(s, league, input) {
 }
 function updateContract(s, id, action, actorId, termsPatch, reason) {
   const c = s.contracts[id]; if (!c) fail('CONTRACT_NOT_FOUND', '合同不存在', { id });
-  if (['offer','counter','accept','approve','activate'].includes(action)) assertContractPartiesOperating(s,c);
+  if (['offer','counter','accept','approve','activate'].includes(action)){assertContractPartiesOperating(s,c);assertNewOperatingContract(s,c);}
   let next;
   if (action === 'offer') next = Contracts.offerContract(c, actorId);
   else if (action === 'counter') next = Contracts.counterContract(c, actorId, termsPatch);
@@ -132,6 +142,7 @@ function updateContract(s, id, action, actorId, termsPatch, reason) {
   else if (action === 'withdraw') next = Contracts.withdrawContract(c, actorId);
   else if (action === 'terminate') next = Contracts.terminateContract(c, actorId, reason);
   else fail('CONTRACT_ACTION_INVALID', '合同操作不支持', { action });
+  if (action==='counter')assertNewOperatingContract(s,next);
   s.contracts[id] = next; return next;
 }
 function stageContractSettlement(s, id, input, periodId) {
