@@ -1,0 +1,31 @@
+{
+  "status": "FUSION_INVENTORY_RECONCILED_PENDING_EXECUTION",
+  "parent": "df4b93703f8f7d06b359f0875d27f9aeafc3001c",
+  "refs": [
+    "3e7d1802e1261c8ae93db2e562e37ede88e5843b",
+    "e7478f124389fdad3664a27ce465ee663382b1e1",
+    "7788a76dd9ba12f610822cffd4d3155ab7166dda",
+    "f0e113312674c799c6d5d6277ea888774bd70f77"
+  ],
+  "resolvedPaths": [
+    "config/audit-v5.json",
+    "docs/HANDOVER.md"
+  ],
+  "remaining": 0,
+  "counts": {
+    "originalPaths": 183,
+    "divergentPaths": 37,
+    "registeredEvidencePaths": 961,
+    "identicalBlobInherited": 936,
+    "rehashed": 25,
+    "mergedLedgerRows": 22
+  },
+  "checks": {
+    "structuralCountsAndTraceLinks": true,
+    "newTestsExecuted": 0,
+    "fullAudit": "not_run",
+    "fullRegression": "not_run",
+    "ciRequested": false
+  },
+  "limitations": "Structural checks performed in integration script, not npm audit; historical hashes carried by identical blobs, not reread all bytes; candidate requires full validation. Main untouched; all release gates pending."
+}

@@ -226,3 +226,11 @@ AUD-26第三批综合962/962，PR #35合并main dfb0752。AUD-33首批独立958/
 - 统一候选下一步冻结源码SHA并集中执行 npm run check、npm run audit:v5、npm test；先修复失败，再安排浏览器及现场验收。保留原19 closed_software/9 partial/5 external/3 confirm，三门禁pending；不将候选测试计入主线1185/1185。
 - 九项部分完成任务验收边界：AUD03成交层级/六业务覆盖与历史语义；AUD06八池及来源审批；AUD10资本双账与复杂权益；AUD12自然授信耗尽/退出及重整；AUD22独立场景/快巴经济性和真实校准；AUD25限流原生重启/凭证生命周期和目标安全；AUD34理赔跨季/维修租赁；AUD35双边凭证及复杂集团；AUD36最终资本回报与分业务资本归属。不能因源码回归通过将其整体关单。
 - 变更范围41个文件；main与既定基线比较状态identical，PR98/99状态open/open。不改main、不建PR、不主动触发Actions；后续综合验收须核对准确提交及额度。
+
+## 2026-12-01 统一候选收官交接（待综合验收）
+
+- 当前统一分支 phase2/unified-staging-1201，工作台源码融合头 df4b93703f8f7d06b359f0875d27f9aeafc3001c，原 main 3e7d1802e1261c8ae93db2e562e37ede88e5843b。原183去重路径全部静态处理，37差异已逐一处置；源候选完整历史记录保存在不可变提交：quality e7478f124389fdad3664a27ce465ee663382b1e1、closeout 7788a76dd9ba12f610822cffd4d3155ab7166dda、codex f0e113312674c799c6d5d6277ea888774bd70f77（各自 docs/HANDOVER.md 和 config/audit-v5.json）。本文件前述历史阶段数字不作为当前计数。
+- 权威状态保持历史36项19 closed_software、9 partial、5 external、3 confirm；新增AUD37 partial，37项合计19/10/5/3。三门禁全部pending。961证据路径合并：936按相同Git blob沿用历史SHA256，25按固定融合字节重算；登记指纹不是测试通过证明。
+- 历史主线1185/1185、审计16/16；Codex交接记录1237/1237仅属于其原始分支。统一候选尚无全量check、audit:v5、npm test、原生浏览器或32季度64身份新证据。未派发CI、未修改main，不允许提前发布。
+- 下一步：固定本次台账提交SHA；Node22+执行 npm run check、npm run audit:v5、npm test，记录退出码及真实失败；如本地仓库仍不可达，使用准确候选分支的 Dayun source verification 手动工作流（用户已确认额度恢复）。通过后分批验证真实浏览器、交易/权限、便民快巴独立票务和成本、市场守恒、历史兼容、31—32季度64身份。真实参数、目标环境及真人工作坊仍为独立门禁。
+- 原候选证据和每批融合记录保留，不将不同版本的测试数相加。未关单前先集中修复运行缺陷，不扩展非必要功能。
