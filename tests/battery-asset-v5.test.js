@@ -17,3 +17,29 @@ test('AUD34 duplicate or invalid battery replacement source is rejected before a
  const vs=[make('A'),make('B')],before=JSON.stringify(vs);a.throws(()=>B.prepare(vs,p,[jobs[0],jobs[0]]),/invalid battery replacement source/);a.equal(JSON.stringify(vs),before);
  const result=B.prepare(vs,p,jobs);a.equal(result.replacements,2);a.equal(result.capex,40);a.equal(result.proceeds,5.1);a.equal(vs[0].batteryAsset.generation,2);a.equal(vs[1].batteryAsset.generation,2);
 });
+
+
+test('AUD34 independent quarterly battery rental clears owned component once, renews without new capex or salvage',()=>{
+ const p={initialShare:.3,replacementWan:20,lifeQuarters:16,residualRate:.1,recoveryRate:.1,replacementRentalQuarterWan:2};
+ B.validate(p,{batteryExchangeServiceWan:0});a.throws(()=>B.validate({...p,replacementRentalQuarterWan:0},{batteryExchangeServiceWan:0}),/invalid battery rental rate/);
+ const v=B.initial({id:'EV',type:'electric',gross:85,dep:0},p),job={kind:'battery-exchange-service',vehicleId:'EV'};
+ const first=B.prepare([v],p,[job],1);
+ a.equal(first.capex,0);a.equal(first.proceeds,2.55);a.equal(first.loss,22.95);a.equal(first.grossDisposed,25.5);a.equal(v.gross,59.5);a.equal(v.batteryAsset.gross,0);a.equal(v.batteryAsset.dep,0);a.equal(v.batteryAsset.generation,2);a.equal(first.rentalExpenseWan,2);a.equal(first.rentalRows[0].ownership,'external-supplier');
+ const dep=B.depreciation(v,{residualRate:.1,lifeYears:10});a.equal(dep,1.34);v.dep=dep;
+ const second=B.prepare([v],p,[],2);a.equal(second.rentalExpenseWan,2);a.equal(second.capex,0);a.equal(second.proceeds,0);a.equal(second.replacements,0);
+ const third=B.prepare([v],p,[job],3);a.equal(third.grossDisposed,0);a.equal(third.loss,0);a.equal(third.proceeds,0);a.equal(third.capex,0);a.equal(third.rentalExpenseWan,2);a.equal(v.batteryAsset.generation,3);
+ const moved=B.rebase({...JSON.parse(JSON.stringify(v)),gross:30,dep:0},v);a.equal(moved.batteryAsset.gross,0);a.equal(B.prepare([moved],p,[],4).rentalExpenseWan,2);a.equal(B.disclosure([moved]).netWan,0);
+});
+test('AUD34 real quarterly battery rental posts operating expense once, salvage separately and no owned replacement asset',()=>{
+ const c=cfg();delete c.vehicleFinancePolicy;c.initialVehicles.electric=1;c.lifecyclePolicy.batteryDegradationPer10000Km=0;c.batteryAssetPolicy={...c.batteryAssetPolicy,replacementRentalQuarterWan:2};
+ let l=L.initial(c);const v=l.teams[0].vehicles.find(v=>v.type==='electric');v.lifecycle={odometerKm:0,lastServiceKm:0,batteryHealth:60,serviceCount:0,batteryExchangeCount:0};
+ const ownedConfig={...c,batteryAssetPolicy:{...c.batteryAssetPolicy}};delete ownedConfig.batteryAssetPolicy.replacementRentalQuarterWan;
+ const owned=L.initial(ownedConfig);owned.teams[0].vehicles.find(x=>x.id===v.id).lifecycle=structuredClone(v.lifecycle);
+ const control=Q.settle(Q.create(owned),owned,L.plans(owned,1,'equal'),{}),r=Q.settle(Q.create(l),l,L.plans(l,1,'equal'),{});verify(control);verify(r);
+ const h=r.league.history[0].rows[0],ch=control.league.history[0].rows[0],b=h.batteryAsset;
+ a.equal(b.capex,0);a.equal(b.proceeds,2.55);a.equal(b.rentalExpenseWan,2);a.equal(b.rentalRows.length,1);a.equal(h.statements.cashFlow.investingCashFlow,2.55);
+ a.equal(round(h.statements.incomeStatement.operatingExpenses-ch.statements.incomeStatement.operatingExpenses),2);a.equal(round(ch.statements.balanceSheet.fixedAssetsGross-h.statements.balanceSheet.fixedAssetsGross),20);
+ const next=Q.settle(r.transactions,r.league,L.plans(r.league,2,'equal'),{});verify(next);const h2=next.league.history[1].rows[0],b2=h2.batteryAsset;
+ a.equal(b2.rentalExpenseWan,2);a.equal(b2.capex,0);a.equal(b2.proceeds,0);a.equal(b2.rentalRows[0].vehicleId,v.id);
+ for(const x of [r,next]){const p=x.league.history.at(-1);a.ok(p.pools.every(m=>m.gross===m.served+m.external+m.unmet));for(const z of p.results.filter(z=>z.businessId==='fastbus')){a.equal(z.recognizedRevenue,z.gmv);a.equal(z.supplierSettlement,0);}}
+});
