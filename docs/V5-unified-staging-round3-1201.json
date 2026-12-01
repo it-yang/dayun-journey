@@ -1,0 +1,19 @@
+{
+  "status": "STAGING_ONLY_PENDING_TESTS",
+  "parent": "e1a3c13050cb5c769604f49365a634c6639549f9",
+  "resolvedPaths": [
+    "src/quarterly-transactions.js",
+    "src/group-interest-source-v5.js",
+    "src/group-loan-v5.js",
+    "tests/aud35-interest-journal-integrity.test.js"
+  ],
+  "remaining": 27,
+  "method": "Retain all staging contract exited-party and liquidation projection changes; insert five exact DebtGuard lines from closeout and frozen bank rate metadata change. Crisis guard executes before any staging mutation. Group-loan Codex superset retains interest verification and adds principal origination/reduction double-entry checks; preserve both three-quarter regression cases as separate tests.",
+  "checks": {
+    "newTestsExecuted": 0,
+    "fullAudit": "not_run",
+    "fullRegression": "not_run",
+    "ciRequested": false
+  },
+  "limitations": "Error precedence and dependency compatibility require full regression. Audit registry/HANDOVER and 27 divergent files still unresolved. Do not merge main or claim acceptance."
+}

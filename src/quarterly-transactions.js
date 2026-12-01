@@ -1,6 +1,7 @@
 'use strict';
 // RC4.2.0-17C: official quarter-settlement integration for contracts, capital, route rights and crisis actions.
 const VF=require('./vehicle-finance-v5');
+const DebtGuard=require('./debt-action-guard-v5');
 const GroupFinance=require('./group-finance-v5');
 const Contracts = require('./contracts');
 const Capital = require('./capital');
@@ -148,6 +149,7 @@ function stageCapitalAction(s, type, input, periodId) {
   const supported = ['capitalIncrease', 'transferShares', 'acquireShares', 'acquireAsset', 'intercompanyLoan', 'debtRestructure', 'liquidateCompany'];
   if (!supported.includes(type)) fail('CAPITAL_ACTION_UNSUPPORTED', '资本交易类型不支持', { type });
   const p = normalizePeriod(periodId ?? input?.periodId);
+  if(type==='debtRestructure')DebtGuard.bankTerms(s.capitalState?.debts?.[input?.debtId],input);
   assertPeriod(s, p);
   const id = input?.id;
   assertUniqueOperationId(s, id);
@@ -160,6 +162,7 @@ function stageCrisisAction(s, teamId, type, input, periodId) {
   if (!/^Y(?:[1-9]|10)Q4$/.test(p) || yearOf(p)>(s.seasonYears||8)) fail('CRISIS_YEAR_END_ONLY', '重整动作仅在本赛制年度末季度执行');
   if (!s.crisisTeams?.[teamId]) fail('CRISIS_TEAM_NOT_FOUND', '重整企业不存在', { teamId });
   if(s.crisisTeams[teamId].phase==='exited'||s.capitalState?.companies?.[teamId]?.status==='liquidated')fail('CRISIS_TEAM_EXITED','已完成清算的企业不可再次发起重整',{teamId});
+  DebtGuard.crisisDebt(teamId,type,input,s.capitalState?.debts);
   assertUniqueOperationId(s, input?.id);
   if (s.pending.crisisActions.some(x => x.teamId === teamId)) fail('CRISIS_ACTION_DUPLICATE', '同一企业本年度只能安排一项重整动作');
   assertPeriod(s, p);
@@ -416,7 +419,7 @@ function syncCapitalState(cap, league) {
   }
   const bank=n.companies.BANK;
   if(bank){
-    for(const t of league.teams){const id=`BANK-DEBT-${t.id}`,principal=round(t.balance.debt-VF.outstanding(t)-internalPrincipal(n,t.id)); if(principal>0){if(n.debts[id]){n.debts[id].principal=principal;n.debts[id].status='active';}else n.debts[id]={id,debtorId:t.id,creditorId:'BANK',principal,rate:0,maturityPeriod:`Y${league.config.years}Q4`,status:'active',history:[]};}else if(n.debts[id]){n.debts[id].principal=0;n.debts[id].status='restructured_settled';}}
+    for(const t of league.teams){const id=`BANK-DEBT-${t.id}`,principal=round(t.balance.debt-VF.outstanding(t)-internalPrincipal(n,t.id)); if(principal>0){if(n.debts[id]){n.debts[id].principal=principal;n.debts[id].status='active';}else n.debts[id]={id,debtorId:t.id,creditorId:'BANK',principal,rate:round((league.config.annualInterestRate||0)*100),maturityPeriod:`Y${league.config.years}Q4`,status:'active',history:[]};}else if(n.debts[id]){n.debts[id].principal=0;n.debts[id].status='restructured_settled';}}
     bank.loansReceivable=sum(Object.values(n.debts).filter(d=>d.creditorId==='BANK'&&d.status==='active'),d=>d.principal); bank.totalAssets=round(bank.cash+bank.loansReceivable+bank.investments+bank.receivables);
   }
   if(league.config.vehicleFinancePolicy){
@@ -439,6 +442,7 @@ function syncCrisisTeam(prior, leagueTeam, year) {
 }
 function applyCrisisAction(s, league, action, periodId) {
   const year=yearOf(periodId), team=balanceTeam(league,action.teamId), prior=s.crisisTeams[action.teamId];
+  DebtGuard.crisisDebt(action.teamId,action.type,action.input,s.capitalState.debts);
   const crisisTeam=syncCrisisTeam(prior,team,year);if(s.capitalState.debts[action.input.debtId]?.debtKind==='intercompany-demand')fail('INTERNAL_LOAN_CRISIS_UNSUPPORTED','企业间借款请使用资本现金偿还流程');if(s.capitalState.debts[action.input.debtId]?.creditorId===VF.CREDITOR)fail('VEHICLE_FINANCE_RESTRUCTURE_UNSUPPORTED','车辆融资债务暂不支持重整');
   if(action.type==='repay'){
     const id=action.input.id; const debtId=action.input.debtId||`BANK-DEBT-${action.teamId}`;
@@ -569,6 +573,7 @@ function settle(sInput, leagueInput, decisions, event) {
     }
     else if(staged.type==='debtRestructure'){
       const debt=s.capitalState.debts[staged.input.debtId];
+      DebtGuard.bankTerms(debt,staged.input);
       if(debt?.debtKind==='intercompany-demand'&&((staged.input.debtToEquity||0)!==0||staged.input.newRate!==undefined||staged.input.newMaturityPeriod!==undefined))fail('INTERNAL_LOAN_RESTRUCTURE_UNSUPPORTED','企业间借款仅支持现金偿还及双方决议批准的本金减免');
       if(debt?.creditorId===VF.CREDITOR){
         const i=staged.input;
