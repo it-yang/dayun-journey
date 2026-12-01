@@ -1,0 +1,39 @@
+{
+  "sourceHead": "40c2046c90ac31a6bd387b23d6f37fb77388f190",
+  "runId": 46551026244,
+  "failedJob": 142314131601,
+  "fixtureQuarter": 30,
+  "fixtureBytes": 17124693,
+  "error": "fetch failed / ECONNRESET in first 64 workspace reads; approvals not reached",
+  "rootCauseHypothesis": "repeat synchronous per-team workspace projections; connection reset not yet definitively explained",
+  "paired": {
+    "jobs": [
+      142314131824,
+      142314131827,
+      142314131872,
+      142314131875
+    ],
+    "rotations": 8,
+    "seasons": 16,
+    "quartersPerSeason": 20,
+    "controlContributionWan": -673.77,
+    "candidateContributionWan": 224.37,
+    "deltaContributionWan": 898.14,
+    "controlRevenueWan": 686.41,
+    "candidateRevenueWan": 623.83,
+    "controlServed": 382370,
+    "candidateServed": 346591,
+    "profitDeltaRangeWan": [
+      725.22,
+      725.23
+    ],
+    "cashDeltaRangeWan": [
+      718.25,
+      718.26
+    ],
+    "scoreDelta": 25,
+    "scope": "deterministic synthetic teaching corridor; no fairness or real-world profitability approval"
+  },
+  "repair": "Same-team read projection memoized by committed state reference/revision; every request authenticated, actor always replaced, host never cached. No reduced concurrency or timeout relaxation.",
+  "newTestResult": "pending"
+}
