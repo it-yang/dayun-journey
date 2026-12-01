@@ -50,6 +50,10 @@ function acquisitionSourceVerified(tx,b){
   detail.periodId===periodId&&detail.postDealBuyerOwnershipPct===ownershipPct&&
   matchesJournal(tx.ledger?.journals,`CAP:${operationId}:buyer`,periodId,buyerEntries);
 }
+// Reuse the audited legal-entity projection, not the stored reconciliation flag alone.
+function verifiedPeriodStatements(row,journals,taxRate,periodId){
+ return row?.financialCloseAudit?.periodId===periodId&&require('./settled-capital-v5').project(row,journals,taxRate).status==='verified';
+}
 function close(tx,league,periodId){
  const cap=tx.capitalState,ids=new Set(league.teams.map(t=>t.id)),edges=controls(cap,ids);
  if(!edges.length&&!tx.groupFinanceV5)return;
@@ -85,7 +89,7 @@ function close(tx,league,periodId){
   for(const op of cap.operations||[]){if(basisIds.has(op.id)||loans.verifiedOps.has(op.id))continue;const d=op.detail||{},parties=new Set([d.companyId,d.investorId,d.sellerId,d.buyerId,d.debtorId,d.creditorId,d.targetCompanyId].filter(id=>members.has(id)));if(parties.size>1)reasons.push('INTERNAL_CAPITAL_TRANSACTION_REQUIRES_ELIMINATION');}
   for(const id of members){for(const [target,value] of Object.entries(cap.companies[id]?.investmentsIn||{})){if(value>0&&members.has(target)&&!(id===parentId&&subs.some(e=>e.companyId===target)))reasons.push('CROSS_HOLDING_REQUIRES_ELIMINATION');}}
   const elim=E.derive(tx,members,basis,periodId,rows,league);elim.loans={principal:loans.principal,interest:loans.interest,arrears:loans.arrears,haircut:loans.haircut,entries:loans.entries};reasons.push(...elim.reasons);
-  if(rows.length!==members.size||rows.some(r=>r.financialCloseAudit?.status!=='reconciled'))reasons.push('ENTITY_CLOSE_NOT_RECONCILED');
+  if(rows.length!==members.size||rows.some(r=>!verifiedPeriodStatements(r,tx.ledger?.journals,league.config.taxRate,periodId)))reasons.push('ENTITY_PERIOD_STATEMENTS_UNVERIFIED');
   if(reasons.length){latest.push({...record,status:'review_required',reasons:[...new Set(reasons)]});continue;}
   const investmentElimination=round(basis.reduce((n,b)=>n+b.investmentCarrying,0)),goodwillAssessment=GW.derive(basis,league.config.groupGoodwillAssessments,periodId),goodwill=goodwillAssessment.closingGoodwillWan;
   const entities=rows.map(r=>({id:r.teamId,ownershipPct:subs.find(e=>e.companyId===r.teamId)?.ownershipPct||100,...r.statements}));

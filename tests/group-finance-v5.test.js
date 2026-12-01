@@ -132,3 +132,21 @@ test('AUD35 independent cumulative book rejects synchronized balances and stale 
   assert.equal(report.status,'review_required',mode);assert.ok(report.reasons.includes('ENTITY_CLOSE_NOT_RECONCILED'),mode);assert.equal(report.balanceSheet,undefined,mode);assert.equal(L.hash(l),before);
  }
 });
+
+
+test('AUD35 balanced but misclassified group entity income and cash flow must match posted quarter journals',()=>{
+ const x=initialControl(),y=step(x.league,x.transactions),GF=require('../src/group-finance-v5');
+ assert.equal(y.transactions.groupFinanceV5.latest[0].status,'teaching_three_statements');
+ for(const alter of [
+  r=>{r.statements.incomeStatement.revenue+=1;r.statements.incomeStatement.directCost+=1;},
+  r=>{r.statements.cashFlow.operatingCashFlow+=1;r.statements.cashFlow.investingCashFlow-=1;},
+  r=>{r.statements.incomeStatement.operatingProfit+=1;},
+  r=>{r.financialCloseAudit.periodId='Y1Q1';}
+ ]){
+  const l=structuredClone(y.league),tx=structuredClone(y.transactions),r=l.history.at(-1).rows.find(r=>r.teamId==='T1');
+  alter(r);assert.equal(r.financialCloseAudit.status,'reconciled');const before=L.hash(l);
+  GF.close(tx,l,'Y1Q2');const report=tx.groupFinanceV5.latest[0];
+  assert.equal(report.status,'review_required');assert.ok(report.reasons.includes('ENTITY_PERIOD_STATEMENTS_UNVERIFIED'),JSON.stringify(report));
+  assert.equal(report.balanceSheet,undefined);assert.equal(report.incomeStatement,undefined);assert.equal(report.cashFlow,undefined);assert.equal(L.hash(l),before);
+ }
+});
