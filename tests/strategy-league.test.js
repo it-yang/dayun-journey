@@ -35,3 +35,18 @@ test('AUD22 opt-in adaptive service trial preserves first quarter and normal gov
  a.equal(trial.cumulativeThrough,1);a.ok(trial.records[0].teams.every(t=>t.closeStatus==='reconciled'));
  a.throws(()=>S.run({...opts,adaptiveServiceTrial:true,fastbusTrial:{}}),/adaptive service trial/);
 });
+
+test('AUD22 adaptive pilot compares eight firms, treated and rivals without mistaking a winner for aggregate gain',()=>{
+ const A=require('../tools/adaptive-service-pilot-v5'),F=require('../src/fairness-v5'),control=F.ids.map((strategy,i)=>({strategy,seat:F.seats[i],profitWan:100+i,cashWan:100,fastbusRevenueWan:20,fastbusContributionWan:-10})),trial=structuredClone(control);
+ trial[7].profitWan+=10;trial[7].cashWan+=8;trial[7].fastbusContributionWan+=3;trial[0].profitWan-=12;trial[0].cashWan-=5;
+ const before=JSON.stringify([control,trial]),r=A.aggregateImpact(control,trial);
+ a.equal(r.allTeamsDelta.profitWan,-2);a.equal(r.treatedTeamDelta.profitWan,10);a.equal(r.otherSevenDelta.profitWan,-12);a.equal(r.allTeamsDelta.cashWan,3);a.equal(r.allTeamsDelta.fastbusContributionWan,3);a.equal(r.profitImprovedTeams,1);a.equal(r.profitDeclinedTeams,1);a.equal(r.aggregateProfitDirection,'decrease');a.equal(JSON.stringify([control,trial]),before);
+ for(const change of [x=>x.pop(),x=>x[0].seat=x[1].seat,x=>x[0].strategy=x[1].strategy,x=>{[x[0].strategy,x[1].strategy]=[x[1].strategy,x[0].strategy]},x=>x[0].profitWan=NaN,x=>x[0].cashWan=1.001,x=>x[0].fastbusRevenueWan=-1]){const x=structuredClone(trial);change(x);a.throws(()=>A.aggregateImpact(control,x));}
+ a.equal(A.aggregateImpact(control,control).aggregateProfitDirection,'unchanged');
+});
+test('AUD22 adaptive service pilot accepts explicit frozen scenario and all seat rotations, retains old default',()=>{
+ const A=require('../tools/adaptive-service-pilot-v5'),X=require('../tools/fastbus-profile-factorial-v5');
+ a.deepEqual(A.selection(),{profile:'cost-pressure',rotation:0});
+ for(const p of X.profiles)for(let i=0;i<8;i++)a.deepEqual(A.selection(p,i),{profile:p,rotation:i});
+ for(const [p,i] of [['unknown',0],['cost-pressure',-1],['cost-pressure',8],['cost-pressure',.5],['cost-pressure','1']])a.throws(()=>A.selection(p,i));
+});

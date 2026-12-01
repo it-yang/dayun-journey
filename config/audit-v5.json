@@ -6525,7 +6525,7 @@
     "tests/segment-fixed-assets-v5.test.js": "7c55f23d2fae02470bada6407e47e091a9b4bf79a82630a71c6a007f45b036bc",
     "tests/service-contract-source-v5.test.js": "7a7fdd787c88ecaca1fd12541533fff5bbe5055ae980db6e39779875bc8bbd63",
     "tests/service-contract-terms-attribution-v5.test.js": "d4d227a22f59865523017d24e8494eaee0f8310d7f646eeb2bc1de8f3a5af061",
-    "tests/strategy-league.test.js": "4be72777a574c06e606660b51e40c55912caa9f6961ac7c9f073d3ac60d5f1fa",
+    "tests/strategy-league.test.js": "106af5b288a79167339a13f1b67237d3134743275f289377f512fc8c56f3bdee",
     "tests/talent-cases-v5.test.js": "0113b514d91e4ad8856a9f729e65ef6677b1acdce0fc9d26882f9dee3b40e415",
     "tests/talent-growth-rc11.test.js": "896d3ece9facd890fed0e6630389e8f20f7cdc13329b0c95afa1bbde60dcbd3c",
     "tests/talent-team-v5.test.js": "f6bbe6c2f6515ee3e312901112903106567e370d808db517a1d2b4c3d39d473c",
@@ -6617,7 +6617,7 @@
     "evidence/audit-v5/dec01-commercial-sensitivity.json": "23a97b3822ab11ddbe73039d05b6da344a327fc226ff3a5d8e307c2da02e852c",
     "tools/commercial-sensitivity-v5.js": "b74f71abf651ee5264dfa7e1f8ccde93914a4f6f804ca8250f689c533245de3d",
     "evidence/audit-v5/dec01-pk03-fix-matrix-batch01.json": "77c121a3bd856783f70ad4de164d7fae1580af09d2e2fd01723cf718d57f3f01",
-    "docs/V5-release-closeout-register-1201.md": "4f93bf05d3b6cedd01a8bb0a77ba069964403c973f57aa74f2fd72ddb5161e10",
+    "docs/V5-release-closeout-register-1201.md": "cf7229a87c3fff296491d1d8c070649e04b7cf1bf94c78c672cb265230ae596c",
     "evidence/audit-v5/dec01-complete-360-matrix-log-summary.json": "72fa7a01a55d6c05008dca8bcb7a54c4cb3f6ca288f892d2ab718d2ea4270c14",
     "evidence/audit-v5/dec01-matrix-log-blocks-01-02.json": "73d460a36438c2ad0a7824cf0f151f0faa357cf7624490109376238d555a1529",
     "evidence/audit-v5/dec01-matrix-log-blocks-03.json": "aa0892de7bff1ccff75c54bc8add44e077d1aaf9303a72aa46a845ff0458cf30",
@@ -6637,7 +6637,7 @@
     "evidence/audit-v5/dec01-fastbus-unit-combined-recovery.json": "a851bc6b9a2c9572d21e18867094fcf18ce797f2cb6b6f2a3ee64789d915a73a",
     "evidence/audit-v5/dec01-capital-crisis-closeout-verification.json": "148e6ac9ceb6d970bd70807a8394be69494ce374eae4d71b3b3c7f8a2e2e898f",
     "docs/V5-bounded-capital-crisis-closure.md": "4329346a6d8216fb14c1ea7a30bb76b63b575cb3fdca0203764a560c25fa1144",
-    "tools/adaptive-service-pilot-v5.js": "351a11c8b555811756e062a29b94ce58df44244af62380905b11a35c6ebe62a1"
+    "tools/adaptive-service-pilot-v5.js": "cd10ef073c67785b5a0cabbccfc0aba4588d646f3655218e30cc36ab2adda969"
   },
   "counts": {
     "requirements": {
