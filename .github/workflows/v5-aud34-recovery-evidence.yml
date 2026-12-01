@@ -1,0 +1,32 @@
+name: AUD-34 next quarter recovery evidence
+on:
+  pull_request:
+    branches: [phase2/unified-staging-1201]
+    paths: ['.github/workflows/v5-aud34-recovery-evidence.yml']
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate subsequent settled dispatch and existing maintenance constraints
+        env:
+          VERIFIED_HEAD: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$VERIFIED_HEAD"
+          node --check src/maintenance-recovery-evidence-v5.js
+          node --test tests/maintenance-completion-v5.test.js tests/maintenance-evidence-v5.test.js tests/dispatch-cap-v5.test.js tests/minute-dispatch-v5.test.js tests/vehicle-lifecycle-v5.test.js 2>&1 | tee "$RUNNER_TEMP/recovery.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recovery
+          path: ${{ runner.temp }}/recovery.log
