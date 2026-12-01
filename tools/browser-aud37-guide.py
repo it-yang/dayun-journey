@@ -30,7 +30,8 @@ try:
     errors=[]
     panels=['practicePanel','investmentPracticePanel','cashPracticePanel']
     def login(page,key):
-        page.goto(url+'/workspace')
+        response=page.goto(url+'/')
+        assert response and response.status==200,'workspace route unavailable'
         page.locator('#credential').fill(key)
         page.locator('#enter').click()
         expect(page.locator('#app')).to_be_visible()
