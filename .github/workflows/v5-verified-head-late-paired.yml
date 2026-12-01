@@ -1,0 +1,72 @@
+name: V5 frozen-head late-season and fastbus paired verification
+on:
+  pull_request:
+    branches: [phase2/unified-staging-1201]
+    paths: ['.github/workflows/v5-verified-head-late-paired.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: v5-frozen-head-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  VERIFIED_HEAD: '40c2046c90ac31a6bd387b23d6f37fb77388f190'
+jobs:
+  late-season:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '40c2046c90ac31a6bd387b23d6f37fb77388f190'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run actual 64 scripted identities in quarters 31 and 32
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$VERIFIED_HEAD"
+          mkdir -p "$RUNNER_TEMP/v5-late"
+          rm -f evidence/late-season-workspace-440.json
+          node tools/late-season-workspace-440.js 2>&1 | tee "$RUNNER_TEMP/v5-late/run.log"
+          cp evidence/late-season-workspace-440.json "$RUNNER_TEMP/v5-late/result.json"
+          node -e "const r=require(process.env.RUNNER_TEMP+'/v5-late/result.json');if(r.quarters!==2||r.votes!==128||r.approvedDecisions!==16||r.restartAtQuarter!==31||!r.backupVerified)throw Error('incomplete late-season evidence')"
+          git rev-parse HEAD > "$RUNNER_TEMP/v5-late/source-sha.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v5-late-64-scripted-identities
+          path: ${{ runner.temp }}/v5-late/
+  paired-fastbus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        pair: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '40c2046c90ac31a6bd387b23d6f37fb77388f190'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run two paired seat rotations (four real simulated seasons)
+        shell: bash
+        env:
+          PAIR: ${{ matrix.pair }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$VERIFIED_HEAD"
+          mkdir -p "$RUNNER_TEMP/v5-paired"
+          git rev-parse HEAD > "$RUNNER_TEMP/v5-paired/source-sha.txt"
+          for rotation in "$((PAIR*2))" "$((PAIR*2+1))"; do
+            node tools/fastbus-paired-trial-v5.js "$rotation" "$RUNNER_TEMP/v5-paired/rotation-$rotation.json" > "$RUNNER_TEMP/v5-paired/rotation-$rotation.log" 2>&1
+            node -e 'const r=require(process.argv[1]);const e=r.pairedEvidence;if(r.rotation!==Number(process.argv[2])||e.totalQuarters!==20||e.appliedQuarterCount<1)throw Error("incomplete trial");console.log(JSON.stringify({rotation:r.rotation,seat:e.focalSeat,applied:e.appliedQuarterCount,controlFastbus:r.control.focal.fastbus,candidateFastbus:r.candidate.focal.fastbus,delta:e.focalDelta,notice:r.notice}));' "$RUNNER_TEMP/v5-paired/rotation-$rotation.json" "$rotation"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v5-fastbus-paired-${{ matrix.pair }}
+          path: ${{ runner.temp }}/v5-paired/
