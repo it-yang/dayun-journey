@@ -22,10 +22,13 @@ test('AUD-34 vehicle mileage validation rejects bad or duplicate rows before upd
  const copy=structuredClone(vehicles);prepared.blocked.add('B');a.throws(()=>V.close(copy,p,{rows:[{vehicleId:'A',km:10},{vehicleId:'B',km:1}]},prepared),/maintenance vehicle operated/);a.deepEqual(copy,vehicles);
 });
 test('AUD-35 malformed group scope and missing entity or segment source must not fabricate group return',()=>{
- const report={parentId:'T1',status:'teaching_three_statements',periodStatementStatus:'stable_scope_full_quarter',equityMovement:{status:'reconciled'},balanceSheet:{},incomeStatement:{},subsidiaries:[{companyId:'T2'}],internalEliminations:{rent:0,deposit:0,joint:0,otherBalance:0,assets:{ppe:0,other:0,gain:0,depAdjustment:0},loans:{principal:0,interest:0,arrears:0,haircut:0}}};
+ const report={parentId:'T1',periodId:'Y1Q2',status:'teaching_three_statements',periodStatementStatus:'stable_scope_full_quarter',equityMovement:{status:'reconciled',periodId:'Y1Q2'},balanceSheet:{},incomeStatement:{},subsidiaries:[{companyId:'T2'}],internalEliminations:{rent:0,deposit:0,joint:0,otherBalance:0,assets:{ppe:0,other:0,gain:0,depAdjustment:0},loans:{principal:0,interest:0,arrears:0,haircut:0}}};
  a.equal(G.capitalCashReturn({balanceSheet:{}},report).quarterCashReturnPct,null);
- const row=id=>({teamId:id,financialCloseAudit:{status:'reconciled'},statements:{balanceSheet:{},incomeStatement:{}},managementMetrics:{businessCapitalReturn:{rows:[{id:'fastbus'}],reconciliation:{}}}});
+ const row=id=>({teamId:id,financialCloseAudit:{status:'reconciled',periodId:'Y1Q2',teamId:id},statements:{balanceSheet:{},incomeStatement:{}},managementMetrics:{businessCapitalReturn:{rows:[{id:'fastbus'}],reconciliation:{}}}});
  const first=row('T1'),second=row('T2');delete second.statements;
+ const noPeriod={...report};delete noPeriod.periodId;
+ a.equal(G.businessCapitalBridge(noPeriod,[first,row('T2')]).reason,'PERIOD_SOURCE_UNVERIFIED');
+ a.equal(G.businessCapitalBridge({...report,equityMovement:{...report.equityMovement,periodId:'Y1Q1'}},[first,row('T2')]).reason,'PERIOD_SOURCE_UNVERIFIED');
  a.equal(G.businessCapitalBridge(report,[first,second]).reason,'ENTITY_TRANSACTION_OR_CLOSE_UNVERIFIED');
  const broken=row('T2');delete broken.managementMetrics.businessCapitalReturn.rows;
  a.equal(G.businessCapitalBridge(report,[first,broken]).reason,'SEGMENT_EVIDENCE_MISSING');
