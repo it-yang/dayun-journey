@@ -44,7 +44,7 @@ const fieldMap={
     "delegate-revoke": "选择要撤销的草稿代理授权。"
   },
   "ai": {
-    "hostMinutes": "建议的课堂讨论时长（分钟），1–30；不是自动结算倒计时。",
+    "hostMinutes": "当季自动结算授权有效期（分钟），1–30；必须由主持人明确确认，且八组正式提交后才可自动结算一次。到期不强制结算，授权可撤销；不是课堂讨论时长。",
     "customEventJson": "受控事件倍率JSON；1为基准。发布前必须预览、确认并遵循事件冻结规则。",
     "simulationBusiness": "业务标识，例如fastbus为便民快巴；只选本场开放业务。",
     "simulationLine": "线路标识，留空调整全业务；推演不改变正式账本。",
@@ -65,6 +65,8 @@ const fieldMap={
     "observation": "根据已结算证据描述实际结果。",
     "explanation": "分析结果与假设差异，区分证据和推测。",
     "alternatives": "提出替代方案和对应风险。",
+    "alternative": "提出替代方案和对应风险，说明为什么选择或放弃。",
+    "nextAction": "根据已结算证据提出下一季度可执行的经营行动、责任和检验标准；不自动修改正式草稿。",
     "personal": "记录本人反思与行动，不填写他人敏感信息。"
   },
   "dispatch": {

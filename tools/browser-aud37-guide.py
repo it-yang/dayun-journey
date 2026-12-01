@@ -161,10 +161,55 @@ try:
                     field_checks.append({'role':role,'viewport':'mobile-emulated' if mobile else 'desktop','dividendVisible':allowed,'focusHelpVerified':allowed})
                     context.close()
             assert api(host)['rev']==before_fields,'field help changed formal state'
+            # Authorize a teaching assignment in the disposable season, never a live session.
+            teacher=browser.new_page()
+            teacher.on('pageerror',lambda e:errors.append(str(e)))
+            login(teacher,host)
+            navigate(teacher,'teaching',False)
+            frame=teacher.frame_locator('#moduleFrame')
+            expect(frame.locator('#login')).to_be_hidden()
+            publish=frame.locator('[data-assign]').first
+            expect(publish).to_be_visible()
+            publish.click()
+            expect(frame.locator('#selectTask')).to_be_visible()
+            teacher.close()
+            before_embedded=api(host)['rev']
+            embedded_checks=[]
+            cases=[
+                ('HOST',host,'governance','#demand','需求倍率'),
+                ('HOST',host,'ai','#hostMinutes','授权有效期'),
+                ('CEO',player,'governance','[data-field="weights"]','不是实际车辆'),
+                ('CEO',player,'ai','#proposalHypothesis','不自动执行'),
+                ('CEO',player,'teaching','#hypothesis','结算前'),
+                ('CEO',player,'dispatch','#start','360=06:00')
+            ]
+            for mobile in [False,True]:
+                for role,key,route,selector,expected in cases:
+                    ctx=browser.new_context(viewport={'width':390 if mobile else 1440,'height':844 if mobile else 900},is_mobile=mobile,has_touch=mobile)
+                    page=ctx.new_page()
+                    page.on('pageerror',lambda e:errors.append(str(e)))
+                    login(page,key)
+                    navigate(page,route,mobile)
+                    frame=page.frame_locator('#moduleFrame')
+                    expect(frame.locator('#login')).to_be_hidden()
+                    field=frame.locator(selector).first
+                    tip=frame.locator('#dayun-field-help-v5')
+                    expect(field).to_be_visible()
+                    prior=field.get_attribute('aria-describedby')
+                    field.focus()
+                    expect(tip).to_be_visible()
+                    expect(tip).to_contain_text(expected)
+                    assert 'dayun-field-help-v5' in (field.get_attribute('aria-describedby') or '').split()
+                    field.evaluate('(el)=>el.blur()')
+                    expect(tip).to_be_hidden()
+                    assert field.get_attribute('aria-describedby')==prior
+                    embedded_checks.append({'role':role,'route':route,'selector':selector,'viewport':'mobile-emulated' if mobile else 'desktop','focusHelpVerified':True,'descriptionRestored':True})
+                    ctx.close()
+            assert api(host)['rev']==before_embedded,'embedded focus help changed formal state'
             assert not errors,errors
         finally:
             browser.close()
-    result={'status':'PASS','browser':'native Chromium','checks':checks,'guideReadOnlyRevUnchanged':True,'fieldChecks':field_checks,'fieldHelpReadOnly':True,'actualHttpQuarterSettled':1,'reconciledTeams':8,'pageErrors':0,'limits':'scripted roles, emulated mobile viewport; no human or physical-device approval'}
+    result={'status':'PASS','browser':'native Chromium','checks':checks,'guideReadOnlyRevUnchanged':True,'fieldChecks':field_checks,'fieldHelpReadOnly':True,'embeddedFieldChecks':embedded_checks,'embeddedFieldHelpReadOnly':True,'actualHttpQuarterSettled':1,'reconciledTeams':8,'pageErrors':0,'limits':'scripted roles, emulated mobile viewport; no human or physical-device approval'}
     print(json.dumps(result,ensure_ascii=False))
 finally:
     process.terminate()

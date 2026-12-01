@@ -13,9 +13,9 @@ test('AUD-37 purchase total includes finance and lease subsets, not extra vehicl
 test('AUD-37 finance practice follows equal-principal quote without writing any game state',()=>{const q=require('../src/vehicle-finance-quote-v5').quote({priceWan:85,downPaymentWan:17,annualRate:.06,quarters:12}),f=G.investmentPractice('finance');a.equal(f.buy,1);a.equal(f.finance,1);a.equal(f.cashPurchaseWan,q.initialCashWan);a.equal(f.additionalDebtWan,q.initialLiabilityWan);a.equal(f.nextDebtPaymentWan,q.schedule[0].paymentWan);a.equal(f.closingCashWan,93);a.equal(G.investmentPractice('expand').buy,2);a.equal(G.investmentPractice('constructor'),null);});
 test('AUD-37 profitable cash practice preserves receivable and credit constraints',()=>{const p=G.cashPractice('prompt'),d=G.cashPractice('delayed'),o=G.cashPractice('overdue');a.equal(p.profitWan,30);a.equal(d.profitWan,30);a.equal(o.profitWan,30);a.equal(d.receivableWan,60);a.equal(d.closingDebtWan,100);a.equal(o.canSettle,false);a.equal(o.closingCashWan,null);a.equal(o.closingDebtWan,null);a.equal(G.cashPractice('__proto__'),null);});
 
-test('AUD-37 all 164 registered guidance keys resolve through the public helper',()=>{
+test('AUD-37 all 166 registered guidance keys resolve through the public helper',()=>{
  const source=require('node:fs').readFileSync(require.resolve('../public/field-help-v5'),'utf8'),map=JSON.parse(source.split('const fieldMap=')[1].split(';\nfunction explain')[0]);
- const counts={governance:40,ai:12,teaching:8,dispatch:16,workspace:66,innovation:4,v5:18};
+ const counts={governance:40,ai:12,teaching:10,dispatch:16,workspace:66,innovation:4,v5:18};
  a.deepEqual(Object.fromEntries(Object.entries(map).map(([page,fields])=>[page,Object.keys(fields).length])),counts);
  for(const [page,fields] of Object.entries(map))for(const [key,expected] of Object.entries(fields)){
   const [field,part]=key.split(':');const actual=page==='governance'&&part?G.explain(page,field,part):page==='workspace'?G.explain(page,key):G.explain(page,'','',key);
@@ -71,3 +71,12 @@ test('AUD-37 actual dynamic maintenance fields and dividend input display access
 
 
 test('AUD-37 crisis contract recovery distinguishes blocked new commitments from existing obligations',()=>{const message='企业处于危机保护/复核/退出状态，禁止新增经营交易',hint=G.recovery(message);a.match(hint,/不得新增客户服务、联营或租入合同/);a.match(hint,/已生效合同仍按原规则履约或赔付/);a.match(hint,/经批准/);a.match(G.recovery('危机保护企业不得新增购车'),/救助或重整方案/);});
+
+
+test('AUD37 actual AI authorization and teaching debrief field IDs have accurate help',()=>{
+ const fs=require('node:fs'),path=require('node:path'),html=n=>fs.readFileSync(path.join(__dirname,'../public',n),'utf8');
+ a.match(html('ai.html'),/id="hostMinutes"/);a.match(html('ai.html'),/minutes:Number\(\$\('hostMinutes'\)\.value\)/);
+ a.match(G.explain('ai','','','hostMinutes'),/授权有效期（分钟），1–30/);a.match(G.explain('ai','','','hostMinutes'),/到期不强制结算/);
+ a.match(html('teaching.html'),/field\('alternative',/);a.match(html('teaching.html'),/field\('nextAction',/);
+ a.match(G.explain('teaching','','','alternative'),/替代方案/);a.match(G.explain('teaching','','','nextAction'),/下一季度可执行/);a.match(G.explain('teaching','','','nextAction'),/不自动修改正式草稿/);
+});
