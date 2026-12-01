@@ -24,7 +24,16 @@ function buildOperatingJournals(opening,row,periodId){
    for(const r of ba.rentalRows){if(!r||typeof r.vehicleId!=='string'||!r.vehicleId||seen.has(r.vehicleId)||r.period!==period||r.ownership!=='external-supplier'||r.ownedBatteryGrossWan!==0||!Number.isFinite(r.rentalExpenseWan)||r.rentalExpenseWan<=0||Math.round(r.rentalExpenseWan*100)/100!==r.rentalExpenseWan)throw Error('battery rental evidence mismatch');seen.add(r.vehicleId);sum+=cents(r.rentalExpenseWan);}
    if(sum!==rental)throw Error('battery rental expense reconciliation');
  }
- post('operatingExpenses','OperatingExpense','Cash',opExpense-rental);
+ const life=row.lifecycleSummary,maintenancePresent=life!==undefined,maintenance=cents(life?.expenseWan??0);
+ if(maintenancePresent){
+  const match=/^Y(\d+)Q([1-4])$/.exec(periodId),period=match?(Number(match[1])-1)*4+Number(match[2]):0,seen=new Set();
+  if(!life||life.source!=='teaching-lifecycle-not-actual'||life.postingPolicy!=='included-once-in-operating-expenses'||!Number.isFinite(life.expenseWan)||life.expenseWan<0||maintenance>opExpense-rental||!Array.isArray(life.jobs)||!period)throw Error('maintenance expense reconciliation');
+  let total=0;
+  for(const j of life.jobs){const key=JSON.stringify([j?.vehicleId,j?.kind]);if(!j||typeof j.vehicleId!=='string'||!j.vehicleId||!['preventive-service','battery-exchange-service'].includes(j.kind)||j.period!==period||seen.has(key)||!Number.isFinite(j.expenseWan)||j.expenseWan<0)throw Error('maintenance expense evidence mismatch');seen.add(key);total+=j.expenseWan;}
+  if(Math.round((total+Number.EPSILON)*100)!==maintenance)throw Error('maintenance expense reconciliation');
+ }
+ post('operatingExpenses','OperatingExpense','Cash',opExpense-rental-maintenance);
+ post('maintenance-service','OperatingExpense','Cash',maintenance);
  post('battery-rental','OperatingExpense','Cash',rental);
  for(const [key,account] of [['interestExpense','InterestExpense'],['incomeTax','IncomeTaxExpense']])post(key,account,'Cash',cents(i[key]));
  post('accident-loss','AccidentLoss','Cash',cents(i.nonOperatingExpense??0)-cents(ba.loss??0));
@@ -47,6 +56,6 @@ function buildOperatingJournals(opening,row,periodId){
  for(const [k,v] of Object.entries(expected))if(Math.abs((net[k]||0)-v)>0)throw Error(`operating ledger reconciliation: ${teamId} ${k}`);
  for(const k of ['inventory','prepayments','investments','otherAssets','accruedLiabilities','taxPayable','otherLiabilities','shareCapital','otherEquity'])if(delta(k)!==0)throw Error(`unsupported operating movement: ${k}`);
  if(delta('retainedEarnings')!==cents(i.netProfit)||cents(cf.operatingCashFlow)!== (net.Cash||0)+cents(row.capex)-proceeds-cents(row.draw)-vfDraw+vfRepay||cents(cf.investingCashFlow)!==-cents(row.capex)+noncashLease+proceeds||cents(cf.financingCashFlow)!==cents(row.draw)+vfDraw-vfRepay-noncashLease)throw Error('operating cash/profit reconciliation');
- return {journals,summary:{periodId,teamId,source:'modeled-operating-quarter',energyWan:energy/100,otherDirectWan:(direct-energy)/100,...(rentalPresent?{batteryRentalExpenseWan:rental/100}:{}),journalIds:journals.map(j=>j.id),reconciled:true}};
+ return {journals,summary:{periodId,teamId,source:'modeled-operating-quarter',energyWan:energy/100,otherDirectWan:(direct-energy)/100,...(rentalPresent?{batteryRentalExpenseWan:rental/100}:{}),...(maintenancePresent?{maintenanceServiceExpenseWan:maintenance/100}:{}),journalIds:journals.map(j=>j.id),reconciled:true}};
 }
 module.exports={buildOperatingJournals};

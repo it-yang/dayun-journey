@@ -11,3 +11,13 @@ test('AUD-34 maintenance and accident downtime count distinct vehicles, not jobs
 test('AUD-34 unexplained downtime or overlapping double count must not verify',()=>{const f=fixture();f.row.lifecycleSummary.blockedVehicles=2;a.equal(M.review(f).status,'review_required');const g=insuredFixture();g.row.lifecycleSummary.blockedVehicles=3;a.equal(M.review(g).status,'review_required');});
 test('AUD-34 accident downtime must match unique same-period idle vehicles and no active assignment',()=>{for(const edit of [f=>f.row.lifecycleSummary.insurance.claims.push({...f.row.lifecycleSummary.insurance.claims[0]}),f=>f.row.lifecycleSummary.insurance.claims[1].period=1,f=>f.row.lifecycleSummary.insurance.claims[1].vehicleId='BUS2',f=>f.history.assignments.push({vehicleId:'BUS3',teamId:'T2'}),f=>f.row.energyLedger.fleetCostAudit.idleRows.pop(),f=>f.row.lifecycleSummary.insurance.claims[1].downtime='unknown',f=>f.row.lifecycleSummary.insurance.blockedVehicles=1]){const f=insuredFixture();edit(f);a.equal(M.review(f).status,'review_required');}});
 test('AUD-34 configured accident source cannot be missing, unexpected or malformed',()=>{for(const edit of [f=>delete f.row.lifecycleSummary.insurance,f=>delete f.policy.insurance,f=>f.row.lifecycleSummary.insurance.source='unknown',f=>f.row.lifecycleSummary.insurance.claims=null,f=>f.row.energyLedger.fleetCostAudit.fleetCount=NaN]){const f=insuredFixture();edit(f);a.equal(M.review(f).status,'review_required');}});
+
+test('AUD34 independent maintenance and battery rental vouchers reconcile with legacy evidence compatibility',()=>{
+ const f=fixture(),r=f.row.operatingJournalSummary,base=f.journals[0];
+ const add=(kind,amount)=>{const j={...structuredClone(base),id:`OP:${base.periodId}:${f.teamId}:${kind}`};j.entries.forEach(e=>e.amount=amount);f.journals.push(j);r.journalIds.push(j.id);return j;};
+ base.entries.forEach(e=>e.amount=11.5);r.maintenanceServiceExpenseWan=6.5;r.batteryRentalExpenseWan=2;f.row.batteryAsset={rentalExpenseWan:2};const service=add('maintenance-service',6.5);add('battery-rental',2);
+ const out=M.review(f);a.equal(out.status,'modeled_reconciled');a.equal(out.aggregateOperatingExpenseWan,20);a.equal(out.maintenanceVoucherId,service.id);a.equal(out.actualCompletionVerified,false);
+ for(const edit of [x=>x.journals[1].entries.forEach(e=>e.amount=6),x=>x.journals[1].entries[1].teamId='T2',x=>x.row.operatingJournalSummary.maintenanceServiceExpenseWan=0,x=>x.journals.push(structuredClone(x.journals[1])),x=>delete x.row.operatingJournalSummary.maintenanceServiceExpenseWan,x=>x.journals[2].entries.forEach(e=>e.amount=3)]){
+  const x=structuredClone(f);edit(x);a.equal(M.review(x).status,'review_required');
+ }
+});

@@ -30,18 +30,27 @@ function review({period,teamId,history,row,policy,journals}){
   if(insurance.blockedVehicles!==accidents.size)return pending();
  }else if(insurance!==undefined)return pending();
  if(!amount(total)||round(total)!==life.expenseWan||life.blockedVehicles!==vehicles.size||!Number.isSafeInteger(ledger.fleetCostAudit.fleetCount)||vehicles.size>ledger.fleetCostAudit.fleetCount)return pending();
- const id=`OP:${periodId}:${teamId}:operatingExpenses`,source=journals.filter(j=>j?.id===id);
  const refs=row.operatingJournalSummary;
  if(refs?.periodId!==periodId||refs.teamId!==teamId||refs.reconciled!==true||!Array.isArray(refs.journalIds))return pending();
- let aggregate=0;
- if(source.length){
-  if(source.length!==1||refs.journalIds.filter(x=>x===id).length!==1)return pending();
+ function expenseVoucher(kind){
+  const id=`OP:${periodId}:${teamId}:${kind}`,source=journals.filter(j=>j?.id===id),count=refs.journalIds.filter(x=>x===id).length;
+  if(!source.length)return count?null:{amount:0,id:null};
+  if(source.length!==1||count!==1)return null;
   const j=source[0],es=j.entries;
-  if(j.periodId!==periodId||j.source!=='modeled-operating-quarter'||j.moneyUnit!=='万元'||!Array.isArray(es)||es.length!==2)return pending();
+  if(j.periodId!==periodId||j.source!=='modeled-operating-quarter'||j.moneyUnit!=='万元'||!Array.isArray(es)||es.length!==2)return null;
   const debit=es.find(e=>e?.teamId===teamId&&e.account==='OperatingExpense'&&e.side==='debit'),credit=es.find(e=>e?.teamId===teamId&&e.account==='Cash'&&e.side==='credit');
-  if(!amount(debit?.amount)||debit.amount!==credit?.amount)return pending();aggregate=debit.amount;
- }else if(refs.journalIds.includes(id))return pending();
- if(aggregate<life.expenseWan)return pending();
- return {status:'modeled_reconciled',periodId,expenseWan:life.expenseWan,aggregateOperatingExpenseWan:aggregate,jobs:life.jobs.map(j=>({vehicleId:j.vehicleId,kind:j.kind,expenseWan:j.expenseWan,modeledQuarterDowntime:true})),actualCompletionVerified:false,notice:'逐车季度模型与冻结政策、停运和汇总经营费用凭证一致；没有独立维修付款凭证，不代表实际工单完工。'};
+  if(!amount(debit?.amount)||debit.amount<=0||round(debit.amount)!==debit.amount||debit.amount!==credit?.amount)return null;
+  return {amount:debit.amount,id};
+ }
+ const base=expenseVoucher('operatingExpenses'),service=expenseVoucher('maintenance-service'),rent=expenseVoucher('battery-rental');
+ if(!base||!service||!rent)return pending();
+ const split=refs.maintenanceServiceExpenseWan!==undefined;
+ if(split){if(refs.maintenanceServiceExpenseWan!==life.expenseWan||service.amount!==life.expenseWan)return pending();}
+ else if(service.id||base.amount<life.expenseWan)return pending();
+ const rental=row.batteryAsset?.rentalExpenseWan;
+ if(rental!==undefined){if(!amount(rental)||refs.batteryRentalExpenseWan!==rental||rent.amount!==rental)return pending();}
+ else if(rent.id||refs.batteryRentalExpenseWan!==undefined)return pending();
+ const aggregate=round(base.amount+service.amount+rent.amount);
+ return {status:'modeled_reconciled',periodId,expenseWan:life.expenseWan,aggregateOperatingExpenseWan:aggregate,jobs:life.jobs.map(j=>({vehicleId:j.vehicleId,kind:j.kind,expenseWan:j.expenseWan,modeledQuarterDowntime:true})),actualCompletionVerified:false,...(split?{maintenanceVoucherId:service.id,postingBasis:'separate-modeled-maintenance-voucher'}:{}),notice:split?'逐车季度模型与冻结政策、停运和独立维修费用凭证一致；不代表实际日期工单完工。':'逐车季度模型与冻结政策、停运和汇总经营费用凭证一致；没有独立维修付款凭证，不代表实际工单完工。'};
 }
 module.exports={review};
