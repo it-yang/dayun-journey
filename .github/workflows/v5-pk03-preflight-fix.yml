@@ -1,0 +1,34 @@
+name: PK03 historical regression repair
+on:
+  pull_request:
+    branches: [phase2/unified-staging-1201]
+    paths: ['.github/workflows/v5-pk03-preflight-fix.yml']
+permissions:
+  contents: read
+concurrency:
+  group: pk03-preflight-fix-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify historical and new capital regressions
+        env:
+          VERIFIED_HEAD: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$VERIFIED_HEAD"
+          node --test tests/pk03-close-v5.test.js tests/debt-action-guard-v5.test.js tests/vehicle-finance-v5.test.js tests/intercompany-loan-v5.test.js 2>&1 | tee "$RUNNER_TEMP/pk03-fix.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pk03-fix
+          path: ${{ runner.temp }}/pk03-fix.log
