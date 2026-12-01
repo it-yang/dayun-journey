@@ -1,0 +1,875 @@
+[
+  {
+    "id": 142346046855,
+    "start": 176,
+    "c": "success",
+    "run": 46560386614,
+    "scenario": "d100-f100-e100",
+    "identity": [
+      "4e5b570a289b5efc2d2e921d1d327783d8f6834f4be9edd2300b990b02862e5d",
+      "27ab95f769dab092b7818f1cf72f097245f4250db045f4fb82a42e5ce104d822",
+      "9cd1ad46eab815b112c261fc96fee23ff709165f786e67c56f76b846ff7cf2d4",
+      "829bb6de9ba6a0750c6684b6d0aca209bf40687cdc0a15b2bd5f312001d870ed",
+      "40227826aac4a92ece245f52bbff45b90537d74eb9cc0b8e6019f8e6ec7f3d37"
+    ],
+    "metrics": [
+      {
+        "strategy": "balanced",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 38.57,
+        "avgProfitWan": 30131.99,
+        "exits": 0,
+        "fastbusContributionWan": -1772.96
+      },
+      {
+        "strategy": "cost-leadership",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 0,
+        "avgProfitWan": 23878.32,
+        "exits": 0,
+        "fastbusContributionWan": -2038.69
+      },
+      {
+        "strategy": "service-differentiation",
+        "samples": 8,
+        "winCredits": 8,
+        "winShare": 100,
+        "avgScore": 98.57,
+        "avgProfitWan": 40473.76,
+        "exits": 0,
+        "fastbusContributionWan": -1328.78
+      },
+      {
+        "strategy": "scale-expansion",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 28.57,
+        "avgProfitWan": 30092.73,
+        "exits": 0,
+        "fastbusContributionWan": -1794.64
+      },
+      {
+        "strategy": "innovation",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 54.28,
+        "avgProfitWan": 32011.29,
+        "exits": 0,
+        "fastbusContributionWan": -2161.96
+      },
+      {
+        "strategy": "focused",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 71.43,
+        "avgProfitWan": 35369.87,
+        "exits": 0,
+        "fastbusContributionWan": -1014.94
+      },
+      {
+        "strategy": "asset-light",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 21.43,
+        "avgProfitWan": 28990.77,
+        "exits": 0,
+        "fastbusContributionWan": -1595.39
+      },
+      {
+        "strategy": "adaptive-ai",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 87.14,
+        "avgProfitWan": 36205.52,
+        "exits": 0,
+        "fastbusContributionWan": -931.67
+      }
+    ],
+    "artifactId": "15445857127"
+  },
+  {
+    "id": 142346047146,
+    "start": 352,
+    "c": "success",
+    "run": 46560386614,
+    "scenario": "d120-f120-e125",
+    "identity": [
+      "4e5b570a289b5efc2d2e921d1d327783d8f6834f4be9edd2300b990b02862e5d",
+      "27ab95f769dab092b7818f1cf72f097245f4250db045f4fb82a42e5ce104d822",
+      "9cd1ad46eab815b112c261fc96fee23ff709165f786e67c56f76b846ff7cf2d4",
+      "829bb6de9ba6a0750c6684b6d0aca209bf40687cdc0a15b2bd5f312001d870ed",
+      "40227826aac4a92ece245f52bbff45b90537d74eb9cc0b8e6019f8e6ec7f3d37"
+    ],
+    "metrics": [
+      {
+        "strategy": "balanced",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 39.29,
+        "avgProfitWan": 30232.98,
+        "exits": 0,
+        "fastbusContributionWan": -1747.32
+      },
+      {
+        "strategy": "cost-leadership",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 0,
+        "avgProfitWan": 23943.23,
+        "exits": 0,
+        "fastbusContributionWan": -2016.49
+      },
+      {
+        "strategy": "service-differentiation",
+        "samples": 8,
+        "winCredits": 8,
+        "winShare": 100,
+        "avgScore": 98.57,
+        "avgProfitWan": 40639.2,
+        "exits": 0,
+        "fastbusContributionWan": -1331.89
+      },
+      {
+        "strategy": "scale-expansion",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 28.57,
+        "avgProfitWan": 30193.03,
+        "exits": 0,
+        "fastbusContributionWan": -1776.21
+      },
+      {
+        "strategy": "innovation",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 54.28,
+        "avgProfitWan": 32142.24,
+        "exits": 0,
+        "fastbusContributionWan": -2159.15
+      },
+      {
+        "strategy": "focused",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 71.43,
+        "avgProfitWan": 35338.17,
+        "exits": 0,
+        "fastbusContributionWan": -1002.71
+      },
+      {
+        "strategy": "asset-light",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 20.72,
+        "avgProfitWan": 28940.29,
+        "exits": 0,
+        "fastbusContributionWan": -1567.17
+      },
+      {
+        "strategy": "adaptive-ai",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 87.14,
+        "avgProfitWan": 37382.32,
+        "exits": 0,
+        "fastbusContributionWan": -790.3
+      }
+    ],
+    "artifactId": "15445946960"
+  },
+  {
+    "id": 142346047311,
+    "start": 0,
+    "c": "success",
+    "run": 46560386614,
+    "scenario": "d80-f90-e80",
+    "identity": [
+      "4e5b570a289b5efc2d2e921d1d327783d8f6834f4be9edd2300b990b02862e5d",
+      "27ab95f769dab092b7818f1cf72f097245f4250db045f4fb82a42e5ce104d822",
+      "9cd1ad46eab815b112c261fc96fee23ff709165f786e67c56f76b846ff7cf2d4",
+      "829bb6de9ba6a0750c6684b6d0aca209bf40687cdc0a15b2bd5f312001d870ed",
+      "40227826aac4a92ece245f52bbff45b90537d74eb9cc0b8e6019f8e6ec7f3d37"
+    ],
+    "metrics": [
+      {
+        "strategy": "balanced",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 41.43,
+        "avgProfitWan": 29763.71,
+        "exits": 0,
+        "fastbusContributionWan": -1848.76
+      },
+      {
+        "strategy": "cost-leadership",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 0,
+        "avgProfitWan": 23264.67,
+        "exits": 0,
+        "fastbusContributionWan": -2102.13
+      },
+      {
+        "strategy": "service-differentiation",
+        "samples": 8,
+        "winCredits": 8,
+        "winShare": 100,
+        "avgScore": 98.57,
+        "avgProfitWan": 40050.36,
+        "exits": 0,
+        "fastbusContributionWan": -1408.63
+      },
+      {
+        "strategy": "scale-expansion",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 30,
+        "avgProfitWan": 29708.05,
+        "exits": 0,
+        "fastbusContributionWan": -1763.53
+      },
+      {
+        "strategy": "innovation",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 55.71,
+        "avgProfitWan": 31903.93,
+        "exits": 0,
+        "fastbusContributionWan": -2225.82
+      },
+      {
+        "strategy": "focused",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 71.43,
+        "avgProfitWan": 34504.03,
+        "exits": 0,
+        "fastbusContributionWan": -1090.32
+      },
+      {
+        "strategy": "asset-light",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 15.72,
+        "avgProfitWan": 26934.1,
+        "exits": 0,
+        "fastbusContributionWan": -1645.81
+      },
+      {
+        "strategy": "adaptive-ai",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 87.14,
+        "avgProfitWan": 36154.44,
+        "exits": 0,
+        "fastbusContributionWan": -926.32
+      }
+    ],
+    "artifactId": "15444643755"
+  },
+  {
+    "id": 142350363358,
+    "start": 8,
+    "c": "success",
+    "run": 46561662863,
+    "scenario": "d80-f90-e90",
+    "identity": [
+      "4e5b570a289b5efc2d2e921d1d327783d8f6834f4be9edd2300b990b02862e5d",
+      "27ab95f769dab092b7818f1cf72f097245f4250db045f4fb82a42e5ce104d822",
+      "9cd1ad46eab815b112c261fc96fee23ff709165f786e67c56f76b846ff7cf2d4",
+      "829bb6de9ba6a0750c6684b6d0aca209bf40687cdc0a15b2bd5f312001d870ed",
+      "40227826aac4a92ece245f52bbff45b90537d74eb9cc0b8e6019f8e6ec7f3d37"
+    ],
+    "metrics": [
+      {
+        "strategy": "balanced",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 41.43,
+        "avgProfitWan": 29763.71,
+        "exits": 0,
+        "fastbusContributionWan": -1848.76
+      },
+      {
+        "strategy": "cost-leadership",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 0,
+        "avgProfitWan": 23264.67,
+        "exits": 0,
+        "fastbusContributionWan": -2102.13
+      },
+      {
+        "strategy": "service-differentiation",
+        "samples": 8,
+        "winCredits": 8,
+        "winShare": 100,
+        "avgScore": 98.57,
+        "avgProfitWan": 40050.36,
+        "exits": 0,
+        "fastbusContributionWan": -1408.63
+      },
+      {
+        "strategy": "scale-expansion",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 30,
+        "avgProfitWan": 29708.05,
+        "exits": 0,
+        "fastbusContributionWan": -1763.53
+      },
+      {
+        "strategy": "innovation",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 55.71,
+        "avgProfitWan": 31903.93,
+        "exits": 0,
+        "fastbusContributionWan": -2225.82
+      },
+      {
+        "strategy": "focused",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 71.43,
+        "avgProfitWan": 34504.03,
+        "exits": 0,
+        "fastbusContributionWan": -1090.32
+      },
+      {
+        "strategy": "asset-light",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 15.72,
+        "avgProfitWan": 26934.1,
+        "exits": 0,
+        "fastbusContributionWan": -1645.81
+      },
+      {
+        "strategy": "adaptive-ai",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 87.14,
+        "avgProfitWan": 36154.44,
+        "exits": 0,
+        "fastbusContributionWan": -926.32
+      }
+    ],
+    "artifactId": "15445683743"
+  },
+  {
+    "id": 142350363680,
+    "start": 184,
+    "c": "success",
+    "run": 46561662863,
+    "scenario": "d100-f100-e110",
+    "identity": [
+      "4e5b570a289b5efc2d2e921d1d327783d8f6834f4be9edd2300b990b02862e5d",
+      "27ab95f769dab092b7818f1cf72f097245f4250db045f4fb82a42e5ce104d822",
+      "9cd1ad46eab815b112c261fc96fee23ff709165f786e67c56f76b846ff7cf2d4",
+      "829bb6de9ba6a0750c6684b6d0aca209bf40687cdc0a15b2bd5f312001d870ed",
+      "40227826aac4a92ece245f52bbff45b90537d74eb9cc0b8e6019f8e6ec7f3d37"
+    ],
+    "metrics": [
+      {
+        "strategy": "balanced",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 38.57,
+        "avgProfitWan": 30131.99,
+        "exits": 0,
+        "fastbusContributionWan": -1772.96
+      },
+      {
+        "strategy": "cost-leadership",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 0,
+        "avgProfitWan": 23878.32,
+        "exits": 0,
+        "fastbusContributionWan": -2038.69
+      },
+      {
+        "strategy": "service-differentiation",
+        "samples": 8,
+        "winCredits": 8,
+        "winShare": 100,
+        "avgScore": 98.57,
+        "avgProfitWan": 40473.76,
+        "exits": 0,
+        "fastbusContributionWan": -1328.78
+      },
+      {
+        "strategy": "scale-expansion",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 28.57,
+        "avgProfitWan": 30092.73,
+        "exits": 0,
+        "fastbusContributionWan": -1794.64
+      },
+      {
+        "strategy": "innovation",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 54.28,
+        "avgProfitWan": 32011.09,
+        "exits": 0,
+        "fastbusContributionWan": -2161.96
+      },
+      {
+        "strategy": "focused",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 71.43,
+        "avgProfitWan": 35369.87,
+        "exits": 0,
+        "fastbusContributionWan": -1014.94
+      },
+      {
+        "strategy": "asset-light",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 21.43,
+        "avgProfitWan": 28990.77,
+        "exits": 0,
+        "fastbusContributionWan": -1595.39
+      },
+      {
+        "strategy": "adaptive-ai",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 87.14,
+        "avgProfitWan": 36205.52,
+        "exits": 0,
+        "fastbusContributionWan": -931.67
+      }
+    ],
+    "artifactId": "15445954034"
+  },
+  {
+    "id": 142350363719,
+    "start": 240,
+    "c": "success",
+    "run": 46561662863,
+    "scenario": "d120-f90-e80",
+    "identity": [
+      "4e5b570a289b5efc2d2e921d1d327783d8f6834f4be9edd2300b990b02862e5d",
+      "27ab95f769dab092b7818f1cf72f097245f4250db045f4fb82a42e5ce104d822",
+      "9cd1ad46eab815b112c261fc96fee23ff709165f786e67c56f76b846ff7cf2d4",
+      "829bb6de9ba6a0750c6684b6d0aca209bf40687cdc0a15b2bd5f312001d870ed",
+      "40227826aac4a92ece245f52bbff45b90537d74eb9cc0b8e6019f8e6ec7f3d37"
+    ],
+    "metrics": [
+      {
+        "strategy": "balanced",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 40,
+        "avgProfitWan": 30677.18,
+        "exits": 0,
+        "fastbusContributionWan": -1656.23
+      },
+      {
+        "strategy": "cost-leadership",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 0,
+        "avgProfitWan": 24410.36,
+        "exits": 0,
+        "fastbusContributionWan": -1927.27
+      },
+      {
+        "strategy": "service-differentiation",
+        "samples": 8,
+        "winCredits": 8,
+        "winShare": 100,
+        "avgScore": 98.57,
+        "avgProfitWan": 41087.69,
+        "exits": 0,
+        "fastbusContributionWan": -1242.76
+      },
+      {
+        "strategy": "scale-expansion",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 28.57,
+        "avgProfitWan": 30650.8,
+        "exits": 0,
+        "fastbusContributionWan": -1679.46
+      },
+      {
+        "strategy": "innovation",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 54.28,
+        "avgProfitWan": 32611.04,
+        "exits": 0,
+        "fastbusContributionWan": -2041.42
+      },
+      {
+        "strategy": "focused",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 71.43,
+        "avgProfitWan": 35725.92,
+        "exits": 0,
+        "fastbusContributionWan": -944.03
+      },
+      {
+        "strategy": "asset-light",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 20,
+        "avgProfitWan": 29287.16,
+        "exits": 0,
+        "fastbusContributionWan": -1495.5
+      },
+      {
+        "strategy": "adaptive-ai",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 87.14,
+        "avgProfitWan": 37752.6,
+        "exits": 0,
+        "fastbusContributionWan": -741.68
+      }
+    ],
+    "artifactId": "15445849551"
+  },
+  {
+    "id": 142350363753,
+    "start": 72,
+    "c": "success",
+    "run": 46561662863,
+    "scenario": "d80-f100-e125",
+    "identity": [
+      "4e5b570a289b5efc2d2e921d1d327783d8f6834f4be9edd2300b990b02862e5d",
+      "27ab95f769dab092b7818f1cf72f097245f4250db045f4fb82a42e5ce104d822",
+      "9cd1ad46eab815b112c261fc96fee23ff709165f786e67c56f76b846ff7cf2d4",
+      "829bb6de9ba6a0750c6684b6d0aca209bf40687cdc0a15b2bd5f312001d870ed",
+      "40227826aac4a92ece245f52bbff45b90537d74eb9cc0b8e6019f8e6ec7f3d37"
+    ],
+    "metrics": [
+      {
+        "strategy": "balanced",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 44.29,
+        "avgProfitWan": 29706.75,
+        "exits": 0,
+        "fastbusContributionWan": -1871.4
+      },
+      {
+        "strategy": "cost-leadership",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 0,
+        "avgProfitWan": 23186.92,
+        "exits": 0,
+        "fastbusContributionWan": -2125.83
+      },
+      {
+        "strategy": "service-differentiation",
+        "samples": 8,
+        "winCredits": 8,
+        "winShare": 100,
+        "avgScore": 98.57,
+        "avgProfitWan": 39937.77,
+        "exits": 0,
+        "fastbusContributionWan": -1427.09
+      },
+      {
+        "strategy": "scale-expansion",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 27.14,
+        "avgProfitWan": 29579.64,
+        "exits": 0,
+        "fastbusContributionWan": -1784.99
+      },
+      {
+        "strategy": "innovation",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 55.71,
+        "avgProfitWan": 31775.56,
+        "exits": 0,
+        "fastbusContributionWan": -2257.15
+      },
+      {
+        "strategy": "focused",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 71.43,
+        "avgProfitWan": 34598.36,
+        "exits": 0,
+        "fastbusContributionWan": -1116.94
+      },
+      {
+        "strategy": "asset-light",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 15.72,
+        "avgProfitWan": 26852.4,
+        "exits": 0,
+        "fastbusContributionWan": -1664.75
+      },
+      {
+        "strategy": "adaptive-ai",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 87.14,
+        "avgProfitWan": 35516.96,
+        "exits": 0,
+        "fastbusContributionWan": -972.35
+      }
+    ],
+    "artifactId": "15445354645"
+  },
+  {
+    "id": 142350363837,
+    "start": 344,
+    "c": "success",
+    "run": 46561662863,
+    "scenario": "d120-f120-e110",
+    "identity": [
+      "4e5b570a289b5efc2d2e921d1d327783d8f6834f4be9edd2300b990b02862e5d",
+      "27ab95f769dab092b7818f1cf72f097245f4250db045f4fb82a42e5ce104d822",
+      "9cd1ad46eab815b112c261fc96fee23ff709165f786e67c56f76b846ff7cf2d4",
+      "829bb6de9ba6a0750c6684b6d0aca209bf40687cdc0a15b2bd5f312001d870ed",
+      "40227826aac4a92ece245f52bbff45b90537d74eb9cc0b8e6019f8e6ec7f3d37"
+    ],
+    "metrics": [
+      {
+        "strategy": "balanced",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 39.29,
+        "avgProfitWan": 30232.98,
+        "exits": 0,
+        "fastbusContributionWan": -1747.32
+      },
+      {
+        "strategy": "cost-leadership",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 0,
+        "avgProfitWan": 23943.23,
+        "exits": 0,
+        "fastbusContributionWan": -2016.49
+      },
+      {
+        "strategy": "service-differentiation",
+        "samples": 8,
+        "winCredits": 8,
+        "winShare": 100,
+        "avgScore": 98.57,
+        "avgProfitWan": 40639.2,
+        "exits": 0,
+        "fastbusContributionWan": -1331.89
+      },
+      {
+        "strategy": "scale-expansion",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 28.57,
+        "avgProfitWan": 30193.03,
+        "exits": 0,
+        "fastbusContributionWan": -1776.21
+      },
+      {
+        "strategy": "innovation",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 54.28,
+        "avgProfitWan": 32142.51,
+        "exits": 0,
+        "fastbusContributionWan": -2159.15
+      },
+      {
+        "strategy": "focused",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 71.43,
+        "avgProfitWan": 35338.17,
+        "exits": 0,
+        "fastbusContributionWan": -1002.71
+      },
+      {
+        "strategy": "asset-light",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 20.72,
+        "avgProfitWan": 28940.29,
+        "exits": 0,
+        "fastbusContributionWan": -1567.17
+      },
+      {
+        "strategy": "adaptive-ai",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 87.14,
+        "avgProfitWan": 37382.32,
+        "exits": 0,
+        "fastbusContributionWan": -790.3
+      }
+    ],
+    "artifactId": "15446370866"
+  },
+  {
+    "id": 142350363856,
+    "start": 120,
+    "c": "success",
+    "run": 46561662863,
+    "scenario": "d100-f90-e80",
+    "identity": [
+      "4e5b570a289b5efc2d2e921d1d327783d8f6834f4be9edd2300b990b02862e5d",
+      "27ab95f769dab092b7818f1cf72f097245f4250db045f4fb82a42e5ce104d822",
+      "9cd1ad46eab815b112c261fc96fee23ff709165f786e67c56f76b846ff7cf2d4",
+      "829bb6de9ba6a0750c6684b6d0aca209bf40687cdc0a15b2bd5f312001d870ed",
+      "40227826aac4a92ece245f52bbff45b90537d74eb9cc0b8e6019f8e6ec7f3d37"
+    ],
+    "metrics": [
+      {
+        "strategy": "balanced",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 39.29,
+        "avgProfitWan": 30277.75,
+        "exits": 0,
+        "fastbusContributionWan": -1743.8
+      },
+      {
+        "strategy": "cost-leadership",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 0,
+        "avgProfitWan": 24037.86,
+        "exits": 0,
+        "fastbusContributionWan": -2009.99
+      },
+      {
+        "strategy": "service-differentiation",
+        "samples": 8,
+        "winCredits": 8,
+        "winShare": 100,
+        "avgScore": 98.57,
+        "avgProfitWan": 40619.94,
+        "exits": 0,
+        "fastbusContributionWan": -1299.07
+      },
+      {
+        "strategy": "scale-expansion",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 28.57,
+        "avgProfitWan": 30242.92,
+        "exits": 0,
+        "fastbusContributionWan": -1763.27
+      },
+      {
+        "strategy": "innovation",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 54.28,
+        "avgProfitWan": 32172.76,
+        "exits": 0,
+        "fastbusContributionWan": -2123.54
+      },
+      {
+        "strategy": "focused",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 71.43,
+        "avgProfitWan": 35476.81,
+        "exits": 0,
+        "fastbusContributionWan": -995.91
+      },
+      {
+        "strategy": "asset-light",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 20.72,
+        "avgProfitWan": 29133.61,
+        "exits": 0,
+        "fastbusContributionWan": -1572.12
+      },
+      {
+        "strategy": "adaptive-ai",
+        "samples": 8,
+        "winCredits": 0,
+        "winShare": 0,
+        "avgScore": 87.14,
+        "avgProfitWan": 36479.38,
+        "exits": 0,
+        "fastbusContributionWan": -908.84
+      }
+    ],
+    "artifactId": "15445762837"
+  }
+]
