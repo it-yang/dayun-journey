@@ -38,7 +38,7 @@ function reviewCrossFields(config,snapshot){
  for(const [id,b] of Object.entries(snapshot.businesses)){
   if(b.revenuePolicy==='net_commission'&&b.cost?.supplierPayoutRate!=null){
    const commission=b.pricing.commissionRate,payout=b.cost.supplierPayoutRate;
-   add('commission:'+id,'净佣金与供应商结算 · '+id,!(Math.abs(payout-(1-commission))>0.010001),'佣金与供应商结算比例不匹配 '+id,{businessId:id,values:{commission,payout},paths:['snapshot.businesses.'+id+'.pricing.commissionRate','snapshot.businesses.'+id+'.cost.supplierPayoutRate']});
+   add('commission:'+id,'净佣金与供应商结算 · '+id,Number.isFinite(commission)&&Number.isFinite(payout)&&commission>=0&&commission<=1&&payout>=0&&payout<=1&&Math.abs(payout-(1-commission))<=0.010001,'佣金与供应商结算比例不匹配 '+id,{businessId:id,values:{commission,payout},paths:['snapshot.businesses.'+id+'.pricing.commissionRate','snapshot.businesses.'+id+'.cost.supplierPayoutRate']});
   }
  }
  const fb=snapshot.businesses.fastbus;

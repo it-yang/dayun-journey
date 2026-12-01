@@ -118,7 +118,7 @@ function close(tx,league,periodId){
 // Consolidated group cash return, only when scope and opening/closing books are verified.
 function capitalCashReturn(prev,report){
  const unavailable=reason=>({status:'unavailable',reason,quarterCashReturnPct:null});
- if(!prev?.balanceSheet||report.status!=='teaching_three_statements'||report.periodStatementStatus!=='stable_scope_full_quarter'||report.equityMovement?.status!=='reconciled')return unavailable('SCOPE_OR_CLOSE_NOT_VERIFIED');
+ if(!prev?.balanceSheet||!report?.balanceSheet||!Array.isArray(prev.subsidiaries)||!Array.isArray(report.subsidiaries)||report.status!=='teaching_three_statements'||report.periodStatementStatus!=='stable_scope_full_quarter'||report.equityMovement?.status!=='reconciled')return unavailable('SCOPE_OR_CLOSE_NOT_VERIFIED');
  const scope=x=>JSON.stringify(x.subsidiaries.map(e=>[e.companyId,e.ownershipPct,e.acquisition?.operationId]));
  if(prev.parentId!==report.parentId||scope(prev)!==scope(report))return unavailable('SCOPE_CHANGED');
  const o=prev.balanceSheet,c=report.balanceSheet,f=report.cashFlow;
@@ -130,12 +130,12 @@ function capitalCashReturn(prev,report){
 // Do not allocate internal asset basis, lease/loan eliminations or transaction adjustments by guesswork.
 function businessCapitalBridge(report,rows){
  const unavailable=reason=>({status:'unavailable',reason,rows:[],notice:'未满足集团分业务汇总条件；不分摊内部交易、商誉或未核实资本。'});
- if(report.status!=='teaching_three_statements'||report.periodStatementStatus!=='stable_scope_full_quarter'||report.equityMovement?.status!=='reconciled')return unavailable('SCOPE_OR_CLOSE_NOT_VERIFIED');
+ if(!report?.balanceSheet||!report.incomeStatement||!Array.isArray(report.subsidiaries)||!Array.isArray(rows)||report.status!=='teaching_three_statements'||report.periodStatementStatus!=='stable_scope_full_quarter'||report.equityMovement?.status!=='reconciled')return unavailable('SCOPE_OR_CLOSE_NOT_VERIFIED');
  const members=[report.parentId,...report.subsidiaries.map(x=>x.companyId)],e=report.internalEliminations;
  if(!e||e.reasons?.length||[e.rent,e.deposit,e.joint,e.otherBalance,e.assets?.ppe,e.assets?.other,e.assets?.gain,e.assets?.depAdjustment,e.loans?.principal,e.loans?.interest,e.loans?.arrears,e.loans?.haircut].some(n=>!Number.isFinite(n)||n!==0))return unavailable('INTERNAL_ELIMINATION_REQUIRES_ATTRIBUTION');
- if(rows.length!==members.length||new Set(rows.map(r=>r.teamId)).size!==members.length||rows.some(r=>!members.includes(r.teamId)||r.financialCloseAudit?.status!=='reconciled'||r.statements.reconciliation?.transactionAdjusted))return unavailable('ENTITY_TRANSACTION_OR_CLOSE_UNVERIFIED');
- const segments=rows.map(r=>r.managementMetrics?.businessCapitalReturn),ids=segments[0]?.rows?.map(r=>r.id),keys=['revenueWan','ebitWan','fixedNetWan','receivableWan','payableWan','closingOperatingCapitalWan'];
- if(!ids?.includes('fastbus')||new Set(ids).size!==ids.length||segments.some(s=>!s||!s.reconciliation||Object.values(s.reconciliation).some(x=>x!==0)||JSON.stringify(s.rows.map(r=>r.id))!==JSON.stringify(ids)||s.rows.some(r=>keys.some(k=>!Number.isFinite(r[k])))))return unavailable('SEGMENT_EVIDENCE_MISSING');
+ if(rows.length!==members.length||new Set(rows.map(r=>r.teamId)).size!==members.length||rows.some(r=>!members.includes(r.teamId)||r.financialCloseAudit?.status!=='reconciled'||!r.statements?.balanceSheet||!r.statements?.incomeStatement||r.statements.reconciliation?.transactionAdjusted))return unavailable('ENTITY_TRANSACTION_OR_CLOSE_UNVERIFIED');
+ const segments=rows.map(r=>r.managementMetrics?.businessCapitalReturn),ids=Array.isArray(segments[0]?.rows)?segments[0].rows.map(r=>r?.id):null,keys=['revenueWan','ebitWan','fixedNetWan','receivableWan','payableWan','closingOperatingCapitalWan'];
+ if(!ids?.includes('fastbus')||new Set(ids).size!==ids.length||segments.some(s=>!s||!Array.isArray(s.rows)||s.rows.some(r=>!r||typeof r.id!=='string')||!s.reconciliation||Object.values(s.reconciliation).some(x=>x!==0)||JSON.stringify(s.rows.map(r=>r.id))!==JSON.stringify(ids)||s.rows.some(r=>keys.some(k=>!Number.isFinite(r[k])))))return unavailable('SEGMENT_EVIDENCE_MISSING');
  if(segments.some(s=>s.fixedAssetAttribution?.returnsSupported===false))return unavailable('FIXED_ASSET_SOURCE_MISMATCH');
  if(segments.some((s,i)=>!require('./financial-evidence-guard-v5').segmentSource(s,rows[i].statements.balanceSheet,rows[i].statements.incomeStatement)))return unavailable('ENTITY_SEGMENT_RECONCILIATION_FAILED');
  const cents=n=>Math.round(n*100),total=(a,k)=>a.reduce((n,x)=>n+cents(x[k]),0),out=ids.map((id,i)=>({id,...Object.fromEntries(keys.map(k=>[k,segments.reduce((n,s)=>n+cents(s.rows[i][k]),0)/100]))}));
