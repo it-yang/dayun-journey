@@ -1,0 +1,42 @@
+name: AUD-22 commercial sensitivity
+on:
+  pull_request:
+    branches: [phase2/unified-staging-1201]
+    paths: ['.github/workflows/v5-aud22-commercial-1201.yml']
+permissions:
+  contents: read
+concurrency:
+  group: commercial-sensitivity-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  sensitivity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [control, service-cost-high, marketing-effect-zero]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Execute same-source full seat rotations
+        shell: bash
+        env:
+          VERIFIED_HEAD: ${{ github.event.pull_request.head.sha }}
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$VERIFIED_HEAD"
+          mkdir -p "$RUNNER_TEMP/commercial"
+          git rev-parse HEAD > "$RUNNER_TEMP/commercial/source-sha.txt"
+          node --check tools/commercial-sensitivity-v5.js
+          node tools/commercial-sensitivity-v5.js "$VARIANT" "$RUNNER_TEMP/commercial/result.json" | tee "$RUNNER_TEMP/commercial/result.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: commercial-${{ matrix.variant }}
+          path: ${{ runner.temp }}/commercial/
