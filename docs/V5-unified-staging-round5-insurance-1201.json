@@ -1,0 +1,22 @@
+{
+  "status": "STAGING_ONLY_PENDING_TESTS",
+  "parent": "b53348616725d11a6dd18fff68e9d47892653e66",
+  "resolvedPaths": [
+    "src/vehicle-insurance-v5.js",
+    "src/workspace.js",
+    "tests/aud34-claim-chain-disclosure.test.js",
+    "tests/aud34-insurance-admin-disclosure.test.js"
+  ],
+  "additionalIntegrationPaths": [
+    "tests/insurance-history-chain-v5.test.js"
+  ],
+  "remaining": 16,
+  "method": "Preserve exact claim source and cross-quarter evidence, cents validation, duplicate/missing periods, same-company posted journals, and fail closed on invalid receivable balances; distinguish abnormal disposal without certifying subsequent collection. Workspace passes ledger and retains independent fastbus investment policy. Retain original negative assertions; update synthetic fixtures with explicit modeled source amounts and journals, not fabricated real evidence.",
+  "checks": {
+    "newTestsExecuted": 0,
+    "fullAudit": "not_run",
+    "fullRegression": "not_run",
+    "ciRequested": false
+  },
+  "limitations": "Other legacy disclosure callers may require adaptation; full dependency and integration checks pending. No acceptance claim."
+}
