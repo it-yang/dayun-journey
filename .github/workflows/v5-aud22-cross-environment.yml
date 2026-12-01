@@ -1,0 +1,41 @@
+name: AUD-22 cross-environment unit contribution
+on:
+  pull_request:
+    branches: [phase2/unified-staging-1201]
+    paths: ['.github/workflows/v5-aud22-cross-environment.yml']
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        start: [112, 240, 352]
+        variant: [control, unit-contribution]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify original control and paired operating decisions
+        env:
+          VERIFIED_HEAD: ${{ github.event.pull_request.head.sha }}
+          VARIANT: ${{ matrix.variant }}
+          START: ${{ matrix.start }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$VERIFIED_HEAD"
+          node --check tools/aud22-cross-environment-v5.js
+          mkdir -p "$RUNNER_TEMP/cross-environment"
+          node tools/aud22-cross-environment-v5.js "$VARIANT" "$RUNNER_TEMP/cross-environment/result.json" "$START" | tee "$RUNNER_TEMP/cross-environment/log.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cross-environment-${{ matrix.start }}-${{ matrix.variant }}
+          path: ${{ runner.temp }}/cross-environment/
