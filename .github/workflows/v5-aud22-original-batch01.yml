@@ -1,0 +1,44 @@
+name: AUD-22 original matrix batch 01
+on:
+  pull_request:
+    branches: [phase2/unified-staging-1201]
+    paths: ['.github/workflows/v5-aud22-original-batch01.yml']
+permissions:
+  contents: read
+concurrency:
+  group: aud22-original-batch01-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  rotations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        start: [0, 176, 352]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Execute eight rotations with immutable plan identity
+        env:
+          VERIFIED_HEAD: ${{ github.event.pull_request.head.sha }}
+          START: ${{ matrix.start }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$VERIFIED_HEAD"
+          d="$RUNNER_TEMP/aud22-batch-$START"
+          mkdir -p "$d"
+          git rev-parse HEAD > "$d/source-sha.txt"
+          node tools/aud22-batch-run-v5.js "$d" "$START" 8 > "$d/batch-report.json"
+          node -e 'const r=require(process.argv[1]);if(r.progress.executed!==8||r.progress.failures.length||r.results.length!==8||r.coverage.completeRotationBlocks!==1||r.completedLeagueQuarters!==256)throw Error("incomplete batch");const g=r.report.byScenario.filter(s=>s.completedRuns);console.log(JSON.stringify({planned:r.plan.runs.length,planHash:r.plan.planHash,engineHash:r.plan.settings.engineHash,parameterHash:r.plan.settings.parameterHash,scoringHash:r.plan.settings.scoringHash,adapterHash:require(process.argv[2]).adapterHash,progress:r.progress,coverage:r.coverage.uniqueRuns,quarters:r.completedLeagueQuarters,groups:g,metrics:r.report.metrics,issues:r.report.issues,status:r.report.status},null,2))' "$d/batch-report.json" "$d/manifest.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aud22-original-batch-${{ matrix.start }}
+          path: ${{ runner.temp }}/aud22-batch-${{ matrix.start }}/
