@@ -133,6 +133,7 @@ function history(s,key,period){
  const row=s.league.history[period-1]?.rows.find(r=>r.teamId===a.teamId);fail(row?.dispatchCapacityLimit?.proofHash===proofHash,'历史排班与结算不一致');
  if(cap.rosterArchive){fail(L.hash(cap.rosterArchive)===cap.rosterHash,'历史排班原件指纹不一致');}
  const maintenanceWindows=cap.rosterArchive?cap.rosterArchive.activities.filter(a=>a.kind==='maintenance').map(a=>({activityId:a.id,vehicleId:a.vehicleId,day:a.day,startMinute:a.startMinute,endMinute:a.endMinute,minutes:a.endMinute-a.startMinute,status:'approved_planned_window',quarterLifecycleJobs:(base.lifecycle?.jobs??[]).filter(j=>j.vehicleId===a.vehicleId).map(j=>({kind:j.kind,expenseWan:j.expenseWan}))})):null;
- return {...base,maintenanceWindows,maintenanceNotice:'日期级审批计划窗口，不代表实际维修完工；季度生命周期费用仍以原模型为准，不再次入账。',status:cap.rosterArchive?'archived':'summary_only',businessId:cap.businessId,seatTrips:cap.seatTrips,proofHash,rosterHash:cap.rosterHash,roster:cap.rosterArchive?structuredClone(cap.rosterArchive):null,settlement:structuredClone(row.dispatchCapacityLimit)};
+ const recoveryEvidence=require('./maintenance-recovery-evidence-v5').review({league:s.league,teamId:a.teamId,period,windows:maintenanceWindows,records:base.completionRecords,proofHash,rosterHash:cap.rosterHash});
+ return {...base,maintenanceWindows,recoveryEvidence,maintenanceNotice:'日期级审批计划窗口，不代表实际维修完工；季度生命周期费用仍以原模型为准，不再次入账。',status:cap.rosterArchive?'archived':'summary_only',businessId:cap.businessId,seatTrips:cap.seatTrips,proofHash,rosterHash:cap.rosterHash,roster:cap.rosterArchive?structuredClone(cap.rosterArchive):null,settlement:structuredClone(row.dispatchCapacityLimit)};
 }
 module.exports={options,evaluate,makeCap,assertCurrentCap,history};
