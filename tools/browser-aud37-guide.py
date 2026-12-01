@@ -7,11 +7,14 @@ import pathlib
 import shutil
 import subprocess
 import urllib.request
+import urllib.error
 from playwright.sync_api import sync_playwright, expect
 
 root = pathlib.Path(__file__).resolve().parent.parent
 js = """const config=structuredClone(require('./config/league.json'));
 config.years=5;config.gates.fastbus=1;
+// Test-only opt-in, matching the existing AUD33 native dispatch fixture.
+config.dispatchPolicy=structuredClone(require('./config/dispatch-policy.example.json'));
 const app=require('./governance-server').createGovernanceServer({config});
 app.server.listen(0,'127.0.0.1',()=>console.log(JSON.stringify({url:'http://127.0.0.1:'+app.server.address().port,credentials:app.credentials})));"""
 process = subprocess.Popen(['node','-e',js],cwd=root,stdout=subprocess.PIPE,text=True)
@@ -174,6 +177,15 @@ try:
             expect(frame.locator('#selectTask')).to_be_visible()
             teacher.close()
             before_embedded=api(host)['rev']
+            dispatch=api(player,path='/api/minute-dispatch')
+            assert dispatch['teamId']=='T1' and dispatch['period']==2 and not dispatch.get('historyOnly'), 'dispatch fixture prerequisites not satisfied'
+            assert dispatch['policy']['driversPerTeam']>0 and dispatch['vehicles'] and dispatch['routes'], 'dispatch fixture resources missing'
+            try:
+                api(host,path='/api/minute-dispatch')
+            except urllib.error.HTTPError as exc:
+                assert exc.code==403, 'unexpected host dispatch rejection'
+            else:
+                raise AssertionError('host unexpectedly allowed to access player dispatch')
             embedded_checks=[]
             cases=[
                 ('HOST',host,'governance','#demand','需求倍率'),
@@ -191,7 +203,12 @@ try:
                     login(page,key)
                     navigate(page,route,mobile)
                     frame=page.frame_locator('#moduleFrame')
-                    expect(frame.locator('#login')).to_be_hidden()
+                    case=f"{role}/{route}/{'mobile-emulated' if mobile else 'desktop'}"
+                    print('AUD37 embedded case: '+case,flush=True)
+                    try:
+                        expect(frame.locator('#login')).to_be_hidden(timeout=10000)
+                    except AssertionError as exc:
+                        raise AssertionError('embedded login failed: '+case) from exc
                     field=frame.locator(selector).first
                     tip=frame.locator('#dayun-field-help-v5')
                     expect(field).to_be_visible()
@@ -203,6 +220,7 @@ try:
                     field.evaluate('(el)=>el.blur()')
                     expect(tip).to_be_hidden()
                     assert field.get_attribute('aria-describedby')==prior
+                    print('AUD37 embedded case passed: '+case,flush=True)
                     embedded_checks.append({'role':role,'route':route,'selector':selector,'viewport':'mobile-emulated' if mobile else 'desktop','focusHelpVerified':True,'descriptionRestored':True})
                     ctx.close()
             assert api(host)['rev']==before_embedded,'embedded focus help changed formal state'
