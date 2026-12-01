@@ -45,3 +45,14 @@ test('intercompany haircut rejects mismatched lender resolution and corrupted hi
  approve(r.transactions,'CUT-LENDER','T2');r=repay(r,0,'CUT-APPROVED','Y1Q3',{haircut:10,creditorResolutionId:'CUT-LENDER'});check(r,90,2);
  r.transactions.capitalState.debts.LOAN.history[0].haircut=11;r=step(r.league,r.transactions);a.equal(r.transactions.groupFinanceV5.latest[0].status,'review_required');
 });
+
+test('AUD10/12 reject unsupported internal restructuring before queue mutation and recheck persisted requests',()=>{
+ const r=loan(control()),tx=r.transactions,before=L.hash({l:r.league,tx});
+ for(const patch of [{debtToEquity:10},{newRate:0},{newMaturityPeriod:'Y2Q1'}]){
+  a.throws(()=>Q.stageCapitalAction(tx,'debtRestructure',{id:'INVALID',debtId:'LOAN',cashRepayment:10,...patch},'Y1Q3'),{code:'INTERNAL_LOAN_RESTRUCTURE_UNSUPPORTED'});
+  a.equal(L.hash({l:r.league,tx}),before);
+ }
+ const old=structuredClone(tx);Q.stageCapitalAction(old,'debtRestructure',{id:'OLD',debtId:'LOAN',cashRepayment:10},'Y1Q3');old.pending.capitalActions[0].input.debtToEquity=10;
+ const h=L.hash({l:r.league,old});a.throws(()=>step(r.league,old),{code:'INTERNAL_LOAN_RESTRUCTURE_UNSUPPORTED'});a.equal(L.hash({l:r.league,old}),h);
+ const paid=repay(r,10,'VALID','Y1Q3');check(paid,90,2);
+});
