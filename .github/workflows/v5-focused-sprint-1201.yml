@@ -1,0 +1,75 @@
+name: V5 focused sprint acceptance
+on:
+  pull_request:
+    branches: [phase2/unified-staging-1201]
+    paths: ['.github/workflows/v5-focused-sprint-1201.yml']
+permissions:
+  contents: read
+concurrency:
+  group: v5-focused-sprint-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact candidate and focused regressions
+        shell: bash
+        env:
+          VERIFIED_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$VERIFIED_HEAD"
+          mkdir -p "$RUNNER_TEMP/sprint"
+          git rev-parse HEAD > "$RUNNER_TEMP/sprint/source-sha.txt"
+          node --check public/workspace.js
+          node --check tools/fastbus-paired-trial-v5.js
+          node --check deployment/preflight-440.js
+          node --check src/business-roic-v5.js
+          node --test tests/aud37-aud22-sprint-v5.test.js tests/aud25-aud36-sprint-v5.test.js tests/workspace-guide-v5.test.js tests/field-help-v5.test.js tests/calibration-440.test.js tests/business-roic-v5.test.js 2>&1 | tee "$RUNNER_TEMP/sprint/regression.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v5-focused-regression
+          path: ${{ runner.temp }}/sprint/
+  paired:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [demand-expansion, prolonged-contraction]
+        start: [0, 4]
+    env:
+      PROFILE: ${{ matrix.profile }}
+      START: ${{ matrix.start }}
+      VERIFIED_HEAD: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Four paired rotations using the actual game engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$VERIFIED_HEAD"
+          mkdir -p "$RUNNER_TEMP/pairs"
+          git rev-parse HEAD > "$RUNNER_TEMP/pairs/source-sha.txt"
+          for ((i=START;i<START+4;i++)); do
+            node tools/fastbus-paired-trial-v5.js "$i" "$RUNNER_TEMP/pairs/$i.json" "$PROFILE"
+          done
+          node -e 'const fs=require("node:fs"),dir=process.env.RUNNER_TEMP+"/pairs",start=Number(process.env.START),profile=process.env.PROFILE,periods=profile==="demand-expansion"?32:40;const rows=Array.from({length:4},(_,i)=>JSON.parse(fs.readFileSync(dir+"/"+(start+i)+".json")));if(rows.some((r,i)=>r.rotation!==start+i||r.profile!==profile||r.periods!==periods||r.pairedEvidence.totalQuarters!==periods||r.pairedEvidence.appliedQuarterCount<1||!Number.isFinite(r.pairedEvidence.focalDelta.contributionWan)))throw Error("incomplete paired evidence");console.log(JSON.stringify(rows.map(r=>({rotation:r.rotation,seat:r.pairedEvidence.focalSeat,periods:r.periods,applied:r.pairedEvidence.appliedQuarterCount,delta:r.pairedEvidence.focalDelta,control:r.control.focal.fastbus,candidate:r.candidate.focal.fastbus}))))'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v5-paired-${{ matrix.profile }}-${{ matrix.start }}
+          path: ${{ runner.temp }}/pairs/
