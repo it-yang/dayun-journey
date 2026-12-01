@@ -29,3 +29,12 @@ test('AUD-03 original award, locked price and missing fulfillment tampering supp
 test('AUD-03 named reservation cannot exceed actual demand or capacity and rejects duplicate external customer contract',()=>{
  const {league,settle}=fixture();settle(1);const r=settle(2,{capacity:14,demand:8});a.equal(r.deliveries[0].delivered,8);a.equal(r.matrix.flat().reduce((n,x)=>n+x,0),8);a.equal(T.history(league,'T1').status,'verified');a.throws(()=>T.assertSeparate({type:'customer_service',terms:{customerId:'east'}},policy),/不得重复/);
 });
+
+test('AUD03 market-wide contract source rejects duplicate customer and forged terms before reserve or renewal',()=>{
+ const {league,settle}=fixture();settle(1);const baseline=JSON.stringify(league),offers=league.teams.map(t=>({teamId:t.id,id:T.ID,cap:30})),cohorts=[{demand:40}];
+ a.equal(T.reserve(league,2,offers,cohorts).deliveries[0].delivered,15);a.equal(JSON.stringify(league),baseline);
+ for(const edit of [l=>l.namedTenderContracts.push({...l.namedTenderContracts[0],teamId:'T2'}),l=>l.namedTenderContracts[0].teamId='T9',l=>l.namedTenderContracts[0].price=2600.01,l=>l.namedTenderContracts[0].units=16,l=>l.namedTenderContracts[0].id='forged']){
+  const x=structuredClone(league);edit(x);const before=JSON.stringify(x);a.throws(()=>T.reserve(x,2,offers,cohorts),/合同来源非法或跨组重复/);a.equal(JSON.stringify(x),before);
+ }
+ const duplicate=structuredClone(league);duplicate.namedTenderContracts.push({...duplicate.namedTenderContracts[0],teamId:'T2'});a.throws(()=>T.award(duplicate,2,[],offers,duplicate.teams),/合同来源非法或跨组重复/);
+});

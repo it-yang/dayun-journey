@@ -269,3 +269,11 @@ test('AUD06 three verified energy intensity fixtures retain exact source evidenc
  for(const r of rows){const e=r.runtimeEvidence;a.equal(e.sourceSha256,sha);a.equal(e.verifiedCommit,'6e9afbbd7699d58dadb2abd3585ac06e8b29864f');a.equal(e.workflowJobId,142525469579);a.equal(e.currentFrozenValueVerified,false);a.equal(r.currentValueIndependentlyVerified,false);}
  a.equal(p.runtimeCoverage.counts.controlled_fixture_pass,34);a.equal(p.runtimeCoverage.independentApproval,false);a.equal(p.runtimeCoverage.productionReady,false);a.equal(p.fingerprint,L.hash(P.inventory(s)));a.equal(L.hash(s),before);
 });
+
+test('AUD06 optional quarterly battery rental review links the verified mode fixture, never approves actual rates',()=>{
+ const config=structuredClone(require('../config/league.json'));config.initialVehicles.electric=6;config.lifecyclePolicy={...require('../config/lifecycle-policy.example.json'),batteryExchangeServiceWan:0};config.batteryAssetPolicy={...require('../config/battery-asset-policy.example.json'),replacementRentalQuarterWan:2};
+ const {state:s}=G.create({config}),before=L.hash(s),p=P.preview(s),path='/league/batteryAssetPolicy/replacementRentalQuarterWan',r=p.rows.find(x=>x.path===path);
+ a.equal(r.unit,'万元/车/季度');a.equal(r.rangeStatus,'within_single_value_bounds');a.equal(r.bounds.minExclusive,true);a.equal(r.bounds.max,100);a.match(r.rangeLabel,/非行业报价/);a.equal(r.runtimeEvidenceStatus,'controlled_fixture_pass');a.equal(r.runtimeEvidence.testId,332);a.equal(r.runtimeEvidence.workflowJobId,142585624055);a.equal(r.runtimeEvidence.verifiedCommit,'b9eaf9eadb726f0b20fae532892aa459c1b06dc4');a.equal(r.runtimeEvidence.sourceSha256,require('node:crypto').createHash('sha256').update(require('node:fs').readFileSync(require.resolve('./battery-asset-v5.test.js'))).digest('hex'));
+ a.equal(r.runtimeEvidence.currentFrozenValueVerified,false);a.equal(r.currentValueIndependentlyVerified,false);a.equal(p.runtimeCoverage.counts.controlled_fixture_pass,35);a.equal(p.runtimeCoverage.productionReady,false);a.equal(p.fingerprint,L.hash(P.inventory(s)));a.equal(L.hash(s),before);
+ const ordinary=P.preview(G.create().state);a.equal(ordinary.rows.some(x=>x.path===path),false);a.equal(ordinary.runtimeCoverage.counts.controlled_fixture_pass,34);
+});

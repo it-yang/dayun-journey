@@ -19,6 +19,7 @@ function inventory(s){
  const core=Object.fromEntries(Object.entries(snapshot.businesses||{}).filter(([k])=>['custom_mobility_brokerage','enterprise_commute','tourism_charter','study_tourism','airport_shuttle','fastbus'].includes(k)).map(([k,b])=>[k,{businessId:k,marketPoolId:b.marketPoolId,parameterRows:rows.filter(x=>x.path.startsWith('/snapshot/businesses/'+k+'/')).length}]));
  return {parameterHash,rows,core,unclassified:rows.filter(r=>r.sourceType==='unclassified').length,unknownUnit:rows.filter(r=>r.modelUsage!=='metadata'&&r.unit===null).length,unknownUsage:rows.filter(r=>r.modelUsage==='not_yet_verified').length};
 }
+const batteryRentalPath='/league/batteryAssetPolicy/replacementRentalQuarterWan';
 const businessIds=require('./business-economics').CATALOG.businesses.map(b=>b.id);
 const descriptiveMetadata=new Set([
  '/league/source','/league/version',
@@ -68,6 +69,10 @@ function rangeReview(inv){
  const fields=new Map(Calibration.fields().map(f=>[f.path,f]));
  const stored=new Map(inv.rows.map(r=>[r.path,r.value]));
  return inv.rows.map(r=>{
+  if(r.path===batteryRentalPath){
+   const v=r.value,valid=Number.isFinite(v)&&v>0&&v<=100&&Math.round((v+Number.EPSILON)*100)/100===v;
+   return {...r,unit:'万元/车/季度',modelUsage:'quarter_model_candidate',ruleSource:'src/battery-asset-v5.js',bounds:{min:0,max:100,minExclusive:true,integer:false},rangeStatus:valid?'within_single_value_bounds':'outside_single_value_bounds',rangeLabel:'(0, 100]，精确到0.01万元；仅配置外部电池租用且车辆更换后适用；非行业报价'};
+  }
   if(descriptiveMetadata.has(r.path))return {...r,unit:null,modelUsage:'metadata',sourceType:'metadata',sourceRef:null,declaredReviewer:null,sourceVersion:null,verification:'not_applicable',bounds:null,rangeStatus:'not_catalogued',rangeLabel:'描述性元数据'};
   const ruleUnit=seasonRuleUnits.get(r.path);
   if(ruleUnit)return {...r,unit:ruleUnit,modelUsage:'season_rule',ruleSource:'src/league.js',bounds:null,rangeStatus:'not_editable_in_current_quarter',rangeLabel:'赛前冻结的赛制规则'};
@@ -160,6 +165,7 @@ const verifiedEnergyIntensityFixtures=Object.freeze({
  '/league/models/electric/energyKwhPerKm':{fixture:'纯电每公里电耗独立正式季度回归（固定充电额度教学夹具）',testId:118}
 });
 function runtimeEvidenceFor(path){
+ if(path===batteryRentalPath)return {fixture:'有/无独立季度电池租用模式对照：固定示例2万元，实际两季租金、资产、残值及凭证核验；不是费率多点敏感性',source:'tests/battery-asset-v5.test.js',sourceSha256:'b15d0db44bb693a12a3f0b9c778217354bcb90adcc7314c2daa874bc3da17cb0',testId:332,verifiedCommit:'b9eaf9eadb726f0b20fae532892aa459c1b06dc4',workflowRunId:46631124160,workflowJobId:142585624055,scope:'controlled_teaching_fixture_only',currentFrozenValueVerified:false};
  if(Object.hasOwn(verifiedEnergyIntensityFixtures,path))return {...verifiedEnergyIntensityFixtures[path],source:'tests/aud06-energy-intensity-v5.test.js',sourceSha256:'c9660c4e354ba35a8400128ebe0d102912200a27630a973c5899b3d80e220e02',verifiedCommit:'6e9afbbd7699d58dadb2abd3585ac06e8b29864f',workflowRunId:46613789259,workflowJobId:142525469579,scope:'controlled_teaching_fixture_only',currentFrozenValueVerified:false};
  if(Object.hasOwn(verifiedOverheadFixtures,path))return {...verifiedOverheadFixtures[path],source:'tests/aud03-aud06-closeout-v5.test.js',sourceSha256:'ea4643f270d3da946f93f6e6951d21ae1b2742972ba7eb87f66de462f6b99d46',verifiedCommit:'97cbe372d598d46cada4cd047b79b8effa091142',workflowRunId:46580689472,workflowJobId:142414173326,scope:'controlled_teaching_fixture_only',currentFrozenValueVerified:false};
  if(Object.hasOwn(localQuarterFixtures,path))return {
