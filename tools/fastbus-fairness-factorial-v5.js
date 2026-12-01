@@ -3,12 +3,13 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const R=require('./calibration-rc8'),L=require('../src/league'),S=require('../src/strategy-league'),F=require('../src/fairness-v5'),C=require('../src/championship');
 const {summarizeTeams}=require('./fastbus-loss-diagnostics-v5');
-const variants=Object.freeze(['baseline','corridor','margin','combined']);
+const variants=Object.freeze(['baseline','corridor','margin','combined','anchored']);
 function variantConfig(id){
  if(!variants.includes(id))throw Error('unknown variant');
  const c=R.strategyConfig('cost-pressure');
- if(id==='corridor'||id==='combined')c.lineMarketPolicy=structuredClone(R.localConfig().lineMarketPolicy);
+ if(id==='corridor'||id==='combined'||id==='anchored')c.lineMarketPolicy=structuredClone(R.localConfig().lineMarketPolicy);
  if(id==='margin'||id==='combined')c.strategyDecisionProfile='margin-aware-v1';
+ if(id==='anchored')c.strategyDecisionProfile='anchored-price-v2';
  return c;
 }
 function engineHash(){const root=path.resolve(__dirname,'../src'),h=crypto.createHash('sha256');for(const f of fs.readdirSync(root).sort())if(f.endsWith('.js'))h.update(f).update(fs.readFileSync(path.join(root,f)));return h.digest('hex');}
