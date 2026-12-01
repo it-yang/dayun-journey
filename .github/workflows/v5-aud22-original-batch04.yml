@@ -1,0 +1,44 @@
+name: AUD-22 original matrix batch 04
+on:
+  pull_request:
+    branches: [phase2/unified-staging-1201]
+    paths: ['.github/workflows/v5-aud22-original-batch04.yml']
+permissions:
+  contents: read
+concurrency:
+  group: aud22-original-batch04-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  rotations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        start: [128, 136, 144, 152, 160, 168, 192, 200, 208, 216, 224, 232]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Execute eight rotations with immutable plan identity
+        env:
+          VERIFIED_HEAD: ${{ github.event.pull_request.head.sha }}
+          START: ${{ matrix.start }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$VERIFIED_HEAD"
+          d="$RUNNER_TEMP/aud22-batch-$START"
+          mkdir -p "$d"
+          git rev-parse HEAD > "$d/source-sha.txt"
+          node tools/aud22-batch-run-v5.js "$d" "$START" 8 > "$d/batch-report.json"
+          node -e 'const r=require(process.argv[1]);if(r.progress.executed!==8||r.progress.failures.length||r.results.length!==8||r.coverage.completeRotationBlocks!==1||r.completedLeagueQuarters!==256)throw Error("incomplete batch");if(r.plan.planHash!=="4e5b570a289b5efc2d2e921d1d327783d8f6834f4be9edd2300b990b02862e5d"||r.plan.settings.engineHash!=="27ab95f769dab092b7818f1cf72f097245f4250db045f4fb82a42e5ce104d822"||r.plan.settings.parameterHash!=="9cd1ad46eab815b112c261fc96fee23ff709165f786e67c56f76b846ff7cf2d4"||r.plan.settings.scoringHash!=="829bb6de9ba6a0750c6684b6d0aca209bf40687cdc0a15b2bd5f312001d870ed"||require(process.argv[2]).adapterHash!=="40227826aac4a92ece245f52bbff45b90537d74eb9cc0b8e6019f8e6ec7f3d37")throw Error("matrix identity changed");const g=r.report.byScenario.filter(s=>s.completedRuns);console.log(JSON.stringify({planned:r.plan.runs.length,planHash:r.plan.planHash,engineHash:r.plan.settings.engineHash,parameterHash:r.plan.settings.parameterHash,scoringHash:r.plan.settings.scoringHash,adapterHash:require(process.argv[2]).adapterHash,progress:r.progress,coverage:r.coverage.uniqueRuns,quarters:r.completedLeagueQuarters,groups:g,metrics:r.report.metrics,issues:r.report.issues,status:r.report.status},null,2))' "$d/batch-report.json" "$d/manifest.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aud22-original-batch-${{ matrix.start }}
+          path: ${{ runner.temp }}/aud22-batch-${{ matrix.start }}/
