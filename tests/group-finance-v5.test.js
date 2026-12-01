@@ -114,3 +114,21 @@ test('AUD35 balanced but stale legal-entity source cannot be certified by a reco
   const report=tx.groupFinanceV5.latest[0];assert.equal(report.status,'review_required');assert.ok(report.reasons.includes('ENTITY_CLOSE_NOT_RECONCILED'));assert.equal(report.balanceSheet,undefined);assert.equal(L.hash(l),before);
  }
 });
+
+
+test('AUD35 independent cumulative book rejects synchronized balances and stale or missing books',()=>{
+ const x=initialControl(),y=step(x.league,x.transactions),GF=require('../src/group-finance-v5');
+ for(const mode of ['shared','separate','stale-period','stale-ordinal','missing']){
+  const l=structuredClone(y.league),tx=structuredClone(y.transactions),r=l.history.at(-1).rows.find(r=>r.teamId==='T1'),t=l.teams.find(t=>t.id==='T1');
+  if(mode==='shared'||mode==='separate'){
+   const corrupt=b=>{b.cash+=1;b.totalCurrentAssets+=1;b.totalAssets+=1;b.retainedEarnings+=1;b.totalEquity+=1;};
+   if(mode==='shared'){r.statements.balanceSheet=t.balance;corrupt(t.balance);}
+   else{r.statements.balanceSheet=structuredClone(t.balance);corrupt(t.balance);corrupt(r.statements.balanceSheet);}
+   assert.deepEqual(r.statements.balanceSheet,t.balance);assert.equal(r.statements.balanceSheet.balanceDifference,0);
+  }else if(mode==='stale-period')tx.cumulativeBook.periods.at(-1).periodId='Y1Q1';
+  else if(mode==='stale-ordinal')tx.cumulativeBook.through--;
+  else delete tx.cumulativeBook;
+  const before=L.hash(l);GF.close(tx,l,'Y1Q2');const report=tx.groupFinanceV5.latest[0];
+  assert.equal(report.status,'review_required',mode);assert.ok(report.reasons.includes('ENTITY_CLOSE_NOT_RECONCILED'),mode);assert.equal(report.balanceSheet,undefined,mode);assert.equal(L.hash(l),before);
+ }
+});
