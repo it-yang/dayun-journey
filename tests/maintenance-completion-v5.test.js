@@ -66,3 +66,16 @@ test('AUD34 next-quarter maintenance evidence uses actual settled dispatch, read
  const badClose=structuredClone(s);badClose.league.history[1].rows.find(x=>x.teamId==='T1').financialCloseAudit.status='invalid';a.equal(R.history(badClose,key,1).recoveryEvidence[0].status,'review_required');
  a.deepEqual(R.history(s,c.teams[1].members[0].token,1).completionRecords,[]);
 });
+
+
+test('AUD34 next-quarter recovery refuses conflicting business, powertrain, route and modeled mileage provenance',()=>{
+ const review=require('../src/maintenance-recovery-evidence-v5').review,vehicleId='T1-v',activityId='repair',teamId='T1',period=1,proofHash='proof',rosterHash='roster';
+ const window={vehicleId,activityId,day:1,startMinute:480,endMinute:600};
+ const record={...window,id:JSON.stringify([teamId,period,activityId]),teamId,period,proofHash,rosterHash,status:'completed_teaching',accountingEffect:'none',additionalExpenseWan:0,actualCompletionVerified:false,minutes:120};
+ const assignment={vehicleId,teamId,periodId:'Y1Q2',businessId:'fastbus',propulsion:'diesel',lineId:'route-A'};
+ const energy={vehicleId,businessId:'fastbus',propulsion:'diesel',lineId:'route-A',km:120.5,source:'modeled-equal-allocation'};
+ const input={teamId,period,windows:[window],records:[record],proofHash,rosterHash,league:{period:2,config:{years:5},history:[{}, {periodId:'Y1Q2',assignments:[assignment],rows:[{teamId,financialCloseAudit:{status:'reconciled'},energyLedger:{teamId,periodId:'Y1Q2',source:'teaching-model-not-actual',actualCalibrationVerified:false,rows:[energy]}}]}]}};
+ const get=x=>review(x)[0];const good=get(input);a.equal(good.status,'assigned_next_quarter');a.equal(good.businessId,'fastbus');a.equal(good.modeledKm,120.5);a.equal(good.causalRecoveryVerified,false);
+ for(const edit of [l=>l.rows[0].businessId='other',l=>l.rows[0].propulsion='electric',l=>l.rows[0].lineId='route-B',l=>l.rows[0].km=120.501,l=>l.rows[0].source='import',l=>l.source='import',l=>l.actualCalibrationVerified=true,l=>l.rows={},l=>l.rows.push({...l.rows[0]})]){const x=structuredClone(input);edit(x.league.history[1].rows[0].energyLedger);const before=JSON.stringify(x),r=get(x);a.equal(r.status,'review_required');a.equal(r.modeledKm,undefined);a.equal(JSON.stringify(x),before);}
+ const x=structuredClone(input);x.records=[null];a.equal(get(x).status,'review_required');const sold=structuredClone(input);sold.league.history[1].assignments[0].teamId='T2';const r=get(sold);a.equal(r.status,'not_observed_in_own_dispatch');a.equal(r.businessId,undefined);
+});
