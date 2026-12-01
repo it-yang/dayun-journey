@@ -76,11 +76,11 @@ function contractSources(refs,journals,contractId,periodId,suffixes){
 function jointAttribution({row,periodId,contracts,results,refs,journals,settledRows}){
  const bridge=row.managementMetrics?.businessCapitalBridge,segment=row.managementMetrics?.businessCapitalReturn;
  const out={status:'source_verified',rows:[],issues:[],notice:'联营仅重分配已确认的收入与直接成本；不新增市场票务收入，不重复确认客户应收，不分摊资产或折旧。'};
- if(!bridge||row.financialCloseAudit?.status!=='reconciled')return {...out,status:'review_required'};
+ if(!bridge||!Array.isArray(segment?.rows)||row.financialCloseAudit?.status!=='reconciled')return {...out,status:'review_required'};
  const seen=new Set(),catalog=require('./business-economics').CATALOG.businesses;
  for(const x of results.filter(x=>x.kind==='contract'&&x.settlement?.type==='joint_operation')){
   const c=contracts[x.contractId],v=x.settlement,own=v.allocations?.find(a=>a.teamId===row.teamId);
-  if(!own)continue;const t=c?.terms,b=catalog.find(b=>b.id===t?.businessId),sourceId=v.recognizedByTeamId,source=settledRows?.find(r=>r.teamId===sourceId)?.byBusiness.find(k=>k.id===b?.id);
+  if(!own)continue;const t=c?.terms,b=catalog.find(b=>b.id===t?.businessId),sourceId=v.recognizedByTeamId,source=settledRows?.find(r=>r.teamId===sourceId)?.byBusiness?.find(k=>k.id===b?.id);
   if(!b||b.marketPoolId!==t.marketPoolId||!segment.rows.some(r=>r.id===b.id)||!source||sourceId!==v.costRecognizedByTeamId||v.periodId!==periodId||v.sourceSettlementId!==periodId+':'+sourceId+':'+b.id||seen.has(v.sourceSettlementId)||!Array.isArray(v.allocations)||v.allocations.length!==2||new Set(v.allocations.map(a=>a.teamId)).size!==2||!v.allocations.every(a=>t.partners.some(p=>p.teamId===a.teamId)&&[a.revenue,a.directCost].every(n=>Number.isFinite(n)&&n>=0))||cents(source.revenueWan)!==cents(v.grossRevenue)||cents(source.costWan)!==cents(v.directCost)||sum(v.allocations,a=>cents(a.revenue))!==cents(v.grossRevenue)||sum(v.allocations,a=>cents(a.directCost))!==cents(v.directCost)){out.issues.push(x.contractId);continue;}
   seen.add(v.sourceSettlementId);
   const other=v.allocations.find(a=>a.teamId!==sourceId);
@@ -105,7 +105,7 @@ function jointAttribution({row,periodId,contracts,results,refs,journals,settledR
 function vehicleSaleAttribution({row,periodId,results,refs,journals,assignments}){
  const bridge=row.managementMetrics?.businessCapitalBridge,seg=row.managementMetrics?.businessCapitalReturn;
  const out={status:'source_verified',rows:[],issues:[],notice:'仅归属已过账车辆出售净值变化；受让车辆列入待分配资产，不改变本季票务、折旧、经营贡献或ROIC。'};
- if(!bridge||row.financialCloseAudit?.status!=='reconciled')return {...out,status:'review_required'};
+ if(!bridge||!Array.isArray(seg?.rows)||row.financialCloseAudit?.status!=='reconciled')return {...out,status:'review_required'};
  const sales=results.filter(x=>x.kind==='contract'&&x.settlement?.type==='vehicle_sale');
  for(const x of sales){const v=x.settlement,b=v.groupAssetBasis,seller=v.sellerTeamId===row.teamId,buyer=v.buyerTeamId===row.teamId;if(!seller&&!buyer)continue;
   const a=assignments.filter(a=>a.vehicleId===v.assetId&&a.teamId===v.sellerTeamId),idle=row.energyLedger?.fleetCostAudit?.idleRows?.some(a=>a.vehicleId===v.assetId);
