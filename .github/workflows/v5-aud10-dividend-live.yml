@@ -1,0 +1,33 @@
+name: AUD-10 dividend player interface integration
+on:
+  pull_request:
+    branches: [phase2/unified-staging-1201]
+    paths: ['.github/workflows/v5-aud10-dividend-live.yml']
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Actual HTTP approvals and read-only dividend preview
+        env:
+          VERIFIED_HEAD: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$VERIFIED_HEAD"
+          node --check src/dividend-preview-v5.js
+          node --check governance-server.js
+          node --test tests/dividend-preview-v5.test.js tests/group-finance-v5.test.js tests/pk03-close-v5.test.js tests/maintenance-completion-v5.test.js tests/dispatch-cap-v5.test.js 2>&1 | tee "$RUNNER_TEMP/dividend-live.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dividend-live
+          path: ${{ runner.temp }}/dividend-live.log
