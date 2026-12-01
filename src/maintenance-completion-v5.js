@@ -18,4 +18,15 @@ function recordCompletion(s,key,register,input){
  const completion={id,teamId:actor.teamId,actorId:actor.id,role:actor.role,period:input.period,activityId:w.activityId,vehicleId:w.vehicleId,day:w.day,startMinute:input.startMinute,endMinute:input.endMinute,minutes:input.endMinute-input.startMinute,proofHash:h.proofHash,rosterHash:h.rosterHash,source:'participant-confirmed-teaching-completion',status:'completed_teaching',actualCompletionVerified:false,accountingEffect:'none',additionalExpenseWan:0};
  return {register:[...structuredClone(register),completion],completion:structuredClone(completion),gameHash:L.hash(s)};
 }
-module.exports={recordCompletion};
+// Append-only teaching record; preserve the settled league and all accounting books.
+function transition(s,key,b){
+ const actor=G.authenticate(s,key);
+ if(actor.host||!['CEO','COO'].includes(actor.role))reject('FORBIDDEN','仅本组CEO或COO登记教学维修完工');
+ if(!b||b.action!=='recordMaintenanceCompletion'||Object.keys(b).some(k=>!['action','rev','input'].includes(k)))reject('MAINTENANCE_COMPLETION_INVALID','操作字段非法');
+ if(b.rev!==s.rev)reject('CONFLICT','版本冲突，请重新读取本组历史');
+ const row=s.league.history[b.input?.period-1]?.rows?.find(x=>x.teamId===actor.teamId);
+ if(row?.financialCloseAudit?.status!=='reconciled')reject('MAINTENANCE_SOURCE_UNVERIFIED','缺少已核对季度结算记录');
+ const result=recordCompletion(s,key,s.maintenanceCompletions??[],b.input),rev=s.rev+1,at=new Date().toISOString();
+ return {...s,rev,maintenanceCompletions:result.register,audit:[...s.audit,{seq:rev,at,period:result.completion.period,actor:actor.id,teamId:actor.teamId,role:actor.role,action:b.action,maintenanceCompletion:{id:result.completion.id,proofHash:result.completion.proofHash,status:result.completion.status}}]};
+}
+module.exports={recordCompletion,transition};

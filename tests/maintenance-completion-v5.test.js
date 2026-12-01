@@ -25,3 +25,27 @@ test('AUD34 completion refuses cross-team and unauthorized actor, unapproved tim
  a.throws(()=>M.recordCompletion(s,c.teams[1].members[0].token,[],input),{code:'MAINTENANCE_SOURCE_UNVERIFIED'});
  a.equal(L.hash(s),before);
 });
+
+test('AUD34 teaching completion HTTP persists via snapshot and WAL, with role, revision and team isolation',async()=>{
+ const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),D=require('../src/durable-store'),{createGovernanceServer}=require('../governance-server');
+ const {s,c,key,input}=fixture(),beforeLeague=L.hash(s.league),beforeTransactions=L.hash(s.transactions);
+ for(const journalMode of [false,true]){
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'dayun-maint-live-')),savePath=path.join(dir,'season.json');let app;
+  const stop=async()=>{if(app?.server.listening)await new Promise(r=>app.server.close(r));};
+  const start=async()=>{app=createGovernanceServer({savePath,journalMode});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));};
+  try{
+   D.write(savePath,s);await start();
+   const req=async(token,body)=>{const res=await fetch('http://127.0.0.1:'+app.server.address().port+'/api/minute-dispatch'+(body?'':'?historyPeriod=1'),{method:body?'POST':'GET',headers:{authorization:'Bearer '+token,'content-type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});return {status:res.status,data:await res.json()};};
+   const h=await req(key);a.equal(h.status,200);a.equal(h.data.rev,s.rev);a.equal(h.data.canRecordCompletion,true);a.deepEqual(h.data.completionRecords,[]);
+   const b={action:'recordMaintenanceCompletion',rev:h.data.rev,input},before=L.hash(app.getState());
+   const hr=c.teams[0].members.find(m=>m.role==='HR').token;
+   a.equal((await req(hr,b)).status,403);a.equal((await req(c.teams[1].members[0].token,b)).status,400);a.equal((await req(key,{...b,rev:b.rev-1})).status,409);a.equal(L.hash(app.getState()),before);
+   const saved=await req(key,b);a.equal(saved.status,200);a.equal(saved.data.completionRecords.length,1);a.equal(saved.data.completionRecords[0].minutes,100);a.equal(saved.data.rev,s.rev+1);a.equal(app.getState().audit.at(-1).action,b.action);
+   a.equal((await req(key,{...b,rev:saved.data.rev})).data.code,'MAINTENANCE_COMPLETION_DUPLICATE');
+   a.equal(L.hash(app.getState().league),beforeLeague);a.equal(L.hash(app.getState().transactions),beforeTransactions);
+   await stop();await start();const recovered=await req(key);a.deepEqual(recovered.data.completionRecords,saved.data.completionRecords);a.equal(recovered.data.rev,saved.data.rev);
+   const other=await req(c.teams[1].members[0].token);a.deepEqual(other.data.completionRecords,[]);a.equal((await req(hr)).data.canRecordCompletion,false);
+   a.equal(L.hash(app.getState().league),beforeLeague);a.equal(L.hash(app.getState().transactions),beforeTransactions);
+  }finally{await stop();fs.rmSync(dir,{recursive:true,force:true});}
+ }
+});

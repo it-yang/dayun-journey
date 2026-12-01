@@ -46,7 +46,7 @@ function eventUndoAvailable(s) {
  const latest = latestEventChange(s);
  return latest?.action === 'event' && latest.eventChange !== undefined;
 }
-function transition(s,key,b){return transitionActor(s,authenticate(s,key),b,key);}
+function transition(s,key,b){if(b?.action==='recordMaintenanceCompletion')return require('./maintenance-completion-v5').transition(s,key,b);return transitionActor(s,authenticate(s,key),b,key);}
 function transitionActor(s,a,b,key){fail(b?.expectedPeriod===undefined||b.expectedPeriod===period(s),'季度已变化','CONFLICT');fail(b&&typeof b.action==='string','操作缺失');const n={...s,teams:clone(s.teams),audit:[...s.audit],reviews:[...s.reviews],transactions:transactionForAction(s,b)},t=n.teams[a.teamId],p=period(n),y=year(n),finished=n.league.period===n.league.config.years*4;const host=()=>fail(a.host,'仅主持人','FORBIDDEN'),member=()=>fail(!a.host,'仅学员','FORBIDDEN'),ceo=()=>{member();fail(a.role==='CEO','仅CEO','FORBIDDEN')},open=()=>fail(!finished,'赛季结束'),activeTeam=()=>{if(!a.host){const lt=n.league.teams.find(x=>x.id===a.teamId);fail(lt&&lt.status!=='exited','企业已退出，不能继续发起经营决策','FORBIDDEN');return lt;}return null;},before=()=>{open();fail(require('./event-scenarios-v5').available(n),'已有提案，事件冻结')};
  let eventChange;
  switch(b.action){

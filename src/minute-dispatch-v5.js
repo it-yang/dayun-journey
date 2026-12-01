@@ -127,7 +127,7 @@ function history(s,key,period){
  const d=s.reviews.find(r=>r.period===period)?.decisions.find(r=>r.teamId===a.teamId),cap=d?.plan?.dispatchCap;
  const closeRow=s.league.history[period-1]?.rows.find(r=>r.teamId===a.teamId);fail(closeRow,'缺少本组季度结算证据');
  const maintenanceEvidence=require('./maintenance-evidence-v5').review({period,teamId:a.teamId,history:s.league.history[period-1],row:closeRow,policy:s.league.config.lifecyclePolicy,journals:s.transactions?.ledger?.journals});
- const base={teamId:a.teamId,period,readOnly:true,maintenanceEvidence,lifecycle:closeRow.lifecycleSummary?structuredClone(closeRow.lifecycleSummary):null,accountingBasis:'representative-day-costs-unchanged',warning:'教学班次留存，不代表真实出勤、客流、充电流水或财务实绩；未留存原件不得重建'};
+ const base={teamId:a.teamId,period,readOnly:true,rev:s.rev,canRecordCompletion:['CEO','COO'].includes(a.role),completionRecords:structuredClone((s.maintenanceCompletions??[]).filter(x=>x.teamId===a.teamId&&x.period===period)),maintenanceEvidence,lifecycle:closeRow.lifecycleSummary?structuredClone(closeRow.lifecycleSummary):null,accountingBasis:'representative-day-costs-unchanged',warning:'教学班次留存，不代表真实出勤、客流、充电流水或财务实绩；未留存原件不得重建'};
  if(!cap)return {...base,status:'not_attached'};
  const {proofHash,...proof}=cap;fail(cap.teamId===a.teamId&&cap.period===period&&proofHash===L.hash(proof),'历史排班证明损坏');
  const row=s.league.history[period-1]?.rows.find(r=>r.teamId===a.teamId);fail(row?.dispatchCapacityLimit?.proofHash===proofHash,'历史排班与结算不一致');
