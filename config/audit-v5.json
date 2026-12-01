@@ -6059,7 +6059,7 @@
     "package.json": "0d5ade1536bc567eb3899bef940446c02051f9de3ddbc3043df7c4f1b8f1ec93",
     "public/ai.html": "f5a1dede612674f82a75d339c00bd8fda59cce7c62fa49ced014e1e992a06cf6",
     "public/fastbus-investment-v5.js": "b1b6e84f5cce678e478f7c3465c680b39d7466708108f25b1cee6aa6c9beed50",
-    "public/field-help-v5.js": "5c175939ae9dbceca56bed3722e0a59c0f354d5082acf25522c50ae40a83f937",
+    "public/field-help-v5.js": "0ff8f0a5b6750b017a37b3095c81cab5a6805e462c9d94fe76c7aeba7af1b202",
     "public/governance.html": "3e7afe638d5c45b68e0a955561265c3baf2e3b855490315473a7fca3796bf30c",
     "public/innovation-v5.html": "19e89c4d9b88a764adc01c95f545259fe6e916f60149b429ea7f445e6730ec24",
     "public/line-config-editor-v5.html": "39c1f766ef2e58d0e86b4d547fd99e381b6f4037fb7b86edc4871e801191d3cc",
@@ -6258,7 +6258,7 @@
     "tests/fastbus-paired-evidence-v5.test.js": "5e14b10a4ee3afd4c1f4c2746c9b3559edada1d45286870d5275631f08c5a34e",
     "tests/fastbus-quarter-parameter-chain-v5.test.js": "920da67c250af6a0dd46a11b244766359efcf68c38ce382353c5b4b70bd9f6ff",
     "tests/fastbus-teaching-line-integration-v5.test.js": "1ed552eaf71abf193114f195e67fd4602dc8ab10e496e66e1cb49ff127c72bf4",
-    "tests/field-help-v5.test.js": "f34fc53d24956db2c90f356b09822125da6ac6c2273bd26fd4aa93f9be5d1634",
+    "tests/field-help-v5.test.js": "ea2f1b6b26cd8a3f39de1f71e70faf945c32b9da5a4a57342b74f39f1417f07e",
     "tests/finance-kpi-audit.test.js": "b0ad338ce6b07d44afde72c8c71103fff61bc49c158c0a1b6f3d9aec6527214d",
     "tests/finance-source-boundaries.test.js": "dd3e48da6cae8d1d4b3dcedbb1b50bf9bf073cbb09e9312ba26b066081bfdd0c",
     "tests/finance.test.js": "d7577edce4f4ba52d426882f17267316183c1b4bd33a5f5bfd0bdc459e46ca2b",
@@ -6402,7 +6402,9 @@
     "tools/tender-http-smoke-v5.js": "52cf341a9a436114d82b6bb89a9f1fb4546bce9522f16aab3bcb00ad2c722e5c",
     "tools/vehicle-finance-quote-v5.js": "7e7de86376e2a5b7d64cab7d5a91bdeceffd1410b1cf5a8bc2b60d6490807991",
     "workshop/RC440-工作坊运行与验收手册.md": "df84eda5f83c8a64e831ea6233b283d3705f1f39bb7d746f1c0a52edbff72c0f",
-    "evidence/audit-v5/unified-ci-187-verification.json": "1fbdf5ad9ffd14136daf88c937d7125fedf2d8fad8bb2430066b0a7c126aee33"
+    "evidence/audit-v5/unified-ci-187-verification.json": "1fbdf5ad9ffd14136daf88c937d7125fedf2d8fad8bb2430066b0a7c126aee33",
+    "tools/browser-int01-rc19.py": "8cef4e750882b068367ef23e580fa6e9e5e0e7148ba7aabf500d89580a72c1b1",
+    "evidence/audit-v5/unified-pr100-browser-failure-verification.json": "d9a9c43825762f2db0407a0601427a31095e730afe723fd184dca23bd9dc45ee"
   },
   "counts": {
     "requirements": {
@@ -6497,7 +6499,8 @@
     "AUD-37为用户新增任务，独立扩展台账；原始36项历史任务及129条追溯记录不修改。总体37任务：19软件关闭、10部分完成、5外部、3确认。",
     "2026-11-30 研发暂停交接：codex/phase2-local-pr98 继承PR98 2dcad399，交接前代码a144b1c；本地静态检查、审计16/16与全量1237/1237通过。AUD-06默认快照用途未分类0、受控29、候选缺独立夹具190、来源未分类或未绑定225。保留19/9/5/3及G-01/02/03 pending，详细接续见docs/HANDOVER.md。",
     "2026-12-01 统一候选完成原183路径静态融合；961证据路径：936按相同Git blob继承历史SHA256，25按合成后固定源码字节重算。既有证据仅适用于其记录版本；本统一候选未运行check/audit:v5/npm test或原生浏览器。原36项19/9/5/3、AUD37 partial及G01-03 pending不变，不准合并main。",
-    "统一候选 a2c4fdae CI #187 run46547178980 job142300906705：静态通过、审计18/18、全量1407/1410（3失败、0取消/跳过）。修正3个测试契约（基准值相同、法人优先拦截及真实退出状态）；新候选未执行回归。原任务状态及门禁不变。证据：evidence/audit-v5/unified-ci-187-verification.json"
+    "统一候选 a2c4fdae CI #187 run46547178980 job142300906705：静态通过、审计18/18、全量1407/1410（3失败、0取消/跳过）。修正3个测试契约（基准值相同、法人优先拦截及真实退出状态）；新候选未执行回归。原任务状态及门禁不变。证据：evidence/audit-v5/unified-ci-187-verification.json",
+    "PR100 head312407f1：源码两次1410/1410，审计18/18；另3个专项工作流通过，10个浏览器工作流共23个作业失败。共同交互层字段帮助失焦移除导致布局变化为待复验根因，改固定非阻挡提示层，补VM及原生几何回归；新候选尚未执行，不关单。证据：evidence/audit-v5/unified-pr100-browser-failure-verification.json"
   ],
   "extensionTasks": [
     {

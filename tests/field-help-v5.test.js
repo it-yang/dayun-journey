@@ -27,3 +27,16 @@ test('AUD-37 all ten practice presets conserve simplified cash, costs and financ
  for(const [choice,buy,finance,cash,debt] of [['defer',0,0,110,30],['cash',1,0,25,30],['finance',1,1,93,98],['expand',2,1,8,98]]){const r=G.investmentPractice(choice);a.deepEqual([r.buy,r.finance,r.closingCashWan,r.closingDebtWan],[buy,finance,cash,debt]);a.equal(r.assetWan,r.cashPurchaseWan+r.additionalDebtWan);a.equal(r.withinCredit,true);a.equal(r.withinCash,true);}
  for(const [choice,ar,loan,settle] of [['prompt',0,0,true],['delayed',60,10,true],['overdue',100,50,false]]){const r=G.cashPractice(choice);a.deepEqual([r.receivableWan,r.requiredLoanWan,r.canSettle],[ar,loan,settle]);a.equal(r.profitWan,30);if(!settle){a.equal(r.closingCashWan,null);a.equal(r.closingDebtWan,null);}}
 });
+
+test('AUD-37 focus help stays outside form layout and restores accessible descriptions',()=>{
+ const vm=require('node:vm'),fs=require('node:fs'),source=fs.readFileSync(require.resolve('../public/field-help-v5'),'utf8'),listeners={},body=[],head=[];
+ const el=(props={})=>({attrs:new Map(),dataset:{},style:{},hidden:false,isConnected:true,setAttribute(k,v){this.attrs.set(k,v);},getAttribute(k){return this.attrs.get(k)??null;},removeAttribute(k){this.attrs.delete(k);},...props});
+ const field=el({id:'demand',matches:()=>true,getBoundingClientRect:()=>({top:100}),insertAdjacentElement(){throw Error('help must not change form layout');}});field.setAttribute('aria-describedby','original');
+ const document={head:{append:x=>head.push(x)},body:{append:x=>body.push(x)},createElement:()=>el(),addEventListener:(type,fn)=>{(listeners[type]??=[]).push(fn);}};
+ vm.runInNewContext(source,{document,location:{pathname:'/governance'},innerHeight:800});const emit=(type,target)=>listeners[type].forEach(fn=>fn({target}));
+ a.equal(body.length,1);const tip=body[0];a.match(head[0].textContent,/position:fixed/);a.match(head[0].textContent,/pointer-events:none/);a.equal(tip.hidden,true);
+ emit('focusin',field);a.equal(tip.hidden,false);a.match(tip.textContent,/需求倍率/);a.equal(field.getAttribute('aria-describedby'),'original dayun-field-help-v5');a.equal(tip.style.bottom,'12px');
+ emit('focusout',field);a.equal(tip.hidden,true);a.equal(field.getAttribute('aria-describedby'),'original');a.equal(body.length,1);
+ emit('focusin',field);emit('dayun-workspace-logout',field);a.equal(tip.hidden,true);a.equal(field.getAttribute('aria-describedby'),'original');
+ const credential=el({id:'key',matches:()=>false});emit('focusin',credential);a.equal(tip.hidden,true);a.equal(credential.getAttribute('aria-describedby'),null);
+});
