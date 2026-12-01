@@ -69,7 +69,12 @@ function close(tx,league,periodId){
   const rows=(league.history.at(-1)?.rows??[]).filter(r=>r&&members.has(r.teamId));
   // Require exactly one reconciled source row per member before any elimination or aggregation.
   const balanceFields=['cash','accountsReceivable','inventory','prepayments','netPPE','investments','otherAssets','accountsPayable','otherLiabilities','debt','taxPayable','accruedLiabilities','totalEquity'];
-  if(rows.length!==members.size||new Set(rows.map(r=>r.teamId)).size!==members.size||rows.some(r=>r.financialCloseAudit?.status!=='reconciled'||!r.statements?.balanceSheet||!r.statements?.incomeStatement||!r.statements?.cashFlow||balanceFields.some(k=>!Number.isFinite(r.statements.balanceSheet[k])))){latest.push({...record,status:'review_required',reasons:[...new Set([...reasons,'ENTITY_CLOSE_NOT_RECONCILED'])]});continue;}
+  const verifiedBalance=r=>{
+   try{const b=r.statements.balanceSheet,actual=team(league,r.teamId).balance,canonical=F.normalizeBS(b);
+    return canonical.balanceDifference===0&&Object.keys(canonical).every(k=>Number.isFinite(b[k])&&b[k]===canonical[k]&&actual[k]===canonical[k]);
+   }catch{return false;}
+  };
+  if(rows.length!==members.size||new Set(rows.map(r=>r.teamId)).size!==members.size||rows.some(r=>r.financialCloseAudit?.status!=='reconciled'||!r.statements?.balanceSheet||!r.statements?.incomeStatement||!r.statements?.cashFlow||balanceFields.some(k=>!Number.isFinite(r.statements.balanceSheet[k]))||!verifiedBalance(r))){latest.push({...record,status:'review_required',reasons:[...new Set([...reasons,'ENTITY_CLOSE_NOT_RECONCILED'])]});continue;}
   const loans=require('./group-loan-v5').derive(tx,members,basis,periodId,rows);reasons.push(...loans.reasons);
   const basisIds=new Set(basis.filter(Boolean).map(b=>b.operationId));
   for(const op of cap.operations||[]){if(basisIds.has(op.id)||loans.verifiedOps.has(op.id))continue;const d=op.detail||{},parties=new Set([d.companyId,d.investorId,d.sellerId,d.buyerId,d.debtorId,d.creditorId,d.targetCompanyId].filter(id=>members.has(id)));if(parties.size>1)reasons.push('INTERNAL_CAPITAL_TRANSACTION_REQUIRES_ELIMINATION');}

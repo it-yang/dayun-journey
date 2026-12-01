@@ -103,3 +103,14 @@ test('AUD35 group reporting rejects duplicated members and missing or nonfinite 
   const l=structuredClone(y.league),tx=structuredClone(y.transactions);alter(l.history.at(-1).rows);const before=L.hash(l);F.close(tx,l,'Y1Q2');const report=tx.groupFinanceV5.latest[0];assert.equal(report.status,'review_required');assert.ok(report.reasons.includes('ENTITY_CLOSE_NOT_RECONCILED'));assert.equal(report.balanceSheet,undefined);assert.equal(L.hash(l),before);
  }
 });
+
+
+test('AUD35 balanced but stale legal-entity source cannot be certified by a reconciled flag',()=>{
+ const x=initialControl(),y=step(x.league,x.transactions),GF=require('../src/group-finance-v5');
+ assert.equal(y.transactions.groupFinanceV5.latest[0].status,'teaching_three_statements');
+ for(const alter of [b=>{b.totalAssets+=1;},b=>{b.cash+=1;b.totalCurrentAssets+=1;b.totalAssets+=1;b.retainedEarnings+=1;b.totalEquity+=1;}]){
+  const l=structuredClone(y.league),tx=structuredClone(y.transactions),r=l.history.at(-1).rows.find(r=>r.teamId==='T1');alter(r.statements.balanceSheet);
+  assert.equal(r.financialCloseAudit.status,'reconciled');const before=L.hash(l);GF.close(tx,l,'Y1Q2');
+  const report=tx.groupFinanceV5.latest[0];assert.equal(report.status,'review_required');assert.ok(report.reasons.includes('ENTITY_CLOSE_NOT_RECONCILED'));assert.equal(report.balanceSheet,undefined);assert.equal(L.hash(l),before);
+ }
+});
