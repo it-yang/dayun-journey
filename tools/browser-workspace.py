@@ -52,7 +52,7 @@ with tempfile.TemporaryDirectory() as d:
             assert page.locator('nav [data-page="screen"]').count()==0
             def nav(name):page.locator(f'nav [data-page="{name}"]').click()
             nav('market');page.get_by_text('短途共享市场',exact=True).wait_for();assert page.locator('.pool').count()==8;page.screenshot(path=str(root/'evidence/workspace-market.png'),full_page=True)
-            nav('business');assert page.get_by_text('便民快巴',exact=True).count()==2
+            nav('business');page.locator('section.panel').filter(has=page.get_by_role('heading',name='业务准入与经营参数',exact=True)).get_by_text('便民快巴',exact=True).wait_for();page.locator('section.panel').filter(has=page.get_by_role('heading',name='本企业最近季度分业务结果',exact=True)).get_by_text('便民快巴',exact=True).wait_for()
             nav('fleet');page.get_by_text('汽油考斯特',exact=True).wait_for()
             nav('finance');page.get_by_text('最近季度三表勾稽通过').wait_for()
             nav('trade');page.get_by_text('本企业合同与合作',exact=True).wait_for()

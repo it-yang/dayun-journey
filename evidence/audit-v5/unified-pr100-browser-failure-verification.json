@@ -1,0 +1,46 @@
+{
+  "sourceHead": "312407f1dd6062abcf03121e07f7e6fa13112bbb",
+  "pr": 100,
+  "sourceRuns": [
+    {
+      "runId": 46548520789,
+      "jobId": 142305506735
+    },
+    {
+      "runId": 46548652701,
+      "jobId": 142305953909
+    }
+  ],
+  "sourceResult": {
+    "static": "success",
+    "audit": 18,
+    "tests": 1410,
+    "passed": 1410,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "successfulOtherRuns": [
+    46548652428,
+    46548652411,
+    46548652369
+  ],
+  "failedRuns": [
+    46548652772,
+    46548652707,
+    46548652601,
+    46548652564,
+    46548652517,
+    46548652471,
+    46548652439,
+    46548652397,
+    46548652393,
+    46548652377
+  ],
+  "failedJobs": 23,
+  "observed": "All 23 failed job logs examined. Six contract cases saw no POST; ten capital cases failed to see created resolution; seven other browser jobs reported no response, stale result, or absent rows after interactions.",
+  "rootCauseHypothesis": "Common focus help inserted in normal document flow and removed synchronously on blur; button layout may shift between pointer down and click. Not yet reproduced in a real browser after patch.",
+  "repair": "Fixed, pointer-transparent, singleton help overlay; preserve 161 help entries, ten exercises, focus/ARIA restoration and logout; add VM contract and native button geometry assertions. No business rule, permission or scoring change.",
+  "newTestsExecuted": 0,
+  "rerun": "pending"
+}

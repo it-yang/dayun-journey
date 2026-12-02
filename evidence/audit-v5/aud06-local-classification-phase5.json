@@ -1,0 +1,233 @@
+{
+  "scope": "same default teaching baseline, phase 5 fleet classification and runtime delta",
+  "parameterHash": "61572b3c0546190ba81cb47d26a7edb4ca86fe17d9da198c0e9d84716cd147d5",
+  "inventoryFingerprint": "ec261d625e22274a5a14177e47b11fb19c96ef677582336c85d3a2206fdcac9f",
+  "previousRuntimeCounts": {
+    "controlled_fixture_pass": 25,
+    "candidate_unverified": 193,
+    "not_current_quarter": 147,
+    "unclassified": 107,
+    "metadata": 1281
+  },
+  "runtimeCounts": {
+    "controlled_fixture_pass": 28,
+    "candidate_unverified": 190,
+    "not_current_quarter": 176,
+    "unclassified": 78,
+    "metadata": 1281
+  },
+  "provenanceCounts": {
+    "metadata": 1281,
+    "teaching_default": 247,
+    "declared_value_bound": 0,
+    "declaration_invalid": 0,
+    "unbound_source": 43,
+    "unclassified": 182
+  },
+  "classifiedFields": [
+    {
+      "path": "/snapshot/businesses/airport_shuttle/fleet/mode",
+      "classification": "fleet_overridden",
+      "unit": "车辆权属枚举",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/airport_shuttle/fleet/powertrain",
+      "classification": "fleet_overridden",
+      "unit": "动力类型枚举",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/airport_shuttle/fleet/seats",
+      "classification": "fleet_overridden",
+      "unit": "座",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/county_route/fleet/mode",
+      "classification": "fleet_overridden",
+      "unit": "车辆权属枚举",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/county_route/fleet/powertrain",
+      "classification": "fleet_overridden",
+      "unit": "动力类型枚举",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/county_route/fleet/seats",
+      "classification": "fleet_overridden",
+      "unit": "座",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/custom_mobility_brokerage/fleet/mode",
+      "classification": "non_fleet_placeholder",
+      "unit": "车辆权属枚举",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/custom_mobility_brokerage/fleet/seats",
+      "classification": "non_fleet_placeholder",
+      "unit": "座",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/digital_mobility_platform/fleet/mode",
+      "classification": "non_fleet_placeholder",
+      "unit": "车辆权属枚举",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/digital_mobility_platform/fleet/seats",
+      "classification": "non_fleet_placeholder",
+      "unit": "座",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/enterprise_commute/fleet/mode",
+      "classification": "non_fleet_placeholder",
+      "unit": "车辆权属枚举",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/enterprise_commute/fleet/seats",
+      "classification": "non_fleet_placeholder",
+      "unit": "座",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/fastbus/fleet/mode",
+      "classification": "fleet_overridden",
+      "unit": "车辆权属枚举",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/fastbus/fleet/powertrain",
+      "classification": "fleet_overridden",
+      "unit": "动力类型枚举",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/fastbus/fleet/seats",
+      "classification": "fleet_overridden",
+      "unit": "座",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/intercity_express/fleet/mode",
+      "classification": "fleet_overridden",
+      "unit": "车辆权属枚举",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/intercity_express/fleet/powertrain",
+      "classification": "fleet_overridden",
+      "unit": "动力类型枚举",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/intercity_express/fleet/seats",
+      "classification": "fleet_overridden",
+      "unit": "座",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/provincial_route/fleet/mode",
+      "classification": "fleet_overridden",
+      "unit": "车辆权属枚举",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/provincial_route/fleet/powertrain",
+      "classification": "fleet_overridden",
+      "unit": "动力类型枚举",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/provincial_route/fleet/seats",
+      "classification": "fleet_overridden",
+      "unit": "座",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/study_tourism/fleet/mode",
+      "classification": "non_fleet_placeholder",
+      "unit": "车辆权属枚举",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/study_tourism/fleet/seats",
+      "classification": "non_fleet_placeholder",
+      "unit": "座",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/tourism_charter/fleet/mode",
+      "classification": "fleet_overridden",
+      "unit": "车辆权属枚举",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/tourism_charter/fleet/powertrain",
+      "classification": "fleet_overridden",
+      "unit": "动力类型枚举",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/tourism_charter/fleet/seats",
+      "classification": "fleet_overridden",
+      "unit": "座",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/tourism_route/fleet/mode",
+      "classification": "fleet_overridden",
+      "unit": "车辆权属枚举",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/tourism_route/fleet/powertrain",
+      "classification": "fleet_overridden",
+      "unit": "动力类型枚举",
+      "source": "src/league.js"
+    },
+    {
+      "path": "/snapshot/businesses/tourism_route/fleet/seats",
+      "classification": "fleet_overridden",
+      "unit": "座",
+      "source": "src/league.js"
+    }
+  ],
+  "newRuntimeEvidence": [
+    {
+      "path": "/league/models/diesel/seats",
+      "fixture": "柴油车型座位对快巴运力单变量正式季度关账",
+      "source": "tests/aud06-runtime-sensitivity.test.js",
+      "sourceSha256": "e67e67de64554519bbd04464b0548e3263061fc48995878e01fbba8da5f082de",
+      "verificationEnvironment": "local_node_v26.4.0",
+      "scope": "controlled_teaching_fixture_only",
+      "currentFrozenValueVerified": false
+    },
+    {
+      "path": "/league/models/electric/seats",
+      "fixture": "纯电车型座位对快巴运力单变量正式季度关账",
+      "source": "tests/aud06-runtime-sensitivity.test.js",
+      "sourceSha256": "e67e67de64554519bbd04464b0548e3263061fc48995878e01fbba8da5f082de",
+      "verificationEnvironment": "local_node_v26.4.0",
+      "scope": "controlled_teaching_fixture_only",
+      "currentFrozenValueVerified": false
+    },
+    {
+      "path": "/league/models/gasoline/seats",
+      "fixture": "汽油车型座位对快巴运力单变量正式季度关账",
+      "source": "tests/aud06-runtime-sensitivity.test.js",
+      "sourceSha256": "e67e67de64554519bbd04464b0548e3263061fc48995878e01fbba8da5f082de",
+      "verificationEnvironment": "local_node_v26.4.0",
+      "scope": "controlled_teaching_fixture_only",
+      "currentFrozenValueVerified": false
+    }
+  ],
+  "aud06": "partial"
+}

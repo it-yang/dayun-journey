@@ -1,0 +1,1197 @@
+{
+  "status": "STAGING_ONLY_NOT_ACCEPTED",
+  "scope": "Three-way Git blob reconciliation. Existing candidate artifacts are copied byte-for-byte; no claim of newly executed tests. Shared divergent files retain staging base versions until explicitly reconciled. audit-v5.json and HANDOVER.md are among unresolved paths; historical task states and release gates unchanged. Do not merge main or use as final CI target before audit and cross-file reconciliation.",
+  "refs": {
+    "main": "3e7d1802e1261c8ae93db2e562e37ede88e5843b",
+    "stagingBase": "e7478f124389fdad3664a27ce465ee663382b1e1",
+    "closeout": "7788a76dd9ba12f610822cffd4d3155ab7166dda",
+    "codex": "f0e113312674c799c6d5d6277ea888774bd70f77"
+  },
+  "treeShas": [
+    "18e4280c62d67c92469d3f2cf1ec1e82526c7fcc",
+    "d85ae2a7ecb6902cb009b1d6e09d935453799f22",
+    "8d22a6ebb9889747f4e3e3a75e95621f94159914",
+    "feefcb65d4c0fdf0387aa3094a0989429eee8182"
+  ],
+  "counts": {
+    "changed": 183,
+    "retained": 40,
+    "staged": 106,
+    "unresolved": 37
+  },
+  "staged": [
+    {
+      "path": "docs/V5-zero-ci-regression-queue.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0b261c2f418847f9434efe69c133d33b03abe714",
+      "origin": "closeout"
+    },
+    {
+      "path": "evidence/audit-v5/aud03-named-tender-chain-chatgpt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e60ff29f93c7ff00bf032c8104869642ef3c6084",
+      "origin": "codex"
+    },
+    {
+      "path": "evidence/audit-v5/aud06-local-classification-phase2.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "36b5fc722ee86fb371e01725e8c9571c7a7a837a",
+      "origin": "codex"
+    },
+    {
+      "path": "evidence/audit-v5/aud06-local-classification-phase3.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0ff0ed39350a94570b1fdc443a63290569675c9f",
+      "origin": "codex"
+    },
+    {
+      "path": "evidence/audit-v5/aud06-local-classification-phase4.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea4fa536f8a0bf6b9f5270b33c82db0e1870fa32",
+      "origin": "codex"
+    },
+    {
+      "path": "evidence/audit-v5/aud06-local-classification-phase5.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "63b00c22fee328e8f7113ad6f59aa76ddfabf225",
+      "origin": "codex"
+    },
+    {
+      "path": "evidence/audit-v5/aud06-local-classification-phase6.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1e12b1fc4a8a65aa8dd65a64b9cd59a639024514",
+      "origin": "codex"
+    },
+    {
+      "path": "evidence/audit-v5/aud06-local-gap-inventory.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ad9219e77b2f14994bac049c62db3336fb3fa641",
+      "origin": "codex"
+    },
+    {
+      "path": "evidence/audit-v5/aud06-zero-ticket-fleet-chatgpt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b1907a370f1c963890bb831061e2f431c53e2e5c",
+      "origin": "codex"
+    },
+    {
+      "path": "evidence/audit-v5/aud10-12-liquidation-exact-cents-chatgpt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "253767cd3e602907c7e6f1a90e7879c8287212e8",
+      "origin": "codex"
+    },
+    {
+      "path": "evidence/audit-v5/aud22-chatgpt-node-regression-360f4ea.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "db182c39df6710be1b3e7db2f58dbf049a8e999f",
+      "origin": "codex"
+    },
+    {
+      "path": "evidence/audit-v5/aud22-fastbus-paired-trial-chatgpt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9dca01753c864d32240646ab58dec28e4cb334b",
+      "origin": "codex"
+    },
+    {
+      "path": "evidence/audit-v5/aud22-paired-evidence-chatgpt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "14cabef7e40fbacf5206c465f8b4f4e09422651f",
+      "origin": "codex"
+    },
+    {
+      "path": "evidence/audit-v5/aud22-paired-node-line-integration-chatgpt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ebcc72805d8d23f5f1276c5469f3b88f807d5a3f",
+      "origin": "codex"
+    },
+    {
+      "path": "evidence/audit-v5/aud22-revenue-class-check-chatgpt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a70abf87aad6f73e7e43bf368a5d8622b66c3294",
+      "origin": "codex"
+    },
+    {
+      "path": "evidence/audit-v5/aud25-35-contract-party-chain-chatgpt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e6533438df29dd53e746bb707abbf39833d4728e",
+      "origin": "codex"
+    },
+    {
+      "path": "evidence/audit-v5/aud34-downtime-union-node-chatgpt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3f9b2ea42b4d62d75c84d94ddce2a53e8de9e32c",
+      "origin": "codex"
+    },
+    {
+      "path": "evidence/audit-v5/aud35-contract-terms-chatgpt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0468c430ad11a202e7509619f3dd6f3a4ae667eb",
+      "origin": "codex"
+    },
+    {
+      "path": "evidence/audit-v5/aud36-service-terms-attribution-chatgpt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d98641c5789c5756a47470e1251be3a56a2c24de",
+      "origin": "codex"
+    },
+    {
+      "path": "evidence/audit-v5/chatgpt-round9-node-regression.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "40ac6c97ebfe5bd2aa0387cc1c0deca3e668a5ba",
+      "origin": "codex"
+    },
+    {
+      "path": "evidence/audit-v5/local-aud03-market-party-browser.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7a6865916ee5498e44008c5194b0a2b4f685aa81",
+      "origin": "codex"
+    },
+    {
+      "path": "evidence/audit-v5/local-aud22-sensitivity-and-coverage.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b9b103cf9ea3abaef0db00d8b7c500b3f493d39e",
+      "origin": "codex"
+    },
+    {
+      "path": "evidence/audit-v5/pr98-fastbus-factorial-local.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8fe0862d7550719104076951ca8596cf63e13f9a",
+      "origin": "codex"
+    },
+    {
+      "path": "evidence/audit-v5/pr98-local-fairness.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0b4074c253f094d6fe4c8ad645e70235f02f9122",
+      "origin": "codex"
+    },
+    {
+      "path": "evidence/audit-v5/pr98-local-maintenance-browser.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc1a01abcdc8e6fe45069522051695ea79c9d6fc",
+      "origin": "codex"
+    },
+    {
+      "path": "evidence/audit-v5/pr98-local-transactions.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52ec32f4d421d1667160c81070cc94cabd3518e8",
+      "origin": "codex"
+    },
+    {
+      "path": "public/ai.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0ae79387a7b5247854e2bb4bf099c41c6970c6f1",
+      "origin": "closeout"
+    },
+    {
+      "path": "public/fastbus-investment-v5.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "809e785321dc8f679a650bb0ca01712f182b04fa",
+      "origin": "closeout"
+    },
+    {
+      "path": "public/field-help-v5.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c93256edc32f8939d751df4c0d6e80bc9cea42b7",
+      "origin": "closeout"
+    },
+    {
+      "path": "public/innovation-v5.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2205915ae9e41a7622bc19196636d064e261ed59",
+      "origin": "closeout"
+    },
+    {
+      "path": "public/v5-center.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fe9dd49cea86cbd77ebfcc3775d265da8e7b8a4c",
+      "origin": "closeout"
+    },
+    {
+      "path": "public/workspace-guide-v5.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ff5150aeb292ed014c92e8320d7f49aac97b01c0",
+      "origin": "closeout"
+    },
+    {
+      "path": "public/workspace.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec8e12d081bfdc37d09566a321eff0bbe5cdab33",
+      "origin": "closeout"
+    },
+    {
+      "path": "src/audit-v5.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b79a2304c62b492451829e86e80eb547f4886af",
+      "origin": "closeout"
+    },
+    {
+      "path": "src/auth-failure-limit-v5.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a96bd3a22f994eb9c0f50e0837a5ae4040058063",
+      "origin": "closeout"
+    },
+    {
+      "path": "src/business-economics.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c5f30f50ebe66cd1884697dd39957c7b0713c0f",
+      "origin": "codex"
+    },
+    {
+      "path": "src/calibration-440.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ca6d97ec7897c320f3c0ead5f1773eec30c99eba",
+      "origin": "closeout"
+    },
+    {
+      "path": "src/capital.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f4eec344c2726f43fa56533726a3d6afc76347d0",
+      "origin": "codex"
+    },
+    {
+      "path": "src/contracts.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f425cc309d3480a486b7b9a86db127464a0205d8",
+      "origin": "codex"
+    },
+    {
+      "path": "src/debt-action-guard-v5.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dec062c5c0b1d6cfcca749da898bf0c1f8a3f224",
+      "origin": "closeout"
+    },
+    {
+      "path": "src/fairness-v5.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0164587b4e4b527cad74f286479a822b89ed3e27",
+      "origin": "codex"
+    },
+    {
+      "path": "src/fastbus-paired-evidence-v5.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3dd2bd47fd90d481a539a3ff8e8ddeac2d277fe1",
+      "origin": "codex"
+    },
+    {
+      "path": "src/fastbus-teaching-trial-v5.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3f0fd3d65832ea155696e198be01524dfac248f6",
+      "origin": "codex"
+    },
+    {
+      "path": "src/financial-evidence-guard-v5.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "75c88d3a52e7f1659bbcf87cc102dce78642cbff",
+      "origin": "closeout"
+    },
+    {
+      "path": "src/group-asset-elimination-v5.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "35235971ab86a44c3b4250400663a352f59fa94d",
+      "origin": "codex"
+    },
+    {
+      "path": "src/group-elimination-v5.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e8f775dc14bae18cbfdd9ae98da486296b4b00f5",
+      "origin": "codex"
+    },
+    {
+      "path": "src/league.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "63eae74829b628c115cbb4b82c83a664e24d9158",
+      "origin": "closeout"
+    },
+    {
+      "path": "src/maintenance-evidence-v5.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0dff74474cba8d36b6d89e2ea8343bc9a3d660c9",
+      "origin": "codex"
+    },
+    {
+      "path": "src/market-release-review-v5.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7605f0b443954cf8eb587cde91499f2875f2f548",
+      "origin": "codex"
+    },
+    {
+      "path": "src/minute-dispatch-v5.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a628d20da7de53c0b5e1eff7a482ed522e53eea6",
+      "origin": "codex"
+    },
+    {
+      "path": "src/named-tender-evidence-v5.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "796f7b02e77845ca95efe5f97a71b5692ce2985b",
+      "origin": "closeout"
+    },
+    {
+      "path": "src/parameter-applicability-v5.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e08a25773b0c4b45135f018b4d6679adeddd301c",
+      "origin": "closeout"
+    },
+    {
+      "path": "src/parameter-baseline-v5.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c0bc5f48659f3143ea606789279a9014cf1b57f7",
+      "origin": "codex"
+    },
+    {
+      "path": "src/season-migration-v5.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "86354715181c8a76cb7151adf768e10641cb5e0d",
+      "origin": "codex"
+    },
+    {
+      "path": "src/service-contract-source-v5.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f12f9b94902737d5c9759e7c05c31f07ac0dc75b",
+      "origin": "codex"
+    },
+    {
+      "path": "src/strategy-league.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e2ccc7f3bb78f948d3db04538bb37cb5c140791",
+      "origin": "codex"
+    },
+    {
+      "path": "tests/aud03-13-22-36-operating-evidence.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44586ecbea0d99829c64399f338867b25a1c50ce",
+      "origin": "closeout"
+    },
+    {
+      "path": "tests/aud06-core-pool-regression.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "23dfe8b7f870062d3653ab967d35f4183f28f9d8",
+      "origin": "codex"
+    },
+    {
+      "path": "tests/aud06-provenance-integration.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "49c96360a68b95c6bf37ba50547d68b007370860",
+      "origin": "codex"
+    },
+    {
+      "path": "tests/aud06-runtime-sensitivity.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb4097ce320d515b5b07d9f010fb71f4441163fa",
+      "origin": "codex"
+    },
+    {
+      "path": "tests/aud10-12-capital-resolution-liquidation.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1a02b13fd463e70d8b2794986f010d38818913d5",
+      "origin": "codex"
+    },
+    {
+      "path": "tests/aud16-33-history-credential.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fe0db5530a9edc037e444ffc3a950184746502e2",
+      "origin": "closeout"
+    },
+    {
+      "path": "tests/aud17-26-36-parallel.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "72ccd5ed9f2635684e3d5b5487f9554e2978d9d7",
+      "origin": "codex"
+    },
+    {
+      "path": "tests/aud17-34-36-evidence-close.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fb85161b03f23d4c979940e79627f55ca6a77895",
+      "origin": "codex"
+    },
+    {
+      "path": "tests/aud22-batch-v5.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d5d2d81ff4d8e2e5759d3b8c73b1a470f087da0a",
+      "origin": "closeout"
+    },
+    {
+      "path": "tests/aud35-36-contract-cash-return.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "94020795de34f21dcaf1f77ef0cec1e20e7860f3",
+      "origin": "codex"
+    },
+    {
+      "path": "tests/audit-v5.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1084f9d6b3ac7f75cda485cdde7179ad497d3d83",
+      "origin": "closeout"
+    },
+    {
+      "path": "tests/auth-failure-limit-v5.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5b9892da27bf957c916b629e320dc034e6074238",
+      "origin": "closeout"
+    },
+    {
+      "path": "tests/business-economics.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7bc57db7d1dd299f9213ea8b4fb003eb006295c",
+      "origin": "codex"
+    },
+    {
+      "path": "tests/calibration-440.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d076edb44a18bcbf9d917dfa2b7bf43b62405a1",
+      "origin": "closeout"
+    },
+    {
+      "path": "tests/contract-party-chain-v5.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d47e980e86cfe6507a8c3cff54ade13177c6983",
+      "origin": "codex"
+    },
+    {
+      "path": "tests/debt-action-guard-v5.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e601615c20f87e227ce4908f0819472cd0d77b91",
+      "origin": "closeout"
+    },
+    {
+      "path": "tests/dispatch-policy-v5.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5289a715589c292684109b8635713887ce02e50b",
+      "origin": "closeout"
+    },
+    {
+      "path": "tests/fastbus-investment-v5.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "491eeb71043179fc55be26f6ff6d1fb9d9773a85",
+      "origin": "closeout"
+    },
+    {
+      "path": "tests/fastbus-paired-evidence-v5.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd0381a9ddf4646a8b1cbbd329dd00e83aba1495",
+      "origin": "codex"
+    },
+    {
+      "path": "tests/fastbus-quarter-parameter-chain-v5.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3428026693d9463b38dfd67e0e0b8958c28fbc9b",
+      "origin": "closeout"
+    },
+    {
+      "path": "tests/fastbus-teaching-line-integration-v5.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0fcd7fedd1cf4c25b5252eb2ee9adfca808b3c9a",
+      "origin": "codex"
+    },
+    {
+      "path": "tests/field-help-v5.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8016e34db8f26bd515bbe195ac02247e1193a27b",
+      "origin": "closeout"
+    },
+    {
+      "path": "tests/finance-source-boundaries.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "872141b381e05cbd8275bc49c5e2bb8998239f66",
+      "origin": "codex"
+    },
+    {
+      "path": "tests/financial-evidence-guard-v5.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e4fb41123d59d938336f1c6550cf51cc7f9b47c",
+      "origin": "closeout"
+    },
+    {
+      "path": "tests/group-contract-terms-v5.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4a5756c3c725839e9b4730f08c370c51c374e39d",
+      "origin": "codex"
+    },
+    {
+      "path": "tests/group-finance-v5.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c60a712a7bc443294e9cd734eeecdd7b31022d76",
+      "origin": "codex"
+    },
+    {
+      "path": "tests/increment-fairness.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c894df94b3348538c7737bbffc0835770e8a3d5a",
+      "origin": "codex"
+    },
+    {
+      "path": "tests/insurance-history-chain-v5.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "146beacafd6a02f49851ed505d920066d1640b6e",
+      "origin": "closeout"
+    },
+    {
+      "path": "tests/intercompany-loan-v5.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "187ec3ed7dbf33e4d3fc7c01f0ed4e0da130151a",
+      "origin": "codex"
+    },
+    {
+      "path": "tests/maintenance-evidence-v5.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e988e2391ec1eb89aba80382e825d703f6933ec5",
+      "origin": "codex"
+    },
+    {
+      "path": "tests/market-hierarchy-settlement-v5.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f401cb75edabea420f3a11869e12130034fdca93",
+      "origin": "codex"
+    },
+    {
+      "path": "tests/named-tender-chain-v5.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c803f2f1ba123380b95825ec7fbb71916f3559a4",
+      "origin": "codex"
+    },
+    {
+      "path": "tests/named-tender-evidence-v5.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f04f50e1d9bd3bf35e7833602c1850e332bddf0",
+      "origin": "closeout"
+    },
+    {
+      "path": "tests/named-tender-v5.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "710c46bf42db7e1565aadfee0ddef3105f8eece8",
+      "origin": "codex"
+    },
+    {
+      "path": "tests/parameter-applicability-v5.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "950b4318fc689eee9a3139c2f8a115442ac30c95",
+      "origin": "closeout"
+    },
+    {
+      "path": "tests/parameter-baseline-v5.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "00f27694ba622ad77e377b189133cecf5d103dbd",
+      "origin": "codex"
+    },
+    {
+      "path": "tests/pk03-close-v5.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b06ce046e9534a184ba8a509861c2dc0146f3df",
+      "origin": "closeout"
+    },
+    {
+      "path": "tests/service-contract-source-v5.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b7352f681268115391b3b26a419fd0f2580daa36",
+      "origin": "codex"
+    },
+    {
+      "path": "tests/service-contract-terms-attribution-v5.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f78221b1ba34743c1a61ea298e0b8258f813216",
+      "origin": "codex"
+    },
+    {
+      "path": "tests/strategy-league.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8c4d7be441d514c2cd117b2e5527ef4cb7ea5a36",
+      "origin": "codex"
+    },
+    {
+      "path": "tests/workspace-guide-v5.test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4420aaf5332a2c7b00d0446a1f13b5d2c39e182c",
+      "origin": "closeout"
+    },
+    {
+      "path": "tools/aud06-gap-inventory.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "371c24d9f2145dd5f86aa3eef0c623b10c0fc7f6",
+      "origin": "codex"
+    },
+    {
+      "path": "tools/aud22-batch-core-v5.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "437c0b03edf324095a2d3730ee249bf0778fdf92",
+      "origin": "closeout"
+    },
+    {
+      "path": "tools/aud22-batch-run-v5.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf405c4fe7167bf5a422fa28bac6d27af7d315b4",
+      "origin": "closeout"
+    },
+    {
+      "path": "tools/aud22-scenario-plan-v5.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1925ed284c3d1da3a7868f4d266b201754395789",
+      "origin": "closeout"
+    },
+    {
+      "path": "tools/browser-aud13-14-market.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c3e4a980ab5c5d353b1af4d503c4092e7d9181e7",
+      "origin": "codex"
+    },
+    {
+      "path": "tools/browser-aud33-dispatch.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b865033d103aef2640369cc6d4e5cfa0dc6c923",
+      "origin": "codex"
+    },
+    {
+      "path": "tools/fastbus-fairness-factorial-v5.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a90c01af7d6316860777ee347a5a2ad20b32ec9",
+      "origin": "codex"
+    },
+    {
+      "path": "tools/fastbus-loss-diagnostics-v5.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d3311ae17190fd46d5b6646a4ae0fcc8b08ebb10",
+      "origin": "codex"
+    },
+    {
+      "path": "tools/fastbus-paired-trial-v5.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "35045dfebbb59c8eb57b1779c00a0fb3755a89d3",
+      "origin": "codex"
+    }
+  ],
+  "retained": [
+    {
+      "path": "docs/V5-zero-ci-business-playability-review.md",
+      "sha": "17bdf5da4bde97234d6db15664536cb6265653ed"
+    },
+    {
+      "path": "docs/V5-zero-ci-final-acceptance-handoff.md",
+      "sha": "dba37c6520470d1c461babf23e070a4f20e3279f"
+    },
+    {
+      "path": "docs/V5-zero-ci-requirement-trace-review.md",
+      "sha": "7304ff6d71b26e527efafb484b47c645436c1c90"
+    },
+    {
+      "path": "docs/V5-zero-ci-strategy-reset-review.md",
+      "sha": "d0c90f391e55b0fb565c1753ad6e523881b89d93"
+    },
+    {
+      "path": "evidence/zero-ci-quality/round11-targeted-hashes.json",
+      "sha": "c3525e4f1fc23facc009a4af7393b6bf5c043997"
+    },
+    {
+      "path": "evidence/zero-ci-quality/round12-business-economics.json",
+      "sha": "84e2ab44ec7c8ca67da6b79f75113004060d9bc8"
+    },
+    {
+      "path": "evidence/zero-ci-quality/round13-ux-ai-review.json",
+      "sha": "3f02a94709fe3af30fe832ee5e10677d42b3af88"
+    },
+    {
+      "path": "evidence/zero-ci-quality/round17-strategy-advisor.json",
+      "sha": "0b0479a238b477218a410f181fe4b69cc8065f74"
+    },
+    {
+      "path": "evidence/zero-ci-quality/round18-strategy-reset-commercial.json",
+      "sha": "9b57eda3925342908ca06d8edea163bab4bcda33"
+    },
+    {
+      "path": "evidence/zero-ci-quality/round20-teaching-championship.json",
+      "sha": "722bfd29c11fc52fcfa31a1e5e6e4a7da4c66bb2"
+    },
+    {
+      "path": "public/season-admin-v5.html",
+      "sha": "74865fec132f18b67423a5234b9821a5a726aa6f"
+    },
+    {
+      "path": "src/advisors.js",
+      "sha": "5dbe9b9520825e1036b468afd9fba34d4f37ea20"
+    },
+    {
+      "path": "src/ai-host-v5.js",
+      "sha": "7cda72c5961350ce4da694f7e53875ee7562c4e8"
+    },
+    {
+      "path": "src/ai-mentor-v5.js",
+      "sha": "75be8dce9c726e68801f937f9c87b7f0e0ea1553"
+    },
+    {
+      "path": "src/championship.js",
+      "sha": "eb36f48cc9b5cf6856b196b7433e892dfedf0061"
+    },
+    {
+      "path": "src/crisis-exit-projection-v5.js",
+      "sha": "d80948e916f209f5842014b22fd7cb70a02764bb"
+    },
+    {
+      "path": "src/event-scenarios-v5.js",
+      "sha": "753de7e2c878884c8d550cdd8f99ffcf459bdeee"
+    },
+    {
+      "path": "src/fastbus-diagnostics-v5.js",
+      "sha": "cbf09c2903a504f002b7bc98744c75693d2df4fe"
+    },
+    {
+      "path": "src/settled-capital-v5.js",
+      "sha": "dcfb6926017954b475a370da65d741077a327c89"
+    },
+    {
+      "path": "src/teaching.js",
+      "sha": "346a497e08e814a4cbd6025a5f176734372ad4f3"
+    },
+    {
+      "path": "src/v5-integration.js",
+      "sha": "08addc05d7ed0b945106b7eadc36ebf8a777b6c7"
+    },
+    {
+      "path": "tests/advisors.test.js",
+      "sha": "929b19cf5ceb0ab21ea3db4d7c35679afb75ff69"
+    },
+    {
+      "path": "tests/ai-host-prepare-rc15.test.js",
+      "sha": "ca8c5dde599028df5dfb604b104c42476e188ec5"
+    },
+    {
+      "path": "tests/ai-mentor-v5.test.js",
+      "sha": "ce3e79200ae9e2a86f03290b7279f11754d0470f"
+    },
+    {
+      "path": "tests/aud03-party-hierarchy.test.js",
+      "sha": "b536ece43f0ad109517ddd4f7c25205a1fb414c7"
+    },
+    {
+      "path": "tests/aud22-fastbus-integrity.test.js",
+      "sha": "a9d1ed8169b2d15bab5b00ef377056e0d595f09b"
+    },
+    {
+      "path": "tests/aud36-opening-evidence.test.js",
+      "sha": "5f089bf4b26f739b5d9bc2d0e679ca77d92767ef"
+    },
+    {
+      "path": "tests/crisis-exit-projection-v5.test.js",
+      "sha": "3371e5787ce13c43c4a3d3c3f4d90c04b026713d"
+    },
+    {
+      "path": "tests/event-control-v5.test.js",
+      "sha": "2f243baaacf3e72d2bfb8132b63766c61b493a8b"
+    },
+    {
+      "path": "tests/group-interest-source-v5.test.js",
+      "sha": "7161c8e07a5582d0b924c46cc493d60b49724e03"
+    },
+    {
+      "path": "tests/market-hierarchy-audit-v5.test.js",
+      "sha": "38f02a043debe210256468001f9c5f0cedf3db4d"
+    },
+    {
+      "path": "tests/release17.test.js",
+      "sha": "08c48cd0369e4f88a1c8bb3465d400ba1cd8b428"
+    },
+    {
+      "path": "tests/season-format.test.js",
+      "sha": "8ecab69e663aa884f592ea5fcc111b6490f8c8b9"
+    },
+    {
+      "path": "tests/teaching.test.js",
+      "sha": "46815ddaf0182c408a282ecf67fb71b81866233b"
+    },
+    {
+      "path": "tests/ux-quickstart-v5.test.js",
+      "sha": "f552350eb9547dd0c2f7d286d19b570332bb8bde"
+    },
+    {
+      "path": "tools/browser-workspace.py",
+      "sha": "279e6ce6ef2951b1b3e8081546fa245d292a2c6d"
+    },
+    {
+      "path": "workshop/V5-calibration-collection.csv",
+      "sha": "ca4fe6127ae617dacb139455b8f6c439016cd1bf"
+    },
+    {
+      "path": "workshop/V5-raw-operating-data-dictionary.csv",
+      "sha": "422a5c916def38470fe38db6cd1e1be27ee25d3f"
+    },
+    {
+      "path": "workshop/V5-release-acceptance-checklist.csv",
+      "sha": "d6da203c9af54440794215abf06cf4b4ff04c405"
+    },
+    {
+      "path": "workshop/V5-release-workshop-runbook.md",
+      "sha": "d533946cfd523478f9d2d9c0f0913d687e51c0a9"
+    }
+  ],
+  "unresolved": [
+    {
+      "path": "config/audit-v5.json",
+      "base": "385a0b1132eadcae0d972b057c25d143ab30b6bc",
+      "staging": "6fec2b0edc109b5a8fb0df99da84cdf6057b798b",
+      "closeout": "de0d46d044aab19897743bbfce60496a082db450",
+      "codex": "622cf1cbf85f2d69dfea12b5987ba598b955d6c7"
+    },
+    {
+      "path": "deployment/preflight-440.js",
+      "base": "c568cceadb8f430bc5c0890b32ca2c2422253815",
+      "staging": "0ecd45f34c59fad7c3859fbad9d4b0d86ce0ba5d",
+      "closeout": "c568cceadb8f430bc5c0890b32ca2c2422253815",
+      "codex": "d6719a15913085dc5c5c34c89e53cfce7aa7793b"
+    },
+    {
+      "path": "docs/HANDOVER.md",
+      "base": "dd9f583e182c7f10078133bdfbe4912076342800",
+      "staging": "095eca9f40e8e9ce3327ecfb8b9d13c939fdb3d6",
+      "closeout": "b60ad939a8e819a44e75e18adcc64844bde4139c",
+      "codex": "a6849aff124b2c3a8585618e1dfe9b101b5a68ef"
+    },
+    {
+      "path": "governance-server.js",
+      "base": "2bffb99e493d332ea074f2015ef7463fda5db549",
+      "staging": "0ef44a1c6d5226a9708b7c0283e33b5da526ed5a",
+      "closeout": "864daa01a00d5870eeb414f8c198f7f314c05c54",
+      "codex": "facd01c7eedf50ab10d86e6deff067f1ec9e13ee"
+    },
+    {
+      "path": "public/governance.html",
+      "base": "8e351b9d896c38e85f7f1df7b949706bd1a46161",
+      "staging": "58a56c1519124d0ff105268f8cc5c30a7baa2b3a",
+      "closeout": "35e86b761959946d0ba63013f91e51cd3caf5d65",
+      "codex": "8e351b9d896c38e85f7f1df7b949706bd1a46161"
+    },
+    {
+      "path": "public/minute-dispatch-v5.html",
+      "base": "542bba898f2c834895e8b4301dd20b8c1696c90d",
+      "staging": "542bba898f2c834895e8b4301dd20b8c1696c90d",
+      "closeout": "c280b0607eafb097c43db0740ad7aaf9d4acc054",
+      "codex": "e39b4454778fc875a09fd874bb41128d6ed87632"
+    },
+    {
+      "path": "public/teaching.html",
+      "base": "4afe50130110e82bde2b4a61853b2ed13259ee94",
+      "staging": "c5da8c4c58d63d9a51907db4562ae678aec3c43c",
+      "closeout": "6763d39d013f359537a16f880809f1b7272d506c",
+      "codex": "4afe50130110e82bde2b4a61853b2ed13259ee94"
+    },
+    {
+      "path": "public/workspace.html",
+      "base": "4daffbe2e7d8ded50ca9f66414349b8c60922080",
+      "staging": "ac69339e52ee6f3cff899bbdc80ab92c2850113c",
+      "closeout": "36d206e869a4b1ab46ffbedbeedcb6c7606c81c3",
+      "codex": "4daffbe2e7d8ded50ca9f66414349b8c60922080"
+    },
+    {
+      "path": "public/workspace.js",
+      "base": "1e38d97d507023b8c1a4de8fe90fb8168e7a0b6e",
+      "staging": "3c65b89a48476d37d14125d3831d84d19b69c00e",
+      "closeout": "af368dff9e0cb97502afb384e5c2608756b12319",
+      "codex": "3197a1bb47fe449d88c565c52a35b156d5036407"
+    },
+    {
+      "path": "src/auth-rate-v5.js",
+      "base": null,
+      "staging": "6a7f1ea1a83a4f6b39ee42d2c10fa626de68fe66",
+      "closeout": null,
+      "codex": "5ba4a306d9ec4f1ce93bbc9ab9cf59188ba2dacf"
+    },
+    {
+      "path": "src/business-roic-v5.js",
+      "base": "691839e9a12d27bad8e8f8f5737bd29fe8936d9f",
+      "staging": "691839e9a12d27bad8e8f8f5737bd29fe8936d9f",
+      "closeout": "0cc0888479c43e28affb3105ab2e0d8c963cc992",
+      "codex": "af2c86a4ea3d7b309b024145017d79288a34e8d8"
+    },
+    {
+      "path": "src/governance.js",
+      "base": "ccb29e1b05f476d2cd41278b03298e4acc32e9bd",
+      "staging": "eb3f365c1238cd4f7270e234f6cbbd637d879933",
+      "closeout": "ccb29e1b05f476d2cd41278b03298e4acc32e9bd",
+      "codex": "3c4da239eb09d5e7e0cd66b222dabe9e64cfcef9"
+    },
+    {
+      "path": "src/group-finance-v5.js",
+      "base": "fb0c125b2930771ebee2d56c7104e7d3add52398",
+      "staging": "fb0c125b2930771ebee2d56c7104e7d3add52398",
+      "closeout": "b582893b2a9a47ba93d774ff0055a8e107a459bd",
+      "codex": "fcc5b8b556b0b135b64ded3ee7e599f947fb4583"
+    },
+    {
+      "path": "src/group-interest-source-v5.js",
+      "base": null,
+      "staging": "55e71bb2118803a6f72ecba0eec7e79e78e325d1",
+      "closeout": null,
+      "codex": "1a5035cb43538bfa91de0d809badff9cd5d012fb"
+    },
+    {
+      "path": "src/group-loan-v5.js",
+      "base": "7dcc7e24fd2f47fea940a96c10c48efba05b4f6a",
+      "staging": "18fe32dd94c613c478144b37db990eb67bb8f0a3",
+      "closeout": "7dcc7e24fd2f47fea940a96c10c48efba05b4f6a",
+      "codex": "3192a9c4a7764d69fc16b14efb2d4498af85d4ae"
+    },
+    {
+      "path": "src/market-hierarchy-audit-v5.js",
+      "base": "6db4a9789006c98e21da6bdaf4f868089f684098",
+      "staging": "36209229dc5de50fe951fd7a58367ed543239396",
+      "closeout": "6db4a9789006c98e21da6bdaf4f868089f684098",
+      "codex": "36fa5662fd88388602012701b1321ae5cce23715"
+    },
+    {
+      "path": "src/named-tender-v5.js",
+      "base": "5d97f5f30da8c12b443dca6b4e0164452e2339e9",
+      "staging": "5d97f5f30da8c12b443dca6b4e0164452e2339e9",
+      "closeout": "68c1e8940c3db8c634778bbc10a296dbb65b9091",
+      "codex": "0597e046c1d00c40bc808c354044a6869bfbe1f6"
+    },
+    {
+      "path": "src/parameter-provenance-v5.js",
+      "base": "b2926db8755bddcfe575363e9f5375e906403136",
+      "staging": "b2926db8755bddcfe575363e9f5375e906403136",
+      "closeout": "5b9063b4ad17f7b5732ecd37a5bc78b3a2835bfd",
+      "codex": "5649b490ca33ffd254500ede94d9c183155ff3b6"
+    },
+    {
+      "path": "src/parameter-review-v5.js",
+      "base": "1acce374e671a4fe6827f7facd114fa15ca750aa",
+      "staging": "34b617939e7f1d5924d522be084896c84cdcd0ad",
+      "closeout": "4a58b364669158c96d79a9dd5cf14c4415db9ba4",
+      "codex": "514d0513b5ca38a85ccf1d3cb21c892fa9dabab6"
+    },
+    {
+      "path": "src/quarterly-transactions.js",
+      "base": "44b844001c14a6e8efdcc5cd905a58eec74a263f",
+      "staging": "aa200686d2e9dcc945690669d82d7d1836d704a1",
+      "closeout": "442cad400dc68ba1d0ea1b112231e5d7933101a3",
+      "codex": "36638ba7501287ac08a9af6cd8a7b46a05dfd641"
+    },
+    {
+      "path": "src/vehicle-insurance-v5.js",
+      "base": "5493e1a35b6edb5e1475d284ef6e4bce67a7b04a",
+      "staging": "cb54c4023939eae5d8609bd5f117d916b55e1aca",
+      "closeout": "a6a435d249b10b7d98d5f8b7e81ce968ef982642",
+      "codex": "acab3c9c6df2d8419be8884db2ba01be35284dac"
+    },
+    {
+      "path": "src/workspace.js",
+      "base": "d83c8ce3120de2f60cb777d2da7bd62263d314f6",
+      "staging": "d83c8ce3120de2f60cb777d2da7bd62263d314f6",
+      "closeout": "a73a511bb3d568a09377bf68ec0e4db82612e2d4",
+      "codex": "47d984cdd5ae2d1bfb11da2fd802b42145c0f7b5"
+    },
+    {
+      "path": "tests/aud10-bank-conversion-continuity.test.js",
+      "base": "36f3a413aa8d3dc627958903a13a8e81d7f6c969",
+      "staging": "1f575aa947e9af3a9069f657fe688b070cd481bb",
+      "closeout": "390263da9fdbe1a4e21beb1bce7dd23e3bf64fdb",
+      "codex": "36f3a413aa8d3dc627958903a13a8e81d7f6c969"
+    },
+    {
+      "path": "tests/aud12-natural-liquidation.test.js",
+      "base": null,
+      "staging": "12b4c0bd3ead7e91f542f9e9789eca0818083786",
+      "closeout": null,
+      "codex": "6321f8bb8d1ae3e56d19190018b194ac5236a5e3"
+    },
+    {
+      "path": "tests/aud22-distinct-blocks.test.js",
+      "base": null,
+      "staging": "df7751c644a7d42c563f2f0099b4d4aaaa549644",
+      "closeout": null,
+      "codex": "4c3ab2163bd6593ea9bf60e374898eb7719f3b12"
+    },
+    {
+      "path": "tests/aud22-evidence-coverage.test.js",
+      "base": "fe40a26c0f01c413d7278151f3c5395176bb22b2",
+      "staging": "b69e4afa24d3163eb56a3a45d7695b7dc948658b",
+      "closeout": "b69e4afa24d3163eb56a3a45d7695b7dc948658b",
+      "codex": "bddb680ad3c744e8cb0aee1f9c6045d7771b9641"
+    },
+    {
+      "path": "tests/aud25-auth-rate-http.test.js",
+      "base": null,
+      "staging": "c6b3e3a4beecf84134a0598e5db7cb72d40de5f0",
+      "closeout": null,
+      "codex": "3ecd1bf67d58fc74c427ab9fabaffb8b9e3839b5"
+    },
+    {
+      "path": "tests/aud34-claim-chain-disclosure.test.js",
+      "base": null,
+      "staging": "3c65d25fdacb621b949fe419a63763a0da90b717",
+      "closeout": null,
+      "codex": "0101f44716eb249c18d37a3732bac29dc48e289f"
+    },
+    {
+      "path": "tests/aud34-insurance-admin-disclosure.test.js",
+      "base": "f77872d49c4b29403ce881622e9e06b42ebef47e",
+      "staging": "f77872d49c4b29403ce881622e9e06b42ebef47e",
+      "closeout": "9679cdc81e31bf359343cb9f65362bd1043fb5c8",
+      "codex": "63ff6db3220926db68823f259f883a65488fedaf"
+    },
+    {
+      "path": "tests/aud35-interest-journal-integrity.test.js",
+      "base": null,
+      "staging": "5d28c6f8d273d8c84dd9e3a44813b4eeb026ea86",
+      "closeout": null,
+      "codex": "bdcdebfb29d6a78e8ac67cf8252d90b265101ac3"
+    },
+    {
+      "path": "tests/auth-rate-v5.test.js",
+      "base": null,
+      "staging": "31e3bb6bd38d5d8e3d8e8fb7f7d9a7758d0dcfa6",
+      "closeout": null,
+      "codex": "966dacb3559ea01eb12ef1083259a8bac6377a86"
+    },
+    {
+      "path": "tests/deployment-preflight-440.test.js",
+      "base": "ea80d63e31b62841a635e484831aa156c0b7e2f0",
+      "staging": "dbf56aa8ff762ddb48b6f160c1025af0ac9165d4",
+      "closeout": "ea80d63e31b62841a635e484831aa156c0b7e2f0",
+      "codex": "de624b60bc2e3006f3dd654f946881331d8c26b1"
+    },
+    {
+      "path": "tests/p0-crisis-cashflow-release.test.js",
+      "base": "1584af582d368449da0175d7d4eecda3919694cd",
+      "staging": "c9a7f8fa3edac42c2fc2ea90de6e08d4de06cfe1",
+      "closeout": "5b212e985a23462e2176451b5607f267a730db32",
+      "codex": "1584af582d368449da0175d7d4eecda3919694cd"
+    },
+    {
+      "path": "tests/parameter-review-v5.test.js",
+      "base": "d6a0a3fe80631ef18a14ddb538706654dd273ed7",
+      "staging": "8bbafb03a70cac73c3014abd64e427530ab350d2",
+      "closeout": "f59bf11b2278cfa3f40e0dfc06cf561f3c67bcac",
+      "codex": "660bd9efdb94dcf852f3b2909d206ff822dfd2bf"
+    },
+    {
+      "path": "tools/aud22-distinct-blocks.js",
+      "base": null,
+      "staging": "be8c7163eb6ebb2609d194cf998b799034f75bb0",
+      "closeout": null,
+      "codex": "33ed4fe92d7839be794db5eb14f1859293a144e8"
+    },
+    {
+      "path": "tools/aud22-evidence-coverage.js",
+      "base": "65a4054f2f90a956eaa45fb00fa3882b7ce43748",
+      "staging": "d5b7a78e6c6ecdb7132e5cc9f797daca3cbd0fdd",
+      "closeout": "19d4999d4f15762477e42be071fd3aa86596cd7e",
+      "codex": "ff40e6495d1d6e4387e12a0f62da8350a855acea"
+    },
+    {
+      "path": "tools/browser-aud07-native-contracts.py",
+      "base": "b7d28c584b5db468675f1bdcbb813259faf9ae15",
+      "staging": "d1dbec0227e9af22f17e61cc7bb5adbd5325c6a8",
+      "closeout": "b7d28c584b5db468675f1bdcbb813259faf9ae15",
+      "codex": "ed20f88aabee61a2576457770c3a8b875c1acfa6"
+    }
+  ],
+  "acceptance": {
+    "newTestsExecuted": 0,
+    "fullAudit": "not_run",
+    "fullRegression": "not_run",
+    "mainMerge": false,
+    "ciRequested": false
+  },
+  "next": "Reconcile 37 paths, validate imports and ledger evidence per exact blobs, run full regression on final candidate; use single workflow_dispatch for dayun-ci.yml when available."
+}

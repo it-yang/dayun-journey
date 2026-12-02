@@ -5,7 +5,7 @@ const F=require('./finance');
 const cents=n=>Math.round(n*100), money=n=>n/100;
 function entity(row,journals){
  const movement={shareCapital:0,retainedEarnings:0,otherEquity:0},sources=[];
- for(const j of journals)for(const e of j.entries){if(e.teamId!==row.teamId)continue;const a=A.canonicalAccount(e,j);if(!Object.hasOwn(movement,a))continue;const n=cents(e.amount)*(e.side==='credit'?1:-1);movement[a]+=n;sources.push({journalId:j.id,account:a,amount:money(n)});}
+ for(const j of journals)for(const e of j.entries){if(e.teamId!==row.teamId)continue;const a=A.canonicalAccount(e,j);if(!Object.hasOwn(movement,a))continue;if(!Number.isFinite(e.amount)||e.amount<0||!Number.isSafeInteger(cents(e.amount))||Math.abs(e.amount-money(cents(e.amount)))>1e-8||!['credit','debit'].includes(e.side))throw Error('invalid equity movement source');const n=cents(e.amount)*(e.side==='credit'?1:-1);movement[a]+=n;sources.push({journalId:j.id,account:a,amount:money(n)});}
  const opening=Object.fromEntries(row.financialCloseAudit.openingJournal.entries.map(e=>[e.account,e.amount*(e.side==='debit'?1:-1)*A.balanceSigns[e.account]]));
  const closing=row.statements.balanceSheet;
  const report=F.equityMovementStatement({opening,closing,netProfit:row.statements.incomeStatement.netProfit,movements:{shareCapitalAdjustments:money(movement.shareCapital),retainedEarningsAdjustments:money(movement.retainedEarnings),otherEquityMovements:money(movement.otherEquity)}});

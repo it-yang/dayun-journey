@@ -16,12 +16,22 @@ test('AUD-34 outstanding claims block liquidation atomically; collect before for
  const approve=(id)=>{let cap=C.proposeResolution(tx.capitalState,{id,companyId:'T1',type:'liquidation',proposedBy:'T1'});cap=C.castVote(cap,{resolutionId:id,holderId:'T1',vote:'yes'});tx.capitalState=C.closeResolution(cap,id);};
  approve('R-LQ');const rejected=structuredClone(tx);Q.stageCapitalAction(rejected,'liquidateCompany',{id:'LQ-REJECTED',companyId:'T1',assetProceeds:target.balance.totalAssets-target.balance.cash,resolutionId:'R-LQ',hostApproved:true},'Y1Q2');
  const hash=L.hash({l,rejected});a.throws(()=>Q.settle(rejected,l,plans(),{}),{code:'LIQUIDATION_FINANCIAL_ASSETS_UNRESOLVED'});a.equal(L.hash({l,rejected}),hash);
- step();a.equal(I.disclosure(l,'T1').periods.at(-1).status,'awaiting_next_quarter');
+ step();a.equal(I.disclosure(l,'T1',tx.ledger.journals).periods.at(-1).status,'awaiting_next_quarter');
+ const fabricated=structuredClone(l);fabricated.history[1].rows[0].lifecycleSummary.insurance.timing.outstandingClaims[0].vehicleId='unrelated-vehicle';a.equal(I.disclosure(fabricated,'T1',tx.ledger.journals).periods.at(-1).status,'review_required');a.equal(I.disclosure(l,'T1',tx.ledger.journals).periods.at(-1).status,'awaiting_next_quarter');
+ const terminalFixture=structuredClone(l),terminalJournals=tx.ledger.journals;
  const q3=L.runQuarter(l,plans(),{}),t3=q3.teams[0],claim3=q3.history.at(-1).rows[0].lifecycleSummary.insurance.timing;a.equal(claim3.cashCollectedWan,pre.closingClaimReceivableWan);a.equal(claim3.closingClaimReceivableWan,0);a.equal(t3.balance.accountsReceivable,0);
  approve('R-LQ-3');Q.stageCapitalAction(tx,'liquidateCompany',{id:'LQ-3',companyId:'T1',assetProceeds:t3.balance.totalAssets-t3.balance.cash,resolutionId:'R-LQ-3',hostApproved:true},'Y1Q3');step();
- a.equal(l.teams[0].status,'exited');a.equal(l.teams[0].balance.accountsReceivable,0);a.equal(l.history.at(-1).rows[0].financialCloseAudit.status,'reconciled');const d=I.disclosure(l,'T1').periods.at(-1);a.equal(d.status,'no_pending_claim');a.equal(d.closingWan,0);a.equal(d.collectedWan,pre.closingClaimReceivableWan);
- step();a.equal(I.disclosure(l,'T1').periods.at(-1).status,'no_pending_claim');a.equal(tx.ledger.journals.filter(j=>j.id==='OP:Y1Q3:T1:insurance-collection').length,1);a.ok(!tx.ledger.journals.some(j=>j.id==='OP:Y1Q4:T1:insurance-collection'));
- const current={...s,league:l,transactions:tx};const own=W.view(current,c.teams[0].members[0].token).own.insuranceDisclosure;a.deepEqual(own,I.disclosure(l,'T1'));a.equal(W.view(current,c.teams[1].members[0].token).own.insuranceDisclosure.teamId,'T2');a.equal(W.view(current,c.host).own,undefined);
+ a.equal(l.teams[0].status,'exited');a.equal(l.teams[0].balance.accountsReceivable,0);a.equal(l.history.at(-1).rows[0].financialCloseAudit.status,'reconciled');const d=I.disclosure(l,'T1',tx.ledger.journals).periods.at(-1);a.equal(d.status,'no_pending_claim');a.equal(d.closingWan,0);a.equal(d.collectedWan,pre.closingClaimReceivableWan);
+ const damaged=structuredClone(l);damaged.history[2].rows[0].lifecycleSummary.insurance.timing.collectedClaims[0].vehicleId='wrong-vehicle';a.equal(I.disclosure(damaged,'T1',tx.ledger.journals).periods.at(-1).status,'review_required');a.equal(I.disclosure(l,'T1',tx.ledger.journals).periods.at(-1).status,'no_pending_claim');
+ step();a.equal(I.disclosure(l,'T1',tx.ledger.journals).periods.at(-1).status,'no_pending_claim');a.equal(tx.ledger.journals.filter(j=>j.id==='OP:Y1Q3:T1:insurance-collection').length,1);a.ok(!tx.ledger.journals.some(j=>j.id==='OP:Y1Q4:T1:insurance-collection'));
+ const current={...s,league:l,transactions:tx};const own=W.view(current,c.teams[0].members[0].token).own.insuranceDisclosure;a.deepEqual(own,I.disclosure(l,'T1',tx.ledger.journals));a.equal(W.view(current,c.teams[1].members[0].token).own.insuranceDisclosure.teamId,'T2');a.equal(W.view(current,c.host).own,undefined);
  // Boundary-only fixture of a known nonzero claim; not an actual completed season.
- const fixture=structuredClone(projected);fixture.config.years=.5;fixture.history[1].rows[0].financialCloseAudit={status:'reconciled'};a.equal(I.disclosure(fixture,'T1').periods.at(-1).status,'pending_after_season');
+ terminalFixture.config.years=.5;
+ a.equal(I.disclosure(terminalFixture,'T1',terminalJournals).periods.at(-1).status,'pending_after_season');
+ const altered={...current,transactions:structuredClone(tx)};
+ altered.transactions.ledger.journals=altered.transactions.ledger.journals.filter(j=>j.id!=='OP:Y1Q3:T1:insurance-collection');
+ const ownBroken=W.view(altered,c.teams[0].members[0].token).own.insuranceDisclosure;
+ a.equal(ownBroken.periods[2].status,'review_required');
+ a.equal(ownBroken.periods[2].collectedWan,undefined);
+ a.deepEqual(W.view(altered,c.teams[1].members[0].token).own.insuranceDisclosure,W.view(current,c.teams[1].members[0].token).own.insuranceDisclosure);
 });

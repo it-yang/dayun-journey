@@ -31,6 +31,28 @@ function settleNext(league, tx) {
   const decisions = League.plans(league, league.period + 1, 'equal');
   return Tx.settle(tx, league, decisions, {});
 }
+
+// Read the actual posted period journals, never infer an equity adjustment from the closing balance.
+function verifyPostedEquity(out) {
+  const h=out.league.history.at(-1),journals=out.transactions.ledger.journals.filter(j=>j.periodId===h.periodId);
+  const E=require('../src/group-equity-v5'),A=require('../src/quarter-close-audit'),Book=require('../src/cumulative-ledger');
+  const cents=n=>Math.round(n*100),accounts=['shareCapital','retainedEarnings','otherEquity'];
+  for(const row of h.rows){
+    const report=E.entity(row,journals),opening=row.financialCloseAudit.openingJournal.entries;
+    assert.equal(report.ok,true);assert.ok(Object.values(report.componentDifferences).every(x=>x===0));
+    for(const account of accounts){
+      const entries=journals.flatMap(j=>j.entries.filter(e=>e.teamId===row.teamId&&A.canonicalAccount(e,j)===account).map(e=>({journalId:j.id,account,amount:(e.side==='credit'?1:-1)*e.amount})));
+      const source=entries.reduce((s,e)=>s+cents(e.amount),0);
+      const open=opening.filter(e=>e.account===account).reduce((s,e)=>s+(e.side==='credit'?1:-1)*cents(e.amount),0);
+      const profit=account==='retainedEarnings'?cents(row.statements.incomeStatement.netProfit):0;
+      assert.equal(cents(row.statements.balanceSheet[account]),open+source+profit);
+      assert.deepEqual(report.sourceMovements.filter(e=>e.account===account),entries);
+    }
+    assert.equal(cents(report.closingEquity),cents(row.statements.balanceSheet.totalEquity));
+    Book.verify(out.transactions.cumulativeBook.ledger,row.teamId,out.league.teams.find(t=>t.id===row.teamId).balance);
+  }
+}
+
 async function runToQ4(league, tx) {
   for (let i=0;i<3;i++) {
     const out = settleNext(league, tx);
@@ -158,6 +180,7 @@ test('17C-08 capital increase updates statements, journals and both cap-table pr
   approveResolution(tx,{id:'RES-CI-17C',type:'capital_increase'});
   Tx.stageCapitalAction(tx,'capitalIncrease',{id:'CI-17C',companyId:'T1',investorId:'T2',amount:100,preMoneyValuation:1000,resolutionId:'RES-CI-17C'},'Y1Q1');
   const out=Tx.settle(tx,league,decisions,{});
+  verifyPostedEquity(out);
   assert.ok(out.league.history.at(-1).rows.every(r=>r.financialCloseAudit.status==='reconciled'),JSON.stringify(out.league.history.at(-1).rows.filter(r=>r.financialCloseAudit.status!=='reconciled').map(r=>({team:r.teamId,d:r.financialCloseAudit.differences,u:r.financialCloseAudit.unmappedAccounts,c:r.financialCloseAudit.unclassifiedCash}))));
   assert.equal(out.league.teams[0].balance.cash,6109.94);
   assert.equal(out.league.teams[0].balance.shareCapital,8898);
@@ -177,6 +200,7 @@ test('17C-09 transferShares and acquireShares use target-specific carrying value
     approveResolution(tx,{id:`RES-${action}`,companyId:'T3',type,holderId:'T1'});
     Tx.stageCapitalAction(tx,action,{id:`OP-${action}`,targetCompanyId:'T3',sellerId:'T1',buyerId:'T2',sharesPct:10,price:20,carryingValue:10,sellerConsent:true,buyerConsent:true,hostApproved:true,resolutionId:`RES-${action}`},'Y1Q1');
     const out=Tx.settle(tx,league,decisions,{});
+  verifyPostedEquity(out);
   assert.ok(out.league.history.at(-1).rows.every(r=>r.financialCloseAudit.status==='reconciled'),JSON.stringify(out.league.history.at(-1).rows.filter(r=>r.financialCloseAudit.status!=='reconciled').map(r=>({team:r.teamId,d:r.financialCloseAudit.differences,u:r.financialCloseAudit.unmappedAccounts,c:r.financialCloseAudit.unclassifiedCash}))));
     assert.equal(out.league.teams[0].balance.investments,140);
     assert.equal(out.league.teams[1].balance.investments,20);
@@ -190,6 +214,7 @@ test('17C-10 vehicle asset acquisition moves powertrain asset and reconciles bot
   approveResolution(tx,{id:'RES-AA-17C',type:'asset_acquisition'});
   Tx.stageCapitalAction(tx,'acquireAsset',{id:'AA-17C',assetId:'VEHICLE:T1:T1-gasoline-1',sellerId:'T1',buyerId:'T2',price:40,assumedLiabilities:0,resolutionId:'RES-AA-17C',sellerConsent:true,buyerConsent:true,hostApproved:true},'Y1Q1');
   const out=Tx.settle(tx,league,decisions,{});
+  verifyPostedEquity(out);
   assert.ok(out.league.history.at(-1).rows.every(r=>r.financialCloseAudit.status==='reconciled'),JSON.stringify(out.league.history.at(-1).rows.filter(r=>r.financialCloseAudit.status!=='reconciled').map(r=>({team:r.teamId,d:r.financialCloseAudit.differences,u:r.financialCloseAudit.unmappedAccounts,c:r.financialCloseAudit.unclassifiedCash}))));
   assert.equal(out.league.teams[0].vehicles.some(v=>v.id==='T1-gasoline-1'),false);
   assert.equal(out.league.teams[1].vehicles.find(v=>v.id==='T1-gasoline-1').type,'gasoline');
@@ -219,6 +244,7 @@ test('17C-12 liquidation derives quarter-end asset book value and completes exit
   approveResolution(tx,{id:'RES-LQ-17C',type:'liquidation'});
   Tx.stageCapitalAction(tx,'liquidateCompany',{id:'LQ-17C',companyId:'T1',assetProceeds:projectedTeam.balance.totalAssets-projectedTeam.balance.cash,resolutionId:'RES-LQ-17C',hostApproved:true},'Y1Q1');
   const out=Tx.settle(tx,league,decisions,{});
+  verifyPostedEquity(out);
   assert.ok(out.league.history.at(-1).rows.every(r=>r.financialCloseAudit.status==='reconciled'),JSON.stringify(out.league.history.at(-1).rows.filter(r=>r.financialCloseAudit.status!=='reconciled').map(r=>({team:r.teamId,d:r.financialCloseAudit.differences,u:r.financialCloseAudit.unmappedAccounts,c:r.financialCloseAudit.unclassifiedCash}))));
   assert.equal(out.league.teams[0].status,'exited');
   assert.equal(out.league.teams[0].balance.totalAssets,0);
@@ -259,6 +285,7 @@ test('17C-14 rescue, debt-to-equity and haircut actions are posted atomically wi
     const input={id:`CR-${scenario.name}-17C`,amount:scenario.amount,resolutionId,...(scenario.preMoneyValuation?{preMoneyValuation:scenario.preMoneyValuation}:{})};
     Tx.stageCrisisAction(tx,'T1',scenario.name,input,'Y1Q4');
     const out=settleNext(league,tx);
+  verifyPostedEquity(out);
   assert.ok(out.league.history.at(-1).rows.every(r=>r.financialCloseAudit.status==='reconciled'),JSON.stringify(out.league.history.at(-1).rows.filter(r=>r.financialCloseAudit.status!=='reconciled').map(r=>({team:r.teamId,d:r.financialCloseAudit.differences,u:r.financialCloseAudit.unmappedAccounts,c:r.financialCloseAudit.unclassifiedCash}))));
     assert.ok(out.transactions.crisisTeams.T1.audit.some(a=>a.id===`${input.id}:crisis`));
     assert.ok(out.transactions.ledger.journals.some(j=>j.id.startsWith(`CAP:${input.id}`)));

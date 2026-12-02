@@ -1,0 +1,21 @@
+{
+  "status": "STAGING_ONLY_PENDING_TESTS",
+  "parent": "d92b0faaf3fd755a81224553c2c958124571e8d3",
+  "method": "Exact append-only test supersets for AUD10/AUD12 and auth-rate; retain Codex auth-rate refactor plus inspect() API; preflight retains staging scoring policy and unsafe/orphan checks, additionally inspects persistent limiter content; both preflight test appendices retained.",
+  "resolvedPaths": [
+    "tests/aud10-bank-conversion-continuity.test.js",
+    "tests/p0-crisis-cashflow-release.test.js",
+    "src/auth-rate-v5.js",
+    "tests/auth-rate-v5.test.js",
+    "deployment/preflight-440.js",
+    "tests/deployment-preflight-440.test.js"
+  ],
+  "remaining": 31,
+  "checks": {
+    "newTestsExecuted": 0,
+    "fullAudit": "not_run",
+    "fullRegression": "not_run",
+    "ciRequested": false
+  },
+  "dependencies": "quarterly-transactions.js still unresolved; debt guard assertions may fail until integrated. Audit registry and HANDOVER still unresolved. Do not merge or claim acceptance."
+}

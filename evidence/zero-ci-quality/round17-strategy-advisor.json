@@ -1,0 +1,378 @@
+{
+  "scope": "isolated actual bot case and strategy builder; synthetic inputs; not native full test or season",
+  "checks": [
+    {
+      "name": "normal",
+      "expected": true,
+      "before": true,
+      "after": true
+    },
+    {
+      "name": "protection",
+      "expected": false,
+      "before": true,
+      "after": false
+    },
+    {
+      "name": "review",
+      "expected": false,
+      "before": true,
+      "after": false
+    },
+    {
+      "name": "exit",
+      "expected": false,
+      "before": true,
+      "after": false
+    },
+    {
+      "name": "proposal",
+      "expected": false,
+      "before": true,
+      "after": false
+    },
+    {
+      "name": "submitted",
+      "expected": false,
+      "before": true,
+      "after": false
+    },
+    {
+      "name": "end",
+      "expected": false,
+      "before": false,
+      "after": false
+    }
+  ],
+  "strategy": [
+    {
+      "mode": "cost-leadership",
+      "rows": [
+        {
+          "quarter": 1,
+          "price": 17.28,
+          "service": 0.9,
+          "relativeDemandWeight": 0.9432
+        },
+        {
+          "quarter": 2,
+          "price": 16.59,
+          "service": 0.9,
+          "relativeDemandWeight": 0.9846
+        },
+        {
+          "quarter": 3,
+          "price": 15.93,
+          "service": 0.9,
+          "relativeDemandWeight": 1.0242
+        },
+        {
+          "quarter": 4,
+          "price": 15.29,
+          "service": 0.9,
+          "relativeDemandWeight": 1.0626
+        },
+        {
+          "quarter": 5,
+          "price": 14.68,
+          "service": 0.9,
+          "relativeDemandWeight": 1.0992
+        },
+        {
+          "quarter": 6,
+          "price": 14.09,
+          "service": 0.9,
+          "relativeDemandWeight": 1.1346
+        },
+        {
+          "quarter": 7,
+          "price": 13.53,
+          "service": 0.9,
+          "relativeDemandWeight": 1.1682
+        },
+        {
+          "quarter": 8,
+          "price": 12.99,
+          "service": 0.9,
+          "relativeDemandWeight": 1.2006
+        },
+        {
+          "quarter": 9,
+          "price": 12.47,
+          "service": 0.9,
+          "relativeDemandWeight": 1.2318
+        },
+        {
+          "quarter": 10,
+          "price": 11.97,
+          "service": 0.9,
+          "relativeDemandWeight": 1.2618
+        },
+        {
+          "quarter": 11,
+          "price": 11.49,
+          "service": 0.9,
+          "relativeDemandWeight": 1.2906
+        },
+        {
+          "quarter": 12,
+          "price": 11.03,
+          "service": 0.9,
+          "relativeDemandWeight": 1.3182
+        }
+      ]
+    },
+    {
+      "mode": "service-differentiation",
+      "rows": [
+        {
+          "quarter": 1,
+          "price": 18.72,
+          "service": 1.15,
+          "relativeDemandWeight": 1.0948
+        },
+        {
+          "quarter": 2,
+          "price": 19.47,
+          "service": 1.15,
+          "relativeDemandWeight": 1.0373
+        },
+        {
+          "quarter": 3,
+          "price": 20.25,
+          "service": 1.15,
+          "relativeDemandWeight": 0.9775
+        },
+        {
+          "quarter": 4,
+          "price": 21.06,
+          "service": 1.15,
+          "relativeDemandWeight": 0.9154
+        },
+        {
+          "quarter": 5,
+          "price": 21.9,
+          "service": 1.15,
+          "relativeDemandWeight": 0.851
+        },
+        {
+          "quarter": 6,
+          "price": 22.78,
+          "service": 1.15,
+          "relativeDemandWeight": 0.7835
+        },
+        {
+          "quarter": 7,
+          "price": 23.69,
+          "service": 1.15,
+          "relativeDemandWeight": 0.7138
+        },
+        {
+          "quarter": 8,
+          "price": 24.64,
+          "service": 1.15,
+          "relativeDemandWeight": 0.6409
+        },
+        {
+          "quarter": 9,
+          "price": 25.63,
+          "service": 1.15,
+          "relativeDemandWeight": 0.565
+        },
+        {
+          "quarter": 10,
+          "price": 26.66,
+          "service": 1.15,
+          "relativeDemandWeight": 0.4861
+        },
+        {
+          "quarter": 11,
+          "price": 27.73,
+          "service": 1.15,
+          "relativeDemandWeight": 0.404
+        },
+        {
+          "quarter": 12,
+          "price": 28,
+          "service": 1.15,
+          "relativeDemandWeight": 0.3833
+        }
+      ]
+    },
+    {
+      "mode": "balanced",
+      "rows": [
+        {
+          "quarter": 1,
+          "price": 18,
+          "service": 1,
+          "relativeDemandWeight": 1
+        },
+        {
+          "quarter": 2,
+          "price": 18,
+          "service": 1,
+          "relativeDemandWeight": 1
+        },
+        {
+          "quarter": 3,
+          "price": 18,
+          "service": 1,
+          "relativeDemandWeight": 1
+        },
+        {
+          "quarter": 4,
+          "price": 18,
+          "service": 1,
+          "relativeDemandWeight": 1
+        },
+        {
+          "quarter": 5,
+          "price": 18,
+          "service": 1,
+          "relativeDemandWeight": 1
+        },
+        {
+          "quarter": 6,
+          "price": 18,
+          "service": 1,
+          "relativeDemandWeight": 1
+        },
+        {
+          "quarter": 7,
+          "price": 18,
+          "service": 1,
+          "relativeDemandWeight": 1
+        },
+        {
+          "quarter": 8,
+          "price": 18,
+          "service": 1,
+          "relativeDemandWeight": 1
+        },
+        {
+          "quarter": 9,
+          "price": 18,
+          "service": 1,
+          "relativeDemandWeight": 1
+        },
+        {
+          "quarter": 10,
+          "price": 18,
+          "service": 1,
+          "relativeDemandWeight": 1
+        },
+        {
+          "quarter": 11,
+          "price": 18,
+          "service": 1,
+          "relativeDemandWeight": 1
+        },
+        {
+          "quarter": 12,
+          "price": 18,
+          "service": 1,
+          "relativeDemandWeight": 1
+        }
+      ]
+    },
+    {
+      "mode": "adaptive-ai",
+      "rows": [
+        {
+          "quarter": 1,
+          "price": 18,
+          "service": 1,
+          "relativeDemandWeight": 1
+        },
+        {
+          "quarter": 2,
+          "price": 18,
+          "service": 1,
+          "relativeDemandWeight": 1
+        },
+        {
+          "quarter": 3,
+          "price": 18,
+          "service": 1,
+          "relativeDemandWeight": 1
+        },
+        {
+          "quarter": 4,
+          "price": 18,
+          "service": 1,
+          "relativeDemandWeight": 1
+        },
+        {
+          "quarter": 5,
+          "price": 18,
+          "service": 1,
+          "relativeDemandWeight": 1
+        },
+        {
+          "quarter": 6,
+          "price": 18,
+          "service": 1,
+          "relativeDemandWeight": 1
+        },
+        {
+          "quarter": 7,
+          "price": 18,
+          "service": 1,
+          "relativeDemandWeight": 1
+        },
+        {
+          "quarter": 8,
+          "price": 18,
+          "service": 1,
+          "relativeDemandWeight": 1
+        },
+        {
+          "quarter": 9,
+          "price": 18,
+          "service": 1,
+          "relativeDemandWeight": 1
+        },
+        {
+          "quarter": 10,
+          "price": 18,
+          "service": 1,
+          "relativeDemandWeight": 1
+        },
+        {
+          "quarter": 11,
+          "price": 18,
+          "service": 1,
+          "relativeDemandWeight": 1
+        },
+        {
+          "quarter": 12,
+          "price": 18,
+          "service": 1,
+          "relativeDemandWeight": 1
+        }
+      ]
+    }
+  ],
+  "assumptions": "single active fastbus, no historical feedback, previous draft copied as next input, no commercial policy, no competitors or settlement; allocation coefficient calculated using source formula with common market share and fleet factor removed",
+  "fastbusGate": "catalog and legacy audit require stage>=2 and organization>=45; main activeIds checks stage only; modern optional organization closingIndex is 0-1, no approved mapping; leave unchanged",
+  "statusUnchanged": {
+    "requirements": {
+      "partial": 46,
+      "confirm": 1
+    },
+    "tasks": {
+      "closed_software": 19,
+      "partial": 9,
+      "external": 5,
+      "confirm": 3
+    },
+    "fastbus": {
+      "representative_pass": 12,
+      "partial": 18
+    },
+    "transactions": {
+      "representative_pass": 16
+    }
+  }
+}

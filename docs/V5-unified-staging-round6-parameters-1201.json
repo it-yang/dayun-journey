@@ -1,0 +1,18 @@
+{
+  "status": "STAGING_ONLY_PENDING_TESTS",
+  "parent": "6265ea18fc65c8d71d069675fa8ea2d37a6e9964",
+  "resolvedPaths": [
+    "src/parameter-provenance-v5.js",
+    "src/parameter-review-v5.js",
+    "tests/parameter-review-v5.test.js"
+  ],
+  "remaining": 13,
+  "method": "Combine pointer collision protection and noneditable source guard; retain full Codex classification and local fixtures plus historical PR97 CI evidence nested on the same three demand paths, not double counted. Add static applicability and retain both branches' regression assertions with combined evidence count expectations.",
+  "checks": {
+    "newTestsExecuted": 0,
+    "fullAudit": "not_run",
+    "fullRegression": "not_run",
+    "ciRequested": false
+  },
+  "limitations": "29 is existing combined fixture registry expectation, not a fresh test result; confirm count, source hashes, compatibility and UI in regression. Real parameters and independent approval remain pending."
+}

@@ -1,0 +1,370 @@
+{
+  "baseline": "2dcad399b262588bb442cbd3ca8da01e2b0975eb",
+  "runtime": "Node v26.4.0, local Google Chrome",
+  "check": "pass",
+  "targeted": 30,
+  "full": 1202,
+  "audit": 16,
+  "scenarios": [
+    {
+      "status": "PASS",
+      "scenario": "customer_service",
+      "transport": "native Chromium direct HTTP",
+      "checks": [
+        "structured contract create/offer",
+        "unrelated company isolation",
+        "counterparty acceptance and host approval/activation",
+        "stage settlement",
+        "duplicate stage rejection unchanged revision/pending",
+        "eight-team browser approvals",
+        "host browser settle",
+        "contract period and eight-team reconciliation"
+      ],
+      "refreshRaceChecked": false,
+      "pageErrors": 0,
+      "ledgerEvidence": {
+        "period": "Y1Q1",
+        "operationJournals": 2,
+        "allJournals": 74,
+        "uniqueIds": true,
+        "balanced": true,
+        "cumulativeThrough": 1,
+        "perEntityJournalBalanced": true,
+        "accountChecks": [
+          {
+            "team": "T1",
+            "account": "AccountsReceivable",
+            "side": "debit",
+            "amountWan": "9"
+          },
+          {
+            "team": "T1",
+            "account": "ContractServiceRevenue",
+            "side": "credit",
+            "amountWan": "9"
+          }
+        ],
+        "browserNegative": {
+          "unauthorized": 403,
+          "staleQuarter": 409,
+          "persistedBytesUnchanged": true
+        }
+      }
+    },
+    {
+      "status": "PASS",
+      "scenario": "equity_transfer",
+      "transport": "native Chromium direct HTTP",
+      "checks": [
+        "structured contract create/offer",
+        "unrelated company isolation",
+        "counterparty acceptance and host approval/activation",
+        "stage settlement",
+        "duplicate stage rejection unchanged revision/pending",
+        "eight-team browser approvals",
+        "host browser settle",
+        "contract period and eight-team reconciliation"
+      ],
+      "refreshRaceChecked": false,
+      "pageErrors": 0,
+      "ledgerEvidence": {
+        "period": "Y1Q1",
+        "operationJournals": 2,
+        "allJournals": 74,
+        "uniqueIds": true,
+        "balanced": true,
+        "cumulativeThrough": 1,
+        "perEntityJournalBalanced": true,
+        "accountChecks": [
+          {
+            "team": "T2",
+            "account": "EquityInvestment",
+            "side": "debit",
+            "amountWan": "20"
+          },
+          {
+            "team": "T2",
+            "account": "Cash",
+            "side": "credit",
+            "amountWan": "20"
+          },
+          {
+            "team": "T1",
+            "account": "Cash",
+            "side": "debit",
+            "amountWan": "20"
+          },
+          {
+            "team": "T1",
+            "account": "EquityInvestment",
+            "side": "credit",
+            "amountWan": "10"
+          },
+          {
+            "team": "T1",
+            "account": "InvestmentDisposalGain",
+            "side": "credit",
+            "amountWan": "10"
+          }
+        ],
+        "browserNegative": {
+          "unauthorized": 403,
+          "staleQuarter": 409,
+          "persistedBytesUnchanged": true
+        }
+      }
+    },
+    {
+      "status": "PASS",
+      "scenario": "joint_operation",
+      "transport": "native Chromium direct HTTP",
+      "checks": [
+        "structured contract create/offer",
+        "unrelated company isolation",
+        "counterparty acceptance and host approval/activation",
+        "stage settlement",
+        "duplicate stage rejection unchanged revision/pending",
+        "eight-team browser approvals",
+        "host browser settle",
+        "contract period and eight-team reconciliation"
+      ],
+      "refreshRaceChecked": false,
+      "pageErrors": 0,
+      "ledgerEvidence": {
+        "period": "Y1Q1",
+        "operationJournals": 4,
+        "allJournals": 76,
+        "uniqueIds": true,
+        "balanced": true,
+        "cumulativeThrough": 1,
+        "perEntityJournalBalanced": true,
+        "accountChecks": [
+          {
+            "team": "T1",
+            "account": "MarketRevenueReallocation",
+            "side": "debit",
+            "amountWan": "387.6"
+          },
+          {
+            "team": "T2",
+            "account": "JointOperationRevenueShare",
+            "side": "credit",
+            "amountWan": "387.6"
+          },
+          {
+            "team": "T1",
+            "account": "OperatingCostReallocation",
+            "side": "credit",
+            "amountWan": "298.62"
+          },
+          {
+            "team": "T2",
+            "account": "JointOperationDirectCost",
+            "side": "debit",
+            "amountWan": "298.62"
+          }
+        ],
+        "browserNegative": {
+          "unauthorized": 403,
+          "staleQuarter": 409,
+          "persistedBytesUnchanged": true
+        }
+      }
+    },
+    {
+      "status": "PASS",
+      "scenario": "route_right_transfer",
+      "transport": "native Chromium direct HTTP",
+      "checks": [
+        "structured contract create/offer",
+        "unrelated company isolation",
+        "counterparty acceptance and host approval/activation",
+        "stage settlement",
+        "duplicate stage rejection unchanged revision/pending",
+        "eight-team browser approvals",
+        "host browser settle",
+        "contract period and eight-team reconciliation"
+      ],
+      "refreshRaceChecked": true,
+      "pageErrors": 0,
+      "ledgerEvidence": {
+        "period": "Y1Q1",
+        "operationJournals": 2,
+        "allJournals": 74,
+        "uniqueIds": true,
+        "balanced": true,
+        "cumulativeThrough": 1,
+        "perEntityJournalBalanced": true,
+        "accountChecks": [
+          {
+            "team": "T2",
+            "account": "RouteRightAsset",
+            "side": "debit",
+            "amountWan": "10"
+          },
+          {
+            "team": "T2",
+            "account": "Cash",
+            "side": "credit",
+            "amountWan": "10"
+          },
+          {
+            "team": "T1",
+            "account": "Cash",
+            "side": "debit",
+            "amountWan": "10"
+          },
+          {
+            "team": "T1",
+            "account": "AssetDisposalGain",
+            "side": "credit",
+            "amountWan": "10"
+          }
+        ],
+        "browserNegative": {
+          "unauthorized": 403,
+          "staleQuarter": 409,
+          "persistedBytesUnchanged": true
+        }
+      }
+    },
+    {
+      "status": "PASS",
+      "scenario": "vehicle_lease",
+      "transport": "native Chromium direct HTTP",
+      "checks": [
+        "structured contract create/offer",
+        "unrelated company isolation",
+        "counterparty acceptance and host approval/activation",
+        "stage settlement",
+        "duplicate stage rejection unchanged revision/pending",
+        "eight-team browser approvals",
+        "host browser settle",
+        "contract period and eight-team reconciliation"
+      ],
+      "refreshRaceChecked": false,
+      "pageErrors": 0,
+      "ledgerEvidence": {
+        "period": "Y1Q1",
+        "operationJournals": 4,
+        "allJournals": 76,
+        "uniqueIds": true,
+        "balanced": true,
+        "cumulativeThrough": 1,
+        "perEntityJournalBalanced": true,
+        "accountChecks": [
+          {
+            "team": "T1",
+            "account": "LeaseReceivable",
+            "side": "debit",
+            "amountWan": "10"
+          },
+          {
+            "team": "T1",
+            "account": "LeaseIncome",
+            "side": "credit",
+            "amountWan": "10"
+          },
+          {
+            "team": "T2",
+            "account": "LeaseExpense",
+            "side": "debit",
+            "amountWan": "10"
+          },
+          {
+            "team": "T2",
+            "account": "LeasePayable",
+            "side": "credit",
+            "amountWan": "10"
+          },
+          {
+            "team": "T1",
+            "account": "Cash",
+            "side": "debit",
+            "amountWan": "5"
+          },
+          {
+            "team": "T1",
+            "account": "LeaseDepositLiability",
+            "side": "credit",
+            "amountWan": "5"
+          },
+          {
+            "team": "T2",
+            "account": "LeaseDepositReceivable",
+            "side": "debit",
+            "amountWan": "5"
+          },
+          {
+            "team": "T2",
+            "account": "Cash",
+            "side": "credit",
+            "amountWan": "5"
+          }
+        ],
+        "browserNegative": {
+          "unauthorized": 403,
+          "staleQuarter": 409,
+          "persistedBytesUnchanged": true
+        }
+      }
+    },
+    {
+      "status": "PASS",
+      "scenario": "vehicle_sale",
+      "transport": "native Chromium direct HTTP",
+      "checks": [
+        "structured contract create/offer",
+        "unrelated company isolation",
+        "counterparty acceptance and host approval/activation",
+        "stage settlement",
+        "duplicate stage rejection unchanged revision/pending",
+        "eight-team browser approvals",
+        "host browser settle",
+        "contract period and eight-team reconciliation"
+      ],
+      "refreshRaceChecked": false,
+      "pageErrors": 0,
+      "ledgerEvidence": {
+        "period": "Y1Q1",
+        "operationJournals": 2,
+        "allJournals": 74,
+        "uniqueIds": true,
+        "balanced": true,
+        "cumulativeThrough": 1,
+        "perEntityJournalBalanced": true,
+        "accountChecks": [
+          {
+            "team": "T2",
+            "account": "FixedAssets",
+            "side": "debit",
+            "amountWan": "40"
+          },
+          {
+            "team": "T2",
+            "account": "Cash",
+            "side": "credit",
+            "amountWan": "40"
+          },
+          {
+            "team": "T1",
+            "account": "Cash",
+            "side": "debit",
+            "amountWan": "40"
+          },
+          {
+            "team": "T1",
+            "account": "FixedAssets",
+            "side": "credit",
+            "amountWan": "48"
+          }
+        ],
+        "browserNegative": {
+          "unauthorized": 403,
+          "staleQuarter": 409,
+          "persistedBytesUnchanged": true
+        }
+      }
+    }
+  ]
+}

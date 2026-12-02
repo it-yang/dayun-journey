@@ -12,3 +12,6 @@ test('AUD-22 invalid revenue policy, duplicate fastbus row and negative energy f
   const f=fixture();corrupt(f);a.throws(()=>D.quarter(f.h,f.row));const report=D.history({history:[fixture().h,f.h]},'T1');a.equal(report.status,'review_required');a.equal(report.totals,null);
  }
 });
+
+test('AUD-22 duplicate, skipped and truncated quarters cannot certify cumulative fastbus totals',()=>{const {h}=fixture();for(const history of [[h,h],[h,{...h,periodId:'Y1Q3'}]]){const r=D.history({history},'T1');a.equal(r.status,'review_required');a.equal(r.totals,null);}a.equal(D.history({period:2,history:[h]},'T1').status,'review_required');a.equal(D.history({period:2,history:[h,{...h,periodId:'Y1Q2'}]},'T1').totals.revenueWan,4);});
+test('AUD-22 loss explanation uses verified unit contribution and energy share, not a forecast',()=>{const {h,row}=fixture(),v=D.quarter(h,row),x=D.aggregate([v]);a.equal(x.contributionPerServedYuan,30);a.equal(x.energyShareOfDirectCostPct,33.33);a.equal(D.aggregate([]).contributionPerServedYuan,null);a.equal(D.aggregate([]).energyShareOfDirectCostPct,null);});

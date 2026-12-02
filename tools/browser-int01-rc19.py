@@ -49,6 +49,19 @@ try:
             expect(page.locator('#hostOutput')).to_contain_text('"rev"')
             expect(page.locator('#customEventConfirm')).to_be_disabled()
             before = api(host)
+            # Focus help must not move the real action button during blur/click.
+            field = page.locator('#customEventJson')
+            action = page.locator('#customEventPreview')
+            field.scroll_into_view_if_needed()
+            position = '(el) => {const r=el.getBoundingClientRect();return [r.x+scrollX,r.y+scrollY,r.width,r.height]}'
+            initial = action.evaluate(position)
+            field.focus()
+            expect(page.locator('#dayun-field-help-v5')).to_be_visible()
+            assert page.locator('#dayun-field-help-v5').evaluate('(el) => getComputedStyle(el).pointerEvents') == 'none'
+            assert all(abs(a-b)<0.5 for a,b in zip(initial,action.evaluate(position)))
+            field.evaluate('(el) => el.blur()')
+            expect(page.locator('#dayun-field-help-v5')).to_be_hidden()
+            assert all(abs(a-b)<0.5 for a,b in zip(initial,action.evaluate(position)))
             page.locator('#customEventJson').fill('{"demand":-1}')
             page.locator('#customEventPreview').click()
             expect(page.locator('#status')).to_contain_text('事件倍率无效')

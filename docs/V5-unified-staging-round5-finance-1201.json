@@ -1,0 +1,17 @@
+{
+  "status": "STAGING_ONLY_PENDING_TESTS",
+  "parent": "62f0442f0d3084afa0ba9dca7f957c44374a0b16",
+  "resolvedPaths": [
+    "src/business-roic-v5.js",
+    "src/group-finance-v5.js"
+  ],
+  "remaining": 20,
+  "method": "Preserve Codex contract terms and acquisition journal source checks; add closeout previous-income/segment opening reconciliation and legal-entity segment verification before group totals. No source lines discarded except the superseded function signature and opening match condition.",
+  "checks": {
+    "newTestsExecuted": 0,
+    "fullAudit": "not_run",
+    "fullRegression": "not_run",
+    "ciRequested": false
+  },
+  "limitations": "Need verify segmentSource expected row schema and financial integration. No claim of acceptance."
+}

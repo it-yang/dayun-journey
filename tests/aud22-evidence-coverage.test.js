@@ -42,3 +42,24 @@ test('AUD-22 authoritative plans deduplicate renamed scenarios and seed labels b
  const x=coverage([authoritativeFixture(),authoritativeFixture({seed:43,scenario:'renamed'}),authoritativeFixture({events:{5:{demand:.85}}}),authoritativeFixture({years:8})],F.analyze);
  a.equal(x.received,32);a.equal(x.duplicates,8);a.equal(x.balancedUniqueRuns,24);a.equal(x.completeRotationBlocks,3);
 });
+
+test('AUD-22 neutral explicit event multipliers and empty quarter objects cannot inflate distinct replay count',()=>{
+ const x=coverage([authoritativeFixture(),authoritativeFixture({seed:43,events:{1:{demand:1,diesel:1,gasoline:1,electric:1,operatingCost:1},2:{}}}),authoritativeFixture({events:{5:{demand:0}}})],F.analyze);
+ a.equal(x.received,24);a.equal(x.uniqueRuns,16);a.equal(x.duplicates,8);a.equal(x.completeRotationBlocks,2);
+});
+test('AUD-22 neutral-event aliases must agree in outcomes and ambiguous period spellings are rejected',()=>{
+ const base=authoritativeFixture(),alias=authoritativeFixture({events:{1:{demand:1}}});
+ alias.results[0].teams[0].score=79;
+ a.throws(()=>coverage([base,alias],F.analyze),/conflicting outcome/);
+ a.throws(()=>coverage([authoritativeFixture({events:{'01':{demand:.8}}})],F.analyze),/noncanonical event quarter/);
+});
+
+test('AUD-22 coverage lists planned blocks even when no rotation produced a result',()=>{
+ const empty=authoritativeFixture({events:{5:{demand:.85}}});
+ const x=coverage([authoritativeFixture(),{...empty,results:[]}],F.analyze);
+ a.equal(x.uniqueRuns,8);
+ a.equal(x.completeRotationBlocks,1);
+ a.equal(x.blocks.length,2);
+ a.deepEqual(x.blocks[1].rotations,[]);
+ a.equal(x.blocks[1].complete,false);
+});

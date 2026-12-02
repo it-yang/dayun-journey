@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "nativeBrowser": true,
+  "teamsApproved": 8,
+  "settledQuarters": 1,
+  "pools": 8,
+  "businesses": 11,
+  "lines": 10,
+  "hostAuditVerified": true,
+  "cohortConservation": true,
+  "externalCompetitionVisible": true,
+  "fastbusPriceEdited": true,
+  "fastbusTicketPolicy": true,
+  "teamIsolation": true,
+  "financialReconciliation": true,
+  "pageErrors": 0
+}

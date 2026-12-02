@@ -1,0 +1,130 @@
+{
+  "sourceHead": "91841b6f69e2726d184f9f283a629f3043407b33",
+  "baseHead": "3e7d1802e1261c8ae93db2e562e37ede88e5843b",
+  "mergePreviewShort": "80118ad",
+  "sourceRunId": 46597787036,
+  "sourceJobId": 142471133301,
+  "sourceConclusion": "success",
+  "tests": 1457,
+  "passed": 1457,
+  "failed": 0,
+  "skipped": 0,
+  "cancelled": 0,
+  "todo": 0,
+  "auditPassed": 18,
+  "workflowsPassed": 14,
+  "liveWorkshopVerified": false,
+  "actualLegalValuationVerified": false,
+  "complexIntercompanyDebtToEquityVerified": false,
+  "dividendPaymentVerified": false,
+  "complexInterestWriteoffVerified": false,
+  "scope": "source-log-verified bounded teaching closure candidate; not final release",
+  "checks": {
+    "AUD-10": [
+      {
+        "number": 201,
+        "label": "AUD-10 bank debt conversion preserves lender investment and borrower equity across quarters"
+      },
+      {
+        "number": 202,
+        "label": "AUD-10 repeated bank conversion uses current shareholder revision and preserves both posted books"
+      },
+      {
+        "number": 1093,
+        "label": "AUD-10 three-quarter actual investor entry and full transfer reconcile legal books, target ownership and cumulative source ledger"
+      },
+      {
+        "number": 1165,
+        "label": "17C-08 capital increase updates statements, journals and both cap-table projections"
+      },
+      {
+        "number": 1166,
+        "label": "17C-09 transferShares and acquireShares use target-specific carrying value, not seller total investment"
+      },
+      {
+        "number": 1167,
+        "label": "17C-10 vehicle asset acquisition moves powertrain asset and reconciles both teams"
+      },
+      {
+        "number": 1169,
+        "label": "17C-12 liquidation derives quarter-end asset book value and completes exit after claims review"
+      },
+      {
+        "number": 1171,
+        "label": "17C-14 rescue, debt-to-equity and haircut actions are posted atomically with crisis records"
+      },
+      {
+        "number": 1172,
+        "label": "17C-15 internal creditor and shareholder are updated in the same liquidation transaction"
+      }
+    ],
+    "AUD-12": [
+      {
+        "number": 193,
+        "label": "AUD-12 four cents distributed to eight equal shareholders without negative payment"
+      },
+      {
+        "number": 194,
+        "label": "AUD-12 deterministic exact fractional allocation and unchanged holder order"
+      },
+      {
+        "number": 195,
+        "label": "AUD-12 creditor priority remains unchanged before shareholder distribution"
+      },
+      {
+        "number": 198,
+        "label": "AUD-12 internal creditor cannot clear more than its actual receivable balance"
+      },
+      {
+        "number": 205,
+        "label": "AUD-12 natural losses, protection and review lead to approved liquidation and adviser status without duplicate journals"
+      },
+      {
+        "number": 206,
+        "label": "AUD-12 exit parties cannot create, advance or stage ordinary contracts; cleanup and external clients remain valid"
+      },
+      {
+        "number": 1082,
+        "label": "AUD-12 natural operating losses trigger protection and approved rescue restores normal next-year operation without balance injection"
+      },
+      {
+        "number": 1084,
+        "label": "AUD-12 natural zero-demand credit exhaustion rejects a quarter atomically without fabricating loans"
+      },
+      {
+        "number": 1086,
+        "label": "AUD12 existing fastbus customer obligation settles during natural protection while new operating commitments are blocked"
+      },
+      {
+        "number": 1169,
+        "label": "17C-12 liquidation derives quarter-end asset book value and completes exit after claims review"
+      },
+      {
+        "number": 1171,
+        "label": "17C-14 rescue, debt-to-equity and haircut actions are posted atomically with crisis records"
+      },
+      {
+        "number": 1172,
+        "label": "17C-15 internal creditor and shareholder are updated in the same liquidation transaction"
+      },
+      {
+        "number": 1182,
+        "label": "17C-26 liquidation releases registered route rights and removes stale owner records"
+      }
+    ]
+  },
+  "remaining": [
+    "企业间借款债转股、复杂欠息减免与清算联算",
+    "股利实际支付、法律估值与复杂控制",
+    "真实参数、设备、工作坊与正式发布"
+  ],
+  "originalRequirementsRemainPartial": [
+    "Q29",
+    "Q46"
+  ],
+  "releaseGatesRemainPending": [
+    "G-01",
+    "G-02",
+    "G-03"
+  ]
+}

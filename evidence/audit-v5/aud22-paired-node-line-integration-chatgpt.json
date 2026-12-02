@@ -1,0 +1,81 @@
+{
+  "baselineCommit": "0a27356714e483fea22a73cc15406f74873a3a51",
+  "nodeRegression": {
+    "runtime": "v22.16.0",
+    "command": "node --test tests/fastbus-paired-evidence-v5.test.js",
+    "files": [
+      {
+        "path": "src/fastbus-diagnostics-v5.js",
+        "gitBlob": "596a1f345c82c35f745152370b4b366bb03676d2",
+        "sha256": "0950c9f90cc42b62fd43294bd980a97b13018d9fd4d16a5e71f02f3f1e6f10bd"
+      },
+      {
+        "path": "src/fastbus-paired-evidence-v5.js",
+        "gitBlob": "3dd2bd47fd90d481a539a3ff8e8ddeac2d277fe1",
+        "sha256": "d404c5e9445d4c793f9d4c925bc32e9417bf86f927e900c8b227915b0ec2c5a6"
+      },
+      {
+        "path": "tests/fastbus-paired-evidence-v5.test.js",
+        "gitBlob": "dd0381a9ddf4646a8b1cbbd329dd00e83aba1495",
+        "sha256": "5e14b10a4ee3afd4c1f4c2746c9b3559edada1d45286870d5275631f08c5a34e"
+      }
+    ],
+    "syntaxChecks": 3,
+    "tests": 5,
+    "passed": 5,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "durationMs": 93.900059,
+    "scope": "Exact source copy, synthetic two-quarter evidence validator regression; no engine execution"
+  },
+  "lineIntegration": {
+    "runtime": "isolated V8 JavaScript with synchronous test/assert and plain-data clone adapters",
+    "test": "tests/fastbus-teaching-line-integration-v5.test.js",
+    "testSha256": "1ed552eaf71abf193114f195e67fd4602dc8ab10e496e66e1cb49ff127c72bf4",
+    "sourceBlobs": [
+      {
+        "path": "config/line-external-competition.example.json",
+        "gitBlob": "af7c8ffe4a5fbf1989e62f0f527a83dd0342a2e4"
+      },
+      {
+        "path": "config/customer-market-policy.example.json",
+        "gitBlob": "afb5af15353b9d62c58f84254b62fdb6f884d95a"
+      },
+      {
+        "path": "config/full-business-teaching-scenario.json",
+        "gitBlob": "b222d1a8d1c0985404532af3a04f83c171fc2cfe"
+      },
+      {
+        "path": "config/business-catalog.json",
+        "gitBlob": "95831e40eb99651b3ac2b16370a3ffc215ef9628"
+      },
+      {
+        "path": "src/line-market-v5.js",
+        "gitBlob": "eb6492c823465717d70dabc8c482826e0a49e413"
+      },
+      {
+        "path": "src/customer-market-v5.js",
+        "gitBlob": "83828a7574b977e21d2c9f8e64fa026312f7589a"
+      },
+      {
+        "path": "src/fastbus-teaching-trial-v5.js",
+        "gitBlob": "3f0fd3d65832ea155696e198be01524dfac248f6"
+      }
+    ],
+    "tests": 3,
+    "passed": 3,
+    "failed": 0,
+    "checks": [
+      "native line policy, price, trip and weight validation with preserved regional shares",
+      "nine already allocated fixture vehicles, three per propulsion, each exactly once on candidate line; empty fleet yields no groups",
+      "other business line fields preserved, non-target strategy and unavailable business unmodified"
+    ],
+    "scope": "Actual line assignment and trial patch modules; synthetic vehicles, copied corridor share, no business-level fleet allocation, external competition, actual sales or settlement."
+  },
+  "fullRepositoryRegression": false,
+  "newSeasonSimulations": 0,
+  "productionApproval": false,
+  "blocker": "git ls-remote could not resolve github.com"
+}

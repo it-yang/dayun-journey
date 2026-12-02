@@ -69,3 +69,21 @@ test('57 fastbus sample has source annotations for all configured numeric parame
 test('58 cost allocation preserves exact cents',()=>{const r=E.allocateSharedFleetCosts({totalCost:100.01,allocations:[{businessId:'a',vehicleKm:1},{businessId:'b',vehicleKm:2},{businessId:'c',vehicleKm:3}]});assert.equal(r.totalAllocated,100.01);});
 test('59 negative investment discount rate is rejected',()=>assert.throws(()=>E.calculateInvestmentReturns({initialInvestment:10,annualCashFlows:[5],discountRate:-0.1}),{code:'PARAMETER_INVALID'}));
 test('60 decision-level market share over 100% is rejected',()=>assert.throws(()=>E.allocateMarketPool({poolId:'short_trip_shared',poolConfig:base.marketPools.short_trip_shared,businesses:[{...base.businesses.fastbus,id:'fastbus',enabled:true}],decisions:{fastbus:{marketShare:1.1}},halfYear:'H1'}),{code:'PARAMETER_INVALID'}));
+
+
+test('AUD-06 zero fastbus vehicles cannot generate phantom ticket capacity or revenue',()=>{
+ const s=JSON.parse(JSON.stringify(base)),before=JSON.stringify(s);
+ const r=E.calculatePortfolioHalfYear({snapshot:s,decisions:{fastbus:{vehicles:0}},halfYear:'H1',stage:2,orgCapability:50}),b=r.businesses.find(x=>x.businessId==='fastbus');
+ assert.ok(b.allocatedDemand>0);assert.equal(b.capacityUnits,0);assert.equal(b.servedUnits,0);assert.equal(b.unservedDemand,b.allocatedDemand);assert.equal(b.recognizedRevenue,0);assert.equal(b.vehicleKm,0);assert.equal(b.supplierSettlement,0);assert.equal(JSON.stringify(s),before);
+ assert.ok(r.revenueReconciliation.ok);assert.ok(r.marketReconciliation.ok);
+});
+test('AUD-06 all six ticket businesses require physical vehicles even without fuel mix',()=>{
+ const s=JSON.parse(fs.readFileSync(path.join(__dirname,'../config/full-business-teaching-scenario.json'),'utf8'));
+ const ids=E.CATALOG.businesses.filter(b=>b.revenuePolicy==='ticket_gross').map(b=>b.id);assert.equal(ids.length,6);
+ for(const id of ids){const c=s.businesses[id],r=E.calculateBusinessEconomics({businessId:id,config:c,decision:{vehicles:0},allocatedDemand:1000});assert.equal(r.capacityUnits,0);assert.equal(r.servedUnits,0);assert.equal(r.recognizedRevenue,0);assert.equal(r.unservedDemand,1000);}
+});
+test('AUD-06 zero physical fleet does not erase independent nonfleet brokerage or study revenue',()=>{
+ const brokerage=E.calculatePortfolioHalfYear({snapshot:commissionSnapshot(),halfYear:'H1'}).businesses[0];
+ const study=E.calculatePortfolioHalfYear({snapshot:studySnapshot(),halfYear:'H1'}).businesses[0];
+ assert.equal(brokerage.vehicles.total,0);assert.equal(study.vehicles.total,0);assert.equal(brokerage.recognizedRevenue,22500);assert.ok(study.recognizedRevenue>0);
+});

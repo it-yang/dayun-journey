@@ -78,9 +78,26 @@ with tempfile.TemporaryDirectory() as d:
                         gov_login(member['token']);action('yes')
                     gov_login(ceo);action('submit')
                 gov_login(c['host']);action('settle')
-            def login(key):
+            def login(key, pause_refresh=False):
                 if page.locator('#logout').is_visible():page.locator('#logout').click()
-                page.locator('#credential').fill(key);page.locator('#enter').click();page.locator('#app').wait_for(state='visible');page.locator('nav [data-page="trade"]').click()
+                page.locator('#credential').fill(key);page.locator('#enter').click();page.locator('#app').wait_for(state='visible')
+                held=[]
+                def hold(route):
+                    held.append(route)
+                if pause_refresh:
+                    page.route('**/api/workspace',hold,times=1)
+                page.locator('nav [data-page="trade"]').click()
+                if pause_refresh:
+                    content=page.locator('#content')
+                    expect(content).to_have_attribute('aria-busy','true')
+                    assert content.evaluate('(el) => el.inert')
+                    field=content.locator('[name="contractId"]')
+                    field.evaluate('(el) => el.focus()')
+                    assert not field.evaluate('(el) => el === document.activeElement')
+                    assert len(held)==1
+                    held[0].continue_()
+                expect(page.locator('#refresh')).to_be_enabled(timeout=60000)
+                expect(page.locator('#content')).not_to_have_attribute('aria-busy','true')
             t1=c['teams'][0]['members'][0]['token'];t2=c['teams'][1]['members'][0]['token'];host=c['host'];id='UI-CONTRACT'
             def click(selector,expected=200,scope=page):
                 expect(page.locator('#refresh')).to_be_enabled(timeout=60000)
@@ -101,7 +118,7 @@ with tempfile.TemporaryDirectory() as d:
                 f.locator('[name="routeId"]').fill('ROUTE-AUD07');f.locator('[name="ownerTeamId"]').select_option('T1');f.locator('[name="bookValue"]').fill('0')
                 click('button[type="submit"]',scope=f)
                 assert request('/api/workspace',host)['transactions']['routeRights']['ROUTE-AUD07']=='T1'
-            login(t1);f=page.locator('[data-tx-form="contractCreate"]')
+            login(t1, pause_refresh=kind=='route_right_transfer');f=page.locator('[data-tx-form="contractCreate"]')
             f.locator('[name="contractId"]').fill(id);f.locator('[name="contractType"]').select_option(kind)
             f.locator('[name="counterparty"]').select_option('EXT-CUSTOMER-001' if kind=='customer_service' else 'T2')
             f.locator('[name="startPeriod"]').fill('Y1Q1');f.locator('[name="endPeriod"]').fill('Y1Q4')
@@ -114,6 +131,7 @@ with tempfile.TemporaryDirectory() as d:
               'equity_transfer':{'targetCompanyId':'T3','sharesPct':10,'price':20,'carryingValue':10}
             }[kind]
             for key,value in fields.items():f.locator('[data-term-path="'+key+'"]').fill(str(value))
+            expect(f.locator('[name="contractId"]')).to_have_value(id)
             click('button[type="submit"]',scope=f)
             expect(page.locator('.tx-head').get_by_text(id,exact=True)).to_be_visible()
             expect(page.locator('.tx-timeline')).to_contain_text(id)
@@ -168,5 +186,5 @@ with tempfile.TemporaryDirectory() as d:
             expect(page.locator('.tx-timeline')).to_contain_text('contractSettled')
             expect(page.locator('.tx-timeline')).to_contain_text(id+':Y1Q1:')
             assert not errors,errors
-            browser.close();print(json.dumps({'status':'PASS','scenario':kind,'transport':'native Chromium direct HTTP','checks':['structured contract create/offer','unrelated company isolation','counterparty acceptance and host approval/activation','stage settlement','duplicate stage rejection unchanged revision/pending','eight-team browser approvals','host browser settle','contract period and eight-team reconciliation'],'pageErrors':len(errors),'ledgerEvidence':evidence},ensure_ascii=False))
+            browser.close();print(json.dumps({'status':'PASS','scenario':kind,'transport':'native Chromium direct HTTP','checks':['structured contract create/offer','unrelated company isolation','counterparty acceptance and host approval/activation','stage settlement','duplicate stage rejection unchanged revision/pending','eight-team browser approvals','host browser settle','contract period and eight-team reconciliation'],'refreshRaceChecked':kind=='route_right_transfer','pageErrors':len(errors),'ledgerEvidence':evidence},ensure_ascii=False))
     finally:proc.terminate();proc.wait(timeout=5)

@@ -1,0 +1,65 @@
+{
+  "scope": "targeted remote UTF-8 SHA256 verification, not complete registry or rerun of historical CI",
+  "frozenHead": "653cad7170e8a42d8084712ed4f1a8ed57758c6f",
+  "registeredEvidenceCount": 893,
+  "checked": 8,
+  "matched": 8,
+  "results": [
+    {
+      "path": "evidence/audit-v5/pr80-verified.json",
+      "expected": "9619357390d2c67e708291bbf7e00156775109b1e477d5b7c4a1cd2293286b07",
+      "actual": "9619357390d2c67e708291bbf7e00156775109b1e477d5b7c4a1cd2293286b07",
+      "match": true,
+      "blob": "e263d0b64d7d0869b94237d00c7fd8b37974569a"
+    },
+    {
+      "path": "evidence/audit-v5/aud13-14-market-native-closure.json",
+      "expected": "e2007af375b2f75d3c9e62905233140370f704f2ad9cf90024857f5b9afcf299",
+      "actual": "e2007af375b2f75d3c9e62905233140370f704f2ad9cf90024857f5b9afcf299",
+      "match": true,
+      "blob": "9373687f3188d3f5d567e89fa70a41e499858904"
+    },
+    {
+      "path": "evidence/audit-v5/aud16-26-bounded-closure-verification.json",
+      "expected": "1511f9fe67fc41737f2171f219642a2484439c274879db7e8f7b3258a7388b35",
+      "actual": "1511f9fe67fc41737f2171f219642a2484439c274879db7e8f7b3258a7388b35",
+      "match": true,
+      "blob": "4faef9e5be547175428fba15da7a59147e91a523"
+    },
+    {
+      "path": "evidence/audit-v5/aud17-formative-closure-verification.json",
+      "expected": "c81a69cf0b8b15eb2e42a90b702941d6a820b45df3ebc7ddfe02cddaf3e0ea92",
+      "actual": "c81a69cf0b8b15eb2e42a90b702941d6a820b45df3ebc7ddfe02cddaf3e0ea92",
+      "match": true,
+      "blob": "43a4cbbc506582f97cf3e65389ed8d319014723e"
+    },
+    {
+      "path": "evidence/audit-v5/aud23-native-verification.json",
+      "expected": "a8a797a9779f3e2957b1145226cf62334112a6773698ffd14cd83f3d4d086fdd",
+      "actual": "a8a797a9779f3e2957b1145226cf62334112a6773698ffd14cd83f3d4d086fdd",
+      "match": true,
+      "blob": "056fdf27c66c3eaf8c9df4abc336bff1d7d8ab41"
+    },
+    {
+      "path": "evidence/audit-v5/aud07-native-stage3-verification.json",
+      "expected": "9a422a043d2c9646ad213d6e4e93e6b37e6123eaf01b5b345b9ab6e50a9af628",
+      "actual": "9a422a043d2c9646ad213d6e4e93e6b37e6123eaf01b5b345b9ab6e50a9af628",
+      "match": true,
+      "blob": "1e94bf7e3e064f659d025589efcd9fbf6e5e106e"
+    },
+    {
+      "path": "evidence/audit-v5/aud20-main107-verification.json",
+      "expected": "cf77f7f90ca9465f45cb54f72a04f5fbe6fb06f8eb2dbd3de64feddd743ced4d",
+      "actual": "cf77f7f90ca9465f45cb54f72a04f5fbe6fb06f8eb2dbd3de64feddd743ced4d",
+      "match": true,
+      "blob": "ba4d584991de7a329b74227df8f8eabdda558814"
+    },
+    {
+      "path": "src/parameter-provenance-v5.js",
+      "expected": "212c1dba7468cd698db2d5dc5fd0c00e13b3addc0def72caa2b975a8a86e072e",
+      "actual": "212c1dba7468cd698db2d5dc5fd0c00e13b3addc0def72caa2b975a8a86e072e",
+      "match": true,
+      "blob": "b2926db8755bddcfe575363e9f5375e906403136"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "scope": "isolated championship calculations using synthetic settled rows and substitute authorization/hash; not actual season/HTTP or browser",
+  "sourceRef": "fc667529d297c143f81744b9ba5b3bb7e6cbf1fe",
+  "sourceBlob": "35a23f08118507f01f70baafe44807761862b15e",
+  "checks": [
+    {
+      "name": "5y weight 40 equal records",
+      "pass": true
+    },
+    {
+      "name": "5y weight 50 equal records",
+      "pass": true
+    },
+    {
+      "name": "5y weight 60 equal records",
+      "pass": true
+    },
+    {
+      "name": "5y weight 70 equal records",
+      "pass": true
+    },
+    {
+      "name": "8y weight 40 equal records",
+      "pass": true
+    },
+    {
+      "name": "8y weight 50 equal records",
+      "pass": true
+    },
+    {
+      "name": "8y weight 60 equal records",
+      "pass": true
+    },
+    {
+      "name": "8y weight 70 equal records",
+      "pass": true
+    },
+    {
+      "name": "10y weight 40 equal records",
+      "pass": true
+    },
+    {
+      "name": "10y weight 50 equal records",
+      "pass": true
+    },
+    {
+      "name": "10y weight 60 equal records",
+      "pass": true
+    },
+    {
+      "name": "10y weight 70 equal records",
+      "pass": true
+    },
+    {
+      "name": "5y incomplete annual evaluation",
+      "pass": true
+    },
+    {
+      "name": "8y incomplete annual evaluation",
+      "pass": true
+    },
+    {
+      "name": "10y incomplete annual evaluation",
+      "pass": true
+    },
+    {
+      "name": "incomplete quarter blocks publication",
+      "pass": true
+    },
+    {
+      "name": "insolvent business score cap",
+      "pass": true
+    },
+    {
+      "name": "host only once and private until publication",
+      "pass": true
+    }
+  ],
+  "teaching": {
+    "oldServerReproduced": "system AUTO-EXITED placeholder blocked teaching assignment",
+    "newTestsPassed": 2,
+    "scope": "actual teaching functions and season format, synthetic exit state, substitute authentication/hash; native tests pending",
+    "sourceCommits": [
+      "0466a603473677f6e7effc832c79b77a99809b69",
+      "1402e2bae6a311ad6ce002a3a303f24d0a3ec8fd",
+      "12f0710469dfb2574d4b39e0d06c8aa34a85b43f",
+      "fc667529d297c143f81744b9ba5b3bb7e6cbf1fe"
+    ]
+  },
+  "remaining": "real exit settlement, continued teaching and actual championship publication require native acceptance; no change to score rules; real 30/60/90-day action outcomes and data export scope remain external/confirm",
+  "counts": {
+    "requirements": {
+      "partial": 46,
+      "confirm": 1
+    },
+    "tasks": {
+      "closed_software": 19,
+      "partial": 9,
+      "external": 5,
+      "confirm": 3
+    },
+    "fastbus": {
+      "representative_pass": 12,
+      "partial": 18
+    },
+    "transactions": {
+      "representative_pass": 16
+    }
+  }
+}

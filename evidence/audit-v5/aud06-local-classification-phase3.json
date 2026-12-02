@@ -1,0 +1,264 @@
+{
+  "scope": "same default teaching baseline, phase 3 classification delta",
+  "parameterHash": "61572b3c0546190ba81cb47d26a7edb4ca86fe17d9da198c0e9d84716cd147d5",
+  "inventoryFingerprint": "ec261d625e22274a5a14177e47b11fb19c96ef677582336c85d3a2206fdcac9f",
+  "previousRuntimeCounts": {
+    "controlled_fixture_pass": 21,
+    "candidate_unverified": 197,
+    "not_current_quarter": 42,
+    "unclassified": 212,
+    "metadata": 1281
+  },
+  "runtimeCounts": {
+    "controlled_fixture_pass": 21,
+    "candidate_unverified": 197,
+    "not_current_quarter": 81,
+    "unclassified": 173,
+    "metadata": 1281
+  },
+  "provenanceCounts": {
+    "metadata": 1281,
+    "teaching_default": 247,
+    "declared_value_bound": 0,
+    "declaration_invalid": 0,
+    "unbound_source": 43,
+    "unclassified": 182
+  },
+  "classifiedFields": [
+    {
+      "path": "/snapshot/businesses/airport_shuttle/enabled",
+      "classification": "business_catalog_rule",
+      "unit": "布尔值",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/airport_shuttle/marketPoolId",
+      "classification": "business_catalog_rule",
+      "unit": "市场池编号",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/airport_shuttle/revenuePolicy",
+      "classification": "business_catalog_rule",
+      "unit": "收入规则枚举",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/county_route/enabled",
+      "classification": "business_catalog_rule",
+      "unit": "布尔值",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/county_route/marketPoolId",
+      "classification": "business_catalog_rule",
+      "unit": "市场池编号",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/county_route/revenuePolicy",
+      "classification": "business_catalog_rule",
+      "unit": "收入规则枚举",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/custom_mobility_brokerage/enabled",
+      "classification": "business_catalog_rule",
+      "unit": "布尔值",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/custom_mobility_brokerage/marketPoolId",
+      "classification": "business_catalog_rule",
+      "unit": "市场池编号",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/custom_mobility_brokerage/revenuePolicy",
+      "classification": "business_catalog_rule",
+      "unit": "收入规则枚举",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/digital_mobility_platform/enabled",
+      "classification": "business_catalog_rule",
+      "unit": "布尔值",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/digital_mobility_platform/marketPoolId",
+      "classification": "business_catalog_rule",
+      "unit": "市场池编号",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/digital_mobility_platform/revenuePolicy",
+      "classification": "business_catalog_rule",
+      "unit": "收入规则枚举",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/enterprise_commute/enabled",
+      "classification": "business_catalog_rule",
+      "unit": "布尔值",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/enterprise_commute/marketPoolId",
+      "classification": "business_catalog_rule",
+      "unit": "市场池编号",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/enterprise_commute/revenuePolicy",
+      "classification": "business_catalog_rule",
+      "unit": "收入规则枚举",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/fastbus/enabled",
+      "classification": "business_catalog_rule",
+      "unit": "布尔值",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/fastbus/marketPoolId",
+      "classification": "business_catalog_rule",
+      "unit": "市场池编号",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/fastbus/revenuePolicy",
+      "classification": "business_catalog_rule",
+      "unit": "收入规则枚举",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/intercity_express/enabled",
+      "classification": "business_catalog_rule",
+      "unit": "布尔值",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/intercity_express/marketPoolId",
+      "classification": "business_catalog_rule",
+      "unit": "市场池编号",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/intercity_express/revenuePolicy",
+      "classification": "business_catalog_rule",
+      "unit": "收入规则枚举",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/provincial_route/enabled",
+      "classification": "business_catalog_rule",
+      "unit": "布尔值",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/provincial_route/marketPoolId",
+      "classification": "business_catalog_rule",
+      "unit": "市场池编号",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/provincial_route/revenuePolicy",
+      "classification": "business_catalog_rule",
+      "unit": "收入规则枚举",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/study_tourism/enabled",
+      "classification": "business_catalog_rule",
+      "unit": "布尔值",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/study_tourism/marketPoolId",
+      "classification": "business_catalog_rule",
+      "unit": "市场池编号",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/study_tourism/revenuePolicy",
+      "classification": "business_catalog_rule",
+      "unit": "收入规则枚举",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/tourism_charter/enabled",
+      "classification": "business_catalog_rule",
+      "unit": "布尔值",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/tourism_charter/marketPoolId",
+      "classification": "business_catalog_rule",
+      "unit": "市场池编号",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/tourism_charter/revenuePolicy",
+      "classification": "business_catalog_rule",
+      "unit": "收入规则枚举",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/tourism_route/enabled",
+      "classification": "business_catalog_rule",
+      "unit": "布尔值",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/tourism_route/marketPoolId",
+      "classification": "business_catalog_rule",
+      "unit": "市场池编号",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/businesses/tourism_route/revenuePolicy",
+      "classification": "business_catalog_rule",
+      "unit": "收入规则枚举",
+      "source": "src/business-economics.js"
+    },
+    {
+      "path": "/snapshot/game/decisionPeriodsPerYear",
+      "classification": "snapshot_compatibility",
+      "unit": "期/年",
+      "source": "src/season-format.js"
+    },
+    {
+      "path": "/snapshot/game/maxTeamSize",
+      "classification": "snapshot_compatibility",
+      "unit": "人/组",
+      "source": "src/season-format.js"
+    },
+    {
+      "path": "/snapshot/game/minTeamSize",
+      "classification": "snapshot_compatibility",
+      "unit": "人/组",
+      "source": "src/season-format.js"
+    },
+    {
+      "path": "/snapshot/game/phaseCount",
+      "classification": "snapshot_compatibility",
+      "unit": "阶段",
+      "source": "src/season-format.js"
+    },
+    {
+      "path": "/snapshot/game/teamCount",
+      "classification": "snapshot_compatibility",
+      "unit": "组",
+      "source": "src/season-format.js"
+    },
+    {
+      "path": "/snapshot/game/years",
+      "classification": "snapshot_compatibility",
+      "unit": "年",
+      "source": "src/season-format.js"
+    }
+  ],
+  "aud06": "partial"
+}

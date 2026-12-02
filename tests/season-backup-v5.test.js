@@ -77,3 +77,44 @@ test('AUD-26 offline backup refuses unsafe snapshot, WAL and checkpoint before p
   a.deepEqual(f.r.list().map(x=>x.id),['good-private']);
  }finally{f.cleanup();}
 });
+
+
+test('AUD25 authenticated encrypted offline export and restore preserve state and audit without credentials or overwrite',()=>{
+ const f=setup(),crypto=require('node:crypto'),key=path.join(f.other,'key'),wrong=path.join(f.other,'wrong'),archive=path.join(f.other,'season.sealed'),bad=path.join(f.other,'tampered.sealed');
+ try{
+  const s=f.store.state,R=require('../src/transaction-rejection-v5');R.open(f.file,s.hostHash).record(s,G.authenticate(s,f.c.host),{action:'settle'},Object.assign(Error('private'),{code:'CONFLICT'}));
+  const original=fs.readFileSync(f.file),side=fs.readFileSync(f.file+'.transaction-rejections.json'),m=f.r.create(f.source,'encrypted');
+  fs.writeFileSync(key,crypto.randomBytes(32),{mode:0o600});fs.writeFileSync(wrong,crypto.randomBytes(32),{mode:0o600});
+  const sealed=f.r.seal('encrypted',archive,key),raw=fs.readFileSync(archive);a.equal(sealed.sealed,true);a.equal(raw.subarray(0,8).toString(),'DYSEAL01');a.equal(fs.statSync(archive).mode&0o777,0o600);a.ok(!raw.includes(Buffer.from(s.hostHash)));
+  a.deepEqual(f.r.verifySealed(archive,key),m);a.throws(()=>f.r.seal('encrypted',archive,key),/禁止覆盖/);
+  a.throws(()=>f.r.verifySealed(archive,wrong),/认证或内容校验失败/);
+  const changed=Buffer.from(raw);changed[changed.length-1]^=1;fs.writeFileSync(bad,changed,{mode:0o600});
+  const dest=path.join(f.restore,'encrypted');
+  a.throws(()=>f.r.restoreSealed(bad,dest,key,confirm(m)),/认证或内容校验失败/);a.equal(fs.existsSync(dest),false);
+  a.throws(()=>f.r.restoreSealed(archive,dest,key,{confirm:true}),/指纹/);a.equal(fs.existsSync(dest),false);
+  const report=f.r.restoreSealed(archive,dest,key,confirm(m));a.equal(report.encryptedSource,true);a.equal(L.hash(D.read(path.join(dest,'season.json'))),m.stateHash);a.deepEqual(fs.readFileSync(path.join(dest,'season.json.transaction-rejections.json')),side);
+  a.equal(fs.existsSync(path.join(dest,'credentials.json')),false);a.throws(()=>f.r.restoreSealed(archive,dest,key,confirm(m)),/禁止覆盖/);
+  a.deepEqual(fs.readFileSync(f.file),original);a.deepEqual(fs.readFileSync(archive),raw);
+  fs.chmodSync(key,0o644);a.throws(()=>f.r.verifySealed(archive,key),/私有普通文件/);
+ }finally{f.cleanup();}
+});
+
+
+test('AUD25 directly encrypted capture requires no plaintext backup directory and restores authenticated current snapshot',()=>{
+ const f=setup(),crypto=require('node:crypto'),key=path.join(f.other,'key'),archive=path.join(f.other,'direct.sealed'),badKey=path.join(f.other,'bad-key'),badArchive=path.join(f.other,'bad.sealed');
+ try{
+  const s=f.store.state,R=require('../src/transaction-rejection-v5');R.open(f.file,s.hostHash).record(s,G.authenticate(s,f.c.host),{action:'settle'},Object.assign(Error('private'),{code:'CONFLICT'}));
+  fs.writeFileSync(key,crypto.randomBytes(32),{mode:0o600});fs.writeFileSync(badKey,Buffer.alloc(16),{mode:0o600});
+  const original=fs.readFileSync(f.file),side=fs.readFileSync(f.file+'.transaction-rejections.json'),before=f.r.list();
+  a.throws(()=>f.r.createSealed(f.source,'bad',badArchive,badKey),/32字节/);a.equal(fs.existsSync(badArchive),false);
+  a.throws(()=>f.r.createSealed(f.source,'inside',path.join(f.source,'inside.sealed'),key),/独立/);
+  a.throws(()=>f.r.createSealed(f.source,'inside',path.join(f.backups,'inside.sealed'),key),/独立/);
+  const result=f.r.createSealed(f.source,'direct',archive,key),m=result.manifest;
+  a.equal(result.plaintextBackupPublished,false);a.equal(result.sealed,true);a.deepEqual(f.r.list(),before);a.equal(fs.existsSync(path.join(f.backups,'direct')),false);
+  a.equal(m.rejectionAudit.status,'included');a.equal(fs.statSync(archive).mode&0o777,0o600);a.deepEqual(f.r.verifySealed(archive,key),m);
+  const raw=fs.readFileSync(archive);a.equal(raw.subarray(0,8).toString(),'DYSEAL01');a.ok(!raw.includes(Buffer.from(s.hostHash)));
+  a.throws(()=>f.r.createSealed(f.source,'direct',archive,key),/禁止覆盖/);
+  const dest=path.join(f.restore,'direct');f.r.restoreSealed(archive,dest,key,confirm(m));a.equal(L.hash(D.read(path.join(dest,'season.json'))),L.hash(s));a.deepEqual(fs.readFileSync(path.join(dest,'season.json.transaction-rejections.json')),side);a.equal(fs.existsSync(path.join(dest,'credentials.json')),false);
+  a.deepEqual(fs.readFileSync(f.file),original);a.deepEqual(fs.readFileSync(archive),raw);a.ok(!fs.readdirSync(f.other).some(n=>n.startsWith('.sealed-')));
+ }finally{f.cleanup();}
+});

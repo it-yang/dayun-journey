@@ -1,0 +1,689 @@
+{
+  "baseline": "adecd14e5408af7708e1b4c46ce71d5f886eef1c",
+  "previousFull": {
+    "run": 46570178170,
+    "job": 142379098519,
+    "tests": 1441,
+    "audit": 18,
+    "workflows": 14
+  },
+  "maintenance": {
+    "pr": 127,
+    "head": "7be66c033ecbe2dc92ff6163ef47584583661cdf",
+    "run": 46573975232,
+    "job": 142391738886,
+    "passed": 25,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "scope": "Next-quarter observed dispatch only, not causal maintenance release"
+  },
+  "fastbus": {
+    "pr": 126,
+    "head": "448e75ad25bee93e6090dc7a9510c37b45fa0a1f",
+    "run": 46573756418,
+    "completed": 32,
+    "quarters": 1152,
+    "positiveCandidateSeasons": 16,
+    "blocks": [
+      {
+        "job": 142391000178,
+        "profile": "demand-expansion",
+        "start": 4,
+        "paired": 4,
+        "seasons": 8,
+        "quarters": 256,
+        "parameterHash": "9032375069ff4b833a94b0280829de68c23a3e376fb46100b6dfa3a621fa461f",
+        "scoringHash": "829bb6de9ba6a0750c6684b6d0aca209bf40687cdc0a15b2bd5f312001d870ed",
+        "rows": [
+          {
+            "rotation": 4,
+            "control": {
+              "seat": "T6",
+              "strategy": "cost-leadership",
+              "score": 45.72,
+              "profitWan": 32122.83,
+              "cashWan": 40385.97,
+              "status": "active",
+              "fastbus": {
+                "revenueWan": 800.19,
+                "contributionWan": -759.77,
+                "servedUnits": 463115
+              }
+            },
+            "candidate": {
+              "seat": "T6",
+              "strategy": "cost-leadership",
+              "score": 57.14,
+              "profitWan": 32924.39,
+              "cashWan": 41183.12,
+              "status": "active",
+              "fastbus": {
+                "revenueWan": 1280.86,
+                "contributionWan": 426.83,
+                "servedUnits": 711590
+              }
+            },
+            "delta": {
+              "contributionWan": 1186.6,
+              "revenueWan": 480.67,
+              "servedUnits": 248475,
+              "profitWan": 801.56,
+              "cashWan": 797.15,
+              "score": 11.42
+            },
+            "applied": 32
+          },
+          {
+            "rotation": 5,
+            "control": {
+              "seat": "T5",
+              "strategy": "cost-leadership",
+              "score": 45.72,
+              "profitWan": 32122.83,
+              "cashWan": 40385.97,
+              "status": "active",
+              "fastbus": {
+                "revenueWan": 800.19,
+                "contributionWan": -759.77,
+                "servedUnits": 463115
+              }
+            },
+            "candidate": {
+              "seat": "T5",
+              "strategy": "cost-leadership",
+              "score": 57.14,
+              "profitWan": 32924.39,
+              "cashWan": 41183.12,
+              "status": "active",
+              "fastbus": {
+                "revenueWan": 1280.86,
+                "contributionWan": 426.83,
+                "servedUnits": 711590
+              }
+            },
+            "delta": {
+              "contributionWan": 1186.6,
+              "revenueWan": 480.67,
+              "servedUnits": 248475,
+              "profitWan": 801.56,
+              "cashWan": 797.15,
+              "score": 11.42
+            },
+            "applied": 32
+          },
+          {
+            "rotation": 6,
+            "control": {
+              "seat": "T4",
+              "strategy": "cost-leadership",
+              "score": 45.72,
+              "profitWan": 32122.83,
+              "cashWan": 40385.97,
+              "status": "active",
+              "fastbus": {
+                "revenueWan": 800.19,
+                "contributionWan": -759.77,
+                "servedUnits": 463115
+              }
+            },
+            "candidate": {
+              "seat": "T4",
+              "strategy": "cost-leadership",
+              "score": 57.14,
+              "profitWan": 32924.39,
+              "cashWan": 41183.12,
+              "status": "active",
+              "fastbus": {
+                "revenueWan": 1280.86,
+                "contributionWan": 426.83,
+                "servedUnits": 711590
+              }
+            },
+            "delta": {
+              "contributionWan": 1186.6,
+              "revenueWan": 480.67,
+              "servedUnits": 248475,
+              "profitWan": 801.56,
+              "cashWan": 797.15,
+              "score": 11.42
+            },
+            "applied": 32
+          },
+          {
+            "rotation": 7,
+            "control": {
+              "seat": "T3",
+              "strategy": "cost-leadership",
+              "score": 45.72,
+              "profitWan": 32122.83,
+              "cashWan": 40385.97,
+              "status": "active",
+              "fastbus": {
+                "revenueWan": 800.19,
+                "contributionWan": -759.77,
+                "servedUnits": 463115
+              }
+            },
+            "candidate": {
+              "seat": "T3",
+              "strategy": "cost-leadership",
+              "score": 57.14,
+              "profitWan": 32924.39,
+              "cashWan": 41183.12,
+              "status": "active",
+              "fastbus": {
+                "revenueWan": 1280.86,
+                "contributionWan": 426.83,
+                "servedUnits": 711590
+              }
+            },
+            "delta": {
+              "contributionWan": 1186.6,
+              "revenueWan": 480.67,
+              "servedUnits": 248475,
+              "profitWan": 801.56,
+              "cashWan": 797.15,
+              "score": 11.42
+            },
+            "applied": 32
+          }
+        ]
+      },
+      {
+        "job": 142391000490,
+        "profile": "prolonged-contraction",
+        "start": 4,
+        "paired": 4,
+        "seasons": 8,
+        "quarters": 320,
+        "parameterHash": "2736e1487504ed08832849f362880de43be3190033b5716659aa06502d265e71",
+        "scoringHash": "829bb6de9ba6a0750c6684b6d0aca209bf40687cdc0a15b2bd5f312001d870ed",
+        "rows": [
+          {
+            "rotation": 4,
+            "control": {
+              "seat": "T6",
+              "strategy": "cost-leadership",
+              "score": 45.72,
+              "profitWan": 40820.26,
+              "cashWan": 49746.77,
+              "status": "active",
+              "fastbus": {
+                "revenueWan": 961.73,
+                "contributionWan": -1030.01,
+                "servedUnits": 557787
+              }
+            },
+            "candidate": {
+              "seat": "T6",
+              "strategy": "cost-leadership",
+              "score": 45.72,
+              "profitWan": 42179.52,
+              "cashWan": 51101.15,
+              "status": "active",
+              "fastbus": {
+                "revenueWan": 1539.3,
+                "contributionWan": 508.42,
+                "servedUnits": 855179
+              }
+            },
+            "delta": {
+              "contributionWan": 1538.43,
+              "revenueWan": 577.57,
+              "servedUnits": 297392,
+              "profitWan": 1359.26,
+              "cashWan": 1354.38,
+              "score": 0
+            },
+            "applied": 40
+          },
+          {
+            "rotation": 5,
+            "control": {
+              "seat": "T5",
+              "strategy": "cost-leadership",
+              "score": 45.72,
+              "profitWan": 40820.26,
+              "cashWan": 49746.77,
+              "status": "active",
+              "fastbus": {
+                "revenueWan": 961.73,
+                "contributionWan": -1030.01,
+                "servedUnits": 557787
+              }
+            },
+            "candidate": {
+              "seat": "T5",
+              "strategy": "cost-leadership",
+              "score": 45.72,
+              "profitWan": 42179.52,
+              "cashWan": 51101.15,
+              "status": "active",
+              "fastbus": {
+                "revenueWan": 1539.3,
+                "contributionWan": 508.42,
+                "servedUnits": 855179
+              }
+            },
+            "delta": {
+              "contributionWan": 1538.43,
+              "revenueWan": 577.57,
+              "servedUnits": 297392,
+              "profitWan": 1359.26,
+              "cashWan": 1354.38,
+              "score": 0
+            },
+            "applied": 40
+          },
+          {
+            "rotation": 6,
+            "control": {
+              "seat": "T4",
+              "strategy": "cost-leadership",
+              "score": 45.72,
+              "profitWan": 40820.26,
+              "cashWan": 49746.77,
+              "status": "active",
+              "fastbus": {
+                "revenueWan": 961.73,
+                "contributionWan": -1030.01,
+                "servedUnits": 557787
+              }
+            },
+            "candidate": {
+              "seat": "T4",
+              "strategy": "cost-leadership",
+              "score": 45.72,
+              "profitWan": 42179.52,
+              "cashWan": 51101.15,
+              "status": "active",
+              "fastbus": {
+                "revenueWan": 1539.3,
+                "contributionWan": 508.42,
+                "servedUnits": 855179
+              }
+            },
+            "delta": {
+              "contributionWan": 1538.43,
+              "revenueWan": 577.57,
+              "servedUnits": 297392,
+              "profitWan": 1359.26,
+              "cashWan": 1354.38,
+              "score": 0
+            },
+            "applied": 40
+          },
+          {
+            "rotation": 7,
+            "control": {
+              "seat": "T3",
+              "strategy": "cost-leadership",
+              "score": 45.72,
+              "profitWan": 40820.26,
+              "cashWan": 49746.77,
+              "status": "active",
+              "fastbus": {
+                "revenueWan": 961.73,
+                "contributionWan": -1030.01,
+                "servedUnits": 557787
+              }
+            },
+            "candidate": {
+              "seat": "T3",
+              "strategy": "cost-leadership",
+              "score": 45.72,
+              "profitWan": 42179.52,
+              "cashWan": 51101.15,
+              "status": "active",
+              "fastbus": {
+                "revenueWan": 1539.3,
+                "contributionWan": 508.42,
+                "servedUnits": 855179
+              }
+            },
+            "delta": {
+              "contributionWan": 1538.43,
+              "revenueWan": 577.57,
+              "servedUnits": 297392,
+              "profitWan": 1359.26,
+              "cashWan": 1354.38,
+              "score": 0
+            },
+            "applied": 40
+          }
+        ]
+      },
+      {
+        "job": 142391000604,
+        "profile": "prolonged-contraction",
+        "start": 0,
+        "paired": 4,
+        "seasons": 8,
+        "quarters": 320,
+        "parameterHash": "2736e1487504ed08832849f362880de43be3190033b5716659aa06502d265e71",
+        "scoringHash": "829bb6de9ba6a0750c6684b6d0aca209bf40687cdc0a15b2bd5f312001d870ed",
+        "rows": [
+          {
+            "rotation": 0,
+            "control": {
+              "seat": "T2",
+              "strategy": "cost-leadership",
+              "score": 45.72,
+              "profitWan": 40820.26,
+              "cashWan": 49746.77,
+              "status": "active",
+              "fastbus": {
+                "revenueWan": 961.73,
+                "contributionWan": -1030.01,
+                "servedUnits": 557787
+              }
+            },
+            "candidate": {
+              "seat": "T2",
+              "strategy": "cost-leadership",
+              "score": 45.72,
+              "profitWan": 42179.52,
+              "cashWan": 51101.15,
+              "status": "active",
+              "fastbus": {
+                "revenueWan": 1539.3,
+                "contributionWan": 508.42,
+                "servedUnits": 855179
+              }
+            },
+            "delta": {
+              "contributionWan": 1538.43,
+              "revenueWan": 577.57,
+              "servedUnits": 297392,
+              "profitWan": 1359.26,
+              "cashWan": 1354.38,
+              "score": 0
+            },
+            "applied": 40
+          },
+          {
+            "rotation": 1,
+            "control": {
+              "seat": "T1",
+              "strategy": "cost-leadership",
+              "score": 45.72,
+              "profitWan": 40820.26,
+              "cashWan": 49746.77,
+              "status": "active",
+              "fastbus": {
+                "revenueWan": 961.73,
+                "contributionWan": -1030.01,
+                "servedUnits": 557787
+              }
+            },
+            "candidate": {
+              "seat": "T1",
+              "strategy": "cost-leadership",
+              "score": 45.72,
+              "profitWan": 42179.52,
+              "cashWan": 51101.15,
+              "status": "active",
+              "fastbus": {
+                "revenueWan": 1539.3,
+                "contributionWan": 508.42,
+                "servedUnits": 855179
+              }
+            },
+            "delta": {
+              "contributionWan": 1538.43,
+              "revenueWan": 577.57,
+              "servedUnits": 297392,
+              "profitWan": 1359.26,
+              "cashWan": 1354.38,
+              "score": 0
+            },
+            "applied": 40
+          },
+          {
+            "rotation": 2,
+            "control": {
+              "seat": "T8",
+              "strategy": "cost-leadership",
+              "score": 45.72,
+              "profitWan": 40820.26,
+              "cashWan": 49746.77,
+              "status": "active",
+              "fastbus": {
+                "revenueWan": 961.73,
+                "contributionWan": -1030.01,
+                "servedUnits": 557787
+              }
+            },
+            "candidate": {
+              "seat": "T8",
+              "strategy": "cost-leadership",
+              "score": 45.72,
+              "profitWan": 42179.52,
+              "cashWan": 51101.15,
+              "status": "active",
+              "fastbus": {
+                "revenueWan": 1539.3,
+                "contributionWan": 508.42,
+                "servedUnits": 855179
+              }
+            },
+            "delta": {
+              "contributionWan": 1538.43,
+              "revenueWan": 577.57,
+              "servedUnits": 297392,
+              "profitWan": 1359.26,
+              "cashWan": 1354.38,
+              "score": 0
+            },
+            "applied": 40
+          },
+          {
+            "rotation": 3,
+            "control": {
+              "seat": "T7",
+              "strategy": "cost-leadership",
+              "score": 45.72,
+              "profitWan": 40820.26,
+              "cashWan": 49746.77,
+              "status": "active",
+              "fastbus": {
+                "revenueWan": 961.73,
+                "contributionWan": -1030.01,
+                "servedUnits": 557787
+              }
+            },
+            "candidate": {
+              "seat": "T7",
+              "strategy": "cost-leadership",
+              "score": 45.72,
+              "profitWan": 42179.52,
+              "cashWan": 51101.15,
+              "status": "active",
+              "fastbus": {
+                "revenueWan": 1539.3,
+                "contributionWan": 508.42,
+                "servedUnits": 855179
+              }
+            },
+            "delta": {
+              "contributionWan": 1538.43,
+              "revenueWan": 577.57,
+              "servedUnits": 297392,
+              "profitWan": 1359.26,
+              "cashWan": 1354.38,
+              "score": 0
+            },
+            "applied": 40
+          }
+        ]
+      },
+      {
+        "job": 142391000648,
+        "profile": "demand-expansion",
+        "start": 0,
+        "paired": 4,
+        "seasons": 8,
+        "quarters": 256,
+        "parameterHash": "9032375069ff4b833a94b0280829de68c23a3e376fb46100b6dfa3a621fa461f",
+        "scoringHash": "829bb6de9ba6a0750c6684b6d0aca209bf40687cdc0a15b2bd5f312001d870ed",
+        "rows": [
+          {
+            "rotation": 0,
+            "control": {
+              "seat": "T2",
+              "strategy": "cost-leadership",
+              "score": 45.72,
+              "profitWan": 32122.84,
+              "cashWan": 40385.98,
+              "status": "active",
+              "fastbus": {
+                "revenueWan": 800.19,
+                "contributionWan": -759.77,
+                "servedUnits": 463115
+              }
+            },
+            "candidate": {
+              "seat": "T2",
+              "strategy": "cost-leadership",
+              "score": 57.14,
+              "profitWan": 32924.39,
+              "cashWan": 41183.12,
+              "status": "active",
+              "fastbus": {
+                "revenueWan": 1280.86,
+                "contributionWan": 426.83,
+                "servedUnits": 711590
+              }
+            },
+            "delta": {
+              "contributionWan": 1186.6,
+              "revenueWan": 480.67,
+              "servedUnits": 248475,
+              "profitWan": 801.55,
+              "cashWan": 797.14,
+              "score": 11.42
+            },
+            "applied": 32
+          },
+          {
+            "rotation": 1,
+            "control": {
+              "seat": "T1",
+              "strategy": "cost-leadership",
+              "score": 45.72,
+              "profitWan": 32122.84,
+              "cashWan": 40385.98,
+              "status": "active",
+              "fastbus": {
+                "revenueWan": 800.19,
+                "contributionWan": -759.77,
+                "servedUnits": 463115
+              }
+            },
+            "candidate": {
+              "seat": "T1",
+              "strategy": "cost-leadership",
+              "score": 57.14,
+              "profitWan": 32924.4,
+              "cashWan": 41183.13,
+              "status": "active",
+              "fastbus": {
+                "revenueWan": 1280.86,
+                "contributionWan": 426.83,
+                "servedUnits": 711590
+              }
+            },
+            "delta": {
+              "contributionWan": 1186.6,
+              "revenueWan": 480.67,
+              "servedUnits": 248475,
+              "profitWan": 801.56,
+              "cashWan": 797.15,
+              "score": 11.42
+            },
+            "applied": 32
+          },
+          {
+            "rotation": 2,
+            "control": {
+              "seat": "T8",
+              "strategy": "cost-leadership",
+              "score": 45.72,
+              "profitWan": 32122.84,
+              "cashWan": 40385.98,
+              "status": "active",
+              "fastbus": {
+                "revenueWan": 800.19,
+                "contributionWan": -759.77,
+                "servedUnits": 463115
+              }
+            },
+            "candidate": {
+              "seat": "T8",
+              "strategy": "cost-leadership",
+              "score": 57.14,
+              "profitWan": 32924.4,
+              "cashWan": 41183.13,
+              "status": "active",
+              "fastbus": {
+                "revenueWan": 1280.86,
+                "contributionWan": 426.83,
+                "servedUnits": 711590
+              }
+            },
+            "delta": {
+              "contributionWan": 1186.6,
+              "revenueWan": 480.67,
+              "servedUnits": 248475,
+              "profitWan": 801.56,
+              "cashWan": 797.15,
+              "score": 11.42
+            },
+            "applied": 32
+          },
+          {
+            "rotation": 3,
+            "control": {
+              "seat": "T7",
+              "strategy": "cost-leadership",
+              "score": 45.72,
+              "profitWan": 32122.83,
+              "cashWan": 40385.97,
+              "status": "active",
+              "fastbus": {
+                "revenueWan": 800.19,
+                "contributionWan": -759.77,
+                "servedUnits": 463115
+              }
+            },
+            "candidate": {
+              "seat": "T7",
+              "strategy": "cost-leadership",
+              "score": 57.14,
+              "profitWan": 32924.39,
+              "cashWan": 41183.12,
+              "status": "active",
+              "fastbus": {
+                "revenueWan": 1280.86,
+                "contributionWan": 426.83,
+                "servedUnits": 711590
+              }
+            },
+            "delta": {
+              "contributionWan": 1186.6,
+              "revenueWan": 480.67,
+              "servedUnits": 248475,
+              "profitWan": 801.56,
+              "cashWan": 797.15,
+              "score": 11.42
+            },
+            "applied": 32
+          }
+        ]
+      }
+    ],
+    "scope": "Two synthetic deterministic profiles, paired rotation, not real data, default configuration or fairness approval"
+  },
+  "release": "candidate_only"
+}

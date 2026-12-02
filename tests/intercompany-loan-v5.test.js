@@ -17,6 +17,17 @@ test('cash shortfall accrues interest without stopping close; subsequent cash pa
  r=Q.settle(r.transactions,r.league,p,{demand:0,operatingCost:3});let d=r.transactions.capitalState.debts.LOAN,g=r.transactions.groupFinanceV5.latest[0];
  a.equal(r.league.period,3);a.equal(r.league.teams[0].balance.cash,0);a.equal(d.interestArrearsWan,25);a.equal(d.interestHistory.at(-1).paid,0);a.equal(g.internalEliminations.loans.arrears,25);a.equal(g.equityMovement.status,'reconciled');
  const rows=r.league.history.at(-1).rows.filter(x=>['T1','T2'].includes(x.teamId));a.equal(g.balanceSheet.otherLiabilities,round(rows.reduce((n,x)=>n+x.statements.balanceSheet.otherLiabilities,0)-25));
+ for(const [companyId,holderId] of [['T1','T2'],['T2','T2']]){
+  const candidate=structuredClone(r);
+  const resolutionId='ARREARS-EXIT-'+companyId;
+  approve(candidate.transactions,resolutionId,companyId,'liquidation',holderId);
+  Q.stageCapitalAction(candidate.transactions,'liquidateCompany',{
+   id:'EXIT-'+companyId,companyId,resolutionId,hostApproved:true
+  },'Y1Q4');
+  const before=L.hash({league:candidate.league,transactions:candidate.transactions});
+  a.throws(()=>step(candidate.league,candidate.transactions),{code:'INTERNAL_LOAN_LIQUIDATION_UNSUPPORTED'});
+  a.equal(L.hash({league:candidate.league,transactions:candidate.transactions}),before);
+ }
  console.log('arrears-stress',JSON.stringify(d.interestHistory.at(-1)));
  r=Q.settle(r.transactions,r.league,L.plans(r.league,4,"equal"),{demand:5,operatingCost:0.1});d=r.transactions.capitalState.debts.LOAN;g=r.transactions.groupFinanceV5.latest[0];console.log('arrears-recovery',JSON.stringify({cash:r.league.teams[0].balance.cash,...d.interestHistory.at(-1)}));
  a.equal(d.interestArrearsWan,0);a.equal(d.interestHistory.at(-1).paid,50);a.equal(g.internalEliminations.loans.arrears,0);a.equal(g.equityMovement.status,'reconciled');for(const t of r.league.teams)Book.verify(r.transactions.cumulativeBook.ledger,t.id,t.balance);
@@ -33,4 +44,15 @@ test('intercompany haircut rejects mismatched lender resolution and corrupted hi
  let r=loan(control());a.throws(()=>repay(structuredClone(r),0,'BAD','Y1Q3',{haircut:10,creditorResolutionId:'D'}),/股东决议/);
  approve(r.transactions,'CUT-LENDER','T2');r=repay(r,0,'CUT-APPROVED','Y1Q3',{haircut:10,creditorResolutionId:'CUT-LENDER'});check(r,90,2);
  r.transactions.capitalState.debts.LOAN.history[0].haircut=11;r=step(r.league,r.transactions);a.equal(r.transactions.groupFinanceV5.latest[0].status,'review_required');
+});
+
+test('AUD10/12 reject unsupported internal restructuring before queue mutation and recheck persisted requests',()=>{
+ const r=loan(control()),tx=r.transactions,before=L.hash({l:r.league,tx});
+ for(const patch of [{debtToEquity:10},{newRate:0},{newMaturityPeriod:'Y2Q1'}]){
+  a.throws(()=>Q.stageCapitalAction(tx,'debtRestructure',{id:'INVALID',debtId:'LOAN',cashRepayment:10,...patch},'Y1Q3'),{code:'INTERNAL_LOAN_RESTRUCTURE_UNSUPPORTED'});
+  a.equal(L.hash({l:r.league,tx}),before);
+ }
+ const old=structuredClone(tx);Q.stageCapitalAction(old,'debtRestructure',{id:'OLD',debtId:'LOAN',cashRepayment:10},'Y1Q3');old.pending.capitalActions[0].input.debtToEquity=10;
+ const h=L.hash({l:r.league,old});a.throws(()=>step(r.league,old),{code:'INTERNAL_LOAN_RESTRUCTURE_UNSUPPORTED'});a.equal(L.hash({l:r.league,old}),h);
+ const paid=repay(r,10,'VALID','Y1Q3');check(paid,90,2);
 });

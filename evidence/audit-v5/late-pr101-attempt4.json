@@ -1,0 +1,135 @@
+{
+  "sourceHead": "0d23f4614787686f710f79804a8c55855ad153d5",
+  "runId": 46552514817,
+  "conclusion": "success",
+  "jobs": [
+    {
+      "jobId": 142319235551,
+      "workspaceTests": 8,
+      "result": {
+        "scope": "单机回环真实HTTP、64个脚本身份；第31—32季度，额外192次完整工作台读取；增量日志同步落盘、季度快照；非实际64设备或公网性能承诺",
+        "node": "v22.23.5",
+        "transport": "keepalive",
+        "attempts": 485,
+        "requests": 485,
+        "quarters": 2,
+        "approvedDecisions": 16,
+        "votes": 128,
+        "p95Ms": 1388,
+        "maxMs": 1552,
+        "phaseMetrics": {
+          "workspaceRead": {
+            "count": 192,
+            "p95Ms": 296,
+            "maxMs": 320
+          },
+          "stateRead": {
+            "count": 131,
+            "p95Ms": 1460,
+            "maxMs": 1552
+          },
+          "propose": {
+            "count": 16,
+            "p95Ms": 270,
+            "maxMs": 270
+          },
+          "vote": {
+            "count": 128,
+            "p95Ms": 1423,
+            "maxMs": 1453
+          },
+          "submit": {
+            "count": 16,
+            "p95Ms": 142,
+            "maxMs": 142
+          },
+          "settle": {
+            "count": 2,
+            "p95Ms": 1042,
+            "maxMs": 1042
+          }
+        },
+        "totalRoundMs": 12429,
+        "rounds": [
+          {
+            "period": 31,
+            "elapsedMs": 6562,
+            "saveBytes": 17726718
+          },
+          {
+            "period": 32,
+            "elapsedMs": 5867,
+            "saveBytes": 18329903
+          }
+        ],
+        "restartAtQuarter": 31,
+        "backupVerified": true
+      }
+    },
+    {
+      "jobId": 142319236047,
+      "workspaceTests": 8,
+      "result": {
+        "scope": "单机回环真实HTTP、64个脚本身份；第31—32季度，额外192次完整工作台读取；增量日志同步落盘、季度快照；非实际64设备或公网性能承诺",
+        "node": "v22.23.5",
+        "transport": "fresh",
+        "attempts": 485,
+        "requests": 485,
+        "quarters": 2,
+        "approvedDecisions": 16,
+        "votes": 128,
+        "p95Ms": 2153,
+        "maxMs": 2485,
+        "phaseMetrics": {
+          "workspaceRead": {
+            "count": 192,
+            "p95Ms": 298,
+            "maxMs": 322
+          },
+          "stateRead": {
+            "count": 131,
+            "p95Ms": 1907,
+            "maxMs": 1974
+          },
+          "propose": {
+            "count": 16,
+            "p95Ms": 277,
+            "maxMs": 277
+          },
+          "vote": {
+            "count": 128,
+            "p95Ms": 2416,
+            "maxMs": 2485
+          },
+          "submit": {
+            "count": 16,
+            "p95Ms": 344,
+            "maxMs": 344
+          },
+          "settle": {
+            "count": 2,
+            "p95Ms": 1432,
+            "maxMs": 1432
+          }
+        },
+        "totalRoundMs": 17757,
+        "rounds": [
+          {
+            "period": 31,
+            "elapsedMs": 9098,
+            "saveBytes": 17726718
+          },
+          {
+            "period": 32,
+            "elapsedMs": 8659,
+            "saveBytes": 18329903
+          }
+        ],
+        "restartAtQuarter": 31,
+        "backupVerified": true
+      }
+    }
+  ],
+  "scope": "Single host loopback HTTP, 64 scripted identities in each experiment; no actual device or target proxy/TLS approval. Both clients succeed after server closes dynamic API responses; static keepalive retained. Exact lower-level cause not independently proven.",
+  "integration": "Preserve exact tested runtime and test blobs, omit temporary PR101 workflow; full integrated source and native regression pending."
+}

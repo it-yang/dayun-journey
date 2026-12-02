@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'tools/fastbus-fairness-factorial-v5.js'
+      - 'tools/fastbus-profile-factorial-v5.js'
+      - 'tools/adaptive-service-pilot-v5.js'
       - '.github/workflows/aud22-fastbus-factorial.yml'
   workflow_dispatch:
 permissions:
@@ -30,4 +32,48 @@ jobs:
         with:
           name: fastbus-factorial-${{ matrix.variant }}
           path: factorial.json
+          if-no-files-found: error
+
+  profile-pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run four paired real seasons (cost pressure, rotation zero)
+        shell: bash
+        run: |
+          set -o pipefail
+          node tools/fastbus-profile-factorial-v5.js cost-pressure 0 profile-pilot.json > profile-pilot.log 2>&1 || { cat profile-pilot.log; exit 1; }
+          node -e 'const x=require("./profile-pilot.json"); console.log(JSON.stringify({profile:x.profile,rotation:x.rotation,periods:x.periods,status:x.status,winnerByArm:x.winnerByArm,contrasts:x.contrasts,provenance:x.provenance,appliedQuarters:Object.fromEntries(Object.entries(x.pairs).map(([k,v])=>[k,v.appliedQuarterCount]))},null,2))'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fastbus-profile-pilot-cost-pressure-rotation0
+          path: |
+            profile-pilot.json
+            profile-pilot.log
+          if-no-files-found: error
+
+  adaptive-service-pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run two paired seasons (cost pressure, rotation zero)
+        run: node tools/adaptive-service-pilot-v5.js adaptive-service-pilot.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: adaptive-service-pilot-cost-pressure-rotation0
+          path: adaptive-service-pilot.json
           if-no-files-found: error

@@ -15,7 +15,7 @@ function own(s,a,requested){const id=a.host?requested:a.teamId;fail(typeof id===
 function host(a){fail(a.host,'仅主持人','FORBIDDEN');}
 function period(s,p){fail(Number.isInteger(p)&&p>=1&&p<=s.league.period,'仅已结算季度');return p;}
 function withAudit(s,a,changes,action){const rev=s.rev+1;return {...s,...changes,rev,audit:[...s.audit,{seq:rev,at:new Date().toISOString(),period:s.league.period+1,actor:a.id,teamId:a.teamId||null,role:a.role||'HOST',action:'v5:'+action}]};}
-function ensurePreProposal(s){fail(s.league.period<s.league.config.years*4&&!Object.values(s.teams).some(t=>t.proposal||t.submitted)&&!s.audit.some(x=>x.period===s.league.period+1&&x.action==='propose'),'赛季结束或已开始审批','CONFLICT');}
+function ensurePreProposal(s){fail(require('./event-scenarios-v5').available(s),'赛季结束或已开始审批','CONFLICT');}
 function ranked(rows,key){let prev=null,rank=0;return rows.filter(x=>Number.isFinite(x[key])).sort((a,b)=>b[key]-a[key]||a.teamId.localeCompare(b.teamId)).map((r,i)=>{if(r[key]!==prev)rank=i+1;prev=r[key];return {teamId:r.teamId,score:r[key],rank};});}
 function boards(s,a){
  // Same authoritative original championship score. Separate boards never mutate the original winner.

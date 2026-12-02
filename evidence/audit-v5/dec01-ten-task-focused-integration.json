@@ -1,0 +1,79 @@
+{
+  "scope": "Focused tests only, not integrated full regression or release approval",
+  "baseline": "bceb9b263ccaa99b526602475f14ec7e5ddf6eca",
+  "integratedSource": "4f7705c1a74f47d31e0c2c9ac92e17ae3e2e91fc",
+  "pr102": {
+    "head": "5f32f9d8f0af4f95466a194094c38fa2443bb835",
+    "run": 46554991508,
+    "jobs": [
+      142327692622,
+      142327692847,
+      142327692887,
+      142327692956,
+      142327693043
+    ],
+    "passed": 34,
+    "failed": 0,
+    "pairedSeasons": 32
+  },
+  "pr103": {
+    "head": "dd4071d9d46c04205901c8f23661b2fb433dc1ba",
+    "run": 46556242960,
+    "jobs": [
+      {
+        "id": 142331927409,
+        "passed": 21
+      },
+      {
+        "id": 142331926953,
+        "passed": 38
+      }
+    ],
+    "failed": 0,
+    "skipped": 0,
+    "lifecycle": {
+      "quarters": 32,
+      "businesses": 11,
+      "fastbusServedUnits": 8268028,
+      "serviceAndExchangeJobs": 4206,
+      "batteryExchangeJobs": 36
+    }
+  },
+  "pairedExperiments": [
+    {
+      "years": 5,
+      "control": -673.77,
+      "candidate": 224.37
+    },
+    {
+      "years": 8,
+      "control": -1020.99,
+      "candidate": 375.32
+    },
+    {
+      "years": 10,
+      "control": -1373.81,
+      "candidate": 411.57
+    }
+  ],
+  "pairedLimit": "48 deterministic paired seasons total, not independent stochastic evidence or fairness approval",
+  "sourceSha256": {
+    "deployment/preflight-440.js": "baeaaf6e17612cb4fd51c959736a8d1fd138c85eae3b6d65fc4c05302fc411a9",
+    "public/workspace.js": "41c70c9c23c5da77b93f93a6bdca3d19603467fbab8c595f9153fcd1116ea47d",
+    "src/business-roic-v5.js": "e12cab32ec88c402835ee359e5646b4bd53aa6a061c0dc8a1f190559d8e4dca7",
+    "src/calibration-440.js": "8d8287cdeea3daa72ab17c5e1d1f529a096abd6015f6752df766347b4051bfe4",
+    "src/group-equity-v5.js": "c3beae533c8d8c95e59eb1a6df4f6bbcabdf45d50f464046f40191f7e532e435",
+    "src/group-finance-v5.js": "a8fa3a02c6bfaa6f2b6de7366cde87ef8f107d0ad87cb7adfa30a9ce0ad29a6a",
+    "src/liquidation-claims-v5.js": "f68a46fb21b8e244964dd741020443f319fe81e304bcf5abc81b920bd7a5348d",
+    "src/market-hierarchy-audit-v5.js": "00ed3e17219617953d86e19de0d4518be4822c4a192a13c849bb706c96ca1b5a",
+    "src/vehicle-lifecycle-v5.js": "6e4446c6b92a9115853788cb39401ef386e5a703f318510462815d695b14c69b",
+    "tests/aud03-aud06-closeout-v5.test.js": "b5c6d91bc8257a436d717846bc15c7b1c8ddd00118457995e4aa25d75aa0e2b6",
+    "tests/aud10-12-34-35-closeout-v5.test.js": "3247267cb82c41cb20a20894e54a69ab9236fc9ca4a925877147c6fa000ed248",
+    "tests/aud25-aud36-sprint-v5.test.js": "ecfc2bf227d1edd39e4f33370840a5a42f128407a5af837ebaa3a892a9799caa",
+    "tests/aud37-aud22-sprint-v5.test.js": "81265d2b2cc5b257d3391176dc7d40d44045e19002e5748478eea3716f70072b",
+    "tools/fastbus-paired-trial-v5.js": "54b8002d82b724c473a9f3a7978effbcc35712d22b281c5203fcf316a435fd49"
+  },
+  "temporaryWorkflowsExcluded": true,
+  "formalClosureUnchanged": true,
+  "releaseGatesPending": true
+}

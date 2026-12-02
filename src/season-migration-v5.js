@@ -29,6 +29,10 @@ function inspectUnlocked(source){
   D.validate(data.state);
   const state=path.basename(source)==='season.json'?W.recover(source).state:data.state;
   check(typeof state.hostHash==='string'&&/^[a-f0-9]{64}$/i.test(state.hostHash),'存档身份校验结构非法');
+  const hostCredentials=state.hostCredentialHashes;
+  if(hostCredentials!==undefined)check(Array.isArray(hostCredentials)&&hostCredentials.length>0
+   &&hostCredentials.every(h=>typeof h==='string'&&/^[a-f0-9]{64}$/.test(h)&&h!==state.hostHash)
+   &&new Set(hostCredentials).size===hostCredentials.length,'主持人轮换凭证记录非法');
   const report={kind:'compatible-quarterly',sourceSha256,revision:state.rev,period:state.league.period,years:state.league.config.years,parameterHash:state.league.parameterHash,stateHash:L.hash(state),continuable:true,fastbusRevenueWan:L.summary(state.league).annual.reduce((n,y)=>n+y.fastbusRevenueWan,0)};
   return {report,bytes,state};
  }

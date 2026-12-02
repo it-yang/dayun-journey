@@ -1,0 +1,530 @@
+{
+  "baselineCommit": "f026ddac9ebe460c376c0d140b7a7b0517ebfec9",
+  "scope": "Repository business-economics half-year module and fuel config, exact original fixtures, isolated V8 synchronous test/assert and read-only fs/path adapters; not Node test runner or full quarter engine.",
+  "sourceHashes": {
+    "src/business-economics.js": "10bd20f5d6dfdf1bbfe7a89268f4102e6dd9c96807ca455cc202194a720e21a5",
+    "src/fuel-config.js": "cec5a0219502e486df7859d69d0ef5e2e01daafffbd2ce6ad7177367aa5cfe63",
+    "tests/business-economics.test.js": "af338a0f324299233fd0ba0321a66102dee2da4bf56dfe04a26f738a81569d1c",
+    "config/business-catalog.json": "09d172cba09edd66be5fe7308527aa8f639e6f24f3c5e03e429e424a8fbda965",
+    "config/fastbus-teaching-scenario.json": "616a13b5ed9ffae63a30632cd8b30564f88cb9f5932b6af81af4ee4302b4940d",
+    "config/fastbus-electric-teaching-scenario.json": "905c3c12b13d902cad14c33bd443b40d3bba8a1e1cd19b22816a9f3a817362f6",
+    "config/starter-template-rc4203.json": "8fbb17e0b6146e894a705e4f875c69a634eb2ca63f1b45c461f083d85ed10a24",
+    "config/full-business-teaching-scenario.json": "6106db19645cf7b401223deae441ed7c6b728b51fe502ebde6d4f1380491b400"
+  },
+  "before": [
+    {
+      "name": "01 catalog contains exactly 11 businesses and 8 market pools",
+      "pass": true
+    },
+    {
+      "name": "02 short-distance pool shares demand across intercity, county and fastbus",
+      "pass": true
+    },
+    {
+      "name": "03 fastbus teaching scenario passes pilot configuration audit",
+      "pass": true
+    },
+    {
+      "name": "04 original blank starter template does not pretend to be ready",
+      "pass": true
+    },
+    {
+      "name": "05 full mode requires all 11 businesses enabled",
+      "pass": true
+    },
+    {
+      "name": "06 enabled business must fill all catalog-required fields",
+      "pass": true
+    },
+    {
+      "name": "07 fastbus price is constrained to 8–28 yuan",
+      "pass": true
+    },
+    {
+      "name": "08 fastbus daily trips are constrained to 1–8",
+      "pass": true
+    },
+    {
+      "name": "09 fastbus cannot unlock before stage 2",
+      "pass": true
+    },
+    {
+      "name": "10 fastbus requires organization capability at least 45",
+      "pass": true
+    },
+    {
+      "name": "11 shared market business shares cannot exceed 100%",
+      "pass": true
+    },
+    {
+      "name": "12 source tags can be attached to configured parameters",
+      "pass": true
+    },
+    {
+      "name": "13 audit warns when numeric parameters have no provenance tag",
+      "pass": true
+    },
+    {
+      "name": "14 source tag rejects unknown source type",
+      "pass": true
+    },
+    {
+      "name": "15 short-trip market demand is allocated once and integer-valued",
+      "pass": true
+    },
+    {
+      "name": "16 H2 seasonal multiplier changes demand from H1",
+      "pass": true
+    },
+    {
+      "name": "17 higher price reduces demand under positive price elasticity",
+      "pass": true
+    },
+    {
+      "name": "18 decision-level shared market shares cannot exceed 100%",
+      "pass": true
+    },
+    {
+      "name": "19 portfolio demand does not exceed total available market demand",
+      "pass": true
+    },
+    {
+      "name": "20 ticket business recognizes gross ticket revenue",
+      "pass": true
+    },
+    {
+      "name": "21 fastbus has a standalone half-year profit and cost breakdown",
+      "pass": true
+    },
+    {
+      "name": "22 net-commission brokerage recognizes only commission, not GMV",
+      "pass": true
+    },
+    {
+      "name": "23 commission and supplier payout ratios must reconcile",
+      "pass": true
+    },
+    {
+      "name": "24 self-operated charter recognizes gross booking revenue",
+      "pass": true
+    },
+    {
+      "name": "25 outsourced charter recognizes net commission",
+      "pass": true
+    },
+    {
+      "name": "26 study-tour revenue is gross with delivery costs separately recognized",
+      "pass": true
+    },
+    {
+      "name": "27 enterprise commute recognizes contracted service gross",
+      "pass": true
+    },
+    {
+      "name": "28 depreciation is included in operating cost but added back to EBITDA",
+      "pass": true
+    },
+    {
+      "name": "29 vehicle kilometer cost is calculated transparently",
+      "pass": true
+    },
+    {
+      "name": "30 electric fastbus calculates energy demand and electricity costs",
+      "pass": true
+    },
+    {
+      "name": "31 electric fastbus charging and swap capacity limits operations",
+      "pass": true
+    },
+    {
+      "name": "32 electric configuration requires energy supply fields",
+      "pass": true
+    },
+    {
+      "name": "33 battery lease cost is included for electric vehicles",
+      "pass": true
+    },
+    {
+      "name": "34 mixed fleet owned and leased counts must reconcile",
+      "pass": true
+    },
+    {
+      "name": "35 leased fleet does not incur owner depreciation",
+      "pass": true
+    },
+    {
+      "name": "36 fastbus can use a scenario price within its legal teaching range",
+      "pass": true
+    },
+    {
+      "name": "37 fastbus decision outside price bounds is rejected",
+      "pass": true
+    },
+    {
+      "name": "38 vehicle cannot be double-booked across businesses in one period",
+      "pass": true
+    },
+    {
+      "name": "39 same vehicle may be reassigned in a different half-year",
+      "pass": true
+    },
+    {
+      "name": "40 shared fleet cost allocation reconciles to the full pool",
+      "pass": true
+    },
+    {
+      "name": "41 shared fleet allocation rejects duplicate business rows",
+      "pass": true
+    },
+    {
+      "name": "42 shared fleet allocation rejects zero allocation driver",
+      "pass": true
+    },
+    {
+      "name": "43 investment return calculates NPV and payback",
+      "pass": true
+    },
+    {
+      "name": "44 investment return reports negative NPV for insufficient cashflows",
+      "pass": true
+    },
+    {
+      "name": "45 investment return rejects missing cash flows",
+      "pass": true
+    },
+    {
+      "name": "46 fastbus stress test reports demand decline impact",
+      "pass": true
+    },
+    {
+      "name": "47 fastbus stress test applies cost multiplier",
+      "pass": true
+    },
+    {
+      "name": "48 portfolio includes exactly the enabled business set",
+      "pass": true
+    },
+    {
+      "name": "49 shared pool is represented once in portfolio results",
+      "pass": true
+    },
+    {
+      "name": "50 market pool mapping mismatch is rejected",
+      "pass": true
+    },
+    {
+      "name": "51 revenue policy cannot be changed away from catalog contract",
+      "pass": true
+    },
+    {
+      "name": "52 missing used market pool fields blocks calculation",
+      "pass": true
+    },
+    {
+      "name": "53 invalid half-year label is rejected",
+      "pass": true
+    },
+    {
+      "name": "54 supplier commission settlement is not double-counted as revenue",
+      "pass": true
+    },
+    {
+      "name": "55 capability investment is kept separate from operating cost",
+      "pass": true
+    },
+    {
+      "name": "56 charter self-operated and outsourced modes produce different revenue recognition",
+      "pass": true
+    },
+    {
+      "name": "57 fastbus sample has source annotations for all configured numeric parameters",
+      "pass": true
+    },
+    {
+      "name": "58 cost allocation preserves exact cents",
+      "pass": true
+    },
+    {
+      "name": "59 negative investment discount rate is rejected",
+      "pass": true
+    },
+    {
+      "name": "60 decision-level market share over 100% is rejected",
+      "pass": true
+    },
+    {
+      "name": "AUD-06 zero fastbus vehicles cannot generate phantom ticket capacity or revenue",
+      "pass": false,
+      "error": "not equal [150000,0]"
+    },
+    {
+      "name": "AUD-06 all six ticket businesses require physical vehicles even without fuel mix",
+      "pass": false,
+      "error": "not equal [400000,0]"
+    },
+    {
+      "name": "AUD-06 zero physical fleet does not erase independent nonfleet brokerage or study revenue",
+      "pass": true
+    }
+  ],
+  "after": [
+    {
+      "name": "01 catalog contains exactly 11 businesses and 8 market pools",
+      "pass": true
+    },
+    {
+      "name": "02 short-distance pool shares demand across intercity, county and fastbus",
+      "pass": true
+    },
+    {
+      "name": "03 fastbus teaching scenario passes pilot configuration audit",
+      "pass": true
+    },
+    {
+      "name": "04 original blank starter template does not pretend to be ready",
+      "pass": true
+    },
+    {
+      "name": "05 full mode requires all 11 businesses enabled",
+      "pass": true
+    },
+    {
+      "name": "06 enabled business must fill all catalog-required fields",
+      "pass": true
+    },
+    {
+      "name": "07 fastbus price is constrained to 8–28 yuan",
+      "pass": true
+    },
+    {
+      "name": "08 fastbus daily trips are constrained to 1–8",
+      "pass": true
+    },
+    {
+      "name": "09 fastbus cannot unlock before stage 2",
+      "pass": true
+    },
+    {
+      "name": "10 fastbus requires organization capability at least 45",
+      "pass": true
+    },
+    {
+      "name": "11 shared market business shares cannot exceed 100%",
+      "pass": true
+    },
+    {
+      "name": "12 source tags can be attached to configured parameters",
+      "pass": true
+    },
+    {
+      "name": "13 audit warns when numeric parameters have no provenance tag",
+      "pass": true
+    },
+    {
+      "name": "14 source tag rejects unknown source type",
+      "pass": true
+    },
+    {
+      "name": "15 short-trip market demand is allocated once and integer-valued",
+      "pass": true
+    },
+    {
+      "name": "16 H2 seasonal multiplier changes demand from H1",
+      "pass": true
+    },
+    {
+      "name": "17 higher price reduces demand under positive price elasticity",
+      "pass": true
+    },
+    {
+      "name": "18 decision-level shared market shares cannot exceed 100%",
+      "pass": true
+    },
+    {
+      "name": "19 portfolio demand does not exceed total available market demand",
+      "pass": true
+    },
+    {
+      "name": "20 ticket business recognizes gross ticket revenue",
+      "pass": true
+    },
+    {
+      "name": "21 fastbus has a standalone half-year profit and cost breakdown",
+      "pass": true
+    },
+    {
+      "name": "22 net-commission brokerage recognizes only commission, not GMV",
+      "pass": true
+    },
+    {
+      "name": "23 commission and supplier payout ratios must reconcile",
+      "pass": true
+    },
+    {
+      "name": "24 self-operated charter recognizes gross booking revenue",
+      "pass": true
+    },
+    {
+      "name": "25 outsourced charter recognizes net commission",
+      "pass": true
+    },
+    {
+      "name": "26 study-tour revenue is gross with delivery costs separately recognized",
+      "pass": true
+    },
+    {
+      "name": "27 enterprise commute recognizes contracted service gross",
+      "pass": true
+    },
+    {
+      "name": "28 depreciation is included in operating cost but added back to EBITDA",
+      "pass": true
+    },
+    {
+      "name": "29 vehicle kilometer cost is calculated transparently",
+      "pass": true
+    },
+    {
+      "name": "30 electric fastbus calculates energy demand and electricity costs",
+      "pass": true
+    },
+    {
+      "name": "31 electric fastbus charging and swap capacity limits operations",
+      "pass": true
+    },
+    {
+      "name": "32 electric configuration requires energy supply fields",
+      "pass": true
+    },
+    {
+      "name": "33 battery lease cost is included for electric vehicles",
+      "pass": true
+    },
+    {
+      "name": "34 mixed fleet owned and leased counts must reconcile",
+      "pass": true
+    },
+    {
+      "name": "35 leased fleet does not incur owner depreciation",
+      "pass": true
+    },
+    {
+      "name": "36 fastbus can use a scenario price within its legal teaching range",
+      "pass": true
+    },
+    {
+      "name": "37 fastbus decision outside price bounds is rejected",
+      "pass": true
+    },
+    {
+      "name": "38 vehicle cannot be double-booked across businesses in one period",
+      "pass": true
+    },
+    {
+      "name": "39 same vehicle may be reassigned in a different half-year",
+      "pass": true
+    },
+    {
+      "name": "40 shared fleet cost allocation reconciles to the full pool",
+      "pass": true
+    },
+    {
+      "name": "41 shared fleet allocation rejects duplicate business rows",
+      "pass": true
+    },
+    {
+      "name": "42 shared fleet allocation rejects zero allocation driver",
+      "pass": true
+    },
+    {
+      "name": "43 investment return calculates NPV and payback",
+      "pass": true
+    },
+    {
+      "name": "44 investment return reports negative NPV for insufficient cashflows",
+      "pass": true
+    },
+    {
+      "name": "45 investment return rejects missing cash flows",
+      "pass": true
+    },
+    {
+      "name": "46 fastbus stress test reports demand decline impact",
+      "pass": true
+    },
+    {
+      "name": "47 fastbus stress test applies cost multiplier",
+      "pass": true
+    },
+    {
+      "name": "48 portfolio includes exactly the enabled business set",
+      "pass": true
+    },
+    {
+      "name": "49 shared pool is represented once in portfolio results",
+      "pass": true
+    },
+    {
+      "name": "50 market pool mapping mismatch is rejected",
+      "pass": true
+    },
+    {
+      "name": "51 revenue policy cannot be changed away from catalog contract",
+      "pass": true
+    },
+    {
+      "name": "52 missing used market pool fields blocks calculation",
+      "pass": true
+    },
+    {
+      "name": "53 invalid half-year label is rejected",
+      "pass": true
+    },
+    {
+      "name": "54 supplier commission settlement is not double-counted as revenue",
+      "pass": true
+    },
+    {
+      "name": "55 capability investment is kept separate from operating cost",
+      "pass": true
+    },
+    {
+      "name": "56 charter self-operated and outsourced modes produce different revenue recognition",
+      "pass": true
+    },
+    {
+      "name": "57 fastbus sample has source annotations for all configured numeric parameters",
+      "pass": true
+    },
+    {
+      "name": "58 cost allocation preserves exact cents",
+      "pass": true
+    },
+    {
+      "name": "59 negative investment discount rate is rejected",
+      "pass": true
+    },
+    {
+      "name": "60 decision-level market share over 100% is rejected",
+      "pass": true
+    },
+    {
+      "name": "AUD-06 zero fastbus vehicles cannot generate phantom ticket capacity or revenue",
+      "pass": true
+    },
+    {
+      "name": "AUD-06 all six ticket businesses require physical vehicles even without fuel mix",
+      "pass": true
+    },
+    {
+      "name": "AUD-06 zero physical fleet does not erase independent nonfleet brokerage or study revenue",
+      "pass": true
+    }
+  ],
+  "passed": 63,
+  "failed": 0,
+  "newTests": 3,
+  "fullRepositoryRegression": false,
+  "newSeasonSimulations": 0,
+  "productionApproval": false
+}

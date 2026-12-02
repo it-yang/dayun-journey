@@ -1,0 +1,374 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "scope": "45 validated workflow log summaries; equal-weight scenario means of rounded block means, not independent random trials or raw artifact reanalysis",
+  "base": "4143d015c5b1bf36198e6e119d30ba77ff8b3990",
+  "seasons": 360,
+  "leagueQuarters": 11520,
+  "identity": [
+    "4e5b570a289b5efc2d2e921d1d327783d8f6834f4be9edd2300b990b02862e5d",
+    "27ab95f769dab092b7818f1cf72f097245f4250db045f4fb82a42e5ce104d822",
+    "9cd1ad46eab815b112c261fc96fee23ff709165f786e67c56f76b846ff7cf2d4",
+    "829bb6de9ba6a0750c6684b6d0aca209bf40687cdc0a15b2bd5f312001d870ed",
+    "40227826aac4a92ece245f52bbff45b90537d74eb9cc0b8e6019f8e6ec7f3d37"
+  ],
+  "stats": [
+    {
+      "strategy": "balanced",
+      "wins": 0,
+      "score": 40.56,
+      "profitWan": 30062.54,
+      "fastbusContributionWan": -1787.07,
+      "profitRankFirst": 0,
+      "positiveFastbusScenarios": 0,
+      "exits": 0
+    },
+    {
+      "strategy": "cost-leadership",
+      "wins": 0,
+      "score": 0,
+      "profitWan": 23709.84,
+      "fastbusContributionWan": -2050.63,
+      "profitRankFirst": 0,
+      "positiveFastbusScenarios": 0,
+      "exits": 0
+    },
+    {
+      "strategy": "service-differentiation",
+      "wins": 360,
+      "score": 98.73,
+      "profitWan": 40401.55,
+      "fastbusContributionWan": -1353.07,
+      "profitRankFirst": 45,
+      "positiveFastbusScenarios": 0,
+      "exits": 0
+    },
+    {
+      "strategy": "scale-expansion",
+      "wins": 0,
+      "score": 28.41,
+      "profitWan": 30003.98,
+      "fastbusContributionWan": -1774.39,
+      "profitRankFirst": 0,
+      "positiveFastbusScenarios": 0,
+      "exits": 0
+    },
+    {
+      "strategy": "innovation",
+      "wins": 0,
+      "score": 54.76,
+      "profitWan": 32037.75,
+      "fastbusContributionWan": -2179.62,
+      "profitRankFirst": 0,
+      "positiveFastbusScenarios": 0,
+      "exits": 0
+    },
+    {
+      "strategy": "focused",
+      "wins": 0,
+      "score": 71.43,
+      "profitWan": 35138.36,
+      "fastbusContributionWan": -1039.85,
+      "profitRankFirst": 0,
+      "positiveFastbusScenarios": 0,
+      "exits": 0
+    },
+    {
+      "strategy": "asset-light",
+      "wins": 0,
+      "score": 19.13,
+      "profitWan": 28292,
+      "fastbusContributionWan": -1601.78,
+      "profitRankFirst": 0,
+      "positiveFastbusScenarios": 0,
+      "exits": 0
+    },
+    {
+      "strategy": "adaptive-ai",
+      "wins": 0,
+      "score": 86.98,
+      "profitWan": 36427.02,
+      "fastbusContributionWan": -893.33,
+      "profitRankFirst": 0,
+      "positiveFastbusScenarios": 0,
+      "exits": 0
+    }
+  ],
+  "gaps": [
+    {
+      "scenario": "d80-f90-e80",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 3895.92
+    },
+    {
+      "scenario": "d80-f90-e90",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 3895.92
+    },
+    {
+      "scenario": "d80-f90-e100",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 3895.92
+    },
+    {
+      "scenario": "d80-f90-e110",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 3895.92
+    },
+    {
+      "scenario": "d80-f90-e125",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 3895.92
+    },
+    {
+      "scenario": "d80-f100-e80",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 4420.81
+    },
+    {
+      "scenario": "d80-f100-e90",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 4420.81
+    },
+    {
+      "scenario": "d80-f100-e100",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 4420.81
+    },
+    {
+      "scenario": "d80-f100-e110",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 4420.81
+    },
+    {
+      "scenario": "d80-f100-e125",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 4420.81
+    },
+    {
+      "scenario": "d80-f120-e80",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 4950.56
+    },
+    {
+      "scenario": "d80-f120-e90",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 4950.56
+    },
+    {
+      "scenario": "d80-f120-e100",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 4950.56
+    },
+    {
+      "scenario": "d80-f120-e110",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 4950.56
+    },
+    {
+      "scenario": "d80-f120-e125",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 4950.56
+    },
+    {
+      "scenario": "d100-f90-e80",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 4140.56
+    },
+    {
+      "scenario": "d100-f90-e90",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 4140.56
+    },
+    {
+      "scenario": "d100-f90-e100",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 4140.56
+    },
+    {
+      "scenario": "d100-f90-e110",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 4140.56
+    },
+    {
+      "scenario": "d100-f90-e125",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 4140.56
+    },
+    {
+      "scenario": "d100-f100-e80",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 4268.24
+    },
+    {
+      "scenario": "d100-f100-e90",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 4268.24
+    },
+    {
+      "scenario": "d100-f100-e100",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 4268.24
+    },
+    {
+      "scenario": "d100-f100-e110",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 4268.24
+    },
+    {
+      "scenario": "d100-f100-e125",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 4268.24
+    },
+    {
+      "scenario": "d100-f120-e80",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 4189.97
+    },
+    {
+      "scenario": "d100-f120-e90",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 4189.97
+    },
+    {
+      "scenario": "d100-f120-e100",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 4189.97
+    },
+    {
+      "scenario": "d100-f120-e110",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 4189.97
+    },
+    {
+      "scenario": "d100-f120-e125",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 4189.97
+    },
+    {
+      "scenario": "d120-f90-e80",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 3335.09
+    },
+    {
+      "scenario": "d120-f90-e90",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 3335.09
+    },
+    {
+      "scenario": "d120-f90-e100",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 3335.09
+    },
+    {
+      "scenario": "d120-f90-e110",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 3335.09
+    },
+    {
+      "scenario": "d120-f90-e125",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 3335.09
+    },
+    {
+      "scenario": "d120-f100-e80",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 3312.75
+    },
+    {
+      "scenario": "d120-f100-e90",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 3312.75
+    },
+    {
+      "scenario": "d120-f100-e100",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 3312.75
+    },
+    {
+      "scenario": "d120-f100-e110",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 3312.75
+    },
+    {
+      "scenario": "d120-f100-e125",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 3312.75
+    },
+    {
+      "scenario": "d120-f120-e80",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 3256.88
+    },
+    {
+      "scenario": "d120-f120-e90",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 3256.88
+    },
+    {
+      "scenario": "d120-f120-e100",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 3256.88
+    },
+    {
+      "scenario": "d120-f120-e110",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 3256.88
+    },
+    {
+      "scenario": "d120-f120-e125",
+      "leader": "service-differentiation",
+      "runnerUp": "adaptive-ai",
+      "gapWan": 3256.88
+    }
+  ],
+  "sourceFiles": [
+    "evidence/audit-v5/dec01-matrix-log-blocks-01-02.json",
+    "evidence/audit-v5/dec01-matrix-log-blocks-03.json",
+    "evidence/audit-v5/dec01-matrix-log-blocks-04.json",
+    "evidence/audit-v5/dec01-matrix-log-blocks-05.json"
+  ]
+}

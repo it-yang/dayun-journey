@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),a=require('node:assert/strict'),{validate,load}=require('../src/audit-v5');
-test('V5 audit preserves all 129 trace records, historical sources and evidence hashes',()=>{const r=validate(load());a.equal(r.ok,true,r.errors.join('\n'));a.deepEqual(r.counts.tasks,{external:5,partial:9,closed_software:19,confirm:3});});
+test('V5 audit preserves all 129 trace records, historical sources and evidence hashes',()=>{const r=validate(load());a.equal(r.ok,true,r.errors.join('\n'));a.deepEqual(r.counts.tasks,{external:5,partial:7,closed_software:21,confirm:3});});
 test('audit rejects dropped or duplicated IDs and orphan requirements',()=>{const d=load();d.requirements.pop();d.tasks.push(d.tasks[0]);d.requirements[0].relatedTasks=['AUD-99'];const r=validate(d,{checkFiles:false});a.equal(r.ok,false);a.ok(r.errors.some(e=>e.includes('orphan')));});
 test('audit rejects unsupported closure and stale counts',()=>{const d=load();d.tasks.find(t=>t.status==='partial').status='closed_software';const r=validate(d,{checkFiles:false});a.equal(r.ok,false);a.ok(r.errors.some(e=>e.includes('closure lacks')));a.ok(r.errors.some(e=>e.includes('stale counts')));});
 test('audit prevents duplicate assignment, formal release and hidden external gates',()=>{const d=load();d.packets[0].taskIds.push(d.tasks[0].id);d.releaseStatus='released';d.releaseGates.pop();const r=validate(d,{checkFiles:false});a.equal(r.ok,false);a.ok(r.errors.some(e=>e.includes('primary packet')));a.ok(r.errors.some(e=>e.includes('formal release')));a.ok(r.errors.some(e=>e.includes('external gates')));});
@@ -27,3 +27,20 @@ test('AUD-17 bounded formative closure requires actual source and native consent
 test('AUD-13/14 bounded market closures preserve actual industry, regional, named customer and live workshop boundaries',()=>{for(const id of ['AUD-13','AUD-14']){const d=load(),t=d.tasks.find(x=>x.id===id);a.equal(t.status,'closed_software');a.equal(t.scope,'software_only');t.closure.verification.browser.cohortConservation=false;a.ok(validate(d,{checkFiles:false}).errors.some(e=>e.includes(id+' scoped native')));t.closure.verification.browser.cohortConservation=true;t.closure.verification.realTransportDataVerified=true;a.ok(validate(d,{checkFiles:false}).errors.some(e=>e.includes(id+' unresolved scope')));t.closure.verification.realTransportDataVerified=false;t.closure.verification.seasonQuarters=91;a.ok(validate(d,{checkFiles:false}).errors.some(e=>e.includes(id+' scoped source')));}});
 
 test('AUD-16/26 bounded closure keeps authority and physical disaster boundaries open',()=>{for(const id of ['AUD-16','AUD-26']){const d=load(),t=d.tasks.find(x=>x.id===id),v=t.closure.verification;a.equal(t.status,'closed_software');a.equal(t.scope,'software_only');const flag=id==='AUD-16'?'ceoSubstituteSignatureVerified':'physicalPowerLossVerified';v[flag]=true;a.ok(validate(d,{checkFiles:false}).errors.some(e=>e.includes(id+' unresolved scope')));v[flag]=false;v.sourceChecks=[];a.ok(validate(d,{checkFiles:false}).errors.some(e=>e.includes(id+' scoped')&&e.includes('incomplete')));}});
+
+test('historical Q09/Q38/Q42 retain relevant fairness, innovation, real model and contract-builder trace links',()=>{
+ const d=load();
+ for(const [id,expected] of Object.entries({'Q09':['AUD-22'],'Q38':['AUD-03','AUD-19'],'Q42':['AUD-08']})){
+  const q=d.requirements.find(q=>q.id===id);
+  for(const task of expected){a.ok(q.relatedTasks.includes(task));a.ok(q.packets.includes(d.tasks.find(t=>t.id===task).packet));}
+ }
+ a.equal(validate(d,{checkFiles:false}).ok,true);
+});
+test('audit refuses task-to-packet gaps even if reverse requirement lists were also altered',()=>{
+ const d=load(),q=d.requirements.find(q=>q.id==='Q38'),p=d.packets.find(p=>p.id==='PK-09');
+ q.packets=q.packets.filter(id=>id!==p.id);p.requirementIds=p.requirementIds.filter(id=>id!==q.id);
+ a.ok(validate(d,{checkFiles:false}).errors.includes('Q38 linked task packet missing'));
+ q.relatedTasks.push(q.relatedTasks[0]);a.ok(validate(d,{checkFiles:false}).errors.includes('Q38 duplicate trace link'));
+});
+
+ test('AUD-10/12 bounded closure requires original acceptance source checks and preserves complex capital boundaries',()=>{for(const id of ['AUD-10','AUD-12']){const d=load(),t=d.tasks.find(x=>x.id===id),v=t.closure.verification;a.equal(t.status,'closed_software');const first=v.sourceChecks.shift();a.ok(validate(d,{checkFiles:false}).errors.some(e=>e.includes(id+' original acceptance evidence incomplete')));v.sourceChecks.unshift(first);v.complexIntercompanyDebtToEquityVerified=true;a.ok(validate(d,{checkFiles:false}).errors.some(e=>e.includes(id+' unresolved scope')));v.complexIntercompanyDebtToEquityVerified=false;v.dividendPaymentVerified=true;a.ok(validate(d,{checkFiles:false}).errors.some(e=>e.includes(id+' unresolved scope')));}});
